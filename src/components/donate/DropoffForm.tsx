@@ -137,11 +137,9 @@ export function DropoffForm() {
         </label>
       </div>
 
-      <label className="block">
-        <span className="block text-sm font-medium text-text-secondary mb-1">
-          {t('devicesLabel')}
-        </span>
+      <div className="block">
         <Textarea
+          label={t('devicesLabel')}
           value={devices}
           onChange={(e) => setDevices(e.target.value)}
           required
@@ -151,13 +149,11 @@ export function DropoffForm() {
           placeholder={t('devicesPlaceholder')}
           className="resize-y"
         />
-      </label>
+      </div>
 
-      <label className="block">
-        <span className="block text-sm font-medium text-text-secondary mb-1">
-          {t('notesLabel')}
-        </span>
+      <div className="block">
         <Textarea
+          label={t('notesLabel')}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           maxLength={DONATION_NOTES_MAX_CHARS}
@@ -165,7 +161,7 @@ export function DropoffForm() {
           placeholder={t('notesPlaceholder')}
           className="resize-y"
         />
-      </label>
+      </div>
 
       <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
         {status === 'error' ? (

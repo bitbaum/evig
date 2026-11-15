@@ -200,7 +200,6 @@ export default function MessageThread({
             rows={1}
             variant="elevated"
             className="flex-1 resize-none max-h-32"
-            style={{ minHeight: '42px' }}
           />
           <Button
             onClick={handleSend}

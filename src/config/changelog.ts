@@ -28,6 +28,21 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-5-4',
+    version: '0.5.4',
+    date: '2026-11-15',
+    title: {
+      de: 'Jedes Textfeld hat ein Mikrofon',
+      en: 'Every text box has a microphone',
+    },
+    changes: [
+      {
+        de: 'Notizen, Beschreibungen, Bewertungen, Fragen an Verkäufer, Bewerbungen und die Formulare für Team und Admin lassen sich jetzt diktieren statt tippen; angemeldet transkribiert evigs eigener Sprachdienst',
+        en: "Notes, descriptions, reviews, questions to sellers, applications and the staff and admin forms can now be dictated as well as typed; signed in, your speech is transcribed by evig's own speech service",
+      },
+    ],
+  },
+  {
     id: 'v0-5-3',
     version: '0.5.3',
     date: '2026-10-27',

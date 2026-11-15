@@ -30,7 +30,9 @@ vi.mock('next/router', () => ({
 }));
 
 // Mock next-auth
-vi.mock('next-auth/react', () => ({
+vi.mock('next-auth/react', async () => ({
+  // The real context (undefined value): ui/Textarea reads it to pick its mic leg.
+  SessionContext: (await import('react')).createContext(undefined),
   useSession: vi.fn(() => ({
     data: null,
     status: 'unauthenticated',
