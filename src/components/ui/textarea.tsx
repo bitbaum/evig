@@ -17,6 +17,7 @@ import {
   type DictationFieldInputProps,
 } from '@bitbaum/chatkit/react';
 import { transcribeForHirn } from '@/lib/hirn/transcribe-client';
+import { useChatLabels } from '@/components/chat/useChatLabels';
 
 /**
  * evig's prose box: `@bitbaum/chatkit`'s `DictationField` (fleet rule: anywhere
@@ -94,6 +95,18 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
   ref,
 ) {
   const signedIn = useContext(SessionContext)?.status === 'authenticated';
+  // The microphone's words are the chats' (messages `chat.*`), not chatkit's English.
+  const {
+    voice: voiceLabel,
+    voiceStop,
+    cancelRecording,
+    confirmRecording,
+    listening,
+    transcribing,
+    dismiss,
+    retryTake,
+    dictation,
+  } = useChatLabels().composer;
   const inputProps: DictationFieldInputProps = { autoComplete, spellCheck, minLength };
   if (describedBy) inputProps['aria-describedby'] = describedBy;
   if (ariaRequired !== undefined) inputProps['aria-required'] = ariaRequired;
@@ -114,6 +127,17 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textare
       onChange={onChange as ((event: DictationFieldEvent) => void) | undefined}
       onBlur={onBlur as ((event: DictationFieldEvent) => void) | undefined}
       onKeyDown={onKeyDown as never}
+      labels={{
+        voice: voiceLabel,
+        voiceStop,
+        cancelRecording,
+        confirmRecording,
+        listening,
+        transcribing,
+        dismiss,
+        retryTake,
+        dictation,
+      }}
       voice={voice ?? (signedIn ? { transcribe: transcribeForHirn } : undefined)}
     />
   );
