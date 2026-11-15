@@ -104,16 +104,22 @@ describe('Textarea', () => {
     expect(textarea).toHaveAttribute('maxLength', '1000');
   });
 
-  it('applies a custom className', () => {
-    render(<Textarea className="resize-none" />);
-    expect(screen.getByRole('textbox')).toHaveClass('resize-none');
+  it("is chatkit's DictationField: the textbox sits inside the dictation field", () => {
+    const { container } = render(<Textarea aria-label="Notiz" />);
+    expect(screen.getByRole('textbox', { name: 'Notiz' })).toBeInTheDocument();
+    expect(container.firstElementChild?.className).toMatch(/ck-/);
   });
 
-  it('applies the elevated form primitive class when variant="elevated"', () => {
-    render(<Textarea variant="elevated" data-testid="elev" />);
-    const el = screen.getByTestId('elev');
-    expect(el).toHaveClass('bg-surface-raised');
-    expect(el).not.toHaveClass('bg-surface-base');
+  it('passes data-* attributes to the text box', () => {
+    render(<Textarea data-testid="note" />);
+    expect(screen.getByTestId('note').tagName).toBe('TEXTAREA');
+  });
+
+  it('works uncontrolled with name and defaultValue', () => {
+    render(<Textarea name="note" defaultValue="Hallo" />);
+    const el = screen.getByRole('textbox') as HTMLTextAreaElement;
+    expect(el.name).toBe('note');
+    expect(el.value).toBe('Hallo');
   });
 });
 

@@ -148,16 +148,16 @@ export function TimeOffPanel() {
                 />
               </label>
             </div>
-            <label className="block sm:col-span-2">
-              <Eyebrow as="span">{t('noteLabel')}</Eyebrow>
+            <div className="block sm:col-span-2">
               <Textarea
+                label={t('noteLabel')}
                 rows={2}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={t('notePlaceholder')}
-                className="mt-1 resize-none"
+                className="resize-none"
               />
-            </label>
+            </div>
             <div className="sm:col-span-2">
               <Button type="button" variant="primary" onClick={submit} disabled={submitting}>
                 {submitting ? t('submitting') : t('submit')}

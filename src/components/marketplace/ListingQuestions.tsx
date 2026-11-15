@@ -167,12 +167,6 @@ export default function ListingQuestions({ listingId, sellerId }: ListingQuestio
                     onChange={(e) =>
                       setAnswerDrafts((prev) => ({ ...prev, [q.id]: e.target.value }))
                     }
-                    onInput={(e) =>
-                      setAnswerDrafts((prev) => ({
-                        ...prev,
-                        [q.id]: (e.target as HTMLTextAreaElement).value,
-                      }))
-                    }
                     placeholder={t('answerPlaceholder')}
                     rows={3}
                     className="resize-none"
