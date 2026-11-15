@@ -1,21 +1,27 @@
 'use client';
 
-import { Markdown } from '@bitbaum/chatkit/react';
-
 /**
  * AIAdvisorChat — shared collapsed "ask the AI about this thing" card.
  *
  * One component for every advisor surface (protocols, tasks, …): quick
- * question chips, a free-text question, one answer at a time. The caller
- * provides the endpoint and the context body; the endpoint returns
+ * question starters, a free-text question, the answers as a thread. The
+ * caller provides the endpoint and the context body; the endpoint returns
  * { analysis: string } (see /api/ai/protocol-advisor, /api/ai/task-advisor).
+ *
+ * The chat is `@bitbaum/chatkit` (`ChatThread` + `Composer`, fleet rule):
+ * evig keeps the endpoints and their prompts; each question is sent on its
+ * own with the thing's context, as before.
  */
 
-import { useState } from 'react';
-import { Sparkles, Loader2, AlertCircle, ChevronDown, ChevronUp, Send } from 'lucide-react';
+import '@bitbaum/chatkit/styles.css';
+import { useContext, useRef, useState } from 'react';
+import { SessionContext } from 'next-auth/react';
+import { ChatStarters, ChatThread, Composer, type ChatMessageData } from '@bitbaum/chatkit/react';
+import { Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { apiFetch } from '@/lib/api/client';
-import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { useChatLabels } from '@/components/chat/useChatLabels';
+import { transcribeForHirn } from '@/lib/hirn/transcribe-client';
 
 export interface AIQuickQuestion {
   label: string;
@@ -45,38 +51,77 @@ export function AIAdvisorChat({
   hint,
   defaultExpanded = false,
 }: AIAdvisorChatProps) {
+  const labels = useChatLabels();
+  // /api/hirn/transcribe serves accounts only; a signed-out voter keeps the browser's recogniser.
+  const signedIn = useContext(SessionContext)?.status === 'authenticated';
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const [question, setQuestion] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [analysis, setAnalysis] = useState('');
+  const [turns, setTurns] = useState<ChatMessageData[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const nextId = useRef(0);
+  const newId = (role: ChatMessageData['role']) => `${role}-${++nextId.current}`;
 
-  async function ask(q: string) {
-    if (!q.trim() || loading) return;
-    setLoading(true);
-    setError('');
-    setAnalysis('');
-
-    const result = await apiFetch<{ analysis: string }>(endpoint, {
-      method: 'POST',
-      body: buildBody(q.trim()),
-    });
-
-    if (!result.success || !result.data) {
-      setError(result.error || 'Fehler bei der KI-Analyse');
-    } else {
-      setAnalysis(result.data.analysis);
-      setQuestion('');
+  async function run(thread: ChatMessageData[], question: string) {
+    setTurns(thread);
+    setBusy(true);
+    setStopped(false);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const result = await apiFetch<{ analysis: string }>(endpoint, {
+        method: 'POST',
+        body: buildBody(question),
+        signal: controller.signal,
+      });
+      if (controller.signal.aborted) {
+        setStopped(true);
+        return;
+      }
+      setTurns([
+        ...thread,
+        result.success && result.data
+          ? { id: newId('assistant'), role: 'assistant', content: result.data.analysis }
+          : {
+              id: newId('assistant'),
+              role: 'assistant',
+              content: result.error || 'Fehler bei der KI-Analyse',
+              failed: true,
+            },
+      ]);
+    } catch {
+      setTurns([
+        ...thread,
+        {
+          id: newId('assistant'),
+          role: 'assistant',
+          content: 'Fehler bei der KI-Analyse',
+          failed: true,
+        },
+      ]);
+    } finally {
+      if (abortRef.current === controller) abortRef.current = null;
+      setBusy(false);
     }
-    setLoading(false);
   }
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      ask(question);
-    }
+  function ask(question: string) {
+    const q = question.trim();
+    if (!q || busy) return false;
+    const base = turns.filter((turn) => !turn.failed);
+    void run([...base, { id: newId('user'), role: 'user', content: q }], q);
+    return true;
   }
+
+  function retry() {
+    if (busy) return;
+    const lastUser = [...turns].reverse().find((turn) => turn.role === 'user');
+    if (!lastUser) return;
+    const upTo = turns.slice(0, turns.indexOf(lastUser) + 1).filter((turn) => !turn.failed);
+    void run(upTo, lastUser.content);
+  }
+
+  const stop = () => abortRef.current?.abort();
 
   return (
     <div className="rounded-lg border border-info-200 bg-info-50 dark:border-info-500/20 dark:bg-info-500/6">
@@ -100,64 +145,35 @@ export function AIAdvisorChat({
 
       {expanded && (
         <div className="px-4 pb-4 space-y-3">
-          <div className="flex flex-wrap gap-1.5">
-            {quickQuestions.map((q) => (
-              <Button
-                key={q.label}
-                type="button"
-                onClick={() => ask(q.question)}
-                disabled={loading}
-                variant="ghost"
-                size="sm"
-                className="px-2.5 py-1.5 rounded-full bg-info-100 dark:bg-info-500/12 text-info-700 dark:text-info-300 text-xs font-medium hover:bg-info-200 dark:hover:bg-info-500/18 disabled:opacity-50 transition-colors touch-manipulation"
-              >
-                {q.label}
-              </Button>
-            ))}
-          </div>
-
-          <div className="flex gap-2">
-            <Textarea
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={placeholder}
-              rows={2}
-              disabled={loading}
-              className="flex-1 resize-none"
+          <div className="flex flex-col max-h-96">
+            <ChatThread
+              messages={turns}
+              live={busy ? { status: 'Denkt nach…' } : null}
+              stopped={stopped}
+              onStop={stop}
+              onRetry={retry}
+              onReply={ask}
+              share={{ title: heading }}
+              labels={labels.thread}
+              empty={
+                <ChatStarters
+                  starters={quickQuestions.map((q) => ({ label: q.label, prompt: q.question }))}
+                  onPick={ask}
+                />
+              }
             />
-            <Button
-              type="button"
-              onClick={() => ask(question)}
-              disabled={loading || !question.trim()}
-              variant="primary"
-              className="px-3 py-2 bg-info-600 hover:bg-info-700 disabled:bg-info-300 dark:disabled:bg-info-500/30 text-white rounded-lg transition-colors self-end touch-manipulation"
-              aria-label="Frage stellen"
-            >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Send className="w-4 h-4" />
-              )}
-            </Button>
           </div>
 
-          {error && (
-            <div className="flex items-start gap-2 bg-error-50 dark:bg-error-900/20 border border-error-200 dark:border-error-800 text-error-700 dark:text-error-400 px-3 py-2 rounded-lg text-sm">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {analysis && (
-            <div className="bg-surface-base border border-info-200 dark:border-info-500/20 rounded-lg px-4 py-3 text-sm text-text-primary whitespace-pre-wrap leading-relaxed">
-              <div className="flex items-center gap-1.5 text-xs text-info-600 dark:text-info-400 font-medium mb-2">
-                <Sparkles className="w-3 h-3" />
-                KI-Antwort
-              </div>
-              <Markdown text={analysis} onReply={loading ? undefined : ask} />
-            </div>
-          )}
+          <Composer
+            onSend={(text) => ask(text)}
+            placeholder={placeholder}
+            ariaLabel={placeholder}
+            sending={busy}
+            onStop={stop}
+            voice={signedIn ? { transcribe: transcribeForHirn } : undefined}
+            labels={labels.composer}
+            density="compact"
+          />
 
           <p className="text-xs text-info-500 dark:text-info-400/70">{hint}</p>
         </div>

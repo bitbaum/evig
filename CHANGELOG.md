@@ -2,6 +2,12 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.5.5] - 2026-11-15
+
+- **Messages, comments and the AI advisors work like every other chat.**
+- Messages between people (on your dashboard and on an IT-Hilfe request) keep a message that did not go with Try again, keep your draft, mark new messages and days, and can be dictated.
+- Blog comments, the protocol and task assistants and the voting advisor have the same box with a microphone; the advisors keep earlier answers on screen as a conversation.
+
 ## [0.5.4] - 2026-11-15
 
 - **Every text box has a microphone.**

@@ -8,9 +8,7 @@ import { MessageSquare, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import ConversationList from '@/components/messages/ConversationList';
-import type { Conversation } from '@/components/messages/ConversationList';
-import MessageThread from '@/components/messages/MessageThread';
+import EvigMessenger, { type Conversation } from '@/components/messages/EvigMessenger';
 import { useSwrFetch } from '@/lib/api/swr';
 import { useTranslations } from 'next-intl';
 import Heading from '@/components/ui/Heading';
@@ -33,9 +31,6 @@ function MessagesContent() {
   );
   const conversations = data?.conversations ?? [];
 
-  // Track the selected conversation's details for the thread
-  const selectedConv = conversations.find((c) => c.id === selectedConvId);
-
   useEffect(() => {
     if (sessionStatus === 'loading') return;
     if (!session?.user) {
@@ -43,18 +38,12 @@ function MessagesContent() {
     }
   }, [session, sessionStatus, router]);
 
-  const handleSelectConversation = (id: string) => {
+  // Keep the open conversation in the URL (links and Back work) without navigating.
+  const handleConversationChange = (id: string | null) => {
     setSelectedConvId(id);
-    // Update URL without navigation
     const url = new URL(window.location.href);
-    url.searchParams.set('conversation', id);
-    window.history.replaceState({}, '', url.toString());
-  };
-
-  const handleBack = () => {
-    setSelectedConvId(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete('conversation');
+    if (id) url.searchParams.set('conversation', id);
+    else url.searchParams.delete('conversation');
     window.history.replaceState({}, '', url.toString());
   };
 
@@ -91,47 +80,16 @@ function MessagesContent() {
         />
       ) : (
         <Card
-          className="overflow-hidden"
+          className="overflow-hidden flex"
           style={{ height: 'calc(100vh - 220px)', minHeight: '500px' }}
         >
-          <div className="flex h-full">
-            {/* Conversation list — hidden on mobile when thread is open */}
-            <div
-              className={`w-full lg:w-80 lg:border-r border overflow-y-auto shrink-0 ${
-                selectedConvId ? 'hidden lg:block' : 'block'
-              }`}
-            >
-              <ConversationList
-                conversations={conversations}
-                selectedId={selectedConvId}
-                onSelect={handleSelectConversation}
-              />
-            </div>
-
-            {/* Message thread */}
-            <div
-              className={`flex-1 ${
-                selectedConvId ? 'block' : 'hidden lg:flex lg:items-center lg:justify-center'
-              }`}
-            >
-              {selectedConvId && selectedConv && session?.user?.id ? (
-                <MessageThread
-                  conversationId={selectedConvId}
-                  currentUserId={session.user.id}
-                  recipientId={selectedConv.other_user_id}
-                  recipientName={selectedConv.other_user_name || t('unknownRecipient')}
-                  contextType={selectedConv.type}
-                  contextId={selectedConv.context_id}
-                  onBack={handleBack}
-                />
-              ) : (
-                <div className="text-center text-text-muted p-8">
-                  <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-50" aria-hidden="true" />
-                  <p className="text-sm">{t('selectConversation')}</p>
-                </div>
-              )}
-            </div>
-          </div>
+          <EvigMessenger
+            viewerId={session.user.id}
+            viewerName={session.user.name || ''}
+            conversationId={selectedConvId}
+            onConversationChange={handleConversationChange}
+            className="flex-1 min-w-0"
+          />
         </Card>
       )}
     </div>

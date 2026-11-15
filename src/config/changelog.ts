@@ -28,6 +28,25 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-5-5',
+    version: '0.5.5',
+    date: '2026-11-15',
+    title: {
+      de: 'Nachrichten, Kommentare und KI-Berater funktionieren wie jeder andere Chat',
+      en: 'Messages, comments and the AI advisors work like every other chat',
+    },
+    changes: [
+      {
+        de: 'Nachrichten zwischen Menschen (im Dashboard und bei einer IT-Hilfe-Anfrage) behalten eine nicht gesendete Nachricht mit «Erneut versuchen», behalten deinen Entwurf, markieren neue Nachrichten und Tage und lassen sich diktieren',
+        en: 'Messages between people (on your dashboard and on an IT-Hilfe request) keep a message that did not go with Try again, keep your draft, mark new messages and days, and can be dictated',
+      },
+      {
+        de: 'Blog-Kommentare, die Assistenten für Protokolle und Aufgaben und die Abstimmungsberatung haben dasselbe Feld mit Mikrofon; die Berater zeigen frühere Antworten als Gespräch',
+        en: 'Blog comments, the protocol and task assistants and the voting advisor have the same box with a microphone; the advisors keep earlier answers on screen as a conversation',
+      },
+    ],
+  },
+  {
     id: 'v0-5-4',
     version: '0.5.4',
     date: '2026-11-15',
