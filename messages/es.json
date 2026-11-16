@@ -533,6 +533,7 @@
   "accessibility": {
     "skipToContent": "Ir al contenido",
     "openMenu": "Abrir menú",
+    "mainNavigation": "Navegación principal",
     "closeMenu": "Cerrar menú",
     "backToTop": "Volver arriba",
     "theme": {

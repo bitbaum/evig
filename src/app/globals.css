@@ -1,5 +1,6 @@
 @import '@bitbaum/chatkit/styles.css';
 @import '@bitbaum/chartkit/styles.css';
+@import '@bitbaum/sitekit/styles.css';
 @import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
@@ -423,9 +424,9 @@
  *
  * Contract (publisher → consumer):
  *   - src/components/layout/header/Header.tsx writes
- *     `--header-offset: 4rem | 0px` on document.documentElement based on
+ *     `--sk-app-header-offset: <height> | 0px` on document.documentElement based on
  *     whether the header is currently shown or hidden.
- *   - This utility reads `--header-offset` for its sticky `top`, so:
+ *   - This utility reads `--sk-app-header-offset` for its sticky `top`, so:
  *       • header visible → sub-nav sits exactly below the header
  *       • header hidden  → sub-nav slides up into the freed space
  *   - The 300ms cubic-bezier(0,0,0.2,1) transition matches the Header's
@@ -436,7 +437,7 @@
  */
 @utility ui-sticky-subnav {
   position: sticky;
-  top: var(--header-offset, 4rem);
+  top: var(--sk-app-header-offset, 4rem);
   z-index: 40;
   transition: top 300ms cubic-bezier(0, 0, 0.2, 1);
 }
@@ -449,10 +450,10 @@
   display: none;
   @apply lg:block;
   position: sticky;
-  top: calc(var(--header-offset, 4rem) + 1rem);
+  top: calc(var(--sk-app-header-offset, 4rem) + 1rem);
   align-self: start;
   width: 12rem;
-  max-height: calc(100vh - var(--header-offset, 4rem) - 2rem);
+  max-height: calc(100vh - var(--sk-app-header-offset, 4rem) - 2rem);
   overflow-y: auto;
   transition: top 300ms cubic-bezier(0, 0, 0.2, 1);
 }
@@ -701,6 +702,62 @@
     -moz-osx-font-smoothing: grayscale;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
+  }
+}
+
+/* ─── @bitbaum/sitekit → evig tokens ─────────────────────────────────────────
+ * The header is sitekit's masthead; it reads --sk-* only. Unlayered, like the
+ * whenkit block below, so it beats sitekit's own defaults. Dark mode flips the
+ * evig tokens on the same names. The z-index keeps the bar above the sticky
+ * sub-navigation strips (z-40).
+ * ─────────────────────────────────────────────────────────────────────────── */
+.evig-bottom-nav {
+  --sk-bg: var(--surface-base);
+  --sk-fg: var(--text-primary);
+  --sk-muted: var(--text-tertiary);
+  --sk-line: var(--border-default);
+  --sk-font: var(--font-sans);
+}
+/* The package hides its bar from 48rem; evig's shells show it until lg (64rem). */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .sk-tabbar.evig-bottom-nav {
+    display: grid;
+  }
+}
+/* The shell clears the bar itself (--bottom-nav-clearance), so the package's spacer is not needed. */
+.has-bottom-nav .sk-tabbar-spacer {
+  display: none;
+}
+.sk-footer {
+  --sk-bg: var(--surface-raised);
+  --sk-footer-bg: var(--surface-raised);
+  --sk-fg: var(--text-primary);
+  --sk-muted: var(--text-secondary);
+  --sk-line: var(--border-subtle);
+  --sk-font: var(--font-sans);
+  --sk-width: 80rem;
+}
+.sk-footer-aside {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk-masthead {
+  --sk-bg: var(--surface-base);
+  --sk-fg: var(--text-primary);
+  --sk-muted: var(--text-secondary);
+  --sk-line: var(--border-subtle);
+  --sk-raised: var(--surface-raised);
+  --sk-font: var(--font-sans);
+  --sk-width: 80rem;
+  --sk-header-height: 3.5rem;
+  --sk-mobile-header-height: 3.5rem;
+  --sk-z-masthead: 50;
+}
+@media (min-width: 640px) {
+  .sk-masthead {
+    --sk-header-height: 4rem;
   }
 }
 

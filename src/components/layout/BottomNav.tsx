@@ -2,9 +2,9 @@
 
 import type { LucideIcon } from 'lucide-react';
 import { Menu } from 'lucide-react';
+import { SiteTabBar } from '@bitbaum/sitekit/react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
-import { navLinkClass } from '@/lib/design/nav';
 
 export interface BottomNavItem {
   key: string;
@@ -23,51 +23,46 @@ interface BottomNavProps {
 }
 
 /**
- * BottomNav — the SSOT mobile bottom tab bar (`<lg` only).
- *
- * The admin shell and the user dashboard rendered this bar as two byte-identical
- * copies (differing only by an accidental `z-40` vs `z-50` and `border` vs
- * `border-subtle`). Both now feed items into this one component; item state
- * comes from the nav-state SSOT (`navLinkClass('bottomTab', …)`).
- *
- * Neutral location (`components/layout`) so the dashboard can use it without
- * importing from `app/admin/*` (forbidden by CLAUDE.md). Pair it with
- * `.has-bottom-nav` on the shell so `--bottom-nav-clearance` keeps content clear
- * of the bar (see globals.css).
+ * BottomNav — the mobile bottom tab bar (`<lg` only), @bitbaum/sitekit's
+ * SiteTabBar. The admin shell and the user dashboard feed items into this one
+ * wrapper; which tab is current comes from their own route logic (`active`),
+ * not from the path. Pair it with `.has-bottom-nav` on the shell so
+ * `--bottom-nav-clearance` keeps content clear of the bar (see globals.css);
+ * the package's own spacer is hidden there.
  */
 export function BottomNav({ items, ariaLabel, more }: BottomNavProps) {
   return (
-    <nav
-      aria-label={ariaLabel}
-      className="fixed bottom-0 left-0 right-0 z-50 flex border-t border bg-surface-base safe-area-inset-bottom lg:hidden"
-    >
-      {items.map((item) => {
+    <SiteTabBar
+      label={ariaLabel}
+      Link={Link}
+      currentPath=""
+      className="evig-bottom-nav"
+      items={items.map((item) => {
         const Icon = item.icon;
-        return (
-          <Link
-            key={item.key}
-            href={item.href}
-            aria-current={item.active ? 'page' : undefined}
-            className={navLinkClass('bottomTab', item.active)}
-          >
-            <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <span className="max-w-full truncate px-1">{item.label}</span>
-          </Link>
-        );
+        return {
+          path: item.href,
+          label: item.label,
+          icon: <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />,
+          current: item.active,
+        };
       })}
-
-      {more && (
-        <Button
-          variant="ghost"
-          onClick={more.onClick}
-          aria-label={more.ariaLabel}
-          aria-expanded={more.expanded}
-          className={navLinkClass('bottomTab', false, 'h-auto rounded-none')}
-        >
-          <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span>{more.label}</span>
-        </Button>
-      )}
-    </nav>
+      extra={
+        more && (
+          <Button
+            type="button"
+            variant="ghost"
+            className="sk-tab h-auto rounded-none"
+            onClick={more.onClick}
+            aria-label={more.ariaLabel}
+            aria-expanded={more.expanded}
+          >
+            <span className="sk-tab-icon" aria-hidden="true">
+              <Menu className="h-5 w-5 shrink-0" />
+            </span>
+            <span className="sk-tab-label">{more.label}</span>
+          </Button>
+        )
+      }
+    />
   );
 }

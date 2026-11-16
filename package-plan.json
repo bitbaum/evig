@@ -15,13 +15,20 @@
     },
     "shell": {
       "package": "@bitbaum/sitekit",
-      "status": "pending",
-      "bindings": [],
-      "gap": {
-        "owner": "fleet-remediation",
-        "reason": "Header.tsx, MegaMenuContent.tsx, Footer.tsx, BottomNav.tsx and navigation.tsx render locally. The header hides on scroll and publishes --header-offset so sub-navigation bars slide up into the freed space; it carries an account menu, a command palette, a language switcher, a theme toggle and a contact action, with controls that appear only from xl; its menus are sectioned, i18n'd, multi-column and carry badges and icons. sitekit's masthead (bar layout, sheet panels, sections, menu-only groups) covers the menus; AppFrame now hides on scroll at any width (hideHeaderBelow) and publishes --sk-app-header-offset (sitekit commit 9423fd7, unreleased), so the remaining work is the move itself: the sectioned, translated, multi-column menus mapped to navGroups, UserMenu, command palette, language and theme into actions, and BottomNav has no extra-slot form that matches the admin shell.",
-        "replacementCondition": "evig's header moves onto AppFrame with hideHeaderBelow set above any width and its sub-navigation reading --sk-app-header-offset in place of --header-offset; then Header, MegaMenuContent and navigation.tsx become SiteMasthead with navLayout=bar and navPanel=sheet, Footer becomes SiteFooter, BottomNav becomes SiteTabBar, the responsive checks pass at 320 and 390px in every locale, and localChrome returns to 0."
-      }
+      "bindings": [
+        {
+          "file": "src/components/layout/header/Header.tsx",
+          "symbols": ["SiteMasthead"]
+        },
+        {
+          "file": "src/components/layout/Footer.tsx",
+          "symbols": ["SiteFooter"]
+        },
+        {
+          "file": "src/components/layout/BottomNav.tsx",
+          "symbols": ["SiteTabBar"]
+        }
+      ]
     }
   },
   "exceptions": {
@@ -35,7 +42,7 @@
   "experience": {
     "ceiling": {
       "bareTextareas": 0,
-      "localChrome": 4,
+      "localChrome": 0,
       "localComposers": 0,
       "localComments": 0,
       "localArticleEditors": 0,

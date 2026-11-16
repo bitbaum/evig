@@ -533,6 +533,7 @@
   "accessibility": {
     "skipToContent": "コンテンツへスキップ",
     "openMenu": "メニューを開く",
+    "mainNavigation": "メインナビゲーション",
     "closeMenu": "メニューを閉じる",
     "backToTop": "ページトップへ",
     "theme": {

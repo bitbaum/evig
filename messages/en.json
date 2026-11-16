@@ -2990,6 +2990,7 @@
   "accessibility": {
     "skipToContent": "Skip to content",
     "openMenu": "Open menu",
+    "mainNavigation": "Main navigation",
     "closeMenu": "Close menu",
     "backToTop": "Back to top",
     "theme": {

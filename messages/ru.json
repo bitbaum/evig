@@ -3005,6 +3005,7 @@
   "accessibility": {
     "skipToContent": "Перейти к содержанию",
     "openMenu": "Открыть меню",
+    "mainNavigation": "Основная навигация",
     "closeMenu": "Закрыть меню",
     "backToTop": "Наверх",
     "theme": {

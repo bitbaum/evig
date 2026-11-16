@@ -8,6 +8,11 @@ interface LogoProps {
   href?: string;
   /** Render the "evig" wordmark next to the mark. Off = mark only (compact spots). */
   showText?: boolean;
+  /**
+   * Render as a link (default). Off inside a parent that is already the link
+   * (the sitekit masthead's brand), where a second <a> would be invalid HTML.
+   */
+  linked?: boolean;
 }
 
 /**
@@ -27,13 +32,10 @@ interface LogoProps {
  * (creates a circular width constraint that collapses the logo — regression
  * babd39aec, fixed 2026-07-17).
  */
-export function Logo({ className, href = '/', showText = true }: LogoProps) {
-  return (
-    <Link
-      href={href}
-      aria-label={ORG.name}
-      className={cn('group inline-flex min-h-touch shrink-0 items-center gap-2', className)}
-    >
+export function Logo({ className, href = '/', showText = true, linked = true }: LogoProps) {
+  const classes = cn('group inline-flex min-h-touch shrink-0 items-center gap-2', className);
+  const content = (
+    <>
       <svg
         viewBox={EVIG_MARK.viewBox}
         role="img"
@@ -59,6 +61,13 @@ export function Logo({ className, href = '/', showText = true }: LogoProps) {
           {ORG.name}
         </span>
       )}
+    </>
+  );
+  return linked ? (
+    <Link href={href} aria-label={ORG.name} className={classes}>
+      {content}
     </Link>
+  ) : (
+    <span className={classes}>{content}</span>
   );
 }

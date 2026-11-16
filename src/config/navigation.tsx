@@ -1,3 +1,4 @@
+// experience-exempt: the navigation data (names, keys, destinations) that sitekit's masthead and footer render; no markup lives here.
 import React from 'react';
 import { ORG } from '@/config/org';
 import { buildMarktplatzNavigationItems } from '@/config/customer-journeys';
