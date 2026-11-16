@@ -12,6 +12,16 @@
           "symbols": ["DoughnutChart"]
         }
       ]
+    },
+    "shell": {
+      "package": "@bitbaum/sitekit",
+      "status": "pending",
+      "bindings": [],
+      "gap": {
+        "owner": "fleet-remediation",
+        "reason": "Header.tsx, MegaMenuContent.tsx, Footer.tsx, BottomNav.tsx and navigation.tsx render locally. The header hides on scroll and publishes --header-offset so sub-navigation bars slide up into the freed space; it carries an account menu, a command palette, a language switcher, a theme toggle and a contact action, with controls that appear only from xl; its menus are sectioned, i18n'd, multi-column and carry badges and icons. sitekit's masthead (bar layout, sheet panels, sections, menu-only groups) covers the menus; it has no hide-on-scroll for a document masthead that publishes an offset, and BottomNav has no extra-slot form that matches the admin shell.",
+        "replacementCondition": "sitekit's masthead gains the same hide-on-scroll and published offset that AppFrame has (or evig's sub-navigation moves to AppFrame's .sk-app-sticky); then Header, MegaMenuContent and navigation.tsx become SiteMasthead with navLayout=bar and navPanel=sheet, Footer becomes SiteFooter, BottomNav becomes SiteTabBar, the responsive checks pass at 320 and 390px in every locale, and localChrome returns to 0."
+      }
     }
   },
   "exceptions": {
@@ -20,6 +30,16 @@
       "status": "product-owned",
       "files": ["src/components/analyse/charts/TrendBarChart.tsx"],
       "reason": "Previous vs current year side by side for each revenue category, the current-year bar coloured by the sign of the change (up, down, unchanged). ChartKit 0.7.0's ColumnChart now prints category labels whole (the eight-character cut is gone), but a series still has one colour: ColumnPoint has no tone, so the direction of each change would be lost. BarChart rows take a tone but draw one series, so they cannot pair two years. Migrate when ColumnChart takes a per-point tone."
+    }
+  },
+  "experience": {
+    "ceiling": {
+      "bareTextareas": 0,
+      "localChrome": 4,
+      "localComposers": 0,
+      "localComments": 0,
+      "localArticleEditors": 0,
+      "mutedChats": 0
     }
   }
 }

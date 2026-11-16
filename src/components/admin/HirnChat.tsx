@@ -202,7 +202,7 @@ export function HirnChat({ compact = false }: HirnChatProps) {
       composer={{
         ariaLabel: t('inputPlaceholder'),
         // /api/admin/hirn/chat takes a message and no files.
-        attach: false,
+        attach: false, // experience-exempt: /api/admin/hirn/chat takes a message and no files; uploads there are open work.
         voice: { transcribe: transcribeForHirn },
         labels: labels.composer,
         density: compact ? 'compact' : 'comfortable',

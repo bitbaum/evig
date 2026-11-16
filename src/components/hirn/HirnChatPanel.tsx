@@ -211,7 +211,7 @@ export function HirnChatPanel({
             composer={{
               ariaLabel: t('inputPlaceholder'),
               // /api/hirn/chat takes a message and no files.
-              attach: false,
+              attach: false, // experience-exempt: /api/hirn/chat takes a message and no files; uploads there are open work.
               voice: { transcribe: transcribeForHirn },
               labels: labels.composer,
               autoFocus: true,
