@@ -17,12 +17,9 @@ name: Deploy production app
 # Without E2E passwords the post-deploy inventory step is skipped.
 
 on:
-  workflow_dispatch: {}
-  workflow_run:
-    workflows: [CI Pipeline]
-    types: [completed]
+  push:
     branches: [main]
-
+  workflow_dispatch: {}
 # Queue deploys; do NOT cancel them.
 #
 # Measured 2026-09-07: with `cancel-in-progress: true` and a ~13-minute deploy,
@@ -40,7 +37,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     name: evig.orangecat.ch
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -69,7 +65,7 @@ jobs:
         if: steps.secrets.outputs.configured == 'true'
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
 
       # No version input: pnpm/action-setup reads packageManager from package.json.
       - uses: pnpm/action-setup@v6
@@ -128,7 +124,7 @@ jobs:
         if: steps.secrets.outputs.configured == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          TARGET_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
           CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           CI_EVENT: ${{ github.event.workflow_run.event }}
@@ -236,7 +232,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.sha }}
 
       # Read-only: public pages render + DB-backed public APIs return success.
       # No login, no prod mutation. The heavier authenticated dual-persona

@@ -24,7 +24,7 @@ name: Main Red Alert
 
 on:
   workflow_run:
-    workflows: ['CI Pipeline']
+    workflows: ["Deploy"]
     branches: [main]
     types: [completed]
 
