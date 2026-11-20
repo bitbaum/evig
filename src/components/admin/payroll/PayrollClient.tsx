@@ -211,18 +211,16 @@ export function PayrollClient() {
           </div>
         </div>
 
-        <label className="block mb-3">
-          <span className="text-xs font-medium text-text-secondary mb-1 block">
-            Notiz (optional)
-          </span>
+        <div className="block mb-3">
           <Textarea
+            label="Notiz (optional)"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="z. B. Mai 2026 – Schlussbatch nach Q2 Bonus-Anpassung"
             rows={2}
             maxLength={1000}
           />
-        </label>
+        </div>
 
         {error && (
           <div className="mb-3 rounded-lg bg-error-50 dark:bg-error-500/10 border border-error-200 dark:border-error-500/30 px-3 py-2 text-sm text-error-700 dark:text-error-300 flex items-center gap-2">

@@ -2,6 +2,11 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.5.4] - 2026-11-15
+
+- **Every text box has a microphone.**
+- Notes, descriptions, reviews, questions to sellers, applications and the staff and admin forms can now be dictated as well as typed; signed in, your speech is transcribed by evig's own speech service.
+
 ## [0.5.3] - 2026-10-27
 
 - **Hirn keeps your conversations.**

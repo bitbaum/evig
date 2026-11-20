@@ -208,18 +208,16 @@ export function TeamLeavePeriodsCard({ profileId }: Props) {
               </Select>
             </label>
           </div>
-          <label className="block mt-3">
-            <span className="text-xs font-medium text-text-secondary mb-1 block">
-              Notiz (optional)
-            </span>
+          <div className="block mt-3">
             <Textarea
+              label="Notiz (optional)"
               value={formNotes}
               onChange={(e) => setFormNotes(e.target.value)}
               placeholder="z. B. Sommerurlaub gemeinsam mit Andreas"
               rows={2}
               maxLength={1000}
             />
-          </label>
+          </div>
           <div className="mt-3 flex justify-end gap-2">
             <Button
               variant="outline"

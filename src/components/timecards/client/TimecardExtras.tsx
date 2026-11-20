@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import { ChevronRight } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import type { UseTimecardDraftResult } from '../useTimecardDraft';
 
 /** Owns the "Extras" disclosure section: month note textarea and the reset-month action. */
@@ -36,17 +35,16 @@ export function TimecardExtras({
 
       {extrasOpen && (
         <div className="mt-5 space-y-5">
-          <label className="block">
-            <Eyebrow as="span">{t('extrasMonthComment')}</Eyebrow>
+          <div className="block">
             <Textarea
-              variant="elevated"
+              label={t('extrasMonthComment')}
               rows={2}
               value={tc.draft.notes}
               onChange={(e) => tc.setNotes(e.target.value)}
               placeholder={t('extrasMonthCommentPlaceholder')}
-              className="mt-1 resize-none"
+              className="resize-none"
             />
-          </label>
+          </div>
 
           <Button
             type="button"
