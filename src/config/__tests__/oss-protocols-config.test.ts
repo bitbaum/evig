@@ -295,22 +295,29 @@ describe('searchAlternatives — one slip still finds it', () => {
     expect(ids('libreofice')[0]).toBe('libreoffice');
   });
 
-  it('passes the generated typo suite over every alternative name', async () => {
-    // Names as people type them: "WireGuard" is one word, not two.
-    const cases = typoCases(
-      getAllAlternatives().map((a) => ({ id: a.id, name: a.name })),
-      { fold: (name) => name.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [] },
-    ).filter((_, i) => i % 4 === 0); // every 4th: the full ~2400 take ~10 s
-    const report = await evaluate(cases, ids);
-    expect(cases.length).toBeGreaterThan(500);
-    // Not first today (604 cases, 2026-10): a wrong FIRST letter of a short
-    // name — "fimp" (GIMP), "mrita" (Krita), "kogseq" (Logseq) — ranks as two
-    // typos, so a one-typo hit in another entry's description can lead. Only
-    // "itea" (Gitea, g dropped) falls out of the top 3.
-    expect(report.successAt1).toBeGreaterThanOrEqual(0.98);
-    expect(report.successAt3).toBeGreaterThanOrEqual(0.99);
-    expect(report.misses.map((m) => m.query)).toEqual(['itea']);
-  });
+  // Thousands of generated cases: ~2-4 s on an idle machine, 9-11 s on the
+  // shared laptop runner that verifies PRs while GitHub Actions is off
+  // (measured 2026-11-20 at load 16). The default 5 s timed it out there.
+  it(
+    'passes the generated typo suite over every alternative name',
+    { timeout: 30_000 },
+    async () => {
+      // Names as people type them: "WireGuard" is one word, not two.
+      const cases = typoCases(
+        getAllAlternatives().map((a) => ({ id: a.id, name: a.name })),
+        { fold: (name) => name.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [] },
+      ).filter((_, i) => i % 4 === 0); // every 4th: the full ~2400 take ~10 s
+      const report = await evaluate(cases, ids);
+      expect(cases.length).toBeGreaterThan(500);
+      // Not first today (604 cases, 2026-10): a wrong FIRST letter of a short
+      // name — "fimp" (GIMP), "mrita" (Krita), "kogseq" (Logseq) — ranks as two
+      // typos, so a one-typo hit in another entry's description can lead. Only
+      // "itea" (Gitea, g dropped) falls out of the top 3.
+      expect(report.successAt1).toBeGreaterThanOrEqual(0.98);
+      expect(report.successAt3).toBeGreaterThanOrEqual(0.99);
+      expect(report.misses.map((m) => m.query)).toEqual(['itea']);
+    },
+  );
 });
 
 // ============================================================================

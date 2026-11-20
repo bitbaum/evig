@@ -32,6 +32,10 @@ function walk(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (ent.name === 'node_modules' || ent.name === '.git' || ent.name === '.next') continue;
     const full = path.join(dir, ent.name);
+    // Another checkout nested inside this one (.claude/worktrees/*, a clone) is
+    // a different tree: it has its own claims and its own check. Walking into
+    // it failed verify on the laptop for a stale worktree CI never sees.
+    if (ent.isDirectory() && fs.existsSync(path.join(full, '.git'))) continue;
     if (ent.isDirectory()) walk(full, out);
     else out.push(full);
   }

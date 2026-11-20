@@ -97,7 +97,10 @@ describe('buildResults (user ⌘K palette)', () => {
     expect(first!.marks).toEqual([{ start: 7, end: 15 }]);
   });
 
-  it('passes the generated typo suite at success@1', async () => {
+  // Thousands of generated cases: ~2-4 s on an idle machine, 9-11 s on the
+  // shared laptop runner that verifies PRs while GitHub Actions is off
+  // (measured 2026-11-20 at load 16). The default 5 s timed it out there.
+  it('passes the generated typo suite at success@1', { timeout: 30_000 }, async () => {
     const titled = [
       ...INDEX.myListings.map((l) => ({ id: `ml:${l.id}`, name: l.title })),
       ...INDEX.myOrders.map((o) => ({ id: `mo:${o.id}`, name: o.title })),
