@@ -200,6 +200,11 @@ if [ "$status" != "active" ] || [ "$code" -lt 200 ] || [ "$code" -ge 400 ] || [ 
 fi
 
 sudo rm -rf "$PREV"
+# Record what is live. /opt/evig/app is a copy, not a symlink, so nothing else
+# on the box says which commit it serves — and a rolled-back release leaves its
+# releases/ dir behind, so "newest release" can name a deploy that failed.
+# forge-ops deploy-evig.sh and fleet drift.sh read this line (as for orangecat).
+echo "sha=$(basename "$RELEASE" | cut -d- -f1)" | sudo tee "$APP/.release" >/dev/null
 find "$RELEASES" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' \
   | sort -rn \
   | tail -n +6 \
