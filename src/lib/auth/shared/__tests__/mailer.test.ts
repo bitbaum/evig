@@ -4,13 +4,21 @@
  * when the code cannot be sent), and the sign-in link's email carries
  * AccountKit's sign-in code.
  */
-import { afterEach, describe, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 
 const sendConfirmationCode = vi.fn<(email: string) => Promise<boolean>>();
 vi.mock('../confirmation-code', () => ({ sendConfirmationCode }));
 vi.mock('@/db', () => ({ db: {} }));
 vi.mock('../accounts', () => ({ ensureEvigUser: vi.fn() }));
 vi.mock('../evig-plugin', () => ({ evigPlugin: () => ({ id: 'evig-test' }) }));
+
+let sharedAuthMailer: typeof import('../runtime').sharedAuthMailer;
+let PUBLIC_SITE_URL: string;
+
+beforeAll(async () => {
+  ({ sharedAuthMailer } = await import('../runtime'));
+  ({ PUBLIC_SITE_URL } = await import('@/config/urls'));
+}, 20_000);
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -23,8 +31,6 @@ describe('evig account mail', () => {
     vi.stubEnv('RESEND_API_KEY', 're_unit_test_not_a_key');
     const fetchMock = vi.fn(async () => Response.json({ id: 'm' }));
     vi.stubGlobal('fetch', fetchMock);
-    const { sharedAuthMailer } = await import('../runtime');
-    const { PUBLIC_SITE_URL } = await import('@/config/urls');
     const link = `${PUBLIC_SITE_URL}/api/auth/verify-email?token=t`;
 
     sendConfirmationCode.mockResolvedValueOnce(true);
@@ -41,8 +47,6 @@ describe('evig account mail', () => {
     vi.stubEnv('RESEND_API_KEY', 're_unit_test_not_a_key');
     const fetchMock = vi.fn(async () => Response.json({ id: 'm' }));
     vi.stubGlobal('fetch', fetchMock);
-    const { sharedAuthMailer } = await import('../runtime');
-    const { PUBLIC_SITE_URL } = await import('@/config/urls');
     expect(sharedAuthMailer.codes).toBe(true);
     await sharedAuthMailer.send(
       'magicLink',

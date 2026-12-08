@@ -62,8 +62,10 @@ export const PRESENTATION_DECKS: PresentationDeck[] = [
   },
   {
     slug: 'aoz-wohnen',
-    title: 'AOZ Wohnen: Digitale Wohnungsverwaltung',
-    description: 'Digitale Wohnungsverwaltung für Geflüchtete — einfach, sicher, human',
+    title: 'AOZ Begleitung: Gemeinsam ausprobieren',
+    description:
+      // i18n-ok: German-only admin presentation catalog entry
+      'Klientenportal und Arbeitsbereiche für Jobcoach, Freiwilligenarbeit, Sozialberatung, Unterbringung und Administration gemeinsam erproben', // i18n-ok
     targetGroup: 'AOZ',
     audience: CONTENT_AUDIENCE.PUBLIC,
     createdMonth: '2026-03',
