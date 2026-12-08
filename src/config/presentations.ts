@@ -64,7 +64,8 @@ export const PRESENTATION_DECKS: PresentationDeck[] = [
     slug: 'aoz-wohnen',
     title: 'AOZ Begleitung: Gemeinsam ausprobieren',
     description:
-      'Klientenportal und Arbeitsbereiche für Jobcoach, Freiwilligenarbeit, Sozialberatung, Unterbringung und Administration gemeinsam erproben',
+      // i18n-ok: German-only admin presentation catalog entry
+      'Klientenportal und Arbeitsbereiche für Jobcoach, Freiwilligenarbeit, Sozialberatung, Unterbringung und Administration gemeinsam erproben', // i18n-ok
     targetGroup: 'AOZ',
     audience: CONTENT_AUDIENCE.PUBLIC,
     createdMonth: '2026-03',
