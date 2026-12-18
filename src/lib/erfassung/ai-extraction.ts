@@ -201,8 +201,8 @@ Antworte NUR mit dem ausgefüllten JSON, keine Erklärungen.`;
     ? imageBase64
     : `data:image/jpeg;base64,${base64}`;
 
-  // Cascade: Groq (Llama 4 Scout) → OpenRouter → Ollama (local). Fixes photo
-  // analysis on prod, where the old direct-to-Ollama call always failed.
+  // Cascade: the free models ai-kit knows can see → Ollama (local dev). See
+  // callVisionWithFallback for why the vision ids are no longer pinned here.
   const result = await callVisionWithFallback({
     prompt: imagePrompt,
     imageDataUrl,

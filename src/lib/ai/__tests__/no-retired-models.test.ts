@@ -71,6 +71,7 @@ const RETIRED = [
   },
   { pattern: /\bopenai\/gpt-oss-20b:free\b/i, why: 'retired from OpenRouter’s catalogue' },
   { pattern: /\bgoogle\/gemini-2\.0-flash-001\b/i, why: 'retired from OpenRouter’s catalogue' },
+  { pattern: /\bqwen\/qwen3\.6-27b\b/i, why: 'left Groq’s catalogue 2026-09-25 (ai-kit chain.ts)' },
 ];
 
 const AI_DIRS = ['src/lib/ai', 'src/lib/hirn'];

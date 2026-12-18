@@ -19,8 +19,10 @@ import {
   complete,
   freeChain,
   usableChain,
+  seeingLinks,
   ChainExhaustedError,
   LinkFailure,
+  type ChatMessage,
   type Link,
 } from '@bitbaum/ai-kit';
 
@@ -43,27 +45,12 @@ import {
 // the next model or vendor instead of taking the feature down. See
 // `complete()` (ai-kit) / `callWithFallback`.
 //
-// The vision cascade (`callVisionWithFallback`, further down) is the one
-// exception — ai-kit's `freeChain` carries no vision-capable free model, so it
-// still pins GROQ_VISION_MODEL / OPENROUTER_VISION_MODEL by hand below.
-// dotfiles/scripts/ci/model-pin-audit.mjs asks both vendors DAILY whether
-// those two ids still exist, so a retirement surfaces within a day instead of
-// on a user's screen. Both verified present in the live catalogue 2026-08-27.
-const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-
-// Vision-capable models (multimodal). Groq's lineup lost vision except Qwen3
-// (verified: qwen/qwen3.6-27b accepts image_url, and it is still listed);
-// OpenRouter keeps a free vision model as fallback. Used by
-// callVisionWithFallback so photo analysis works on prod (Ollama vision is
-// local-dev only, not deployed).
-//
-// The OpenRouter vision id was `meta-llama/llama-3.2-11b-vision-instruct:free`,
-// retired with the rest of that family. Its replacement was chosen against the
-// live catalogue on three properties, not on name: `:free` with
-// `pricing.prompt = 0`, `image` in its input modalities, and tool support.
-const GROQ_VISION_MODEL = 'qwen/qwen3.6-27b';
-const OPENROUTER_VISION_MODEL = 'google/gemma-4-26b-a4b-it:free';
+// The vision cascade (`callVisionWithFallback`) used to be the exception: it
+// pinned a Groq and an OpenRouter vision id by hand, because `freeChain` once
+// carried no sighted model. It does now (ai-kit 1.11, `visionModels` +
+// `seeingLinks`), and the pin had already rotted the same way the text ids did:
+// `qwen/qwen3.6-27b` left Groq on 2026-09-25, so every photo spent its first
+// attempt on a 404. Both cascades now take their models from ai-kit.
 
 const DEFAULT_TIMEOUT_MS = 60000;
 
@@ -413,111 +400,135 @@ function oneLinkPerVendor(links: Link[]): Link[] {
 }
 
 /**
+ * Missing or disabled cloud vendors, as the failure list reports them.
+ * `usableChain` drops them silently; the admin still has to see why.
+ */
+function unconfiguredProviders(cfg: ProviderRuntimeConfig): ProviderError[] {
+  const out: ProviderError[] = [];
+  if (!cfg.groqEnabled) {
+    out.push({ provider: 'groq', reason: 'no_key', message: 'Groq ist deaktiviert' });
+  } else if (!cfg.groqApiKey) {
+    out.push({ provider: 'groq', reason: 'no_key', message: 'GROQ_API_KEY nicht konfiguriert' });
+  }
+  if (!cfg.openRouterEnabled) {
+    out.push({ provider: 'openrouter', reason: 'no_key', message: 'OpenRouter ist deaktiviert' });
+  } else if (!cfg.openRouterApiKey) {
+    out.push({
+      provider: 'openrouter',
+      reason: 'no_key',
+      message: 'OPENROUTER_API_KEY nicht konfiguriert',
+    });
+  }
+  return out;
+}
+
+/**
+ * One pass through ai-kit's free chain. Every link that fails is appended to
+ * `failedProviders` (German reason, see `chainLinkErrorFrom`); `null` means
+ * the chain had nothing left and the caller may still try Ollama.
+ *
+ * `links` is already filtered by the caller: the text path takes one link per
+ * vendor, the vision path first keeps only the links that can see.
+ */
+async function runChain(
+  links: Link[],
+  chainEnv: Record<string, string | undefined>,
+  messages: ChatMessage[],
+  opts: { temperature?: number; maxTokens?: number; timeoutMs?: number },
+  failedProviders: ProviderError[],
+): Promise<ProviderResult | null> {
+  if (links.length === 0) return null;
+  try {
+    const completion = await complete({
+      chain: links,
+      env: chainEnv,
+      messages,
+      temperature: opts.temperature ?? 0.3,
+      // Headroom for reasoning models (they think before the JSON); too low a
+      // ceiling truncates the answer before the block the caller parses.
+      maxTokens: opts.maxTokens ?? 4096,
+      // Per LINK. A shared deadline is spent by the first vendor and leaves
+      // the rest already expired, turning "one vendor is slow" into "every
+      // vendor failed".
+      timeoutMs: opts.timeoutMs || DEFAULT_TIMEOUT_MS,
+      // OpenRouter ranks apps by these. Harmless at Groq, which ignores
+      // unknown headers, and losing them would take evig off that list with
+      // no error anywhere.
+      extraHeaders: { 'HTTP-Referer': APP_URL, 'X-Title': ORG.name },
+      onLinkFailure: (link, error) => {
+        const mapped = chainLinkErrorFrom(error, link.provider.id);
+        failedProviders.push({
+          provider: link.provider.id as ProviderName,
+          reason: mapped.reason,
+          message: mapped.message,
+        });
+        logger.warn(`AI provider ${link.provider.id} failed`, {
+          model: link.model,
+          reason: mapped.reason,
+          message: mapped.message,
+        });
+      },
+    });
+    return {
+      text: completion.text,
+      model: `${completion.link.provider.id}:${completion.link.model}`,
+      provider: completion.link.provider.id as ProviderName,
+    };
+  } catch (error) {
+    // Every link failed (each already recorded via onLinkFailure). Anything
+    // else is a bug, not a vendor outage, and must not be dressed up as one.
+    if (error instanceof ChainExhaustedError) return null;
+    throw error;
+  }
+}
+
+/** The free chain as this app's admin settings allow it right now. */
+function configuredChain(cfg: ProviderRuntimeConfig): {
+  links: Link[];
+  chainEnv: Record<string, string | undefined>;
+} {
+  const chainEnv = buildChainEnv(cfg);
+  return { links: usableChain(freeChain(AI_KIT_CHAIN_PREFIX), chainEnv), chainEnv };
+}
+
+function succeeded(
+  result: ProviderResult,
+  failedProviders: ProviderError[],
+  label: string,
+): CallResult {
+  if (failedProviders.length > 0) {
+    logger.info(`${label} fallback to ${result.provider}`, {
+      failedProviders: failedProviders.map((p) => `${p.provider}:${p.reason}`),
+    });
+  }
+  recordAIToolsSuccess();
+  return { ...result, failedProviders };
+}
+
+/**
  * Call AI providers in cascade: Groq → OpenRouter (via ai-kit's maintained
  * `freeChain`) → Ollama (local, not part of ai-kit — see module header).
  * Returns the first successful response with info about which providers failed.
  */
 export async function callWithFallback(opts: CallOptions): Promise<CallResult | null> {
   const cfg = await loadProviderRuntimeConfig();
-  const chainEnv = buildChainEnv(cfg);
-  const chain = oneLinkPerVendor(usableChain(freeChain(AI_KIT_CHAIN_PREFIX), chainEnv));
+  const { links, chainEnv } = configuredChain(cfg);
+  const failedProviders = unconfiguredProviders(cfg);
 
-  const failedProviders: ProviderError[] = [];
-
-  // Providers `usableChain` silently drops (disabled, or no key) still need to
-  // show up in the failure list, same as the old callGroq/callOpenRouter did.
-  if (!cfg.groqEnabled) {
-    failedProviders.push({ provider: 'groq', reason: 'no_key', message: 'Groq ist deaktiviert' });
-  } else if (!cfg.groqApiKey) {
-    failedProviders.push({
-      provider: 'groq',
-      reason: 'no_key',
-      message: 'GROQ_API_KEY nicht konfiguriert',
-    });
-  }
-  if (!cfg.openRouterEnabled) {
-    failedProviders.push({
-      provider: 'openrouter',
-      reason: 'no_key',
-      message: 'OpenRouter ist deaktiviert',
-    });
-  } else if (!cfg.openRouterApiKey) {
-    failedProviders.push({
-      provider: 'openrouter',
-      reason: 'no_key',
-      message: 'OPENROUTER_API_KEY nicht konfiguriert',
-    });
-  }
-
-  if (chain.length > 0) {
-    try {
-      const completion = await complete({
-        chain,
-        env: chainEnv,
-        messages: [
-          { role: 'system', content: opts.systemPrompt },
-          { role: 'user', content: opts.userPrompt },
-        ],
-        temperature: opts.temperature ?? 0.3,
-        maxTokens: opts.maxTokens ?? 4096,
-        // Per LINK. A shared deadline is spent by the first vendor and leaves
-        // the rest already expired, turning "one vendor is slow" into "every
-        // vendor failed".
-        timeoutMs: opts.timeoutMs || DEFAULT_TIMEOUT_MS,
-        // OpenRouter ranks apps by these. Harmless at Groq, which ignores
-        // unknown headers, and losing them would take evig off that list with
-        // no error anywhere.
-        extraHeaders: { 'HTTP-Referer': APP_URL, 'X-Title': ORG.name },
-        onLinkFailure: (link, error) => {
-          const mapped = chainLinkErrorFrom(error, link.provider.id);
-          failedProviders.push({
-            provider: link.provider.id as ProviderName,
-            reason: mapped.reason,
-            message: mapped.message,
-          });
-          logger.warn(`AI provider ${link.provider.id} failed`, {
-            model: link.model,
-            reason: mapped.reason,
-            message: mapped.message,
-          });
-        },
-      });
-
-      const result = {
-        text: completion.text,
-        model: `${completion.link.provider.id}:${completion.link.model}`,
-        provider: completion.link.provider.id as ProviderName,
-      };
-
-      if (failedProviders.length > 0) {
-        logger.info(`AI fallback to ${result.provider}`, {
-          failedProviders: failedProviders.map((p) => `${p.provider}:${p.reason}`),
-        });
-      }
-      recordAIToolsSuccess();
-      return { text: result.text, model: result.model, provider: result.provider, failedProviders };
-    } catch (error) {
-      if (!(error instanceof ChainExhaustedError)) throw error;
-      // Every ai-kit link failed (already recorded via onLinkFailure above) —
-      // fall through to Ollama below rather than giving up.
-    }
-  }
+  const cloud = await runChain(
+    oneLinkPerVendor(links),
+    chainEnv,
+    [
+      { role: 'system', content: opts.systemPrompt },
+      { role: 'user', content: opts.userPrompt },
+    ],
+    opts,
+    failedProviders,
+  );
+  if (cloud) return succeeded(cloud, failedProviders, 'AI');
 
   const ollamaResult = await callOllama(opts, cfg);
-  if (!isError(ollamaResult)) {
-    if (failedProviders.length > 0) {
-      logger.info(`AI fallback to ${ollamaResult.provider}`, {
-        failedProviders: failedProviders.map((p) => `${p.provider}:${p.reason}`),
-      });
-    }
-    recordAIToolsSuccess();
-    return {
-      text: ollamaResult.text,
-      model: ollamaResult.model,
-      provider: ollamaResult.provider,
-      failedProviders,
-    };
-  }
+  if (!isError(ollamaResult)) return succeeded(ollamaResult, failedProviders, 'AI');
   failedProviders.push(ollamaResult);
   logger.warn(`AI provider ${ollamaResult.provider} failed`, {
     reason: ollamaResult.reason,
@@ -543,84 +554,6 @@ export interface VisionCallOptions {
   temperature?: number;
   maxTokens?: number;
   timeoutMs?: number;
-}
-
-/** OpenAI-compatible vision call (Groq + OpenRouter share this shape). */
-async function callOpenAICompatVision(
-  provider: 'groq' | 'openrouter',
-  url: string,
-  apiKey: string,
-  model: string,
-  opts: VisionCallOptions,
-): Promise<ProviderResult | ProviderError> {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), opts.timeoutMs || DEFAULT_TIMEOUT_MS);
-  try {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    };
-    if (provider === 'openrouter') {
-      headers['HTTP-Referer'] = APP_URL;
-      headers['X-Title'] = ORG.name;
-    }
-    const response = await fetch(url, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        model,
-        messages: [
-          {
-            role: 'user',
-            content: [
-              { type: 'text', text: opts.prompt },
-              { type: 'image_url', image_url: { url: opts.imageDataUrl } },
-            ],
-          },
-        ],
-        temperature: opts.temperature ?? 0.3,
-        // Headroom for reasoning vision models (Qwen3 emits <think> before the
-        // JSON) — too low a ceiling truncates the answer before the JSON block.
-        max_tokens: opts.maxTokens ?? 4096,
-      }),
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => '');
-      const reason: ProviderError['reason'] =
-        response.status === 401 || response.status === 403
-          ? 'auth'
-          : response.status === 429
-            ? 'rate_limit'
-            : 'unknown';
-      return {
-        provider,
-        reason,
-        message: `HTTP ${response.status}: ${errorText.substring(0, 200)}`,
-      };
-    }
-    const result = (await response.json().catch(() => null)) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    } | null;
-    const text = result?.choices?.[0]?.message?.content || '';
-    if (!text) return { provider, reason: 'parse', message: 'Leere Vision-Antwort' };
-    return { text, model, provider };
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      return {
-        provider,
-        reason: 'timeout',
-        message: `Zeitüberschreitung nach ${(opts.timeoutMs || DEFAULT_TIMEOUT_MS) / 1000}s`,
-      };
-    }
-    return {
-      provider,
-      reason: 'network',
-      message: error instanceof Error ? error.message : 'Netzwerkfehler',
-    };
-  } finally {
-    clearTimeout(timeoutId);
-  }
 }
 
 /** Ollama vision (local dev only — /api/generate with images). */
@@ -659,56 +592,46 @@ async function callOllamaVision(
 }
 
 /**
- * Vision cascade: Groq (Llama 4 Scout) → OpenRouter (free vision) → Ollama
- * (local dev). Fixes photo analysis on prod, where Ollama isn't deployed.
+ * Vision cascade: the sighted links of ai-kit's free chain (one per vendor) →
+ * Ollama (local dev). Photo analysis on prod, where Ollama isn't deployed.
+ *
+ * `seeingLinks` BEFORE `oneLinkPerVendor`, never after: a vendor's first link
+ * is usually a text model, and keeping only that one would hand the picture to
+ * a model declared blind (ai-kit skips it) and drop the vendor's sighted model
+ * with it.
  */
 export async function callVisionWithFallback(opts: VisionCallOptions): Promise<CallResult | null> {
   const cfg = await loadProviderRuntimeConfig();
+  const { links, chainEnv } = configuredChain(cfg);
   const failed: ProviderError[] = [];
 
-  const attempts: Array<() => Promise<ProviderResult | ProviderError>> = [];
-  if (cfg.groqEnabled && cfg.groqApiKey) {
-    attempts.push(() =>
-      callOpenAICompatVision('groq', GROQ_API_URL, cfg.groqApiKey, GROQ_VISION_MODEL, opts),
-    );
-  }
-  if (cfg.openRouterEnabled && cfg.openRouterApiKey) {
-    attempts.push(() =>
-      callOpenAICompatVision(
-        'openrouter',
-        OPENROUTER_API_URL,
-        cfg.openRouterApiKey,
-        OPENROUTER_VISION_MODEL,
-        opts,
-      ),
-    );
-  }
+  const cloud = await runChain(
+    oneLinkPerVendor(seeingLinks(links)),
+    chainEnv,
+    [
+      {
+        role: 'user',
+        content: [
+          { type: 'text', text: opts.prompt },
+          { type: 'image_url', image_url: { url: opts.imageDataUrl } },
+        ],
+      },
+    ],
+    opts,
+    failed,
+  );
+  if (cloud) return succeeded(cloud, failed, 'Vision');
+
   if (cfg.ollamaEnabled && cfg.ollamaUrl) {
-    attempts.push(() => callOllamaVision(cfg, opts));
+    const local = await callOllamaVision(cfg, opts);
+    if (!isError(local)) return succeeded(local, failed, 'Vision');
+    failed.push(local);
+    logger.warn(`Vision provider ${local.provider} failed`, {
+      reason: local.reason,
+      message: local.message,
+    });
   }
 
-  for (const attempt of attempts) {
-    const result = await attempt();
-    if (isError(result)) {
-      failed.push(result);
-      logger.warn(`Vision provider ${result.provider} failed`, {
-        reason: result.reason,
-        message: result.message,
-      });
-      continue;
-    }
-    if (failed.length > 0)
-      logger.info(`Vision fallback to ${result.provider}`, {
-        failed: failed.map((p) => `${p.provider}:${p.reason}`),
-      });
-    recordAIToolsSuccess();
-    return {
-      text: result.text,
-      model: result.model,
-      provider: result.provider,
-      failedProviders: failed,
-    };
-  }
   logger.error('All vision providers failed', {
     failures: failed.map((p) => ({ provider: p.provider, reason: p.reason })),
   });
