@@ -71,6 +71,10 @@ const RETIRED = [
   },
   { pattern: /\bopenai\/gpt-oss-20b:free\b/i, why: 'retired from OpenRouter’s catalogue' },
   { pattern: /\bgoogle\/gemini-2\.0-flash-001\b/i, why: 'retired from OpenRouter’s catalogue' },
+  {
+    pattern: /\bnvidia\/nemotron-3-super-120b-a12b:free\b/i,
+    why: 'free tier retired by OpenRouter 2026-12-08 (ai-kit 1.37.1)',
+  },
   { pattern: /\bqwen\/qwen3\.6-27b\b/i, why: 'left Groq’s catalogue 2026-09-25 (ai-kit chain.ts)' },
 ];
 

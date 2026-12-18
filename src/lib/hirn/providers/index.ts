@@ -11,6 +11,7 @@ import { hirnProviderSettings } from '@/db/schema';
 import { eq, and, desc, isNull, sql } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { GroqProvider } from './groq';
+import { defaultSharedModel } from './shared-chat';
 import { OllamaProvider } from './ollama';
 import { OpenRouterProvider } from './openrouter';
 import { recordLLMFailure, recordLLMSuccess } from '../health';
@@ -175,7 +176,6 @@ const CLOUD_PROVIDERS = {
     id: 'groq',
     baseUrl: 'https://api.groq.com/openai/v1',
     keyEnv: 'GROQ_API_KEY',
-    fallbackModel: 'openai/gpt-oss-120b',
     // Free tier, stated per day. Estimated LOW on purpose: handing out shares
     // of capacity that turns out not to exist produces the exact wall the
     // rationing exists to prevent, only later in the day.
@@ -186,7 +186,6 @@ const CLOUD_PROVIDERS = {
     id: 'openrouter',
     baseUrl: 'https://openrouter.ai/api/v1',
     keyEnv: 'OPENROUTER_API_KEY',
-    fallbackModel: 'nvidia/nemotron-3-super-120b-a12b:free',
     dailyTokens: 50_000,
     // Routed ids: `:free` is the difference between free routing and a charge.
     routed: true,
@@ -235,13 +234,15 @@ function buildChatChain(
     if (!key) continue;
     env[spec.keyEnv] = key;
 
-    // The configured model first, then this provider's known-good default as a
-    // second link. A configured id is the one most likely to have rotted — it
+    // The configured model first, then ai-kit's current default for this
+    // vendor as a second link. (That default used to be typed here, and
+    // OpenRouter's rotted: `nemotron-3-super-120b-a12b:free` lost its free
+    // tier on 2026-12-08, so the rescue link was the dead one.) A configured id is the one most likely to have rotted — it
     // was typed once and never checked again — and a second model at the same
     // vendor costs nothing when the vendor is fine and rescues the call when
     // only that id is gone. It cannot mask an exhausted day: a DAILY 429
     // condemns the whole vendor, both links with it.
-    const models = [settings.settings.model?.trim(), spec.fallbackModel].filter(
+    const models = [settings.settings.model?.trim(), defaultSharedModel(spec.id)].filter(
       (m, i, all): m is string => Boolean(m) && all.indexOf(m) === i,
     );
 

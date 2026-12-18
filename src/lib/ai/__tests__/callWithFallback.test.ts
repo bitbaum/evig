@@ -78,6 +78,7 @@ vi.mock('@/lib/logger', () => ({
 // ---------------------------------------------------------------------------
 
 import type { Mock } from 'vitest';
+import { freeChain, providerModels } from '@bitbaum/ai-kit';
 import { callWithFallback, __resetProviderCache } from '../providers';
 
 // ---------------------------------------------------------------------------
@@ -349,7 +350,11 @@ describe('callWithFallback — ai-kit chain integration', () => {
 
     const [, requestInit] = (global.fetch as Mock).mock.calls[1];
     const body = JSON.parse(requestInit.body as string);
-    expect(body.model).toBe('nvidia/nemotron-3-super-120b-a12b:free');
+    // Asked of ai-kit, not typed here: this line used to name
+    // `nvidia/nemotron-3-super-120b-a12b:free`, which OpenRouter retired on
+    // 2026-12-08, so the test pinned the very id it exists to keep unpinned.
+    const openrouter = freeChain('EVIG').find((p) => p.id === 'openrouter')!;
+    expect(body.model).toBe(providerModels(openrouter)[0]);
   });
 
   it('honors an EVIG_GROQ_MODELS override without a code change', async () => {
