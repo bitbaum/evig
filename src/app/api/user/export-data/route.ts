@@ -162,7 +162,7 @@ export const GET = withAuth(async (_request: NextRequest, session: ValidSession)
 
     // --- Return as downloadable JSON ---
     const date = new Date().toISOString().slice(0, 10);
-    const filename = `revampit-data-export-${userId}-${date}.json`;
+    const filename = `evig-data-export-${userId}-${date}.json`;
     const body = JSON.stringify(exportPayload, null, 2);
 
     return new NextResponse(body, {

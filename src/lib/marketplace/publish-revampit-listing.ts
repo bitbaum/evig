@@ -28,18 +28,11 @@ import {
 } from '@/config/marketplace';
 import { getBuyerVisibleChecks } from '@/config/intake-checklist';
 import type { ChecklistState, IntakeTier } from '@/config/intake-checklist';
+import { SHOP_SELLER } from '@/config/shop-seller';
 import { logger } from '@/lib/logger';
 
 /** Drizzle db or transaction object. */
 type DbOrTx = Parameters<Parameters<typeof db.transaction>[0]>[0] | typeof db;
-
-/**
- * The RevampIT system seller. A non-login account (no passwordHash) that owns
- * every is_revampit listing, so the org appears as a single seller. The
- * is_revampit flag — not this account's role — is what badges the listing.
- */
-export const REVAMPIT_SELLER_EMAIL = 'shop@revamp-it.ch';
-export const REVAMPIT_SELLER_NAME = 'Revamp-IT';
 
 const CATEGORY_FALLBACK = '99'; // "Sonstiges"
 const CONDITION_FALLBACK = 'good';
@@ -56,19 +49,19 @@ function mapCondition(condition: string | null | undefined): string {
     : CONDITION_FALLBACK;
 }
 
-/** Get-or-create the RevampIT system seller user; returns its id. */
+/** Get-or-create the shop's system seller (`SHOP_SELLER`); returns its id. */
 export async function getRevampitSellerId(tx: DbOrTx): Promise<string> {
   const existing = await tx
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.email, REVAMPIT_SELLER_EMAIL))
+    .where(eq(users.email, SHOP_SELLER.accountEmail))
     .limit(1);
 
   if (existing[0]) return existing[0].id;
 
   const [created] = await tx
     .insert(users)
-    .values({ email: REVAMPIT_SELLER_EMAIL, name: REVAMPIT_SELLER_NAME, isStaff: false })
+    .values({ email: SHOP_SELLER.accountEmail, name: SHOP_SELLER.name, isStaff: false })
     .returning({ id: users.id });
 
   return created.id;
@@ -235,7 +228,7 @@ export async function publishRevampitListing(
     is_revampit: true,
     is_verified: isVerified,
     pickup_location: REVAMPIT_LISTING_DELIVERY.pickupLocation,
-    seller_name: REVAMPIT_SELLER_NAME,
+    seller_name: SHOP_SELLER.name,
     seller_city: null,
     view_count: 0,
     favorite_count: 0,

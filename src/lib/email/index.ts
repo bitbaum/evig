@@ -23,6 +23,7 @@
 
 import { logger } from '@/lib/logger';
 import { getEmailProvider } from '@/config/email';
+import { deliverableAddress } from '@/config/shop-seller';
 import {
   sendViaListmonk,
   testListmonkConnection,
@@ -178,10 +179,15 @@ export async function sendEmail(
  *
  * Uses Listmonk if enabled (falling back to Resend), otherwise Resend.
  *
- * @param to - Recipient email address
+ * @param recipient - Recipient email address; the shop's system account is
+ *   delivered to evig's mailbox
  * @param content - Email content with subject, html, and text
  */
-export async function sendCustomEmail(to: string, content: EmailContent): Promise<SendEmailResult> {
+export async function sendCustomEmail(
+  recipient: string,
+  content: EmailContent,
+): Promise<SendEmailResult> {
+  const to = deliverableAddress(recipient);
   try {
     const provider = getEmailProvider();
 

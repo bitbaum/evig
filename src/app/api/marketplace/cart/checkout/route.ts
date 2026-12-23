@@ -87,7 +87,7 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
         if (r.status !== LISTING_STATUS.ACTIVE)
           throw new CartError(`«${r.title}» ist nicht mehr verfügbar`);
         if (!r.is_revampit)
-          throw new CartError('Nur Revamp-IT-Geräte können über den Warenkorb gekauft werden');
+          throw new CartError('Nur evig-Geräte können über den Warenkorb gekauft werden');
         if (r.seller_id === session.user.id)
           throw new CartError('Du kannst dein eigenes Inserat nicht kaufen');
       }

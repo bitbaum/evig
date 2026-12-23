@@ -209,7 +209,7 @@ export interface ShippingAddress {
 export const REVAMPIT_LISTING_DELIVERY = {
   options: 'both',
   shippingCostChf: '12.00',
-  pickupLocation: 'evig Zürich',
+  pickupLocation: 'Zürich',
 } as const satisfies {
   options: DeliveryOption;
   shippingCostChf: string | null;

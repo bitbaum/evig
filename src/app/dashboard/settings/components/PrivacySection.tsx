@@ -35,7 +35,7 @@ export function PrivacySection({ profile, handleChange }: PrivacySectionProps) {
       const disposition = response.headers.get('Content-Disposition') || '';
       const match = disposition.match(/filename="?([^"]+)"?/);
       link.download =
-        match?.[1] || `revampit-data-export-${new Date().toISOString().slice(0, 10)}.json`;
+        match?.[1] || `evig-data-export-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

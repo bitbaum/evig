@@ -49,8 +49,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         en: 'Printers, drives, cables and small PC parts are out of the shop; volunteering, internships and return-to-work places are no longer offered.',
       },
       {
-        de: 'Artikel und Gutscheine von Revamp-IT sind weg; wie evig daraus entstand, steht weiterhin da. Der Assistent gibt Geschichte und Zahlen von Revamp-IT nicht mehr als die von evig aus.',
-        en: "Articles and vouchers of Revamp-IT are gone; evig still tells how it spun off from it. The assistant no longer presents Revamp-IT's history and figures as evig's.",
+        de: 'Artikel und Gutscheine von Revamp-IT sind weg; wie evig daraus entstand, steht weiterhin da. Der Shop verkauft als evig, und Nachrichten von Käuferinnen und Käufern kommen bei evig an. Der Assistent gibt Geschichte und Zahlen von Revamp-IT nicht mehr als die von evig aus.',
+        en: "Articles and vouchers of Revamp-IT are gone; evig still tells how it spun off from it. The shop sells as evig, and messages from buyers reach evig. The assistant no longer presents Revamp-IT's history and figures as evig's.",
       },
     ],
   },

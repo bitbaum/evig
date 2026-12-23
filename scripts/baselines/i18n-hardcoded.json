@@ -2460,7 +2460,7 @@
     {
       "file": "src/app/api/marketplace/cart/checkout/route.ts",
       "line": 77,
-      "snippet": "Nur Revamp-IT-Geräte können über den Warenkorb gekauft werden"
+      "snippet": "Nur evig-Geräte können über den Warenkorb gekauft werden"
     },
     {
       "file": "src/app/api/marketplace/cart/validate/route.ts",
