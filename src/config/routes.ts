@@ -107,6 +107,8 @@ export const ROUTES = {
     openSourceSolutions: '/services/open-source-solutions',
     soFunktioniert: '/so-funktionierts',
     reparaturbonus: '/reparaturbonus',
+    /** Computers for builders: configurations, upgrades, bring your own. */
+    builders: '/builders',
     marketplace: '/marketplace',
     marketplaceSell: '/marketplace/sell',
     marketplaceListing: (id: string) => `/marketplace/${id}`,

@@ -149,7 +149,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA y robótica",
       "aiAdoptionDesc": "Llevarla al trabajo",
-      "organisations": "Para organizaciones"
+      "organisations": "Para organizaciones",
+      "builders": "Ordenadores para crear",
+      "buildersDesc": "Más rápidos, con Linux, comprados o traídos"
     },
     "language": "Idioma",
     "missionHistory": "Misión & Historia",
@@ -196,7 +198,8 @@
     "projectsDesc": "Lo que construye evig: proyectos propios de código abierto",
     "tabsLabel": "Áreas principales",
     "more": "Más",
-    "moreLabel": "Abrir todas las áreas"
+    "moreLabel": "Abrir todas las áreas",
+    "builders": "Ordenadores para crear"
   },
   "common": {
     "loading": "Cargando...",
@@ -1775,11 +1778,11 @@
     "hero": {
       "title": "Potencia de cálculo. Asequible para todos.",
       "titlePrimary": "Potencia de cálculo.",
-      "ctaDiscover": "Encontrar reparación",
+      "ctaDiscover": "Trae el tuyo",
       "positioning": "IA para todos · Dispositivos, ayuda, formación · Zúrich",
       "titleSecondary": "Asequible para todos.",
-      "lede": "El ordenador más barato suele ser uno que ya existe. evig lo pone a tu alcance, lo mantiene en marcha y te muestra lo que puede hacer hoy.",
-      "ctaDonate": "Descubrir tecnología"
+      "lede": "evig hace más rápidos los ordenadores usados y los prepara con Linux, para que construyas con IA lo que tienes en mente.",
+      "ctaDonate": "Monta el tuyo"
     },
     "community": {
       "heading": "Únete a la comunidad",
@@ -1839,13 +1842,13 @@
     },
     "get": {
       "title": "Usado. Y listo para más.",
-      "body": "Portátiles, estaciones de trabajo y tarjetas gráficas por una fracción del precio de nuevo. Cada dispositivo de evig indica si lo hemos probado.",
-      "cta": "Ver dispositivos"
+      "body": "Más memoria, un SSD rápido, una batería nueva y Linux: así un buen ordenador usado se convierte en una herramienta para crear.",
+      "cta": "Ver configuraciones"
     },
     "keep": {
-      "title": "O quédate con el que tienes.",
-      "body": "Un SSD más rápido, más memoria, un sistema más ligero: a menudo falta muy poco. Encuentra a alguien cerca que lo instale, o pásate a Linux.",
-      "cta": "Encontrar un técnico",
+      "title": "O trae el que tienes.",
+      "body": "Miramos qué se puede cambiar, lo instalamos y configuramos Linux. Sabes el precio de antemano.",
+      "cta": "Que lo hagamos más rápido",
       "ctaLinux": "Descubrir Linux"
     }
   },
@@ -8319,6 +8322,137 @@
       "body": "Descríbelo en una solicitud, o escríbenos qué te frena.",
       "primary": "Hacer una solicitud",
       "secondary": "Contactar"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Ordenadores para crear: más rápidos, con Linux",
+      "description": "evig instala más memoria, un SSD rápido y una batería nueva en ordenadores usados y configura Linux. Compra uno listo o trae el tuyo."
+    },
+    "hero": {
+      "title": "Ordenadores para quienes crean.",
+      "body": "Tomamos un buen ordenador usado, montamos las piezas que lo hacen más rápido y configuramos Linux. Después creas tú: software, webs, imágenes, una empresa.",
+      "ctaChoose": "Monta el tuyo",
+      "ctaBring": "Trae el tuyo"
+    },
+    "parts": {
+      "title": "Qué instalamos",
+      "lede": "El procesador suele quedarse como está. Casi todo lo que hace lento a un ordenador está al lado.",
+      "memory": {
+        "title": "Más memoria",
+        "body": "Editor, navegador, base de datos e IA funcionan a la vez sin atascos."
+      },
+      "storage": {
+        "title": "Un SSD rápido",
+        "body": "El mayor salto si aún lleva disco duro: todo arranca y se abre mucho más rápido."
+      },
+      "battery": {
+        "title": "Una batería nueva",
+        "body": "Para trabajar donde quieras y no donde esté el enchufe."
+      },
+      "cooling": {
+        "title": "Refrigeración limpia",
+        "body": "Fuera el polvo, pasta térmica nueva. Un procesador fresco mantiene el ritmo más tiempo y hace menos ruido."
+      },
+      "graphics": {
+        "title": "Una tarjeta gráfica",
+        "body": "Para ordenadores de sobremesa. Decide qué tamaño de modelo de IA funciona en tu propio equipo."
+      },
+      "honest": "No todos los equipos se pueden ampliar: en algunos portátiles la memoria está soldada. Primero miramos y te decimos qué merece la pena."
+    },
+    "configs": {
+      "title": "Tres configuraciones claras",
+      "lede": "Una de ellas casi siempre encaja. Lo demás lo montamos a petición.",
+      "memory": "Memoria",
+      "storage": "SSD",
+      "graphics": "Gráficos",
+      "builtIn": "integrados",
+      "from": "desde {gb} GB",
+      "start": {
+        "title": "Empezar",
+        "body": "Programar con IA, crear webs, aprender. Los grandes modelos de IA funcionan en línea."
+      },
+      "builder": {
+        "title": "Construir",
+        "body": "Varios proyectos, bases de datos y contenedores a la vez. Los modelos de IA abiertos pequeños funcionan en el equipo."
+      },
+      "local": {
+        "title": "Tu propia IA",
+        "body": "Un sobremesa con tarjeta gráfica. Los modelos de IA abiertos funcionan en tu casa, sin suscripción, y tus datos no salen de ella."
+      },
+      "choose": "Elegir",
+      "price": "El precio depende del equipo. Lo sabrás antes de que instalemos nada."
+    },
+    "software": {
+      "title": "Con Linux. Y todo lo que necesitas para crear.",
+      "linux": {
+        "title": "Tú eliges tu Linux",
+        "body": "Por defecto viene Tlonix, nuestro propio Linux: dices lo que quieres y cada cambio se puede deshacer. Todavía es joven. Si prefieres algo probado, elige Linux Mint, Ubuntu, Fedora o Debian.",
+        "cta": "Ver Tlonix"
+      },
+      "tools": {
+        "title": "Las herramientas están listas",
+        "body": "Editor de código, Git, contenedores y un asistente de IA para programar. A petición, también modelos de IA abiertos que funcionan en el propio equipo."
+      },
+      "own": {
+        "title": "Tu propio software en vez de licencias",
+        "body": "Con IA adaptas programas abiertos o creas los tuyos. Parte de una alternativa abierta y hazla tuya.",
+        "cta": "Alternativas abiertas"
+      }
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "tell": {
+        "title": "Dices qué quieres crear",
+        "body": "Y si necesitas un ordenador o traes el tuyo."
+      },
+      "quote": {
+        "title": "Revisamos y te decimos el precio",
+        "body": "Ves qué piezas se instalan y qué aportan. Si no merece la pena, lo decimos."
+      },
+      "fit": {
+        "title": "Instalamos y configuramos",
+        "body": "Piezas, Linux, herramientas. Después probamos el equipo."
+      },
+      "build": {
+        "title": "Empiezas a crear",
+        "body": "Y si te atascas, nos preguntas."
+      }
+    },
+    "request": {
+      "title": "¿Qué quieres crear?",
+      "lede": "Sin compromiso. Recibes una respuesta con propuesta y precio.",
+      "source": "Ordenador",
+      "used": "Necesito uno",
+      "mine": "Traigo el mío",
+      "config": "Configuración",
+      "unsure": "No lo sé",
+      "linux": "Linux",
+      "note": "Tu proyecto",
+      "notePlaceholder": "Por ejemplo: una aplicación para mi asociación. Si traes el tuyo, indica el modelo.",
+      "email": "Correo para la respuesta",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando …",
+      "sent": "Gracias, tu solicitud ha llegado. Responderemos por correo.",
+      "failed": "No ha funcionado. Inténtalo de nuevo."
+    },
+    "more": {
+      "title": "Y cuando el ordenador está listo",
+      "learn": {
+        "title": "Aprender a trabajar con IA",
+        "body": "El trabajo cambia rápido. En los talleres practicas la IA con tareas reales. Propón lo que quieres aprender.",
+        "cta": "Talleres"
+      },
+      "make": {
+        "title": "Lo creamos contigo",
+        "body": "Webs, aplicaciones y alojamiento, con tecnología abierta que es tuya.",
+        "cta": "Webs y aplicaciones"
+      },
+      "repair": {
+        "title": "¿Algo está roto?",
+        "body": "No reparamos pantallas ni averías nosotros mismos. En la ayuda informática encontrarás a quien puede.",
+        "cta": "Ir a la ayuda informática"
+      }
     }
   }
 }

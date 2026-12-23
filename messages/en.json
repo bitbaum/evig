@@ -182,7 +182,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "AI & robotics",
       "aiAdoptionDesc": "Put it to work",
-      "organisations": "For organisations"
+      "organisations": "For organisations",
+      "builders": "Computers for builders",
+      "buildersDesc": "Made faster, with Linux, bought or brought along"
     },
     "experimentalBanner": "Experimental Site",
     "experimentalBannerLink": "go to current site",
@@ -196,7 +198,8 @@
     "projectsDesc": "What evig builds — our own, open-source projects",
     "tabsLabel": "Main areas",
     "more": "More",
-    "moreLabel": "Open all areas"
+    "moreLabel": "Open all areas",
+    "builders": "Computers for builders"
   },
   "common": {
     "loading": "Loading...",
@@ -338,11 +341,11 @@
     "hero": {
       "title": "Computing power. Affordable for everyone.",
       "titlePrimary": "Computing power.",
-      "ctaDiscover": "Find repair",
+      "ctaDiscover": "Bring your own",
       "positioning": "AI for everyone · Devices, help, training · Zurich",
       "titleSecondary": "Affordable for everyone.",
-      "lede": "The cheapest computer is often one that already exists. evig puts it within reach, keeps it running and shows you what it can do today.",
-      "ctaDonate": "Explore tech"
+      "lede": "evig makes used computers faster and sets them up with Linux, so you can build what you have in mind with AI.",
+      "ctaDonate": "Put one together"
     },
     "community": {
       "heading": "Join the Community",
@@ -402,13 +405,13 @@
     },
     "get": {
       "title": "Used. And ready for more.",
-      "body": "Laptops, workstations and graphics cards for a fraction of the new price. Every evig device says whether we have tested it.",
-      "cta": "See devices"
+      "body": "More memory, a fast SSD, a fresh battery and Linux: that turns a good used computer into a tool for building.",
+      "cta": "See configurations"
     },
     "keep": {
-      "title": "Or keep the one you have.",
-      "body": "A faster SSD, more memory, a lighter system: often very little is missing. Find someone nearby to fit it, or move to Linux.",
-      "cta": "Find a technician",
+      "title": "Or bring the one you have.",
+      "body": "We look at what can be swapped, fit it and set up Linux. You know the price beforehand.",
+      "cta": "Have it made faster",
       "ctaLinux": "Discover Linux"
     }
   },
@@ -8420,6 +8423,137 @@
       "body": "Describe it in a request, or write to us about what is holding you back.",
       "primary": "Make a request",
       "secondary": "Get in touch"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Computers for builders: made faster, with Linux",
+      "description": "evig fits more memory, a fast SSD and a fresh battery into used computers and sets up Linux. Buy one ready to go, or bring your own."
+    },
+    "hero": {
+      "title": "Computers for people who build.",
+      "body": "We take a good used computer, fit the parts that make it faster and set up Linux. Then you build with it: software, websites, pictures, a company.",
+      "ctaChoose": "Put one together",
+      "ctaBring": "Bring your own"
+    },
+    "parts": {
+      "title": "What we put in",
+      "lede": "The processor usually stays as it is. Almost everything that makes a computer feel slow sits next to it.",
+      "memory": {
+        "title": "More memory",
+        "body": "Editor, browser, database and AI run side by side without stalling."
+      },
+      "storage": {
+        "title": "A fast SSD",
+        "body": "The biggest jump if there is still a hard disk inside: everything starts and opens noticeably faster."
+      },
+      "battery": {
+        "title": "A fresh battery",
+        "body": "So you work where you like, not where the socket is."
+      },
+      "cooling": {
+        "title": "Clean cooling",
+        "body": "Dust out, new thermal paste. A cool processor keeps its pace longer and gets quieter."
+      },
+      "graphics": {
+        "title": "A graphics card",
+        "body": "For desktop computers. It decides how large an AI model runs on your own machine."
+      },
+      "honest": "Not every device can be upgraded: in some laptops the memory is soldered in. We look first and tell you what is worth it."
+    },
+    "configs": {
+      "title": "Three clear configurations",
+      "lede": "One of them nearly always fits. Anything else we build on request.",
+      "memory": "Memory",
+      "storage": "SSD",
+      "graphics": "Graphics",
+      "builtIn": "built in",
+      "from": "from {gb} GB",
+      "start": {
+        "title": "Start",
+        "body": "Coding with AI, building websites, learning. The large AI models run online."
+      },
+      "builder": {
+        "title": "Build",
+        "body": "Several projects, databases and containers side by side. Smaller open AI models run on the machine."
+      },
+      "local": {
+        "title": "Your own AI",
+        "body": "A desktop with a graphics card. Open AI models run at your place, without a subscription, and your data stays in the house."
+      },
+      "choose": "Choose",
+      "price": "The price depends on the device. You know it before we fit anything."
+    },
+    "software": {
+      "title": "Linux on it. And everything you need to build.",
+      "linux": {
+        "title": "You choose your Linux",
+        "body": "The default is Tlonix, our own Linux: you say what you want, and every change can be undone. It is still young. If you prefer something proven, you get Linux Mint, Ubuntu, Fedora or Debian.",
+        "cta": "See Tlonix"
+      },
+      "tools": {
+        "title": "The tools are ready",
+        "body": "Code editor, Git, containers and an AI assistant for coding. On request also open AI models that run on the machine itself."
+      },
+      "own": {
+        "title": "Your own software instead of licences",
+        "body": "With AI you adapt open programs or build your own. Start from an open alternative and make it yours.",
+        "cta": "Open alternatives"
+      }
+    },
+    "steps": {
+      "title": "How it goes",
+      "tell": {
+        "title": "You say what you want to build",
+        "body": "And whether you need a computer or are bringing yours."
+      },
+      "quote": {
+        "title": "We check and name the price",
+        "body": "You see which parts go in and what they do. If it is not worth it, we say so."
+      },
+      "fit": {
+        "title": "We fit and set up",
+        "body": "Parts, Linux, tools. Then we test the machine."
+      },
+      "build": {
+        "title": "You start building",
+        "body": "And if you get stuck, you ask us."
+      }
+    },
+    "request": {
+      "title": "What do you want to build?",
+      "lede": "No obligation. You get an answer with a proposal and a price.",
+      "source": "Computer",
+      "used": "I need one",
+      "mine": "I am bringing mine",
+      "config": "Configuration",
+      "unsure": "Not sure",
+      "linux": "Linux",
+      "note": "What you are planning",
+      "notePlaceholder": "For example: an app for my club. If you bring your own, please name the model.",
+      "email": "Email for the answer",
+      "submit": "Send request",
+      "sending": "Sending …",
+      "sent": "Thank you, your request has arrived. We will reply by email.",
+      "failed": "That did not work. Please try again."
+    },
+    "more": {
+      "title": "And once the computer is ready",
+      "learn": {
+        "title": "Learn to work with AI",
+        "body": "Work is changing fast. In workshops you practise AI on real tasks. Suggest what you want to learn.",
+        "cta": "Workshops"
+      },
+      "make": {
+        "title": "We build it with you",
+        "body": "Websites, apps and the hosting, on open technology that belongs to you.",
+        "cta": "Websites and apps"
+      },
+      "repair": {
+        "title": "Something broken?",
+        "body": "We do not repair screens and defects ourselves. In IT help you find someone who can.",
+        "cta": "To IT help"
+      }
     }
   }
 }

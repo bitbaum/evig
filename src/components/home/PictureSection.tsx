@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import Heading from '@/components/ui/Heading';
 import { cn } from '@/lib/utils';
 
 /**
@@ -11,12 +12,15 @@ export function PictureSection({
   src,
   side,
   title,
+  level = 2,
   children,
 }: {
   src: string;
   /** Where the picture stands on a wide screen. */
   side: 'left' | 'right';
   title: string;
+  /** 1 where the picture opens the page. */
+  level?: 1 | 2;
   children: ReactNode;
 }) {
   return (
@@ -26,13 +30,16 @@ export function PictureSection({
           src={src}
           alt=""
           fill
+          priority={level === 1}
           sizes="(max-width: 1023px) 130vw, 70vw"
           className="ui-picture-drift object-cover"
         />
       </div>
       <div className="ui-public-column relative">
         <div className={cn('lg:w-[36%]', side === 'left' && 'lg:ml-auto')}>
-          <h2 className="ui-public-display-lg">{title}</h2>
+          <Heading level={level} className="ui-public-display-lg">
+            {title}
+          </Heading>
           {children}
         </div>
       </div>

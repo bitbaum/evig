@@ -149,7 +149,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "KI & Robotik",
       "aiAdoptionDesc": "Im Betrieb einführen",
-      "organisations": "Für Organisationen"
+      "organisations": "Für Organisationen",
+      "builders": "Computer zum Bauen",
+      "buildersDesc": "Schneller gemacht, mit Linux, gekauft oder mitgebracht"
     },
     "language": "Sprache",
     "missionHistory": "Mission & Geschichte",
@@ -196,7 +198,8 @@
     "projectsDesc": "Was evig baut — eigene, quelloffene Projekte",
     "tabsLabel": "Hauptbereiche",
     "more": "Mehr",
-    "moreLabel": "Alle Bereiche öffnen"
+    "moreLabel": "Alle Bereiche öffnen",
+    "builders": "Computer zum Bauen"
   },
   "common": {
     "loading": "Laden...",
@@ -339,9 +342,9 @@
       "title": "Rechenleistung. Für alle bezahlbar.",
       "titlePrimary": "Rechenleistung.",
       "titleSecondary": "Für alle bezahlbar.",
-      "lede": "Der günstigste Computer ist oft einer, den es schon gibt. evig macht ihn zugänglich, hält ihn am Laufen und zeigt dir, was er heute kann.",
-      "ctaDonate": "Technik entdecken",
-      "ctaDiscover": "Reparatur finden",
+      "lede": "evig macht gebrauchte Computer schneller und richtet sie mit Linux ein, damit du mit KI bauen kannst, was dir vorschwebt.",
+      "ctaDonate": "Computer zusammenstellen",
+      "ctaDiscover": "Eigenen bringen",
       "positioning": "KI für alle · Geräte, Hilfe, Ausbildung · Zürich"
     },
     "community": {
@@ -402,13 +405,13 @@
     },
     "get": {
       "title": "Gebraucht. Und bereit für mehr.",
-      "body": "Notebooks, Workstations und Grafikkarten für einen Bruchteil des Neupreises. Bei jedem Gerät von evig steht, ob wir es geprüft haben.",
-      "cta": "Geräte ansehen"
+      "body": "Mehr Arbeitsspeicher, eine schnelle SSD, ein frischer Akku und Linux: So wird aus einem guten gebrauchten Computer ein Werkzeug zum Bauen.",
+      "cta": "Konfigurationen ansehen"
     },
     "keep": {
-      "title": "Oder behalte den, den du hast.",
-      "body": "Eine schnellere SSD, mehr Speicher, ein leichteres System: Oft fehlt nur wenig. Finde jemanden in deiner Nähe, der es einbaut, oder steig auf Linux um.",
-      "cta": "Technikerin oder Techniker finden",
+      "title": "Oder bring den, den du hast.",
+      "body": "Wir schauen, was sich tauschen lässt, bauen es ein und richten Linux ein. Den Preis kennst du vorher.",
+      "cta": "Schneller machen lassen",
       "ctaLinux": "Linux entdecken"
     }
   },
@@ -8445,6 +8448,137 @@
       "body": "Beschreib es in einer Anfrage, oder schreib uns, woran es hängt.",
       "primary": "Anfrage stellen",
       "secondary": "Kontakt aufnehmen"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Computer zum Bauen: schneller gemacht, mit Linux",
+      "description": "evig baut mehr Speicher, eine schnelle SSD und einen frischen Akku in gebrauchte Computer ein und richtet Linux ein. Kauf einen fertigen oder bring deinen eigenen."
+    },
+    "hero": {
+      "title": "Computer für alle, die etwas bauen.",
+      "body": "Wir nehmen einen guten gebrauchten Computer, bauen die Teile ein, die ihn schneller machen, und richten Linux ein. Danach baust du damit: Software, Websites, Bilder, eine Firma.",
+      "ctaChoose": "Computer zusammenstellen",
+      "ctaBring": "Eigenen bringen"
+    },
+    "parts": {
+      "title": "Was wir einbauen",
+      "lede": "Der Prozessor bleibt meist, wie er ist. Fast alles, was einen Computer langsam wirken lässt, liegt daneben.",
+      "memory": {
+        "title": "Mehr Arbeitsspeicher",
+        "body": "Editor, Browser, Datenbank und KI laufen nebeneinander, ohne dass etwas stockt."
+      },
+      "storage": {
+        "title": "Eine schnelle SSD",
+        "body": "Der grösste Sprung, wenn noch eine Festplatte drin ist: Alles startet und öffnet spürbar schneller."
+      },
+      "battery": {
+        "title": "Ein frischer Akku",
+        "body": "Damit du dort arbeitest, wo du willst, und nicht dort, wo die Steckdose ist."
+      },
+      "cooling": {
+        "title": "Gereinigte Kühlung",
+        "body": "Staub raus, neue Wärmeleitpaste. Ein kühler Prozessor hält sein Tempo länger und wird leiser."
+      },
+      "graphics": {
+        "title": "Eine Grafikkarte",
+        "body": "Für Desktop-Computer. Sie entscheidet, wie grosse KI-Modelle auf deinem eigenen Gerät laufen."
+      },
+      "honest": "Nicht jedes Gerät lässt sich aufrüsten: Bei manchen Notebooks ist der Speicher festgelötet. Wir schauen zuerst nach und sagen dir, was sich lohnt."
+    },
+    "configs": {
+      "title": "Drei klare Konfigurationen",
+      "lede": "Eine davon passt fast immer. Alles andere bauen wir auf Wunsch.",
+      "memory": "Arbeitsspeicher",
+      "storage": "SSD",
+      "graphics": "Grafik",
+      "builtIn": "eingebaut",
+      "from": "ab {gb} GB",
+      "start": {
+        "title": "Anfangen",
+        "body": "Mit KI programmieren, Websites bauen, lernen. Die grossen KI-Modelle laufen online."
+      },
+      "builder": {
+        "title": "Bauen",
+        "body": "Mehrere Projekte, Datenbanken und Container nebeneinander. Kleinere offene KI-Modelle laufen auf dem Gerät."
+      },
+      "local": {
+        "title": "Eigene KI",
+        "body": "Ein Desktop mit Grafikkarte. Offene KI-Modelle laufen bei dir, ohne Abo, und deine Daten bleiben im Haus."
+      },
+      "choose": "Auswählen",
+      "price": "Der Preis hängt vom Gerät ab. Du erfährst ihn, bevor wir etwas einbauen."
+    },
+    "software": {
+      "title": "Linux drauf. Und alles, was du zum Bauen brauchst.",
+      "linux": {
+        "title": "Du wählst dein Linux",
+        "body": "Vorgabe ist Tlonix, unser eigenes Linux: Du sagst, was du willst, und kannst jede Änderung zurücknehmen. Es ist noch jung. Wer Bewährtes will, bekommt Linux Mint, Ubuntu, Fedora oder Debian.",
+        "cta": "Tlonix ansehen"
+      },
+      "tools": {
+        "title": "Die Werkzeuge sind bereit",
+        "body": "Code-Editor, Git, Container und ein KI-Assistent fürs Programmieren. Dazu auf Wunsch offene KI-Modelle, die auf dem Gerät selbst laufen."
+      },
+      "own": {
+        "title": "Eigene Software statt Lizenzen",
+        "body": "Mit KI passt du offene Programme an oder baust dir eigene. Fang mit einer offenen Alternative an und mach sie zu deiner.",
+        "cta": "Offene Alternativen"
+      }
+    },
+    "steps": {
+      "title": "So läuft es",
+      "tell": {
+        "title": "Du sagst, was du bauen willst",
+        "body": "Und ob du einen Computer brauchst oder deinen bringst."
+      },
+      "quote": {
+        "title": "Wir prüfen und nennen den Preis",
+        "body": "Du siehst, welche Teile hineinkommen und was sie bringen. Lohnt es sich nicht, sagen wir das."
+      },
+      "fit": {
+        "title": "Wir bauen ein und richten ein",
+        "body": "Teile, Linux, Werkzeuge. Dann testen wir das Gerät."
+      },
+      "build": {
+        "title": "Du fängst an zu bauen",
+        "body": "Und wenn du nicht weiterkommst, fragst du uns."
+      }
+    },
+    "request": {
+      "title": "Was möchtest du bauen?",
+      "lede": "Unverbindlich. Du bekommst eine Antwort mit Vorschlag und Preis.",
+      "source": "Computer",
+      "used": "Ich brauche einen",
+      "mine": "Ich bringe meinen",
+      "config": "Konfiguration",
+      "unsure": "Weiss ich nicht",
+      "linux": "Linux",
+      "note": "Was du vorhast",
+      "notePlaceholder": "Zum Beispiel: eine App für meinen Verein. Bei einem eigenen Gerät bitte das Modell nennen.",
+      "email": "E-Mail für die Antwort",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet …",
+      "sent": "Danke, deine Anfrage ist angekommen. Wir melden uns per E-Mail.",
+      "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+    },
+    "more": {
+      "title": "Und wenn der Computer steht",
+      "learn": {
+        "title": "Lernen, mit KI zu arbeiten",
+        "body": "Arbeit verändert sich schnell. In Workshops übst du KI an echten Aufgaben. Schlag vor, was du lernen willst.",
+        "cta": "Workshops"
+      },
+      "make": {
+        "title": "Wir bauen es mit dir",
+        "body": "Websites, Apps und das Hosting dazu, mit offener Technik, die dir gehört.",
+        "cta": "Websites und Apps"
+      },
+      "repair": {
+        "title": "Etwas ist kaputt?",
+        "body": "Bildschirme und Defekte reparieren wir nicht selbst. In der IT-Hilfe findest du jemanden, der es kann.",
+        "cta": "Zur IT-Hilfe"
+      }
     }
   }
 }

@@ -188,7 +188,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA et robotique",
       "aiAdoptionDesc": "Les mettre au travail",
-      "organisations": "Pour les organisations"
+      "organisations": "Pour les organisations",
+      "builders": "Ordinateurs pour créer",
+      "buildersDesc": "Plus rapides, sous Linux, achetés ou apportés"
     },
     "badge": {
       "new": "Nouveau"
@@ -196,7 +198,8 @@
     "projectsDesc": "Ce que construit evig — nos propres projets open source",
     "tabsLabel": "Rubriques principales",
     "more": "Plus",
-    "moreLabel": "Ouvrir toutes les rubriques"
+    "moreLabel": "Ouvrir toutes les rubriques",
+    "builders": "Ordinateurs pour créer"
   },
   "common": {
     "loading": "Chargement...",
@@ -337,11 +340,11 @@
     "hero": {
       "title": "La puissance de calcul. Abordable pour tous.",
       "titlePrimary": "La puissance de calcul.",
-      "ctaDiscover": "Trouver une réparation",
+      "ctaDiscover": "Apporter le vôtre",
       "positioning": "L'IA pour tous · Appareils, aide, formation · Zurich",
       "titleSecondary": "Abordable pour tous.",
-      "lede": "L’ordinateur le moins cher est souvent celui qui existe déjà. evig le rend accessible, le garde en état et vous montre ce dont il est capable aujourd’hui.",
-      "ctaDonate": "Découvrir la technologie"
+      "lede": "evig rend plus rapides des ordinateurs d’occasion et y installe Linux, pour que vous puissiez créer avec l’IA ce que vous avez en tête.",
+      "ctaDonate": "Composer le vôtre"
     },
     "community": {
       "heading": "Rejoignez la communauté",
@@ -401,13 +404,13 @@
     },
     "get": {
       "title": "D’occasion. Et prêt pour la suite.",
-      "body": "Portables, stations de travail et cartes graphiques pour une fraction du prix neuf. Chaque appareil d’evig indique si nous l’avons testé.",
-      "cta": "Voir les appareils"
+      "body": "Plus de mémoire, un SSD rapide, une batterie neuve et Linux : un bon ordinateur d’occasion devient un outil pour créer.",
+      "cta": "Voir les configurations"
     },
     "keep": {
-      "title": "Ou gardez celui que vous avez.",
-      "body": "Un SSD plus rapide, plus de mémoire, un système plus léger : il manque souvent peu de chose. Trouvez près de chez vous quelqu’un pour l’installer, ou passez à Linux.",
-      "cta": "Trouver un technicien",
+      "title": "Ou apportez celui que vous avez.",
+      "body": "Nous regardons ce qui peut être remplacé, nous le montons et installons Linux. Vous connaissez le prix à l’avance.",
+      "cta": "Le faire accélérer",
       "ctaLinux": "Découvrir Linux"
     }
   },
@@ -8317,6 +8320,137 @@
       "body": "Décris-le dans une demande, ou écris-nous ce qui te bloque.",
       "primary": "Faire une demande",
       "secondary": "Nous contacter"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Des ordinateurs pour créer : plus rapides, sous Linux",
+      "description": "evig équipe des ordinateurs d’occasion de plus de mémoire, d’un SSD rapide et d’une batterie neuve, puis installe Linux. Achetez-en un prêt à l’emploi ou apportez le vôtre."
+    },
+    "hero": {
+      "title": "Des ordinateurs pour celles et ceux qui créent.",
+      "body": "Nous prenons un bon ordinateur d’occasion, nous y montons les pièces qui le rendent plus rapide et nous installons Linux. Ensuite, vous créez : des logiciels, des sites, des images, une entreprise.",
+      "ctaChoose": "Composer le vôtre",
+      "ctaBring": "Apporter le vôtre"
+    },
+    "parts": {
+      "title": "Ce que nous montons",
+      "lede": "Le processeur reste en général le même. Presque tout ce qui ralentit un ordinateur se trouve juste à côté.",
+      "memory": {
+        "title": "Plus de mémoire",
+        "body": "Éditeur, navigateur, base de données et IA tournent côte à côte sans ralentir."
+      },
+      "storage": {
+        "title": "Un SSD rapide",
+        "body": "Le plus grand bond s’il y a encore un disque dur : tout démarre et s’ouvre nettement plus vite."
+      },
+      "battery": {
+        "title": "Une batterie neuve",
+        "body": "Pour travailler où vous voulez, et non là où se trouve la prise."
+      },
+      "cooling": {
+        "title": "Un refroidissement propre",
+        "body": "Poussière retirée, pâte thermique neuve. Un processeur frais garde son rythme plus longtemps, avec moins de bruit."
+      },
+      "graphics": {
+        "title": "Une carte graphique",
+        "body": "Pour les ordinateurs de bureau. C’est elle qui décide de la taille des modèles d’IA que votre machine fait tourner."
+      },
+      "honest": "Tous les appareils ne s’améliorent pas : sur certains portables, la mémoire est soudée. Nous vérifions d’abord et nous vous disons ce qui vaut la peine."
+    },
+    "configs": {
+      "title": "Trois configurations claires",
+      "lede": "L’une d’elles convient presque toujours. Le reste, nous le montons sur demande.",
+      "memory": "Mémoire",
+      "storage": "SSD",
+      "graphics": "Graphismes",
+      "builtIn": "intégrés",
+      "from": "dès {gb} Go",
+      "start": {
+        "title": "Commencer",
+        "body": "Programmer avec l’IA, créer des sites, apprendre. Les grands modèles d’IA tournent en ligne."
+      },
+      "builder": {
+        "title": "Créer",
+        "body": "Plusieurs projets, bases de données et conteneurs côte à côte. De petits modèles d’IA ouverts tournent sur la machine."
+      },
+      "local": {
+        "title": "Votre propre IA",
+        "body": "Un ordinateur de bureau avec carte graphique. Des modèles d’IA ouverts tournent chez vous, sans abonnement, et vos données restent à la maison."
+      },
+      "choose": "Choisir",
+      "price": "Le prix dépend de l’appareil. Vous le connaissez avant que nous montions quoi que ce soit."
+    },
+    "software": {
+      "title": "Linux dessus. Et tout ce qu’il faut pour créer.",
+      "linux": {
+        "title": "Vous choisissez votre Linux",
+        "body": "Par défaut, c’est Tlonix, notre propre Linux : vous dites ce que vous voulez, et chaque changement peut être annulé. Il est encore jeune. Si vous préférez une valeur sûre, ce sera Linux Mint, Ubuntu, Fedora ou Debian.",
+        "cta": "Voir Tlonix"
+      },
+      "tools": {
+        "title": "Les outils sont prêts",
+        "body": "Éditeur de code, Git, conteneurs et un assistant IA pour programmer. Et, sur demande, des modèles d’IA ouverts qui tournent sur la machine."
+      },
+      "own": {
+        "title": "Vos propres logiciels plutôt que des licences",
+        "body": "Avec l’IA, vous adaptez des logiciels ouverts ou créez les vôtres. Partez d’une alternative ouverte et faites-en la vôtre.",
+        "cta": "Alternatives ouvertes"
+      }
+    },
+    "steps": {
+      "title": "Comment ça se passe",
+      "tell": {
+        "title": "Vous dites ce que vous voulez créer",
+        "body": "Et si vous avez besoin d’un ordinateur ou si vous apportez le vôtre."
+      },
+      "quote": {
+        "title": "Nous vérifions et annonçons le prix",
+        "body": "Vous voyez quelles pièces seront montées et ce qu’elles apportent. Si cela n’en vaut pas la peine, nous le disons."
+      },
+      "fit": {
+        "title": "Nous montons et configurons",
+        "body": "Pièces, Linux, outils. Puis nous testons la machine."
+      },
+      "build": {
+        "title": "Vous commencez à créer",
+        "body": "Et si vous êtes bloqué, vous nous demandez."
+      }
+    },
+    "request": {
+      "title": "Que voulez-vous créer ?",
+      "lede": "Sans engagement. Vous recevez une réponse avec une proposition et un prix.",
+      "source": "Ordinateur",
+      "used": "Il m’en faut un",
+      "mine": "J’apporte le mien",
+      "config": "Configuration",
+      "unsure": "Je ne sais pas",
+      "linux": "Linux",
+      "note": "Votre projet",
+      "notePlaceholder": "Par exemple : une application pour mon association. Si vous apportez le vôtre, indiquez le modèle.",
+      "email": "E-mail pour la réponse",
+      "submit": "Envoyer la demande",
+      "sending": "Envoi …",
+      "sent": "Merci, votre demande est arrivée. Nous répondons par e-mail.",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
+    },
+    "more": {
+      "title": "Et une fois l’ordinateur prêt",
+      "learn": {
+        "title": "Apprendre à travailler avec l’IA",
+        "body": "Le travail change vite. En atelier, vous pratiquez l’IA sur de vraies tâches. Proposez ce que vous voulez apprendre.",
+        "cta": "Ateliers"
+      },
+      "make": {
+        "title": "Nous le créons avec vous",
+        "body": "Sites, applications et hébergement, avec une technologie ouverte qui vous appartient.",
+        "cta": "Sites et applications"
+      },
+      "repair": {
+        "title": "Quelque chose est cassé ?",
+        "body": "Nous ne réparons pas nous-mêmes les écrans ni les pannes. Dans l’aide informatique, vous trouverez quelqu’un qui le peut.",
+        "cta": "Vers l’aide informatique"
+      }
     }
   }
 }

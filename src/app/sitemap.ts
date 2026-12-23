@@ -35,6 +35,7 @@ const STATIC_PAGES: Array<{
   changeFrequency: MetadataRoute.Sitemap[0]['changeFrequency'];
 }> = [
   { path: R.home, priority: 1.0, changeFrequency: 'daily' },
+  { path: R.builders, priority: 0.9, changeFrequency: 'weekly' },
   { path: R.marketplace, priority: 0.9, changeFrequency: 'daily' },
   { path: R.workshops, priority: 0.8, changeFrequency: 'weekly' },
   { path: R.blog, priority: 0.8, changeFrequency: 'daily' },

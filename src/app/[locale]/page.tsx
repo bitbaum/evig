@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
 import { safeJsonLd } from '@/lib/seo/json-ld';
+import { BUILD_ANCHORS } from '@/config/builds';
 import { ROUTES } from '@/config/routes';
 import { JOURNEY_ENTRYPOINTS } from '@/config/customer-journeys';
 import { EVIG_PILLARS } from '@/config/pillars';
@@ -66,6 +67,8 @@ export async function generateMetadata({
 export default async function Home() {
   const t = await getTranslations('home');
   const tPillars = await getTranslations('pillars');
+
+  const bringOwn = `${ROUTES.public.builders}#${BUILD_ANCHORS.request}-mine`;
 
   const communityCards = [
     {
@@ -147,10 +150,10 @@ export default async function Home() {
             <span className="block text-text-secondary">{t('hero.titleSecondary')}</span>
           </h1>
           <div className="ui-public-cta-row">
-            <Link href={JOURNEY_ENTRYPOINTS.orgShop} className="ui-public-cta">
+            <Link href={ROUTES.public.builders} className="ui-public-cta">
               {t('hero.ctaDonate')}
             </Link>
-            <Link href={JOURNEY_ENTRYPOINTS.itHelpTechnicians} className="ui-public-cta-ghost">
+            <Link href={bringOwn} className="ui-public-cta-ghost">
               {t('hero.ctaDiscover')}
             </Link>
           </div>
@@ -167,7 +170,7 @@ export default async function Home() {
         <PictureSection src="/home/laptop.webp" side="right" title={t('get.title')}>
           <p className="ui-public-section-lede mt-6">{t('get.body')}</p>
           <div className="ui-public-cta-row">
-            <Link href={ROUTES.public.marketplace} className="ui-public-cta">
+            <Link href={ROUTES.public.builders} className="ui-public-cta">
               {t('get.cta')}
             </Link>
           </div>
@@ -179,7 +182,7 @@ export default async function Home() {
       <PictureSection src="/home/layers.webp" side="left" title={t('keep.title')}>
         <p className="ui-public-section-lede mt-6">{t('keep.body')}</p>
         <div className="ui-public-cta-row">
-          <Link href={JOURNEY_ENTRYPOINTS.itHelpTechnicians} className="ui-public-cta">
+          <Link href={bringOwn} className="ui-public-cta">
             {t('keep.cta')}
           </Link>
           <Link href={ROUTES.public.linuxOpenSource} className="ui-public-cta-ghost">

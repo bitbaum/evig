@@ -2,6 +2,13 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.9.0] - 2026-12-24
+
+- **Computers for people who build.**
+- A new page for people who build: what we fit into used computers, three clear configurations, the Linux of your choice and how it goes.
+- You can ask for a computer there, or have your own made faster. You know the price beforehand.
+- Listings now also offer Tlonix, our own Linux.
+
 ## [0.8.0] - 2026-12-24
 
 - **Computing power, affordable for everyone.**

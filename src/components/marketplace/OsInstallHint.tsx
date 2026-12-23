@@ -5,12 +5,12 @@ import { useTranslations } from 'next-intl';
 import { Monitor, ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
+import { LINUX_CHOICES } from '@/config/builds';
 
 // listing.category holds the KATEGORIEN code (not a label). A Linux pre-install
 // is relevant for full computers only — 10 = Laptops, 20 = Desktop PCs
 // (src/config/erfassung/categories.ts). Not monitors/components/peripherals.
 const OS_INSTALLABLE_CATEGORIES = ['10', '20'];
-const DISTROS = ['Linux Mint', 'Ubuntu', 'Fedora', 'Debian', 'MX Linux'];
 
 /**
  * Shown on computer/laptop listings: offers a free Linux pre-install and lets
@@ -33,7 +33,7 @@ export function OsInstallHint({ category }: { category: string }) {
       <p className="mt-1.5 text-sm text-text-secondary">{t('body')}</p>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {DISTROS.map((d) => (
+        {LINUX_CHOICES.map((d) => (
           <Button
             key={d}
             type="button"

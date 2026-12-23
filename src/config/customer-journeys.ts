@@ -26,6 +26,11 @@ export const CUSTOMER_JOURNEYS = {
       // storefront architecture rule in .claude/CLAUDE.md), so there is no
       // second shop to link to.
       {
+        nameKey: 'builders',
+        href: ROUTES.public.builders,
+        descriptionKey: 'buildersDesc',
+      },
+      {
         nameKey: 'communityListings',
         href: ROUTES.public.marketplace,
         descriptionKey: 'communityListingsDesc',

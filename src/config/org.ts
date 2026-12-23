@@ -198,6 +198,8 @@ export const MEMBERSHIP = {
 // ============================================================================
 
 export const EXTERNAL_LINKS = {
+  /** Our own Linux, the default on every evig computer. */
+  tlonix: 'https://tlonix.com',
   /** External storefront — evig uses the built-in marketplace. TODO if a separate shop is added. */
   shopware: '',
   /** Legacy shop — evig has none. */

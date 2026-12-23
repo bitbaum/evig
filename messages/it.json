@@ -149,7 +149,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA e robotica",
       "aiAdoptionDesc": "Portarle nel lavoro",
-      "organisations": "Per le organizzazioni"
+      "organisations": "Per le organizzazioni",
+      "builders": "Computer per creare",
+      "buildersDesc": "Più veloci, con Linux, comprati o portati"
     },
     "language": "Lingua",
     "missionHistory": "Missione & Storia",
@@ -196,7 +198,8 @@
     "projectsDesc": "Ciò che costruisce evig — progetti nostri, open source",
     "tabsLabel": "Aree principali",
     "more": "Altro",
-    "moreLabel": "Apri tutte le aree"
+    "moreLabel": "Apri tutte le aree",
+    "builders": "Computer per creare"
   },
   "common": {
     "loading": "Caricamento...",
@@ -1771,11 +1774,11 @@
     "hero": {
       "title": "Potenza di calcolo. Alla portata di tutti.",
       "titlePrimary": "Potenza di calcolo.",
-      "ctaDiscover": "Trova una riparazione",
+      "ctaDiscover": "Porta il tuo",
       "positioning": "IA per tutti · Dispositivi, aiuto, formazione · Zurigo",
       "titleSecondary": "Alla portata di tutti.",
-      "lede": "Il computer più economico è spesso uno che esiste già. evig lo rende accessibile, lo tiene in funzione e ti mostra cosa sa fare oggi.",
-      "ctaDonate": "Scopri la tecnologia"
+      "lede": "evig rende più veloci i computer usati e li prepara con Linux, così puoi creare con l’IA quello che hai in mente.",
+      "ctaDonate": "Componi il tuo"
     },
     "community": {
       "heading": "Entra a far parte della community",
@@ -1835,13 +1838,13 @@
     },
     "get": {
       "title": "Usato. E pronto a fare di più.",
-      "body": "Portatili, workstation e schede grafiche a una frazione del prezzo da nuovi. Ogni dispositivo di evig indica se lo abbiamo testato.",
-      "cta": "Vedi i dispositivi"
+      "body": "Più memoria, un SSD veloce, una batteria nuova e Linux: così un buon computer usato diventa uno strumento per creare.",
+      "cta": "Vedi le configurazioni"
     },
     "keep": {
-      "title": "Oppure tieni quello che hai.",
-      "body": "Un SSD più veloce, più memoria, un sistema più leggero: spesso manca poco. Trova qualcuno vicino a te che lo installi, o passa a Linux.",
-      "cta": "Trova un tecnico",
+      "title": "Oppure porta quello che hai.",
+      "body": "Guardiamo cosa si può cambiare, lo montiamo e installiamo Linux. Il prezzo lo sai prima.",
+      "cta": "Fallo potenziare",
       "ctaLinux": "Scopri Linux"
     }
   },
@@ -8315,6 +8318,137 @@
       "body": "Descrivilo in una richiesta, oppure scrivici cosa ti blocca.",
       "primary": "Invia una richiesta",
       "secondary": "Contattaci"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Computer per creare: più veloci, con Linux",
+      "description": "evig monta più memoria, un SSD veloce e una batteria nuova in computer usati e installa Linux. Comprane uno pronto o porta il tuo."
+    },
+    "hero": {
+      "title": "Computer per chi crea.",
+      "body": "Prendiamo un buon computer usato, montiamo i pezzi che lo rendono più veloce e installiamo Linux. Poi crei tu: software, siti, immagini, un’azienda.",
+      "ctaChoose": "Componi il tuo",
+      "ctaBring": "Porta il tuo"
+    },
+    "parts": {
+      "title": "Cosa montiamo",
+      "lede": "Il processore di solito resta quello. Quasi tutto ciò che fa sembrare lento un computer gli sta accanto.",
+      "memory": {
+        "title": "Più memoria",
+        "body": "Editor, browser, database e IA girano fianco a fianco senza blocchi."
+      },
+      "storage": {
+        "title": "Un SSD veloce",
+        "body": "Il salto più grande se dentro c’è ancora un disco rigido: tutto si avvia e si apre molto più in fretta."
+      },
+      "battery": {
+        "title": "Una batteria nuova",
+        "body": "Così lavori dove vuoi, non dove c’è la presa."
+      },
+      "cooling": {
+        "title": "Raffreddamento pulito",
+        "body": "Via la polvere, nuova pasta termica. Un processore fresco tiene il ritmo più a lungo e fa meno rumore."
+      },
+      "graphics": {
+        "title": "Una scheda grafica",
+        "body": "Per i computer fissi. Decide quanto grandi possono essere i modelli di IA sul tuo computer."
+      },
+      "honest": "Non tutti i dispositivi si possono potenziare: in alcuni portatili la memoria è saldata. Prima controlliamo e ti diciamo cosa conviene."
+    },
+    "configs": {
+      "title": "Tre configurazioni chiare",
+      "lede": "Una va quasi sempre bene. Tutto il resto lo montiamo su richiesta.",
+      "memory": "Memoria",
+      "storage": "SSD",
+      "graphics": "Grafica",
+      "builtIn": "integrata",
+      "from": "da {gb} GB",
+      "start": {
+        "title": "Iniziare",
+        "body": "Programmare con l’IA, creare siti, imparare. I grandi modelli di IA girano online."
+      },
+      "builder": {
+        "title": "Costruire",
+        "body": "Più progetti, database e container insieme. I modelli di IA aperti più piccoli girano sul computer."
+      },
+      "local": {
+        "title": "La tua IA",
+        "body": "Un computer fisso con scheda grafica. I modelli di IA aperti girano da te, senza abbonamento, e i tuoi dati restano in casa."
+      },
+      "choose": "Scegli",
+      "price": "Il prezzo dipende dal dispositivo. Lo sai prima che montiamo qualcosa."
+    },
+    "software": {
+      "title": "Con Linux. E tutto ciò che serve per creare.",
+      "linux": {
+        "title": "Scegli il tuo Linux",
+        "body": "Di base c’è Tlonix, il nostro Linux: dici cosa vuoi e ogni modifica si può annullare. È ancora giovane. Se preferisci qualcosa di collaudato, scegli Linux Mint, Ubuntu, Fedora o Debian.",
+        "cta": "Guarda Tlonix"
+      },
+      "tools": {
+        "title": "Gli strumenti sono pronti",
+        "body": "Editor di codice, Git, container e un assistente IA per programmare. Su richiesta anche modelli di IA aperti che girano sul computer."
+      },
+      "own": {
+        "title": "Il tuo software invece delle licenze",
+        "body": "Con l’IA adatti programmi aperti o ne crei di tuoi. Parti da un’alternativa aperta e falla tua.",
+        "cta": "Alternative aperte"
+      }
+    },
+    "steps": {
+      "title": "Come funziona",
+      "tell": {
+        "title": "Dici cosa vuoi creare",
+        "body": "E se ti serve un computer o porti il tuo."
+      },
+      "quote": {
+        "title": "Controlliamo e diciamo il prezzo",
+        "body": "Vedi quali pezzi montiamo e a cosa servono. Se non conviene, lo diciamo."
+      },
+      "fit": {
+        "title": "Montiamo e configuriamo",
+        "body": "Pezzi, Linux, strumenti. Poi proviamo il computer."
+      },
+      "build": {
+        "title": "Cominci a creare",
+        "body": "E se ti blocchi, chiedi a noi."
+      }
+    },
+    "request": {
+      "title": "Cosa vuoi creare?",
+      "lede": "Senza impegno. Ricevi una risposta con una proposta e un prezzo.",
+      "source": "Computer",
+      "used": "Me ne serve uno",
+      "mine": "Porto il mio",
+      "config": "Configurazione",
+      "unsure": "Non lo so",
+      "linux": "Linux",
+      "note": "Il tuo progetto",
+      "notePlaceholder": "Per esempio: un’app per la mia associazione. Se porti il tuo, indica il modello.",
+      "email": "E-mail per la risposta",
+      "submit": "Invia la richiesta",
+      "sending": "Invio …",
+      "sent": "Grazie, la tua richiesta è arrivata. Rispondiamo via e-mail.",
+      "failed": "Non ha funzionato. Riprova."
+    },
+    "more": {
+      "title": "E quando il computer è pronto",
+      "learn": {
+        "title": "Imparare a lavorare con l’IA",
+        "body": "Il lavoro cambia in fretta. Nei laboratori usi l’IA su compiti veri. Proponi cosa vuoi imparare.",
+        "cta": "Laboratori"
+      },
+      "make": {
+        "title": "Lo creiamo con te",
+        "body": "Siti, app e hosting, con tecnologia aperta che resta tua.",
+        "cta": "Siti e app"
+      },
+      "repair": {
+        "title": "Qualcosa è rotto?",
+        "body": "Schermi e guasti non li ripariamo noi. Nell’aiuto informatico trovi chi può farlo.",
+        "cta": "Vai all’aiuto informatico"
+      }
     }
   }
 }
