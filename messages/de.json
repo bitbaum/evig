@@ -331,15 +331,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligenz, für alle bezahlbar — Geräte, Reparatur, Linux",
-      "description": "Gebrauchte Notebooks und Hardware, die für echte Arbeit reicht. Reparatur und IT-Hilfe in der Nähe, Linux und offene Software, Workshops und Begleitung bei KI und Robotik.",
+      "title": "Rechenleistung, für alle bezahlbar",
+      "description": "Gebrauchte Notebooks, Workstations und Grafikkarten zu fairen Preisen. Dazu Linux, Reparatur in der Nähe und Workshops, damit Computer und KI für alle bezahlbar werden.",
       "keywords": "gebrauchte Laptops, Notebook für KI, GPU gebraucht, Computer Reparatur Schweiz, Techniker finden, Linux Installation, Open Source, KI Weiterbildung, KI und Robotik im Betrieb, Zürich, Basel, Luzern"
     },
     "hero": {
-      "title": "Zugang zu Intelligenz. Für alle bezahlbar.",
-      "titlePrimary": "Zugang zu Intelligenz.",
+      "title": "Rechenleistung. Für alle bezahlbar.",
+      "titlePrimary": "Rechenleistung.",
       "titleSecondary": "Für alle bezahlbar.",
-      "lede": "Kuratierte Technik, KI und Robotik zu fairen Preisen — plus wirklich zugängliche Reparatur.",
+      "lede": "Der günstigste Computer ist oft einer, den es schon gibt. evig macht ihn zugänglich, hält ihn am Laufen und zeigt dir, was er heute kann.",
       "ctaDonate": "Technik entdecken",
       "ctaDiscover": "Reparatur finden",
       "positioning": "KI für alle · Geräte, Hilfe, Ausbildung · Zürich"
@@ -399,6 +399,17 @@
     "fresh": {
       "heading": "Gerade im Marktplatz",
       "cta": "Alle Geräte ansehen"
+    },
+    "get": {
+      "title": "Gebraucht. Und bereit für mehr.",
+      "body": "Notebooks, Workstations und Grafikkarten für einen Bruchteil des Neupreises. Bei jedem Gerät von evig steht, ob wir es geprüft haben.",
+      "cta": "Geräte ansehen"
+    },
+    "keep": {
+      "title": "Oder behalte den, den du hast.",
+      "body": "Eine schnellere SSD, mehr Speicher, ein leichteres System: Oft fehlt nur wenig. Finde jemanden in deiner Nähe, der es einbaut, oder steig auf Linux um.",
+      "cta": "Technikerin oder Techniker finden",
+      "ctaLinux": "Linux entdecken"
     }
   },
   "shop": {
@@ -4128,7 +4139,7 @@
             "a": "Open Source stärkt Selbstbestimmung und Reparierbarkeit. Es reduziert Abhängigkeiten und ermöglicht, Geräte länger zu nutzen – zentrale Hebel gegen Elektroschrott."
           },
           {
-            "q": "Was bedeutet „Right to Repair“ für euch?",
+            "q": "Was bedeutet „Right to Repair“ für euch?",
             "a": "Wir setzen auf reparierbare Hardware, dokumentierte Prozesse und verfügbare Ersatzteile. So verlängern wir die Lebensdauer von Geräten und schonen Ressourcen."
           }
         ]

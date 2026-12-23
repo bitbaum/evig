@@ -1,7 +1,7 @@
 ---
 title: "つくられた、望まれなかった：evig が独自に歩みを進めるためのプラットフォーム"
 excerpt: "寄贈された古い機器から新しい持ち主のもとへ届くまでの道のり全体を自動化するプラットフォームを、私はつくりました。Revamp-IT はこの道を選ばず、三つの分断された旧システムにとどまっています。ここでは正直な比較をします——何があったか、私が何をつくったか、そしてどこへ向かうのか。"
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

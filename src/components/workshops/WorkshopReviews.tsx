@@ -98,7 +98,7 @@ export default function WorkshopReviews({ workshopSlug }: WorkshopReviewsProps) 
   return (
     <div id="feedback">
       {/* Rating Summary */}
-      <div className="flex items-center gap-4 mb-6 pb-4 border-b border">
+      <div className="flex items-center gap-4 mb-6 pb-4 border-b border-subtle">
         <div>
           <div className="text-3xl font-bold text-text-primary">
             {stats.averageRating.toFixed(1)}

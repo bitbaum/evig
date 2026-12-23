@@ -137,7 +137,7 @@ export function AIFieldIndicator({ source, fieldName, className = '' }: AIFieldI
 
               {/* Source input */}
               {source.inputText && (
-                <div className="mt-2 pt-2 border-t border">
+                <div className="mt-2 pt-2 border-t border-subtle">
                   <span className="text-text-secondary block mb-1">Eingabe:</span>
                   <div className="bg-surface-raised rounded-sm p-2 text-xs text-text-secondary max-h-20 overflow-y-auto">
                     &ldquo;{source.inputText}&rdquo;
@@ -147,7 +147,7 @@ export function AIFieldIndicator({ source, fieldName, className = '' }: AIFieldI
 
               {/* Verification sources */}
               {source.sources && source.sources.length > 0 && (
-                <div className="mt-2 pt-2 border-t border">
+                <div className="mt-2 pt-2 border-t border-subtle">
                   <span className="text-text-secondary block mb-1.5 flex items-center gap-1">
                     <ExternalLink className="w-3 h-3" />
                     Quellen prüfen:

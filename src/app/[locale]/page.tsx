@@ -8,9 +8,10 @@ import { ROUTES } from '@/config/routes';
 import { JOURNEY_ENTRYPOINTS } from '@/config/customer-journeys';
 import { EVIG_PILLARS } from '@/config/pillars';
 import { FreshDevices } from '@/components/home/FreshDevices';
-import { InfinityField } from '@/components/home/InfinityField';
+import { PictureSection } from '@/components/home/PictureSection';
 import { PillarIndex } from '@/components/home/PillarIndex';
 import { ProblemsSection } from '@/components/home/ProblemsSection';
+import { SiliconPlanet } from '@/components/home/SiliconPlanet';
 
 const OG_LOCALE_MAP: Record<string, string> = {
   de: 'de_CH',
@@ -137,13 +138,13 @@ export default async function Home() {
         }}
       />
 
-      {/* ── The first screen: the mark, the promise, two ways in ───── */}
-      <section className="ui-home-hero">
-        <InfinityField />
+      {/* ── The first screen: the picture, the promise, two ways in ───── */}
+      <section className="dark ui-home-hero">
+        <SiliconPlanet />
         <div className="relative">
           <h1 className="ui-public-hero-title">
             {t('hero.titlePrimary')}
-            <span className="block text-text-tertiary">{t('hero.titleSecondary')}</span>
+            <span className="block text-text-secondary">{t('hero.titleSecondary')}</span>
           </h1>
           <div className="ui-public-cta-row">
             <Link href={JOURNEY_ENTRYPOINTS.orgShop} className="ui-public-cta">
@@ -161,11 +162,34 @@ export default async function Home() {
         <p className="ui-public-display-md max-w-[34ch]">{t('hero.lede')}</p>
       </section>
 
+      {/* ── Get a computer: the thought, then what is for sale now ───── */}
+      <div className="pt-20 sm:pt-28 lg:pt-36">
+        <PictureSection src="/home/laptop.webp" side="right" title={t('get.title')}>
+          <p className="ui-public-section-lede mt-6">{t('get.body')}</p>
+          <div className="ui-public-cta-row">
+            <Link href={ROUTES.public.marketplace} className="ui-public-cta">
+              {t('get.cta')}
+            </Link>
+          </div>
+        </PictureSection>
+      </div>
+      <FreshDevices />
+
+      {/* ── Keep the one you have ───────────────────────────────────── */}
+      <PictureSection src="/home/layers.webp" side="left" title={t('keep.title')}>
+        <p className="ui-public-section-lede mt-6">{t('keep.body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href={JOURNEY_ENTRYPOINTS.itHelpTechnicians} className="ui-public-cta">
+            {t('keep.cta')}
+          </Link>
+          <Link href={ROUTES.public.linuxOpenSource} className="ui-public-cta-ghost">
+            {t('keep.ctaLinux')}
+          </Link>
+        </div>
+      </PictureSection>
+
       {/* ── What it solves (SSOT: config/problems-we-solve.ts) ──────── */}
       <ProblemsSection />
-
-      {/* ── What is for sale right now ──────────────────────────────── */}
-      <FreshDevices />
 
       {/* ── What evig does (SSOT: config/pillars.ts) ────────────────── */}
       <section className="ui-public-column">

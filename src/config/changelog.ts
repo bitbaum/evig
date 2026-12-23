@@ -28,6 +28,33 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-8-0',
+    version: '0.8.0',
+    date: '2026-12-24',
+    title: {
+      de: 'Rechenleistung, für alle bezahlbar',
+      en: 'Computing power, affordable for everyone',
+    },
+    changes: [
+      {
+        de: 'Der Einstieg zeigt eine Welt aus Silizium bei Sonnenaufgang. Sie dreht sich langsam; langsame Computer und reduzierte Bewegung bekommen ein stilles Bild.',
+        en: 'The opening shows a world of silicon at sunrise. It turns slowly; slow computers and reduced motion get a still picture.',
+      },
+      {
+        de: 'Zwei neue Bilder erzählen die beiden Wege zu bezahlbarer Rechenleistung: ein gebrauchtes Gerät holen oder das eigene behalten.',
+        en: 'Two new pictures tell the two ways to affordable computing power: get a used device, or keep your own.',
+      },
+      {
+        de: '«Geprüft von evig» steht nur noch bei Geräten, die wirklich geprüft wurden.',
+        en: '“Tested by evig” now appears only on devices that really were tested.',
+      },
+      {
+        de: 'Blog, FAQ, Workshops und Mitgliedschaft sind aufgeräumt, und die Titelbilder im Blog zeigen evig.',
+        en: 'Blog, FAQ, workshops and membership are tidied up, and the blog covers show evig.',
+      },
+    ],
+  },
+  {
     id: 'v0-7-0',
     version: '0.7.0',
     date: '2026-12-23',

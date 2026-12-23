@@ -5,7 +5,7 @@ const MAX_WIDTH = {
   '3xl': 'max-w-3xl',
   '4xl': 'max-w-4xl',
   '5xl': 'max-w-5xl',
-  '7xl': 'max-w-7xl',
+  '7xl': '',
 } as const;
 
 interface PageShellProps {
@@ -22,8 +22,9 @@ export function PageShell({
   className,
 }: PageShellProps) {
   return (
-    <div className={cn(MAX_WIDTH[maxWidth], 'mx-auto px-4 sm:px-6 lg:px-8', py, className)}>
-      {children}
+    // Every width keeps the site's left edge; only the right one moves in.
+    <div className={cn('ui-public-column', py)}>
+      <div className={cn(MAX_WIDTH[maxWidth], className)}>{children}</div>
     </div>
   );
 }

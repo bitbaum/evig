@@ -61,7 +61,7 @@ export function DeviceJourney({ totalItems, items }: DeviceJourneyProps) {
 
   if (totalItems === 0) {
     return (
-      <div className="mt-4 pt-4 border-t border">
+      <div className="mt-4 pt-4 border-t border-subtle">
         <p className="text-sm text-text-secondary">{t('awaiting')}</p>
       </div>
     );
@@ -100,7 +100,7 @@ export function DeviceJourney({ totalItems, items }: DeviceJourneyProps) {
   }
 
   return (
-    <div className="mt-4 pt-4 border-t border">
+    <div className="mt-4 pt-4 border-t border-subtle">
       <p className="text-xs font-semibold uppercase tracking-wide text-text-tertiary mb-3">
         {t('heading')}
       </p>

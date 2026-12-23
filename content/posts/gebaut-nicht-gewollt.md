@@ -1,7 +1,7 @@
 ---
 title: "Gebaut, nicht gewollt: die Plattform, mit der evig eigenständig weitergeht"
 excerpt: "Ich habe eine Plattform gebaut, die den ganzen Weg vom gespendeten Altgerät bis zur neuen Besitzerin automatisiert. Revamp-IT wollte diesen Weg nicht gehen und bleibt bei drei getrennten Alt-Systemen. Hier der ehrliche Vergleich — was war, was ich gebaut habe, und wohin es geht."
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

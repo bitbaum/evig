@@ -14,7 +14,7 @@ export default function BlogLoading() {
       </div>
 
       {/* Nav bar placeholder */}
-      <div className="sticky top-0 z-40 border-b border bg-surface-base">
+      <div className="sticky top-0 z-40 border-b border-subtle bg-surface-base">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
           <div className="h-7 w-16 animate-pulse rounded bg-surface-raised" />
           <div className="ml-auto hidden gap-2 md:flex">

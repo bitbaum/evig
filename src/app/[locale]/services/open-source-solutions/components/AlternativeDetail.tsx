@@ -37,7 +37,7 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
   return (
     <main className="min-h-screen">
       {/* Back nav */}
-      <div className="bg-surface-base border-b border">
+      <div className="bg-surface-base border-b border-subtle">
         <div className="ui-public-column py-4">
           <Link
             href="/services/open-source-solutions"
@@ -50,7 +50,7 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
       </div>
 
       {/* Header */}
-      <div className="bg-surface-base border-b border">
+      <div className="bg-surface-base border-b border-subtle">
         <div className="ui-public-column py-8 sm:py-12">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>

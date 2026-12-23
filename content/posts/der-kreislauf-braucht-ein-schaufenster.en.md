@@ -1,7 +1,7 @@
 ---
 title: "The Loop Needs a Shop Window"
 excerpt: "Repairing alone does not close the loop. A device is only saved once it is back in use with someone. Why the circular economy needs a distribution side — and how the evig marketplace takes on exactly that half."
-featuredImage: "/blog/showcase-revampit-marketplace.png"
+featuredImage: "/blog/evig-marketplace.webp"
 category: "Nachhaltigkeit"
 tags:
   - kreislaufwirtschaft

@@ -1,7 +1,7 @@
 ---
 title: "Built, not wanted: the platform with which evig carries on independently"
 excerpt: "I built a platform that automates the whole journey, from a donated old device to its new owner. Revamp-IT chose not to take that path and is staying with three separate legacy systems. Here is the honest comparison — what was, what I built, and where it's going."
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

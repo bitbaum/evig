@@ -331,17 +331,17 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence everyone can afford — devices, repair, Linux",
-      "description": "Used laptops and hardware good enough for real work. Repair and IT help nearby, Linux and open software, workshops and support for adopting AI and robotics.",
+      "title": "Computing power everyone can afford",
+      "description": "Used laptops, workstations and graphics cards at fair prices. Plus Linux, repair nearby and workshops, so that computers and AI are affordable for everyone.",
       "keywords": "used laptops, laptop for AI, second-hand GPU, computer repair Switzerland, find a technician, Linux installation, open source, AI training, AI and robotics adoption, Zurich, Basel, Lucerne"
     },
     "hero": {
-      "title": "Access to intelligence. Affordable for everyone.",
-      "titlePrimary": "Access to intelligence.",
+      "title": "Computing power. Affordable for everyone.",
+      "titlePrimary": "Computing power.",
       "ctaDiscover": "Find repair",
       "positioning": "AI for everyone · Devices, help, training · Zurich",
       "titleSecondary": "Affordable for everyone.",
-      "lede": "Curated tech, AI and robotics at fair prices — plus repair that's truly within reach.",
+      "lede": "The cheapest computer is often one that already exists. evig puts it within reach, keeps it running and shows you what it can do today.",
       "ctaDonate": "Explore tech"
     },
     "community": {
@@ -399,6 +399,17 @@
     "fresh": {
       "heading": "In the marketplace now",
       "cta": "See all devices"
+    },
+    "get": {
+      "title": "Used. And ready for more.",
+      "body": "Laptops, workstations and graphics cards for a fraction of the new price. Every evig device says whether we have tested it.",
+      "cta": "See devices"
+    },
+    "keep": {
+      "title": "Or keep the one you have.",
+      "body": "A faster SSD, more memory, a lighter system: often very little is missing. Find someone nearby to fit it, or move to Linux.",
+      "cta": "Find a technician",
+      "ctaLinux": "Discover Linux"
     }
   },
   "shop": {

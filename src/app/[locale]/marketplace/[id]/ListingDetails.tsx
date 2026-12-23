@@ -23,13 +23,15 @@ export function ListingDetails({ listing, isVerified }: ListingDetailsProps) {
 
   return (
     <>
-      {/* CO2 Impact Badge */}
-      <div className="mt-8">
-        <CO2Badge category={listing.category} />
-      </div>
+      {/* evig's own stock already shows this in its trust strip. */}
+      {!listing.is_revampit && (
+        <div className="mt-8">
+          <CO2Badge category={listing.category} />
+        </div>
+      )}
 
       {/* Description */}
-      <div className="mt-4 card-shell p-6">
+      <div className="mt-8 card-shell p-6">
         <Heading level={2} className="text-lg text-text-primary mb-3">
           {t('description')}
         </Heading>

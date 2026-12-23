@@ -56,7 +56,7 @@ export default function CareersListClient({ postings, activeTrack }: Props) {
                 'rounded-full px-4 py-1.5 text-sm border transition-colors',
                 active
                   ? 'bg-action text-action-text border-action'
-                  : 'border-neutral-200 hover:border-neutral-300',
+                  : 'border-default hover:border-strong',
               )}
             >
               {f.label}
@@ -66,13 +66,10 @@ export default function CareersListClient({ postings, activeTrack }: Props) {
       </div>
 
       {postings.length === 0 ? (
-        <div className="text-center py-16 text-text-muted">
-          <Briefcase className="w-12 h-12 mx-auto mb-4 opacity-50" />
+        <div className="py-12 text-text-secondary">
+          <Briefcase className="mb-4 h-10 w-10 text-text-muted" />
           <p>Aktuell keine offenen Stellen in dieser Kategorie.</p>
-          <Link
-            href="/get-involved/kontakt"
-            className="text-action underline text-sm mt-2 inline-block"
-          >
+          <Link href="/get-involved/kontakt" className="ui-public-link mt-2">
             Initiativbewerbung senden
           </Link>
         </div>

@@ -330,17 +330,17 @@
   },
   "home": {
     "meta": {
-      "title": "L'intelligence à la portée de tous : appareils, réparation, Linux",
-      "description": "Des portables et du matériel d'occasion qui suffisent pour du vrai travail. Réparation et aide informatique à proximité, Linux et logiciels libres, ateliers et accompagnement sur l'IA et la robotique.",
+      "title": "La puissance de calcul, abordable pour tous",
+      "description": "Portables, stations de travail et cartes graphiques d’occasion à des prix justes. Et aussi Linux, la réparation à proximité et des ateliers, pour que l’informatique et l’IA soient abordables pour tous.",
       "keywords": "portables d'occasion, portable pour l'IA, GPU d'occasion, réparation d'ordinateurs Suisse, trouver un technicien, installation Linux, open source, formation IA, adoption de l'IA et de la robotique, Zurich, Bâle, Lucerne"
     },
     "hero": {
-      "title": "L'accès à l'intelligence. Abordable pour tous.",
-      "titlePrimary": "L'accès à l'intelligence.",
+      "title": "La puissance de calcul. Abordable pour tous.",
+      "titlePrimary": "La puissance de calcul.",
       "ctaDiscover": "Trouver une réparation",
       "positioning": "L'IA pour tous · Appareils, aide, formation · Zurich",
       "titleSecondary": "Abordable pour tous.",
-      "lede": "Une technologie sélectionnée, de l'IA et de la robotique à des prix justes — plus une réparation vraiment accessible.",
+      "lede": "L’ordinateur le moins cher est souvent celui qui existe déjà. evig le rend accessible, le garde en état et vous montre ce dont il est capable aujourd’hui.",
       "ctaDonate": "Découvrir la technologie"
     },
     "community": {
@@ -398,6 +398,17 @@
     "fresh": {
       "heading": "En ce moment sur la place de marché",
       "cta": "Voir tous les appareils"
+    },
+    "get": {
+      "title": "D’occasion. Et prêt pour la suite.",
+      "body": "Portables, stations de travail et cartes graphiques pour une fraction du prix neuf. Chaque appareil d’evig indique si nous l’avons testé.",
+      "cta": "Voir les appareils"
+    },
+    "keep": {
+      "title": "Ou gardez celui que vous avez.",
+      "body": "Un SSD plus rapide, plus de mémoire, un système plus léger : il manque souvent peu de chose. Trouvez près de chez vous quelqu’un pour l’installer, ou passez à Linux.",
+      "cta": "Trouver un technicien",
+      "ctaLinux": "Découvrir Linux"
     }
   },
   "shop": {

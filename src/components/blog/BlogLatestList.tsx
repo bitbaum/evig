@@ -1,3 +1,4 @@
+import { EvigMark } from '@/components/ui/EvigMark';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { Clock } from 'lucide-react';
@@ -43,7 +44,7 @@ export default async function BlogLatestList({ posts }: BlogLatestListProps) {
                 </div>
               ) : (
                 <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg border border-subtle bg-surface-raised">
-                  <span className="font-mono text-xl font-semibold text-text-tertiary">R</span>
+                  <EvigMark className="h-8 w-8 text-text-muted" />
                 </div>
               )}
 

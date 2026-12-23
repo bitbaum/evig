@@ -225,7 +225,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       {/* Navigation */}
       <Suspense
         fallback={
-          <nav className="border-b border bg-surface-base sticky top-0 z-40">
+          <nav className="border-b border-subtle bg-surface-base sticky top-0 z-40">
             <div className="ui-public-column">
               <div className="flex items-center justify-between h-14 sm:h-16">
                 <span className="text-xl sm:text-2xl font-bold text-text-primary">
@@ -287,7 +287,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
             {/* Featured Stories */}
             {featuredPosts.length > 0 && (
-              <div className="py-6 sm:py-8 border-t border">
+              <div className="py-6 sm:py-8 border-t border-subtle">
                 <Heading level={2} className="text-text-primary mb-4 sm:mb-6">
                   {t('sections.featured')}
                 </Heading>
@@ -297,7 +297,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
             {/* Latest Posts */}
             {latestPosts.length > 0 && (
-              <div className={flatMode ? 'py-6 sm:py-8' : 'py-6 sm:py-8 border-t border'}>
+              <div className={flatMode ? 'py-6 sm:py-8' : 'py-6 sm:py-8 border-t border-subtle'}>
                 {!flatMode && (
                   <div className="flex items-center justify-between mb-4 sm:mb-6">
                     <Heading level={2} className="text-text-primary">
@@ -329,9 +329,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <NewsletterSignup />
 
       {/* Footer CTA */}
-      <div className="ui-public-band mt-12 sm:mt-16">
+      <div className="mt-12 bg-surface-inset py-14 sm:mt-16 sm:py-20">
         <div className="ui-public-column">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h3 className="ui-public-display-md">{t('footerCta.title')}</h3>
               <p className="ui-public-section-lede mt-2">{t('footerCta.description')}</p>

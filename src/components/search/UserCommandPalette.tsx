@@ -158,7 +158,7 @@ export function UserCommandPalette() {
         onClose={close}
         aria-label={t('ariaLabel')}
       >
-        <div className="flex items-center gap-3 border-b border px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-subtle px-4 py-3">
           <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
           <Input
             ref={inputRef}

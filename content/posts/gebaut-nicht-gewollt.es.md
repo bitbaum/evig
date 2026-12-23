@@ -1,7 +1,7 @@
 ---
 title: "Construida, no querida: la plataforma con la que evig sigue su camino de forma independiente"
 excerpt: "Construí una plataforma que automatiza todo el recorrido, desde el aparato viejo donado hasta su nueva propietaria. Revamp-IT no quiso seguir ese camino y se queda con tres sistemas heredados separados. Aquí está la comparación honesta: lo que había, lo que construí y hacia dónde va."
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

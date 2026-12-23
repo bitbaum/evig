@@ -139,7 +139,7 @@ export function TechnologiesClient({
                   ))}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border flex items-center text-sm text-action group-hover:text-action transition-colors duration-300">
+                <div className="mt-4 pt-3 border-t border-subtle flex items-center text-sm text-action group-hover:text-action transition-colors duration-300">
                   <ArrowRight className="w-4 h-4 mr-2 transform group-hover:translate-x-1 transition-transform duration-300" />
                   <span>{labels.visitWebsite}</span>
                 </div>

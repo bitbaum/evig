@@ -465,13 +465,98 @@
     transform: rotate(45deg);
   }
 }
+/* A dark place on a light page. The theme's names are worked out once, at the
+ * root, with the light values; here they are worked out again. Names only: the
+ * values stay in the .dark block. */
+:root:not(.dark) .dark {
+  --color-surface-page: var(--surface-page);
+  --color-surface-base: var(--surface-base);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-product: var(--surface-product);
+  --color-surface-inset: var(--surface-inset);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverted: var(--text-inverted);
+  --color-action: var(--accent-action);
+  --color-action-hover: var(--accent-action-hover);
+  --color-action-muted: var(--accent-action-muted);
+  --color-action-text: var(--accent-action-text);
+  --color-action-strong: var(--accent-strong);
+  --color-action-strong-text: var(--accent-strong-text);
+  --color-canvas: var(--surface-page);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-muted);
+  --border-color-subtle: var(--border-subtle);
+  --border-color-default: var(--border-default);
+  --border-color-strong: var(--border-strong);
+  --border-color-interactive: var(--border-strong);
+  --divide-color-subtle: var(--border-subtle);
+  --divide-color: var(--border-default);
+  --divide-color-strong: var(--border-strong);
+  --ring-color-action: var(--accent-action);
+}
 @utility ui-home-hero {
-  /* One full screen under a see-through header, above the phone's bottom bar. */
-  @apply relative -mt-14 flex flex-col justify-end sm:-mt-16;
-  min-height: max(34rem, calc(100svh - var(--bottom-nav-clearance, 0px)));
-  padding: 0 1.25rem 1.75rem;
+  /* One full screen under a see-through header, above the phone's bottom bar.
+     The words stand in the empty sky, the world rises below them. */
+  @apply relative -mt-14 overflow-hidden sm:-mt-16;
+  background: var(--picture-ground);
+  min-height: max(38rem, calc(100svh - var(--bottom-nav-clearance, 0px)));
+  padding: 6.5rem 1.25rem 0;
   @media (min-width: 640px) {
-    padding: 0 max(2rem, calc((100vw - 77.5rem) / 2)) 4.5rem;
+    padding: clamp(6rem, 15svh, 11rem) max(2rem, calc((100vw - 77.5rem) / 2)) 0;
+  }
+}
+@utility ui-picture-section {
+  @apply relative overflow-hidden pb-20;
+  background: var(--picture-ground);
+  color: var(--text-primary);
+  @media (min-width: 1024px) {
+    @apply flex items-center py-0;
+    min-height: min(58rem, 92svh);
+  }
+}
+@utility ui-picture {
+  @apply pointer-events-none relative -mx-[14%] mb-4 aspect-[16/11] overflow-hidden;
+  mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);
+  @media (min-width: 1024px) {
+    @apply absolute top-1/2 mx-0 mb-0 aspect-[16/10] w-[70%] -translate-y-1/2;
+    mask-composite: intersect;
+  }
+}
+@utility ui-picture-right {
+  @media (min-width: 1024px) {
+    @apply right-0;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 22%),
+      linear-gradient(transparent, #000 10%, #000 86%, transparent);
+  }
+}
+@utility ui-picture-left {
+  @media (min-width: 1024px) {
+    @apply left-0;
+    mask-image:
+      linear-gradient(270deg, transparent, #000 22%),
+      linear-gradient(transparent, #000 10%, #000 86%, transparent);
+  }
+}
+@utility ui-picture-drift {
+  /* The picture comes towards you a little while it crosses the screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: ui-picture-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes ui-picture-drift {
+  from {
+    transform: scale(1.14) translateY(2.5%);
+  }
+  to {
+    transform: scale(1) translateY(-1.5%);
   }
 }
 @utility ui-infinity-field {
@@ -729,6 +814,9 @@
       --primitive-lime-700
     ); /* #4d7c0f — same single light green (was electric; unified) */
     --accent-strong-text: #ffffff; /* white on deep lime */
+
+    /* The night behind pictures. The same in both themes. */
+    --picture-ground: #000000;
 
     /* Fluid display type — single SSOT, used by .ui-public-hero-title */
     --hero-title-min: 2.375rem; /* 38px — fits iPhone SE */
