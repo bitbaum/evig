@@ -1,7 +1,7 @@
 ---
 title: "만들어졌으나 원해지지 않은: evig가 독자적으로 나아가기 위한 플랫폼"
 excerpt: "기증받은 낡은 기기부터 새 주인에게 도달하기까지의 모든 여정을 자동화하는 플랫폼을 저는 만들었습니다. Revamp-IT는 이 길을 택하지 않고 세 개의 분리된 레거시 시스템에 머물러 있습니다. 여기 솔직한 비교가 있습니다 — 무엇이 있었고, 제가 무엇을 만들었으며, 어디로 향하는지."
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

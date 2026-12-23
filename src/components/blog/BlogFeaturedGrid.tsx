@@ -1,3 +1,4 @@
+import { EvigMark } from '@/components/ui/EvigMark';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { Clock } from 'lucide-react';
@@ -40,7 +41,7 @@ export default async function BlogFeaturedGrid({ posts }: BlogFeaturedGridProps)
                 </div>
               ) : (
                 <div className="mb-4 flex aspect-[16/10] items-center justify-center rounded-xl border border-subtle bg-surface-raised">
-                  <span className="font-mono text-3xl font-semibold text-text-tertiary">R</span>
+                  <EvigMark className="h-14 w-14 text-text-muted" />
                 </div>
               )}
 

@@ -132,7 +132,7 @@ export default function MessageThread({
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border bg-surface-base">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-subtle bg-surface-base">
         {onBack && (
           <Button
             variant="ghost"
@@ -189,7 +189,7 @@ export default function MessageThread({
       </div>
 
       {/* Reply input */}
-      <div className="border-t border bg-surface-base px-4 py-3">
+      <div className="border-t border-subtle bg-surface-base px-4 py-3">
         <div className="flex items-end gap-2">
           <Textarea
             ref={textareaRef}

@@ -1,7 +1,7 @@
 ---
 title: "Costruita, non voluta: la piattaforma con cui evig prosegue in modo indipendente"
 excerpt: "Ho costruito una piattaforma che automatizza l'intero percorso, dall'apparecchio usato donato fino alla sua nuova proprietaria. Revamp-IT non ha voluto percorrere questa strada e resta con tre sistemi legacy separati. Ecco il confronto onesto: com'era, cosa ho costruito e dove sta andando."
-featuredImage: "/blog/showcase-revampit-home.png"
+featuredImage: "/blog/evig-home.webp"
 category: "Produkt"
 tags:
   - plattform

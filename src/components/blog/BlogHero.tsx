@@ -1,3 +1,4 @@
+import { EvigMark } from '@/components/ui/EvigMark';
 import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import { Clock } from 'lucide-react';
@@ -36,7 +37,7 @@ export default async function BlogHero({ post }: BlogHeroProps) {
           </div>
         ) : (
           <div className="order-2 flex aspect-[16/10] items-center justify-center rounded-xl border border-subtle bg-surface-raised lg:order-1 lg:aspect-[4/3]">
-            <span className="font-mono text-5xl font-semibold text-text-tertiary">R</span>
+            <EvigMark className="h-20 w-20 text-text-muted" />
           </div>
         )}
 

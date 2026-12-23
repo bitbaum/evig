@@ -39,7 +39,7 @@ export function BottomNav({ items, ariaLabel, more }: BottomNavProps) {
   return (
     <nav
       aria-label={ariaLabel}
-      className="fixed bottom-0 left-0 right-0 z-40 flex border-t border bg-surface-base safe-area-inset-bottom lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 flex border-t border-subtle bg-surface-base safe-area-inset-bottom lg:hidden"
     >
       {items.map((item) => {
         const Icon = item.icon;

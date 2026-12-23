@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils';
 import type { BlogCategory } from '@/lib/blog-db';
 import { blogCategoryKey } from '@/lib/blog-utils';
 import { UI_COLOR_PALETTE } from '@/config/ui-colors';
-import Heading from '@/components/ui/Heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from 'next-intl';
@@ -114,14 +113,12 @@ export default function BlogNavigationClient({
   );
 
   return (
-    <nav className="border-b border bg-surface-base sticky top-0 z-40">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="border-b border-subtle bg-surface-page sticky top-0 z-40">
+      <div className="ui-public-column">
         <div className="flex items-center justify-between gap-3 h-14 sm:h-16">
           {/* Logo/Title */}
           <Link href={ROUTES.public.blog} className="flex shrink-0 items-center">
-            <Heading level={1} className="text-xl sm:text-2xl font-bold text-text-primary">
-              Blog
-            </Heading>
+            <span className="font-display text-xl font-medium text-text-primary">Blog</span>
           </Link>
 
           {/* Desktop Categories — scrolls horizontally instead of overflowing the bar */}
@@ -133,7 +130,7 @@ export default function BlogNavigationClient({
               className={cn(
                 'shrink-0 px-3 py-1.5 rounded-full text-sm font-medium h-auto',
                 selectedCategorySlugs.length === 0
-                  ? 'bg-surface-overlay text-text-inverted'
+                  ? 'bg-text-primary text-canvas hover:bg-text-primary hover:text-canvas'
                   : 'bg-surface-raised text-text-secondary hover:bg-surface-overlay',
               )}
             >
@@ -255,7 +252,7 @@ export default function BlogNavigationClient({
                   // min-h-11 = 44px WCAG touch target on touch-first screens
                   'px-4 min-h-11 rounded-full text-sm font-medium h-auto',
                   selectedCategorySlugs.length === 0
-                    ? 'bg-surface-overlay text-text-inverted'
+                    ? 'bg-text-primary text-canvas hover:bg-text-primary hover:text-canvas'
                     : 'bg-surface-raised text-text-secondary',
                 )}
               >

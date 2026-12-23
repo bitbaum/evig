@@ -70,14 +70,14 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
   return (
     <>
       {/* Compact hero — workshops visible without scrolling */}
-      <div className="bg-surface-base border-b border-subtle dark:border-white/6 py-6 sm:py-8">
+      <div className="pb-2 pt-12 sm:pt-20">
         <div className="ui-public-column">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <Heading level={1} className="text-2xl sm:text-3xl font-bold text-text-primary">
+              <Heading level={1} variant="display" className="text-text-primary">
                 {t('title')}
               </Heading>
-              <p className="text-sm text-text-secondary mt-1">
+              <p className="mt-4 text-lg text-text-secondary">
                 {t('subtitle', { count: workshops.length, orgName: ORG.name })}
               </p>
             </div>
@@ -344,7 +344,7 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
         ) : (
           <div className="py-12">
             <div>
-              <BookOpen className="w-16 h-16 text-text-muted dark:text-text-secondary mx-auto mb-4" />
+              <BookOpen className="w-16 h-16 text-text-muted dark:text-text-secondary mb-4" />
               <Heading level={3} className="text-xl font-semibold text-text-primary mb-2">
                 {categoryFilter !== 'all' || levelFilter !== 'all'
                   ? t('emptyFiltered.title')

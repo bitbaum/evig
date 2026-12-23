@@ -77,7 +77,7 @@ export default async function MitgliedWerdenPage({ params }: MitgliedWerdenPageP
       <Section density="default" contained={false}>
         <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('hero.title').toUpperCase()}</Eyebrow>
-          <Award className="w-10 h-10 text-action mx-auto mt-6 mb-4" aria-hidden="true" />
+          <Award className="w-10 h-10 text-action mt-6 mb-4" aria-hidden="true" />
           <h1 className="ui-public-display-lg">{t('hero.title')}</h1>
           <p className="ui-public-section-lede mt-6">{t('hero.body')}</p>
         </div>

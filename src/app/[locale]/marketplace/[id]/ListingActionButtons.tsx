@@ -120,8 +120,8 @@ export function ListingActionButtons({
         </div>
       )}
 
-      {/* RevampIT trust strip — checkout is via cart (AddToCartButton above) */}
-      {!isOwner && isRevampit && isAvailable && (
+      {/* Said only of a device somebody has actually tested. */}
+      {!isOwner && isRevampit && isAvailable && listing.verified_at && (
         <div className="bg-action-muted border border-strong rounded-lg p-4 space-y-2">
           <div className="flex items-center gap-2 text-action font-medium text-sm">
             <Shield className="w-4 h-4" aria-hidden="true" />

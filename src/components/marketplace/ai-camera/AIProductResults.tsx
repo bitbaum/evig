@@ -56,7 +56,7 @@ export function AIProductResults({
       </div>
 
       {/* Actions */}
-      <div className="flex gap-3 pt-4 border-t border">
+      <div className="flex gap-3 pt-4 border-t border-subtle">
         <Button type="button" variant="outline" onClick={onRetry} className="flex-1">
           Neues Foto
         </Button>

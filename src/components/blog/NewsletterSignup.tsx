@@ -23,10 +23,10 @@ export default function NewsletterSignup() {
   };
 
   return (
-    <div className="max-w-[680px] mx-auto px-6 py-12">
-      <div className="border-t border-b py-12">
+    <div className="ui-public-column ui-public-measure py-12">
+      <div className="border-t border-subtle pt-12">
         {/* Header */}
-        <div className="text-center mb-8">
+        <div className="mb-8">
           <IconBadge icon={Mail} shape="circle" size="lg" className="mb-4" />
           <Heading level={3} className="text-2xl font-bold text-text-primary mb-3">
             {t('title')}
@@ -97,14 +97,14 @@ export default function NewsletterSignup() {
               </p>
             )}
 
-            <p className="text-xs text-text-tertiary text-center">{t('privacy')}</p>
+            <p className="text-xs text-text-tertiary">{t('privacy')}</p>
           </form>
         )}
 
         {/* Community Support */}
-        <div className="mt-8 pt-8 border-t text-center">
-          <div className="flex items-center justify-center gap-2 text-text-secondary mb-2">
-            <Heart className="w-5 h-5 text-error-500" />
+        <div className="mt-10 border-t border-subtle pt-8">
+          <div className="mb-2 flex items-center gap-2 text-text-secondary">
+            <Heart className="w-5 h-5 text-action" />
             <p className="text-sm">{t('communityTitle')}</p>
           </div>
           <p className="text-sm text-text-secondary mb-4">{t('communityDesc')}</p>

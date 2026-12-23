@@ -143,7 +143,7 @@ export function AICameraProductListing({
 
 function ModalHeader({ onClose }: { onClose: () => void }) {
   return (
-    <div className="p-6 border-b border">
+    <div className="p-6 border-b border-subtle">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-action-muted rounded-lg flex items-center justify-center">

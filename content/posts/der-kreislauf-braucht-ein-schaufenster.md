@@ -1,7 +1,7 @@
 ---
 title: "Der Kreislauf braucht ein Schaufenster"
 excerpt: "Reparieren allein schliesst den Kreislauf nicht. Ein Gerät ist erst dann gerettet, wenn es wieder bei jemandem im Einsatz ist. Warum die Kreislaufwirtschaft eine Vertriebsseite braucht — und wie der evig-Marktplatz genau diese Hälfte übernimmt."
-featuredImage: "/blog/showcase-revampit-marketplace.png"
+featuredImage: "/blog/evig-marketplace.webp"
 category: "Nachhaltigkeit"
 tags:
   - kreislaufwirtschaft
