@@ -59,14 +59,8 @@ export async function DivisionPage({
 
   return (
     <main className="min-h-screen">
-      <PageHero
-        theme={division.theme}
-        icon={division.icon}
-        size="display"
-        title={k('hero.title')}
-        subtitle={k('hero.lede')}
-      >
-        <span className="inline-flex flex-wrap items-center justify-center gap-3">
+      <PageHero size="display" title={k('hero.title')} subtitle={k('hero.lede')}>
+        <span className="inline-flex flex-wrap items-center gap-3">
           <Eyebrow as="span">{division.wordmark}</Eyebrow>
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${DIVISION_STATUS_STYLE[division.status]}`}

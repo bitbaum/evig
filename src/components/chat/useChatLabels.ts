@@ -38,8 +38,8 @@ export function useChatLabels(): ChatLabels {
       failed: t('failed'),
       loading: t('loading'),
       replies: t('replies'),
-      // A template chatkit fills in itself, so it must arrive unformatted.
-      thoughtFor: t.raw('thoughtFor') as string,
+      // chatkit fills in the time itself, so its placeholder stays in place.
+      thoughtFor: t('thoughtFor', { time: '{time}' }),
       thought: t('thought'),
       thinking: t('thinking'),
     },

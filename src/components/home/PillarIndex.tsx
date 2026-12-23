@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 
@@ -26,15 +27,16 @@ export function PillarIndex({ items }: { items: PillarEntry[] }) {
           const isActive = item.id === active;
           return (
             <li key={item.id}>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 aria-expanded={isActive}
                 aria-controls={`pillar-${item.id}`}
                 onClick={() => setActive(item.id)}
                 onMouseEnter={() => setActive(item.id)}
                 onFocus={() => setActive(item.id)}
                 className={cn(
-                  'flex w-[48%] items-center gap-4 py-4 text-left font-display text-2xl tracking-[-0.015em] transition-colors duration-300',
+                  'w-[48%] justify-start gap-4 whitespace-normal rounded-none px-0 py-4 text-left font-display text-2xl font-normal tracking-[-0.015em] duration-300 hover:bg-transparent',
                   isActive ? 'text-text-primary' : 'text-text-tertiary',
                 )}
               >
@@ -46,7 +48,7 @@ export function PillarIndex({ items }: { items: PillarEntry[] }) {
                   )}
                 />
                 {item.title}
-              </button>
+              </Button>
               <div
                 id={`pillar-${item.id}`}
                 className={cn(

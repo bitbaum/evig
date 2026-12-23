@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 const WIDGET_SRC = 'https://loki.orangecat.ch/widget.js';
 const PROJECT_TOKEN = 'fcw_45baa3d5c31f7cde10d65c168f6b9df9';
@@ -38,8 +40,14 @@ export function FeedbackLink({ className }: { className?: string }) {
   };
 
   return (
-    <button type="button" onClick={open} className={className} aria-live="polite">
+    <Button
+      type="button"
+      variant="ghost"
+      onClick={open}
+      className={cn('px-0 font-normal hover:bg-transparent', className)}
+      aria-live="polite"
+    >
       {failed ? t('feedbackFailed') : t('feedback')}
-    </button>
+    </Button>
   );
 }
