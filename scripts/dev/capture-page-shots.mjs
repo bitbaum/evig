@@ -14,7 +14,7 @@ const outDir = process.argv[3];
 const pages = JSON.parse(process.argv[4]);
 if (!base || !outDir || !Array.isArray(pages)) {
   console.error(
-    "Usage: node scripts/dev/capture-page-shots.mjs <baseUrl> <outDir> '[{\"name\":\"home\",\"path\":\"/\"}]'",
+    'Usage: node scripts/dev/capture-page-shots.mjs <baseUrl> <outDir> \'[{"name":"home","path":"/"}]\'',
   );
   process.exit(1);
 }

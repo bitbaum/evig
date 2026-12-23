@@ -1594,6 +1594,7 @@
 .public-page {
   background: var(--surface-page);
   color: var(--text-primary);
+  padding-top: var(--header-offset, 4rem);
 }
 .public-hero {
   position: relative;

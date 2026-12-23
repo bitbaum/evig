@@ -25,7 +25,7 @@
     "services": "Услуги",
     "workshops": "Воркшопы",
     "blog": "Блог",
-    "about": "About",
+    "about": "О нас",
     "faq": "FAQ",
     "getInvolved": "Принять участие",
     "itHelp": "IT-помощь",
@@ -44,8 +44,8 @@
     "toDashboard": "В личный кабинет",
     "defaultUser": "Пользователь",
     "items": {
-      "about": "About",
-      "aboutDesc": "Association in formation, Zürich",
+      "about": "О нас",
+      "aboutDesc": "Объединение в процессе создания, Цюрих",
       "missionHistory": "Миссия и история",
       "missionHistoryDesc": "Кто мы и что нами движет",
       "impact": "Наш вклад",
@@ -86,8 +86,8 @@
       "findTechnicianDesc": "Техники из сообщества и профессионалы",
       "becomeTechnician": "Стать техником",
       "becomeTechnicianDesc": "Делитесь IT-знаниями и помогайте",
-      "learn": "Learn",
-      "learnDesc": "From first boot to a first made thing",
+      "learn": "Учиться",
+      "learnDesc": "От первого запуска до первой своей работы",
       "workshops": "Воркшопы",
       "workshopsDesc": "Курсы по Linux, ремонту и устойчивым ИТ",
       "blog": "Блог",
@@ -104,8 +104,8 @@
       "itHelpTechnician": "Техник IT-помощи",
       "itHelpTechnicianDesc": "Делитесь IT-знаниями и помогайте",
       "support": "Поддержать",
-      "donate": "Donate",
-      "donateDesc": "Support the association",
+      "donate": "Пожертвовать",
+      "donateDesc": "Поддержать объединение",
       "donateDevices": "Пожертвовать устройства",
       "donateDevicesDesc": "Дайте оборудованию вторую жизнь",
       "partnership": "Партнёрство",
@@ -161,8 +161,8 @@
       "aiAdoption": "ИИ и робототехника",
       "aiAdoptionDesc": "Внедрить в работу",
       "organisations": "Для организаций",
-      "machines": "Machines",
-      "machinesDesc": "Checked laptops for building"
+      "machines": "Машины",
+      "machinesDesc": "Проверенные ноутбуки для работы и творчества"
     },
     "language": "Язык",
     "missionHistory": "Миссия и история",
@@ -189,7 +189,7 @@
     "internship": "Стажировка",
     "workReintegration": "Возвращение к работе",
     "itHelpTechnician": "Техник IT-помощи",
-    "donate": "Donate",
+    "donate": "Пожертвовать",
     "donateDevices": "Пожертвовать устройства",
     "partnership": "Партнёрство",
     "becomeMember": "Стать участником",
@@ -200,7 +200,7 @@
     "sectionEngagement": "Активное участие",
     "sectionSupport": "Поддержать",
     "sectionMembership": "Членство",
-    "learn": "Learn",
+    "learn": "Учиться",
     "sectionAbos": "Обмен подписками",
     "aboPools": "Пулы подписок",
     "badge": {
@@ -309,8 +309,8 @@
     "irreversible": "Это действие нельзя отменить."
   },
   "footer": {
-    "tagline": "Intelligence, for everyone.",
-    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
+    "tagline": "Интеллект — для всех.",
+    "mission": "Доступ к интеллекту, чтобы каждый мог создавать, писать код, делать искусство и музыку и решать задачи.",
     "navigation": "Навигация",
     "services": "Услуги",
     "community": "Сообщество",
@@ -338,15 +338,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence, for everyone",
-      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
-      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
+      "title": "Интеллект — для всех",
+      "description": "Доступ к технике, Linux, знанию и умению, чтобы каждый мог создавать и решать задачи.",
+      "keywords": "ноутбук, Linux, Fedora, Tlonix, учиться, создавать, Цюрих, интеллект, курс, пожертвование"
     },
     "hero": {
-      "positioning": "evig · Zürich",
-      "title": "Intelligence, for everyone.",
-      "lede": "Hardware, software, knowledge. So you can build.",
-      "cta": "See machines"
+      "positioning": "evig · Цюрих",
+      "title": "Интеллект — для всех.",
+      "lede": "Техника, программы, знание. Чтобы вы могли создавать.",
+      "cta": "Смотреть машины"
     },
     "community": {
       "eyebrow": "ПРИНЯТЬ УЧАСТИЕ",
@@ -401,35 +401,35 @@
       "networkError": "Ошибка сети. Пожалуйста, попробуйте позже."
     },
     "slot": {
-      "alt": "Image forthcoming",
-      "label": "Machine"
+      "alt": "Изображение позже",
+      "label": "Машина"
     },
     "access": {
-      "eyebrow": "Access",
-      "heading": "Four things that make intelligence reachable.",
+      "eyebrow": "Доступ",
+      "heading": "Четыре вещи, которые делают интеллект достижимым.",
       "items": {
         "hardware": {
-          "title": "Hardware",
-          "body": "A computer you can work on from day one."
+          "title": "Техника",
+          "body": "Компьютер, с которым можно работать с первого дня."
         },
         "software": {
-          "title": "Software",
-          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+          "title": "Программы",
+          "body": "Linux. Сначала Fedora. Tlonix — необязательный ранний просмотр."
         },
         "information": {
-          "title": "Information",
-          "body": "Open guides, honest about what works."
+          "title": "Знание",
+          "body": "Открытые руководства, честные о том, что работает."
         },
         "skills": {
-          "title": "Skills",
-          "body": "Courses from a fresh machine to a first made thing."
+          "title": "Умение",
+          "body": "Курсы от новой машины до первой своей работы."
         }
       }
     },
     "close": {
-      "heading": "Begin.",
-      "learn": "Learn",
-      "donate": "Donate"
+      "heading": "Начать.",
+      "learn": "Учиться",
+      "donate": "Пожертвовать"
     }
   },
   "shop": {
@@ -2088,23 +2088,23 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "evig is an association in formation in Zürich."
+      "title": "О нас",
+      "description": "evig — объединение в процессе создания в Цюрихе."
     },
     "title": "О нас",
     "mission": {
-      "title": "What evig is for",
-      "body": "Hardware, software, information, skills. Together they are access to intelligence."
+      "title": "Зачем нужен evig",
+      "body": "Техника, программы, знание, умение. Вместе это и есть доступ к интеллекту."
     },
     "team": "Команда",
     "history": "История",
     "values": "Наши ценности",
     "join": "Присоединиться",
     "hero": {
-      "title": "Access to intelligence.",
-      "subtitle": "So anyone can build.",
-      "eyebrow": "About",
-      "cta": "See machines"
+      "title": "Доступ к интеллекту.",
+      "subtitle": "Чтобы каждый мог создавать.",
+      "eyebrow": "О нас",
+      "cta": "Смотреть машины"
     },
     "impactAreas": {
       "title": "На чём мы сосредоточены",
@@ -2128,14 +2128,14 @@
       "button": "Принять участие"
     },
     "org": {
-      "title": "The association",
-      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
-      "person": "In public, evig names the person behind it as Cato."
+      "title": "Объединение",
+      "body": "{name} — объединение {form}, {year}, {place}. Ещё не зарегистрировано и не освобождено от налога.",
+      "person": "Публично evig называет человека за проектом Cato."
     },
     "membership": {
-      "title": "Membership",
-      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
-      "cta": "More on membership"
+      "title": "Членство",
+      "body": "Членство начинается с учредительного собрания. До тех пор взносы не принимаем.",
+      "cta": "Подробнее о членстве"
     }
   },
   "contact": {
@@ -4546,14 +4546,14 @@
   },
   "donate": {
     "meta": {
-      "title": "Donate",
-      "description": "Support evig. No association bank account yet."
+      "title": "Пожертвовать",
+      "description": "Поддержать evig. Банковского счёта объединения пока нет."
     },
     "hero": {
-      "title": "Donate",
-      "lede": "Help make intelligence accessible.",
-      "ledeBank": "Transfer to the association account.",
-      "cta": "Donate"
+      "title": "Пожертвовать",
+      "lede": "Помогите открыть доступ к интеллекту.",
+      "ledeBank": "Перевод на счёт объединения.",
+      "cta": "Пожертвовать"
     },
     "paths": {
       "money": {
@@ -4607,8 +4607,8 @@
       "copyIbanBtn": "Копировать IBAN"
     },
     "devices": {
-      "heading": "Give a device",
-      "intro": "A laptop that can still work can keep building in someone else’s hands."
+      "heading": "Отдать устройство",
+      "intro": "Ноутбук, который ещё может работать, может продолжать создавать в других руках."
     },
     "dropoff": {
       "eyebrow": "ЗАПИСАТЬСЯ НА ВРЕМЯ",
@@ -4673,7 +4673,7 @@
         }
       }
     },
-    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
+    "noAccount": "У evig пока нет своего банковского счёта. Напишите нам, если хотите помочь. Пустые реквизиты мы не показываем."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4737,7 +4737,7 @@
   "abos": {
     "tagline": "Общие подписки",
     "title": "Делите доступ, а не платите в одиночку",
-    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
+    "subtitle": "Делите подписку с сообществом evig. Каждый платит только свою долю.",
     "createPool": "Создать пул",
     "filterAll": "Все",
     "perMonthPerson": "в месяц/человек",
@@ -6148,8 +6148,8 @@
     "submit": "Отдать голос"
   },
   "meta": {
-    "tagline": "Intelligence, for everyone.",
-    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
+    "tagline": "Интеллект — для всех.",
+    "description": "{orgName} открывает доступ к интеллекту: техника, Linux, знание и умение, чтобы каждый мог создавать."
   },
   "projectsMeta": {
     "title": "Наши проекты",
@@ -8468,7 +8468,7 @@
           },
           "sharing": {
             "title": "Общий доступ",
-            "body": "On this platform you can share a subscription with others and pay only your share.",
+            "body": "На этой площадке можно делить подписку и платить только свою долю.",
             "link": "Посмотреть общие подписки"
           },
           "hardware": {
@@ -8618,65 +8618,65 @@
   },
   "machines": {
     "meta": {
-      "title": "Machines",
-      "description": "Checked used business laptops. Empty while there is no stock."
+      "title": "Машины",
+      "description": "Проверенные подержанные деловые ноутбуки. Пусто, пока нет запаса."
     },
     "hero": {
-      "title": "Machines",
-      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
-      "cta": "Request a machine"
+      "title": "Машины",
+      "lede": "Деловые ноутбуки с 2016 года, 16 ГБ памяти, SSD. {os} уже установлена.",
+      "cta": "Запросить машину"
     },
     "empty": {
-      "title": "No machine in stock yet.",
-      "line": "When a checked machine is ready, it will stand here.",
-      "cta": "Request a machine"
+      "title": "Пока нет машины в запасе.",
+      "line": "Когда проверенная машина будет готова, она появится здесь.",
+      "cta": "Запросить машину"
     },
-    "later": "New hardware comes later.",
+    "later": "Новая техника будет позже.",
     "trust": {
-      "checked": "Checked by evig",
-      "unchecked": "Not yet checked by evig",
-      "community": "Private listing"
+      "checked": "Проверено evig",
+      "unchecked": "Ещё не проверено evig",
+      "community": "Частное объявление"
     },
     "product": {
-      "os": "{os} is preinstalled.",
-      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
-      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
-      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
-      "cta": "Request this machine"
+      "os": "{os} уже установлена.",
+      "canDo": "Для письма, кода, творчества и небольших локальных моделей на процессоре. Для облачного ИИ — когда есть учётная запись.",
+      "tlonixTested": "Tlonix 0.2 — необязательный ранний просмотр. Проверено на этой модели.",
+      "tlonixNext": "Tlonix на этой модели запланирован следующим и пока не предлагается.",
+      "cta": "Запросить эту машину"
     },
     "request": {
-      "metaTitle": "Request a machine",
-      "metaDescription": "Tell us which machine you need.",
-      "title": "Request a machine",
-      "lede": "Say what you need the computer for. We reply when we can.",
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "submit": "Send request",
-      "sending": "Sending…",
-      "sent": "Thank you. We have the request.",
-      "error": "The request could not be sent. Write to us directly.",
-      "prefill": "I am interested in: {title}",
-      "prefillEmpty": "I am looking for a machine to build, write or make with."
+      "metaTitle": "Запросить машину",
+      "metaDescription": "Напишите, какая машина вам нужна.",
+      "title": "Запросить машину",
+      "lede": "Напишите, для чего вам компьютер. Ответим, как только сможем.",
+      "name": "Имя",
+      "email": "Эл. почта",
+      "message": "Сообщение",
+      "submit": "Отправить запрос",
+      "sending": "Отправка…",
+      "sent": "Спасибо. Мы получили запрос.",
+      "error": "Запрос не отправился. Напишите нам напрямую.",
+      "prefill": "Меня интересует: {title}",
+      "prefillEmpty": "Ищу машину, чтобы создавать, писать или делать."
     }
   },
   "learn": {
     "meta": {
-      "title": "Learn",
-      "description": "From a fresh machine to a first made thing with AI."
+      "title": "Учиться",
+      "description": "От новой машины до первой своей работы с ИИ."
     },
     "hero": {
-      "title": "Learn",
-      "lede": "From first boot to the thing you make.",
-      "cta": "Start"
+      "title": "Учиться",
+      "lede": "От первого запуска до того, что вы сделаете сами.",
+      "cta": "Начать"
     },
     "courses": {
-      "heading": "Courses",
-      "empty": "No course is listed right now. Write to us if you need one."
+      "heading": "Курсы",
+      "empty": "Сейчас нет объявленного курса. Напишите нам, если он нужен."
     },
     "guides": {
-      "heading": "The path",
-      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
+      "heading": "Путь",
+      "body": "Подготовить машину. Понять Linux. Сделать первую вещь: код, текст, изображение или музыку."
     }
   }
 }

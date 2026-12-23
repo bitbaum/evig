@@ -83,7 +83,7 @@
     "toDashboard": "Tableau de bord",
     "defaultUser": "Utilisateur",
     "items": {
-      "aboutDesc": "Association in formation, Zürich",
+      "aboutDesc": "Association en formation, Zurich",
       "missionHistoryDesc": "Qui nous sommes et ce qui nous anime",
       "impactDesc": "Résultats mesurables et transparence",
       "projectsDesc": "Nos initiatives",
@@ -103,7 +103,7 @@
       "becomeTechnicianDesc": "Partager des connaissances informatiques et aider les autres",
       "aboPools": "Partager les abonnements",
       "aboPoolsDesc": "Un abonnement d'IA à quatre — chacun paie sa part",
-      "learnDesc": "From first boot to a first made thing",
+      "learnDesc": "Du premier démarrage à une première création",
       "workshopsDesc": "Cours sur Linux, la réparation et l'informatique durable",
       "blogDesc": "Conseils et histoires",
       "getInvolvedDesc": "Faire partie du mouvement",
@@ -111,7 +111,7 @@
       "internshipDesc": "Acquérir de l'expérience",
       "reintegrationDesc": "Retour à la vie professionnelle",
       "itHelpTechnicianDesc": "Partager des connaissances informatiques et aider les autres",
-      "donateDesc": "Support the association",
+      "donateDesc": "Soutenir l’association",
       "donateDevicesDesc": "Donner une seconde vie au matériel",
       "partnershipDesc": "Devenir partenaire en tant qu'entreprise",
       "becomeMemberDesc": "Rejoindre l'association et avoir votre mot à dire",
@@ -197,7 +197,7 @@
       "aiAdoptionDesc": "Les mettre au travail",
       "organisations": "Pour les organisations",
       "machines": "Machines",
-      "machinesDesc": "Checked laptops for building"
+      "machinesDesc": "Ordinateurs contrôlés pour construire"
     },
     "badge": {
       "new": "Nouveau"
@@ -305,8 +305,8 @@
     "irreversible": "Cette action ne peut pas être annulée."
   },
   "footer": {
-    "tagline": "Intelligence, for everyone.",
-    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
+    "tagline": "L’intelligence, pour tous.",
+    "mission": "L’accès à l’intelligence, pour que chacun puisse construire, créer, coder, faire de l’art et de la musique, et résoudre des problèmes.",
     "navigation": "Navigation",
     "services": "Services",
     "community": "Communauté",
@@ -334,14 +334,14 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence, for everyone",
-      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
-      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
+      "title": "L’intelligence, pour tous",
+      "description": "Accès au matériel, à Linux, au savoir et aux compétences, pour que chacun puisse construire, créer et résoudre des problèmes.",
+      "keywords": "ordinateur, Linux, Fedora, Tlonix, apprendre, construire, Zurich, intelligence, atelier, don"
     },
     "hero": {
-      "positioning": "evig · Zürich",
+      "positioning": "evig · Zurich",
       "title": "L’intelligence, pour tous.",
-      "lede": "Hardware, software, knowledge. So you can build.",
+      "lede": "Matériel, logiciel, savoir. Pour que vous puissiez construire.",
       "cta": "Voir les machines"
     },
     "community": {
@@ -397,35 +397,35 @@
       "networkError": "Erreur réseau. Veuillez réessayer plus tard."
     },
     "slot": {
-      "alt": "Image forthcoming",
+      "alt": "Image à venir",
       "label": "Machine"
     },
     "access": {
-      "eyebrow": "Access",
-      "heading": "Four things that make intelligence reachable.",
+      "eyebrow": "Accès",
+      "heading": "Quatre choses qui rendent l’intelligence atteignable.",
       "items": {
         "hardware": {
-          "title": "Hardware",
-          "body": "A computer you can work on from day one."
+          "title": "Matériel",
+          "body": "Un ordinateur avec lequel vous pouvez travailler dès le premier jour."
         },
         "software": {
-          "title": "Software",
-          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+          "title": "Logiciel",
+          "body": "Linux. Fedora d’abord. Tlonix en aperçu précoce, facultatif."
         },
         "information": {
           "title": "Information",
-          "body": "Open guides, honest about what works."
+          "body": "Des guides ouverts, honnêtes sur ce qui fonctionne."
         },
         "skills": {
-          "title": "Skills",
-          "body": "Courses from a fresh machine to a first made thing."
+          "title": "Compétences",
+          "body": "Des cours, de la machine neuve jusqu’à une première création."
         }
       }
     },
     "close": {
-      "heading": "Begin.",
-      "learn": "Learn",
-      "donate": "Donate"
+      "heading": "Commencer.",
+      "learn": "Apprendre",
+      "donate": "Donner"
     }
   },
   "shop": {
@@ -2072,23 +2072,23 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "evig is an association in formation in Zürich."
+      "title": "À propos",
+      "description": "evig est une association en formation à Zurich."
     },
     "title": "À propos",
     "mission": {
-      "title": "What evig is for",
-      "body": "Hardware, software, information, skills. Together they are access to intelligence."
+      "title": "À quoi sert evig",
+      "body": "Matériel, logiciel, information, compétences. Ensemble, c’est l’accès à l’intelligence."
     },
     "team": "L'équipe",
     "history": "Histoire",
     "values": "Nos valeurs",
     "join": "Participer",
     "hero": {
-      "title": "Access to intelligence.",
-      "subtitle": "So anyone can build.",
-      "eyebrow": "About",
-      "cta": "See machines"
+      "title": "L’accès à l’intelligence.",
+      "subtitle": "Pour que chacun puisse construire.",
+      "eyebrow": "À propos",
+      "cta": "Voir les machines"
     },
     "impactAreas": {
       "title": "Ce sur quoi nous nous concentrons",
@@ -2112,14 +2112,14 @@
       "button": "Participer"
     },
     "org": {
-      "title": "The association",
-      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
-      "person": "In public, evig names the person behind it as Cato."
+      "title": "L’association",
+      "body": "{name} est une association {form}, {year}, {place}. Pas encore inscrite, pas encore exonérée d’impôt.",
+      "person": "En public, evig nomme la personne derrière le projet Cato."
     },
     "membership": {
-      "title": "Membership",
-      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
-      "cta": "More on membership"
+      "title": "Adhésion",
+      "body": "L’adhésion commence à l’assemblée constitutive. D’ici là, nous n’encaissons aucune cotisation.",
+      "cta": "En savoir plus sur l’adhésion"
     }
   },
   "contact": {
@@ -4531,13 +4531,13 @@
   },
   "donate": {
     "meta": {
-      "title": "Donate",
-      "description": "Support evig. No association bank account yet."
+      "title": "Donner",
+      "description": "Soutenir evig. Pas encore de compte bancaire de l’association."
     },
     "hero": {
-      "title": "Donate",
-      "lede": "Help make intelligence accessible.",
-      "ledeBank": "Transfer to the association account.",
+      "title": "Donner",
+      "lede": "Aidez à rendre l’intelligence accessible.",
+      "ledeBank": "Virez sur le compte de l’association.",
       "cta": "Donner"
     },
     "transparency": {
@@ -4580,8 +4580,8 @@
       "eyebrow": "VIREMENT BANCAIRE"
     },
     "devices": {
-      "heading": "Give a device",
-      "intro": "A laptop that can still work can keep building in someone else’s hands."
+      "heading": "Donner un appareil",
+      "intro": "Un portable qui peut encore travailler peut continuer à construire ailleurs."
     },
     "dropoff": {
       "heading": "Annoncer un dépôt d'appareils",
@@ -4658,7 +4658,7 @@
         }
       }
     },
-    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
+    "noAccount": "evig n’a pas encore de compte bancaire à son nom. Écrivez-nous si vous voulez aider. Nous n’affichons pas de coordonnées vides."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4722,7 +4722,7 @@
   "abos": {
     "tagline": "Abonnements partagés",
     "title": "Partager l'accès plutôt que de payer seul",
-    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
+    "subtitle": "Partagez un abonnement avec la communauté evig. Chacun ne paie que sa part.",
     "createPool": "Créer un pool",
     "filterAll": "Tous",
     "perMonthPerson": "par mois/personne",
@@ -6134,8 +6134,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligence, for everyone.",
-    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
+    "tagline": "L’intelligence, pour tous.",
+    "description": "{orgName} rend l’intelligence accessible : matériel, Linux, savoir et compétences, pour que chacun puisse construire."
   },
   "projectsMeta": {
     "title": "Nos projets",
@@ -8456,7 +8456,7 @@
           },
           "sharing": {
             "title": "Accès partagé",
-            "body": "On this platform you can share a subscription with others and pay only your share.",
+            "body": "Sur cette plateforme, on peut partager un abonnement et ne payer que sa part.",
             "link": "Voir les abonnements partagés"
           },
           "hardware": {
@@ -8607,64 +8607,64 @@
   "machines": {
     "meta": {
       "title": "Machines",
-      "description": "Checked used business laptops. Empty while there is no stock."
+      "description": "Ordinateurs portables professionnels d’occasion contrôlés. Vide tant qu’il n’y a pas de stock."
     },
     "hero": {
       "title": "Machines",
-      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
-      "cta": "Request a machine"
+      "lede": "Portables professionnels dès 2016, 16 Go de RAM, SSD. {os} est préinstallé.",
+      "cta": "Demander une machine"
     },
     "empty": {
-      "title": "No machine in stock yet.",
-      "line": "When a checked machine is ready, it will stand here.",
-      "cta": "Request a machine"
+      "title": "Pas encore de machine en stock.",
+      "line": "Dès qu’une machine contrôlée est prête, elle sera ici.",
+      "cta": "Demander une machine"
     },
-    "later": "New hardware comes later.",
+    "later": "Le matériel neuf viendra plus tard.",
     "trust": {
-      "checked": "Checked by evig",
-      "unchecked": "Not yet checked by evig",
-      "community": "Private listing"
+      "checked": "Contrôlé par evig",
+      "unchecked": "Pas encore contrôlé par evig",
+      "community": "Annonce privée"
     },
     "product": {
-      "os": "{os} is preinstalled.",
-      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
-      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
-      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
-      "cta": "Request this machine"
+      "os": "{os} est préinstallé.",
+      "canDo": "Pour écrire, coder, créer, et de petits modèles locaux sur le processeur. Prêt pour l’IA en ligne dès que vous avez un compte.",
+      "tlonixTested": "Tlonix 0.2 en aperçu précoce, facultatif. Testé sur ce modèle.",
+      "tlonixNext": "Tlonix est prévu ensuite sur ce modèle, et n’est pas encore proposé.",
+      "cta": "Demander cette machine"
     },
     "request": {
-      "metaTitle": "Request a machine",
-      "metaDescription": "Tell us which machine you need.",
-      "title": "Request a machine",
-      "lede": "Say what you need the computer for. We reply when we can.",
-      "name": "Name",
-      "email": "Email",
+      "metaTitle": "Demander une machine",
+      "metaDescription": "Dites-nous quelle machine il vous faut.",
+      "title": "Demander une machine",
+      "lede": "Dites pour quoi vous avez besoin de l’ordinateur. Nous répondons dès que possible.",
+      "name": "Nom",
+      "email": "E-mail",
       "message": "Message",
-      "submit": "Send request",
-      "sending": "Sending…",
-      "sent": "Thank you. We have the request.",
-      "error": "The request could not be sent. Write to us directly.",
-      "prefill": "I am interested in: {title}",
-      "prefillEmpty": "I am looking for a machine to build, write or make with."
+      "submit": "Envoyer la demande",
+      "sending": "Envoi…",
+      "sent": "Merci. Nous avons bien reçu la demande.",
+      "error": "La demande n’a pas pu être envoyée. Écrivez-nous directement.",
+      "prefill": "Je m’intéresse à : {title}",
+      "prefillEmpty": "Je cherche une machine pour construire, écrire ou créer."
     }
   },
   "learn": {
     "meta": {
-      "title": "Learn",
-      "description": "From a fresh machine to a first made thing with AI."
+      "title": "Apprendre",
+      "description": "De la machine neuve à une première création avec l’IA."
     },
     "hero": {
-      "title": "Learn",
-      "lede": "From first boot to the thing you make.",
+      "title": "Apprendre",
+      "lede": "Du premier démarrage jusqu’à ce que vous créez.",
       "cta": "Commencer"
     },
     "courses": {
-      "heading": "Courses",
-      "empty": "No course is listed right now. Write to us if you need one."
+      "heading": "Cours",
+      "empty": "Aucun cours n’est annoncé pour le moment. Écrivez-nous si vous en avez besoin."
     },
     "guides": {
-      "heading": "The path",
-      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
+      "heading": "Le chemin",
+      "body": "Installer la machine. Comprendre Linux. Faire un premier morceau de code, de texte, d’image ou de musique."
     }
   }
 }

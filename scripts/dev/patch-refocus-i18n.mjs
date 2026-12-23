@@ -41,10 +41,22 @@ const copy = {
         eyebrow: 'Zugang',
         heading: 'Vier Dinge, die Intelligenz erreichbar machen.',
         items: {
-          hardware: { title: 'Hardware', body: 'Ein Computer, mit dem du am ersten Tag arbeiten kannst.' },
-          software: { title: 'Software', body: 'Linux. Fedora zuerst. Tlonix als frühe Vorschau, optional.' },
-          information: { title: 'Information', body: 'Offene Anleitungen, ehrlich darüber, was geht.' },
-          skills: { title: 'Fähigkeiten', body: 'Kurse vom frischen Gerät bis zum ersten eigenen Werk.' },
+          hardware: {
+            title: 'Hardware',
+            body: 'Ein Computer, mit dem du am ersten Tag arbeiten kannst.',
+          },
+          software: {
+            title: 'Software',
+            body: 'Linux. Fedora zuerst. Tlonix als frühe Vorschau, optional.',
+          },
+          information: {
+            title: 'Information',
+            body: 'Offene Anleitungen, ehrlich darüber, was geht.',
+          },
+          skills: {
+            title: 'Fähigkeiten',
+            body: 'Kurse vom frischen Gerät bis zum ersten eigenen Werk.',
+          },
         },
       },
       close: { heading: 'Anfangen.', learn: 'Lernen', donate: 'Spenden' },
@@ -181,7 +193,8 @@ const copy = {
         title: 'Intelligence, for everyone',
         description:
           'Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.',
-        keywords: 'laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate',
+        keywords:
+          'laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate',
       },
       hero: {
         positioning: 'evig · Zürich',
@@ -195,7 +208,10 @@ const copy = {
         heading: 'Four things that make intelligence reachable.',
         items: {
           hardware: { title: 'Hardware', body: 'A computer you can work on from day one.' },
-          software: { title: 'Software', body: 'Linux. Fedora first. Tlonix as an optional early preview.' },
+          software: {
+            title: 'Software',
+            body: 'Linux. Fedora first. Tlonix as an optional early preview.',
+          },
           information: { title: 'Information', body: 'Open guides, honest about what works.' },
           skills: { title: 'Skills', body: 'Courses from a fresh machine to a first made thing.' },
         },
@@ -297,7 +313,8 @@ const copy = {
         cta: 'More on membership',
       },
     },
-    abosSubtitle: 'Share a subscription with the evig community. Each person pays only their share.',
+    abosSubtitle:
+      'Share a subscription with the evig community. Each person pays only their share.',
     sharingBody:
       'On this platform you can share a subscription with others and pay only your share.',
   },

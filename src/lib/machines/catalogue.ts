@@ -10,7 +10,8 @@ import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { LISTING_STATUS } from '@/config/marketplace';
 import { MACHINE_LAPTOP_CATEGORY } from '@/config/machines';
 import { logger } from '@/lib/logger';
-import { qualifiesAsMachine, tlonixOfferFor, type TlonixOffer } from '@/lib/machines/qualify';
+import type { TlonixOffer } from '@/config/machines';
+import { qualifiesAsMachine, tlonixOfferFor } from '@/lib/machines/qualify';
 
 export interface MachineCard {
   id: string;

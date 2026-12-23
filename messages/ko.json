@@ -25,7 +25,7 @@
     "services": "서비스",
     "workshops": "워크숍",
     "blog": "블로그",
-    "about": "About",
+    "about": "소개",
     "faq": "FAQ",
     "getInvolved": "참여하기",
     "itHelp": "IT 지원",
@@ -44,8 +44,8 @@
     "toDashboard": "대시보드로 이동",
     "defaultUser": "사용자",
     "items": {
-      "about": "About",
-      "aboutDesc": "Association in formation, Zürich",
+      "about": "소개",
+      "aboutDesc": "설립 준비 중인 협회, 취리히",
       "missionHistory": "미션 & 역사",
       "missionHistoryDesc": "우리가 누구이며 무엇이 우리를 이끄는지",
       "impact": "우리의 영향력",
@@ -84,8 +84,8 @@
       "findTechnicianDesc": "커뮤니티 및 전문 기술자",
       "becomeTechnician": "기술자 되기",
       "becomeTechnicianDesc": "IT 지식을 나누고 도움 주기",
-      "learn": "Learn",
-      "learnDesc": "From first boot to a first made thing",
+      "learn": "배우기",
+      "learnDesc": "첫 부팅부터 첫 작품까지",
       "workshops": "워크숍",
       "workshopsDesc": "리눅스, 수리, 지속 가능한 IT 강좌",
       "blog": "블로그",
@@ -102,8 +102,8 @@
       "itHelpTechnician": "IT 지원 기술자",
       "itHelpTechnicianDesc": "IT 지식을 나누고 도움 주기",
       "support": "후원하기",
-      "donate": "Donate",
-      "donateDesc": "Support the association",
+      "donate": "기부",
+      "donateDesc": "협회를 돕기",
       "donateDevices": "기기 기부",
       "donateDevicesDesc": "하드웨어에 두 번째 삶을",
       "partnership": "파트너십",
@@ -157,8 +157,8 @@
       "aiAdoption": "AI와 로보틱스",
       "aiAdoptionDesc": "현장에 들이기",
       "organisations": "조직을 위해",
-      "machines": "Machines",
-      "machinesDesc": "Checked laptops for building"
+      "machines": "머신",
+      "machinesDesc": "만들기 위한 점검된 노트북"
     },
     "language": "언어",
     "missionHistory": "미션 & 역사",
@@ -185,7 +185,7 @@
     "internship": "인턴십",
     "workReintegration": "직장 복귀",
     "itHelpTechnician": "IT 기술자",
-    "donate": "Donate",
+    "donate": "기부",
     "donateDevices": "기기 기부",
     "partnership": "파트너십",
     "becomeMember": "회원 가입",
@@ -196,7 +196,7 @@
     "sectionEngagement": "참여",
     "sectionSupport": "지원",
     "sectionMembership": "회원",
-    "learn": "Learn",
+    "learn": "배우기",
     "sectionAbos": "구독 교환소",
     "aboPools": "구독 풀",
     "badge": {
@@ -305,8 +305,8 @@
     "irreversible": "이 작업은 취소할 수 없습니다."
   },
   "footer": {
-    "tagline": "Intelligence, for everyone.",
-    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
+    "tagline": "지능을, 모두에게.",
+    "mission": "지능에 닿는 길. 누구나 만들고, 창작하고, 코드를 쓰고, 예술과 음악을 하고, 문제를 풀 수 있도록.",
     "navigation": "내비게이션",
     "services": "서비스",
     "community": "커뮤니티",
@@ -888,18 +888,18 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "evig is an association in formation in Zürich."
+      "title": "소개",
+      "description": "evig는 취리히의 설립 준비 중인 협회입니다."
     },
     "hero": {
-      "title": "Access to intelligence.",
-      "subtitle": "So anyone can build.",
-      "eyebrow": "About",
-      "cta": "See machines"
+      "title": "지능에 닿는 길.",
+      "subtitle": "누구나 만들 수 있도록.",
+      "eyebrow": "소개",
+      "cta": "머신 보기"
     },
     "mission": {
-      "title": "What evig is for",
-      "body": "Hardware, software, information, skills. Together they are access to intelligence."
+      "title": "evig가 하는 일",
+      "body": "하드웨어, 소프트웨어, 정보, 기술. 함께여야 지능에 닿습니다."
     },
     "impactAreas": {
       "title": "우리가 집중하는 것",
@@ -928,14 +928,14 @@
     "values": "우리의 가치",
     "join": "함께하기",
     "org": {
-      "title": "The association",
-      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
-      "person": "In public, evig names the person behind it as Cato."
+      "title": "협회",
+      "body": "{name}는 {form} 협회입니다. {year}년, {place}. 아직 등기되지 않았고, 면세도 아닙니다.",
+      "person": "공개적으로는 그 뒤의 사람을 Cato라고 부릅니다."
     },
     "membership": {
-      "title": "Membership",
-      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
-      "cta": "More on membership"
+      "title": "회원",
+      "body": "회원은 창립 총회부터 시작합니다. 그때까지 회비는 받지 않습니다.",
+      "cta": "회원에 대해"
     }
   },
   "blog": {
@@ -2053,15 +2053,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence, for everyone",
-      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
-      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
+      "title": "지능을, 모두에게",
+      "description": "하드웨어, Linux, 지식, 기술에 닿게. 누구나 만들고 창작하고 문제를 풀 수 있도록.",
+      "keywords": "노트북, Linux, Fedora, Tlonix, 배우기, 만들기, 취리히, 지능, 강좌, 기부"
     },
     "hero": {
-      "positioning": "evig · Zürich",
-      "title": "Intelligence, for everyone.",
-      "lede": "Hardware, software, knowledge. So you can build.",
-      "cta": "See machines"
+      "positioning": "evig · 취리히",
+      "title": "지능을, 모두에게.",
+      "lede": "하드웨어, 소프트웨어, 지식. 당신이 만들 수 있도록.",
+      "cta": "머신 보기"
     },
     "community": {
       "heading": "커뮤니티의 일원이 되세요",
@@ -2116,35 +2116,35 @@
       "networkError": "네트워크 오류입니다. 나중에 다시 시도해 주세요."
     },
     "slot": {
-      "alt": "Image forthcoming",
-      "label": "Machine"
+      "alt": "이미지는 나중에",
+      "label": "머신"
     },
     "access": {
-      "eyebrow": "Access",
-      "heading": "Four things that make intelligence reachable.",
+      "eyebrow": "접근",
+      "heading": "지능에 닿게 하는 네 가지.",
       "items": {
         "hardware": {
-          "title": "Hardware",
-          "body": "A computer you can work on from day one."
+          "title": "하드웨어",
+          "body": "첫날부터 일할 수 있는 컴퓨터."
         },
         "software": {
-          "title": "Software",
-          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+          "title": "소프트웨어",
+          "body": "Linux. 먼저 Fedora. Tlonix는 선택형 초기 미리보기."
         },
         "information": {
-          "title": "Information",
-          "body": "Open guides, honest about what works."
+          "title": "정보",
+          "body": "되는 일을 솔직히 적은 열린 안내."
         },
         "skills": {
-          "title": "Skills",
-          "body": "Courses from a fresh machine to a first made thing."
+          "title": "기술",
+          "body": "새 머신부터 첫 작품까지의 강좌."
         }
       }
     },
     "close": {
-      "heading": "Begin.",
-      "learn": "Learn",
-      "donate": "Donate"
+      "heading": "시작하기.",
+      "learn": "배우기",
+      "donate": "기부"
     }
   },
   "itHelp": {
@@ -4443,14 +4443,14 @@
   },
   "donate": {
     "meta": {
-      "title": "Donate",
-      "description": "Support evig. No association bank account yet."
+      "title": "기부",
+      "description": "evig를 돕기. 협회 은행 계좌는 아직 없습니다."
     },
     "hero": {
-      "title": "Donate",
-      "lede": "Help make intelligence accessible.",
-      "ledeBank": "Transfer to the association account.",
-      "cta": "Donate"
+      "title": "기부",
+      "lede": "지능에 닿는 길을 넓히는 데 함께해 주세요.",
+      "ledeBank": "협회 계좌로 보냅니다.",
+      "cta": "기부"
     },
     "transparency": {
       "label": "투명성",
@@ -4492,8 +4492,8 @@
       "eyebrow": "은행 송금"
     },
     "devices": {
-      "heading": "Give a device",
-      "intro": "A laptop that can still work can keep building in someone else’s hands."
+      "heading": "기기 맡기기",
+      "intro": "아직 일할 수 있는 노트북은 다른 사람의 손에서 계속 만들 수 있습니다."
     },
     "dropoff": {
       "heading": "기기 반납 신청",
@@ -4570,7 +4570,7 @@
         }
       }
     },
-    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
+    "noAccount": "evig에는 아직 자체 은행 계좌가 없습니다. 돕고 싶다면 연락해 주세요. 빈 계좌 정보는 보여 주지 않습니다."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4634,7 +4634,7 @@
   "abos": {
     "tagline": "공동 구독",
     "title": "혼자 결제하지 말고 접근을 나누세요",
-    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
+    "subtitle": "evig 공동체와 구독을 나눕니다. 각자는 자기 몫만 냅니다.",
     "createPool": "풀 만들기",
     "filterAll": "전체",
     "perMonthPerson": "월/인당",
@@ -6046,8 +6046,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligence, for everyone.",
-    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
+    "tagline": "지능을, 모두에게.",
+    "description": "{orgName}는 지능에 닿게 합니다. 하드웨어, Linux, 지식, 기술. 누구나 만들 수 있도록."
   },
   "projectsMeta": {
     "title": "우리의 프로젝트",
@@ -8366,7 +8366,7 @@
           },
           "sharing": {
             "title": "공유 접근",
-            "body": "On this platform you can share a subscription with others and pay only your share.",
+            "body": "이 플랫폼에서는 구독을 나누고 자기 몫만 낼 수 있습니다.",
             "link": "공동 구독 보기"
           },
           "hardware": {
@@ -8516,65 +8516,65 @@
   },
   "machines": {
     "meta": {
-      "title": "Machines",
-      "description": "Checked used business laptops. Empty while there is no stock."
+      "title": "머신",
+      "description": "점검된 중고 비즈니스 노트북. 재고가 없는 동안은 비어 있습니다."
     },
     "hero": {
-      "title": "Machines",
-      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
-      "cta": "Request a machine"
+      "title": "머신",
+      "lede": "2016년 이후 비즈니스 노트북, RAM 16 GB, SSD. {os}가 설치되어 있습니다.",
+      "cta": "머신 요청"
     },
     "empty": {
-      "title": "No machine in stock yet.",
-      "line": "When a checked machine is ready, it will stand here.",
-      "cta": "Request a machine"
+      "title": "아직 재고 머신이 없습니다.",
+      "line": "점검된 머신이 준비되면 여기에 놓입니다.",
+      "cta": "머신 요청"
     },
-    "later": "New hardware comes later.",
+    "later": "새 하드웨어는 나중에.",
     "trust": {
-      "checked": "Checked by evig",
-      "unchecked": "Not yet checked by evig",
-      "community": "Private listing"
+      "checked": "evig가 점검함",
+      "unchecked": "아직 evig가 점검하지 않음",
+      "community": "개인 매물"
     },
     "product": {
-      "os": "{os} is preinstalled.",
-      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
-      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
-      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
-      "cta": "Request this machine"
+      "os": "{os}가 설치되어 있습니다.",
+      "canDo": "글쓰기, 코드, 제작, 프로세서 위의 작은 로컬 모델용. 계정이 있으면 클라우드 AI에도 쓸 수 있습니다.",
+      "tlonixTested": "Tlonix 0.2는 선택형 초기 미리보기. 이 모델에서 시험했습니다.",
+      "tlonixNext": "이 모델의 Tlonix는 다음 예정이며, 아직 제공하지 않습니다.",
+      "cta": "이 머신 요청"
     },
     "request": {
-      "metaTitle": "Request a machine",
-      "metaDescription": "Tell us which machine you need.",
-      "title": "Request a machine",
-      "lede": "Say what you need the computer for. We reply when we can.",
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "submit": "Send request",
-      "sending": "Sending…",
-      "sent": "Thank you. We have the request.",
-      "error": "The request could not be sent. Write to us directly.",
-      "prefill": "I am interested in: {title}",
-      "prefillEmpty": "I am looking for a machine to build, write or make with."
+      "metaTitle": "머신 요청",
+      "metaDescription": "필요한 머신을 알려 주세요.",
+      "title": "머신 요청",
+      "lede": "컴퓨터가 무엇에 필요한지 적어 주세요. 되는 대로 답합니다.",
+      "name": "이름",
+      "email": "이메일",
+      "message": "메시지",
+      "submit": "요청 보내기",
+      "sending": "보내는 중…",
+      "sent": "감사합니다. 요청을 받았습니다.",
+      "error": "요청을 보내지 못했습니다. 직접 연락해 주세요.",
+      "prefill": "관심 있는 머신: {title}",
+      "prefillEmpty": "만들고, 쓰고, 창작할 머신을 찾습니다."
     }
   },
   "learn": {
     "meta": {
-      "title": "Learn",
-      "description": "From a fresh machine to a first made thing with AI."
+      "title": "배우기",
+      "description": "새 머신부터 AI로 만드는 첫 작품까지."
     },
     "hero": {
-      "title": "Learn",
-      "lede": "From first boot to the thing you make.",
-      "cta": "Start"
+      "title": "배우기",
+      "lede": "첫 부팅부터 직접 만드는 것까지.",
+      "cta": "시작"
     },
     "courses": {
-      "heading": "Courses",
-      "empty": "No course is listed right now. Write to us if you need one."
+      "heading": "강좌",
+      "empty": "지금 열린 강좌는 없습니다. 필요하면 연락해 주세요."
     },
     "guides": {
-      "heading": "The path",
-      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
+      "heading": "길",
+      "body": "머신을 준비합니다. Linux를 이해합니다. 코드, 글, 이미지, 음악의 첫 작품을 만듭니다."
     }
   }
 }

@@ -45,7 +45,7 @@
     "defaultUser": "Usuario",
     "items": {
       "about": "Acerca de",
-      "aboutDesc": "Association in formation, Zürich",
+      "aboutDesc": "Asociación en formación, Zúrich",
       "missionHistory": "Misión e historia",
       "missionHistoryDesc": "Quiénes somos y qué nos impulsa",
       "impact": "Nuestro impacto",
@@ -85,7 +85,7 @@
       "becomeTechnician": "Ser técnico",
       "becomeTechnicianDesc": "Compartir conocimientos TI y ayudar",
       "learn": "Aprender",
-      "learnDesc": "From first boot to a first made thing",
+      "learnDesc": "Del primer arranque a una primera creación",
       "workshops": "Talleres",
       "workshopsDesc": "Cursos de Linux, reparación e informática sostenible",
       "blog": "Blog",
@@ -103,7 +103,7 @@
       "itHelpTechnicianDesc": "Compartir conocimientos TI y ayudar",
       "support": "Apoyar",
       "donate": "Donar",
-      "donateDesc": "Support the association",
+      "donateDesc": "Apoyar la asociación",
       "donateDevices": "Donar dispositivos",
       "donateDevicesDesc": "Dar una segunda vida al hardware",
       "partnership": "Alianza",
@@ -158,7 +158,7 @@
       "aiAdoptionDesc": "Llevarla al trabajo",
       "organisations": "Para organizaciones",
       "machines": "Máquinas",
-      "machinesDesc": "Checked laptops for building"
+      "machinesDesc": "Portátiles revisados para construir"
     },
     "language": "Idioma",
     "missionHistory": "Misión & Historia",
@@ -305,8 +305,8 @@
     "irreversible": "Esta acción no se puede deshacer."
   },
   "footer": {
-    "tagline": "Intelligence, for everyone.",
-    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
+    "tagline": "Inteligencia, para todos.",
+    "mission": "Acceso a la inteligencia, para que cualquiera pueda construir, crear, programar, hacer arte y música, y resolver problemas.",
     "navigation": "Navegación",
     "services": "Servicios",
     "community": "Comunidad",
@@ -888,18 +888,18 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "evig is an association in formation in Zürich."
+      "title": "Acerca de",
+      "description": "evig es una asociación en formación en Zúrich."
     },
     "hero": {
-      "title": "Access to intelligence.",
-      "subtitle": "So anyone can build.",
-      "eyebrow": "About",
-      "cta": "See machines"
+      "title": "Acceso a la inteligencia.",
+      "subtitle": "Para que cualquiera pueda construir.",
+      "eyebrow": "Acerca de",
+      "cta": "Ver las máquinas"
     },
     "mission": {
-      "title": "What evig is for",
-      "body": "Hardware, software, information, skills. Together they are access to intelligence."
+      "title": "Para qué está evig",
+      "body": "Hardware, software, información, destrezas. Juntos son el acceso a la inteligencia."
     },
     "impactAreas": {
       "title": "En qué nos enfocamos",
@@ -928,14 +928,14 @@
     "values": "Nuestros valores",
     "join": "Participar",
     "org": {
-      "title": "The association",
-      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
-      "person": "In public, evig names the person behind it as Cato."
+      "title": "La asociación",
+      "body": "{name} es una asociación {form}, {year}, {place}. Aún no inscrita, aún no exenta de impuestos.",
+      "person": "En público, evig nombra Cato a la persona detrás del proyecto."
     },
     "membership": {
-      "title": "Membership",
-      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
-      "cta": "More on membership"
+      "title": "Membresía",
+      "body": "La membresía empieza en la asamblea fundacional. Hasta entonces no cobramos cuotas.",
+      "cta": "Más sobre la membresía"
     }
   },
   "blog": {
@@ -2072,15 +2072,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence, for everyone",
-      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
-      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
+      "title": "Inteligencia, para todos",
+      "description": "Acceso a hardware, Linux, saber y destrezas, para que cualquiera pueda construir, crear y resolver problemas.",
+      "keywords": "portátil, Linux, Fedora, Tlonix, aprender, construir, Zúrich, inteligencia, taller, donar"
     },
     "hero": {
-      "positioning": "evig · Zürich",
+      "positioning": "evig · Zúrich",
       "title": "Inteligencia, para todos.",
-      "lede": "Hardware, software, knowledge. So you can build.",
-      "cta": "See machines"
+      "lede": "Hardware, software, saber. Para que puedas construir.",
+      "cta": "Ver las máquinas"
     },
     "community": {
       "heading": "Únete a la comunidad",
@@ -2135,35 +2135,35 @@
       "networkError": "Error de red. Por favor, inténtalo más tarde."
     },
     "slot": {
-      "alt": "Image forthcoming",
-      "label": "Machine"
+      "alt": "Imagen pendiente",
+      "label": "Máquina"
     },
     "access": {
-      "eyebrow": "Access",
-      "heading": "Four things that make intelligence reachable.",
+      "eyebrow": "Acceso",
+      "heading": "Cuatro cosas que hacen alcanzable la inteligencia.",
       "items": {
         "hardware": {
           "title": "Hardware",
-          "body": "A computer you can work on from day one."
+          "body": "Un ordenador con el que puedes trabajar desde el primer día."
         },
         "software": {
           "title": "Software",
-          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+          "body": "Linux. Primero Fedora. Tlonix como vista previa temprana, opcional."
         },
         "information": {
-          "title": "Information",
-          "body": "Open guides, honest about what works."
+          "title": "Información",
+          "body": "Guías abiertas, honestas sobre lo que funciona."
         },
         "skills": {
-          "title": "Skills",
-          "body": "Courses from a fresh machine to a first made thing."
+          "title": "Destrezas",
+          "body": "Cursos desde la máquina nueva hasta una primera creación."
         }
       }
     },
     "close": {
-      "heading": "Begin.",
-      "learn": "Learn",
-      "donate": "Donate"
+      "heading": "Empezar.",
+      "learn": "Aprender",
+      "donate": "Donar"
     }
   },
   "itHelp": {
@@ -4531,14 +4531,14 @@
   },
   "donate": {
     "meta": {
-      "title": "Donate",
-      "description": "Support evig. No association bank account yet."
+      "title": "Donar",
+      "description": "Apoyar a evig. Aún sin cuenta bancaria de la asociación."
     },
     "hero": {
-      "title": "Donate",
-      "lede": "Help make intelligence accessible.",
-      "ledeBank": "Transfer to the association account.",
-      "cta": "Donate"
+      "title": "Donar",
+      "lede": "Ayuda a hacer accesible la inteligencia.",
+      "ledeBank": "Transfiere a la cuenta de la asociación.",
+      "cta": "Donar"
     },
     "transparency": {
       "label": "Transparencia",
@@ -4580,8 +4580,8 @@
       "eyebrow": "TRANSFERENCIA BANCARIA"
     },
     "devices": {
-      "heading": "Give a device",
-      "intro": "A laptop that can still work can keep building in someone else’s hands."
+      "heading": "Entregar un aparato",
+      "intro": "Un portátil que aún puede trabajar puede seguir construyendo en otras manos."
     },
     "dropoff": {
       "heading": "Anunciar una entrega de dispositivos",
@@ -4658,7 +4658,7 @@
         }
       }
     },
-    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
+    "noAccount": "evig aún no tiene una cuenta bancaria propia. Escríbenos si quieres ayudar. No mostramos datos vacíos."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4722,7 +4722,7 @@
   "abos": {
     "tagline": "Suscripciones compartidas",
     "title": "Comparte el acceso en vez de pagarlo solo",
-    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
+    "subtitle": "Comparte una suscripción con la comunidad evig. Cada persona paga solo su parte.",
     "createPool": "Crear pool",
     "filterAll": "Todos",
     "perMonthPerson": "por mes/persona",
@@ -6134,8 +6134,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligence, for everyone.",
-    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
+    "tagline": "Inteligencia, para todos.",
+    "description": "{orgName} hace accesible la inteligencia: hardware, Linux, saber y destrezas, para que cualquiera pueda construir."
   },
   "projectsMeta": {
     "title": "Nuestros proyectos",
@@ -8454,7 +8454,7 @@
           },
           "sharing": {
             "title": "Acceso compartido",
-            "body": "On this platform you can share a subscription with others and pay only your share.",
+            "body": "En esta plataforma se puede compartir una suscripción y pagar solo la propia parte.",
             "link": "Ver grupos de suscripción"
           },
           "hardware": {
@@ -8604,65 +8604,65 @@
   },
   "machines": {
     "meta": {
-      "title": "Machines",
-      "description": "Checked used business laptops. Empty while there is no stock."
+      "title": "Máquinas",
+      "description": "Portátiles profesionales de segunda mano revisados. Vacío mientras no hay existencias."
     },
     "hero": {
-      "title": "Machines",
-      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
-      "cta": "Request a machine"
+      "title": "Máquinas",
+      "lede": "Portátiles profesionales desde 2016, 16 GB de RAM, SSD. {os} viene instalado.",
+      "cta": "Pedir una máquina"
     },
     "empty": {
-      "title": "No machine in stock yet.",
-      "line": "When a checked machine is ready, it will stand here.",
-      "cta": "Request a machine"
+      "title": "Aún no hay ninguna máquina en existencias.",
+      "line": "Cuando una máquina revisada esté lista, estará aquí.",
+      "cta": "Pedir una máquina"
     },
-    "later": "New hardware comes later.",
+    "later": "El hardware nuevo llega más tarde.",
     "trust": {
-      "checked": "Checked by evig",
-      "unchecked": "Not yet checked by evig",
-      "community": "Private listing"
+      "checked": "Revisado por evig",
+      "unchecked": "Aún no revisado por evig",
+      "community": "Anuncio privado"
     },
     "product": {
-      "os": "{os} is preinstalled.",
-      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
-      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
-      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
-      "cta": "Request this machine"
+      "os": "{os} viene instalado.",
+      "canDo": "Para escribir, programar, crear y modelos locales pequeños en el procesador. Listo para IA en la nube cuando tengas una cuenta.",
+      "tlonixTested": "Tlonix 0.2 como vista previa temprana, opcional. Probado en este modelo.",
+      "tlonixNext": "Tlonix está previsto después en este modelo, y aún no se ofrece.",
+      "cta": "Pedir esta máquina"
     },
     "request": {
-      "metaTitle": "Request a machine",
-      "metaDescription": "Tell us which machine you need.",
-      "title": "Request a machine",
-      "lede": "Say what you need the computer for. We reply when we can.",
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "submit": "Send request",
-      "sending": "Sending…",
-      "sent": "Thank you. We have the request.",
-      "error": "The request could not be sent. Write to us directly.",
-      "prefill": "I am interested in: {title}",
-      "prefillEmpty": "I am looking for a machine to build, write or make with."
+      "metaTitle": "Pedir una máquina",
+      "metaDescription": "Dinos qué máquina necesitas.",
+      "title": "Pedir una máquina",
+      "lede": "Di para qué necesitas el ordenador. Respondemos en cuanto podamos.",
+      "name": "Nombre",
+      "email": "Correo",
+      "message": "Mensaje",
+      "submit": "Enviar la petición",
+      "sending": "Enviando…",
+      "sent": "Gracias. Hemos recibido la petición.",
+      "error": "No se pudo enviar la petición. Escríbenos directamente.",
+      "prefill": "Me interesa: {title}",
+      "prefillEmpty": "Busco una máquina para construir, escribir o crear."
     }
   },
   "learn": {
     "meta": {
-      "title": "Learn",
-      "description": "From a fresh machine to a first made thing with AI."
+      "title": "Aprender",
+      "description": "De la máquina nueva a una primera creación con IA."
     },
     "hero": {
-      "title": "Learn",
-      "lede": "From first boot to the thing you make.",
+      "title": "Aprender",
+      "lede": "Del primer arranque hasta lo que tú creas.",
       "cta": "Empezar"
     },
     "courses": {
-      "heading": "Courses",
-      "empty": "No course is listed right now. Write to us if you need one."
+      "heading": "Cursos",
+      "empty": "Ahora mismo no hay ningún curso publicado. Escríbenos si necesitas uno."
     },
     "guides": {
-      "heading": "The path",
-      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
+      "heading": "El camino",
+      "body": "Preparar la máquina. Entender Linux. Hacer una primera pieza de código, texto, imagen o música."
     }
   }
 }
