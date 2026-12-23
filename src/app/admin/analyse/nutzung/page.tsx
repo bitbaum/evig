@@ -2,6 +2,7 @@
  * Nutzung: who signs up and who uses evig, with adminkit's shared screen.
  * It names people, so it opens to whoever may see the accounts themselves.
  */
+import { getLocale, getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
 import { usageReport } from '@bitbaum/adminkit/numbers';
 import { Numbers } from '@bitbaum/adminkit/numbers/react';
@@ -30,27 +31,30 @@ export default async function NutzungPage() {
   );
   if (!mayOpen) redirect('/admin?error=no_users_access');
 
-  const facts = await loadUsageFacts().catch((error: unknown) => {
-    logger.error('Usage could not be read', { error });
-    return null;
-  });
+  const [t, locale] = await Promise.all([getTranslations('admin.usage'), getLocale()]);
+  const facts = await loadUsageFacts((key) => t(key as Parameters<typeof t>[0])).catch(
+    (error: unknown) => {
+      logger.error('Usage could not be read', { error });
+      return null;
+    },
+  );
   return (
     <div className="space-y-6">
       <div>
         <Heading level={1} className="text-3xl font-bold">
-          Nutzung
+          {t('title')}
         </Heading>
-        <p className="text-muted-foreground">
-          Wer sich anmeldet und wofür evig genutzt wird, ohne das Team
-        </p>
+        <p className="text-muted-foreground">{t('lead')}</p>
       </div>
       <AnalyseTabs />
       {facts ? (
-        <Numbers report={usageReport(facts, new Date())} base={ROUTES.admin.analyse} lang="de" />
+        <Numbers
+          report={usageReport(facts, new Date())}
+          base={ROUTES.admin.analyse}
+          lang={locale === 'de' ? 'de' : 'en'}
+        />
       ) : (
-        <p role="status">
-          Die Zahlen konnten gerade nicht gelesen werden. Bitte lade die Seite neu.
-        </p>
+        <p role="status">{t('unreadable')}</p>
       )}
     </div>
   );

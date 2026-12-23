@@ -12,10 +12,11 @@ describe('toUsageFacts', () => {
         { id: 'team', way: 'password', team: true, ...person },
         { id: 'ada', way: 'orangecat', team: null, ...person },
       ],
-      [{ actor: null, day: '2026-12-20', what: 'Gespendet', times: 2 }],
+      [{ actor: null, day: '2026-12-20', what: 'donation', times: 2 }],
+      (key) => key,
     );
     expect(facts.team).toEqual(['team']);
-    expect(facts.people.map((p) => p.via)).toEqual(['Passwort', 'OrangeCat']);
-    expect(facts.use).toEqual([{ actor: null, day: '2026-12-20', what: 'Gespendet', times: 2 }]);
+    expect(facts.people.map((p) => p.via)).toEqual(['via.password', 'OrangeCat']);
+    expect(facts.use).toEqual([{ actor: null, day: '2026-12-20', what: 'did.donation', times: 2 }]);
   });
 });
