@@ -30,9 +30,9 @@ export const ORG = {
   /** Legal form — evig is in formation */
   legalForm: 'in Gründung',
   /** Motto */
-  motto: 'Intelligenz, für alle bezahlbar.',
+  motto: 'Intelligenz, für alle.', // i18n-ok: identity SSOT, not page UI
   /** Short description */
-  description: 'Gute, langlebige Technik für alle bezahlbar — kuratiert statt Ramsch.',
+  description: 'Zugang zu Intelligenz, damit alle bauen können.', // i18n-ok: identity SSOT, not page UI
   /**
    * Current production app URL. `evig.orangecat.ch` is live (DNS + Caddy vhost →
    * the app on the Hetzner box, HTTPS). `revampit.orangecat.ch` remains a working
@@ -75,7 +75,7 @@ export const ORG_ORIGIN = {
  * content. DB posts with a real `created_by` user show that user's name; this
  * is the author for everything else.
  */
-export const DEFAULT_BLOG_AUTHOR = 'Georgy Butaev';
+export const DEFAULT_BLOG_AUTHOR = 'Cato';
 
 /**
  * Legacy generic "team" author placeholders. These are treated as "no real

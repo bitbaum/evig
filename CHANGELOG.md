@@ -2,6 +2,12 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.6.0] - 2026-12-23
+
+- **The public site is Machines, Learn, Donate and About.**
+- The shop shows checked business laptops that meet the pilot rule, or an honest empty state with a request step. Printers and generic second-hand listings are gone from the public catalogue.
+- Donations no longer show empty bank details or unsourced impact tiers.
+
 ## [0.5.4] - 2026-11-15
 
 - **Every text box has a microphone.**

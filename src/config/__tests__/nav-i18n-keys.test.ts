@@ -16,7 +16,6 @@
 
 import deMessages from '../../../messages/de.json';
 import { mainNavigation, type NavigationItem } from '../navigation';
-import { buildMarktplatzNavigationItems } from '../customer-journeys';
 
 function collectKeys(items: NavigationItem[], acc: Set<string>): void {
   for (const item of items) {
@@ -30,9 +29,6 @@ describe('navigation i18n keys', () => {
   it('every nameKey/descriptionKey resolves in the canonical de locale', () => {
     const referenced = new Set<string>();
     collectKeys(mainNavigation, referenced);
-    // The marketplace mega-menu is built lazily; include it explicitly in case
-    // it is ever detached from mainNavigation's subItems.
-    collectKeys(buildMarktplatzNavigationItems(), referenced);
 
     const navItems = (deMessages as { nav?: { items?: Record<string, string> } }).nav?.items ?? {};
     const missing = [...referenced].filter((k) => !(k in navItems)).sort();

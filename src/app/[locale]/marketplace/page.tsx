@@ -1,19 +1,7 @@
-// force-dynamic: prevents static pre-rendering which crashes on next-auth v5 beta + webpack
-// due to React-null circular dep in SSR bundle during parallel static generation workers.
-export const dynamic = 'force-dynamic';
+import { redirect } from '@/i18n/navigation';
+import { ROUTES } from '@/config/routes';
 
-import MarketplacePageClient from './MarketplacePageClient';
-import { MissionStrip } from '@/components/commerce/MissionStrip';
-
-export default function MarketplacePage() {
-  // Server-rendered mission strip above the client-rendered marketplace.
-  // Anchors the page as nonprofit-circular-economy rather than just
-  // "second-hand listings" — shown above the fold so the framing lands
-  // before the listings grid.
-  return (
-    <>
-      <MissionStrip />
-      <MarketplacePageClient />
-    </>
-  );
+export default async function MarketplacePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  redirect({ href: ROUTES.public.machines, locale });
 }

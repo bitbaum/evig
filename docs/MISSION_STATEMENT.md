@@ -1,3 +1,9 @@
+---
+created_date: 2026-07-28
+last_modified_date: 2026-12-23
+last_modified_summary: Refocused the mission on access to intelligence so anyone can build.
+---
+
 # evig — Mission Statement
 
 > Narrative SSOT for voice and story is [`EVIG_STORY.md`](EVIG_STORY.md). This file
@@ -8,14 +14,13 @@
 
 ## Official Mission
 
-**evig makes access to intelligence affordable to everyone — good, durable hardware,
-the software and knowledge to use it, and the AI and (in time) robotics that
-increasingly decide who gets to take part. Curated, not junk refurb; a
-market-and-quality model run as a non-profit, where affordable pricing is the
-product, not a subsidy.**
+**evig makes intelligence accessible to everyone, so they can build, create, code,
+make art and music, and solve problems.** Access to intelligence means access to
+hardware, software (Linux; Tlonix as an optional early preview), information,
+skills and knowledge.
 
-The single sentence behind everything: **intelligence should be reachable by anyone,
-anywhere — and kept reachable, for longer.**
+The public site is four sections: Machines, Learn, Donate, About. The shop shows
+only machines that meet the pilot rule, or an honest empty state.
 
 ---
 
