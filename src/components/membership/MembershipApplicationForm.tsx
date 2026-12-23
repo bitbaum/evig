@@ -183,7 +183,9 @@ export function MembershipApplicationForm() {
           }`}
         >
           <div className="font-semibold text-text-primary">{t('regularLabel')}</div>
-          <div className="text-sm text-text-secondary">{t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.regular })}</div>
+          <div className="text-sm text-text-secondary">
+            {t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.regular })}
+          </div>
         </Button>
         <Button
           type="button"
@@ -196,7 +198,9 @@ export function MembershipApplicationForm() {
           }`}
         >
           <div className="font-semibold text-text-primary">{t('reducedLabel')}</div>
-          <div className="text-sm text-text-secondary">{t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.reduced })}</div>
+          <div className="text-sm text-text-secondary">
+            {t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.reduced })}
+          </div>
           <div className="text-xs text-text-tertiary mt-0.5">{t('reducedSubLabel')}</div>
         </Button>
       </div>
