@@ -5146,6 +5146,7 @@
       "reviews": "리뷰",
       "analytics": "분석",
       "kennzahlen": "지표",
+      "nutzung": "이용 현황",
       "wirkung": "영향",
       "transparenz": "투명성",
       "appointments": "예약",
@@ -5749,6 +5750,26 @@
     "templateSuffix": "프로젝트"
   },
   "admin": {
+    "usage": {
+      "title": "이용 현황",
+      "lead": "누가 가입하고 evig를 무엇에 쓰는지 (팀 제외)",
+      "unreadable": "수치를 읽을 수 없습니다. 페이지를 새로고침해 주세요.",
+      "via": {
+        "password": "비밀번호",
+        "link": "이메일 링크"
+      },
+      "did": {
+        "appointment": "예약함",
+        "workshop": "워크숍 신청",
+        "proposal": "워크숍 제안",
+        "help": "IT 도움 요청",
+        "listing": "물품 등록",
+        "order": "마켓플레이스 주문",
+        "donation": "기부함",
+        "message": "메시지 작성",
+        "hirn": "Hirn에 질문"
+      }
+    },
     "approvals": {
       "approve": "승인",
       "release": "공개",

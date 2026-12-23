@@ -1536,6 +1536,19 @@
   --ck-mono: var(--font-mono);
 }
 
+/* The usage page is @bitbaum/adminkit's: its --adk-* names, on the same tokens. */
+:root {
+  --adk-bg: var(--surface-base);
+  --adk-raised: var(--surface-raised);
+  --adk-fg: var(--text-primary);
+  --adk-fg-2: var(--text-secondary);
+  --adk-fg-3: var(--text-tertiary);
+  --adk-line: var(--border-default);
+  --adk-line-strong: var(--border-strong);
+  --adk-focus: var(--accent-action);
+  --adk-font: var(--font-sans);
+}
+
 /* One chat renderer, this product's palette. */
 :root {
   --ck-page: var(--surface-page);

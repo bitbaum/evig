@@ -93,6 +93,7 @@ export const ROUTES = {
     analyse: '/admin/analyse',
     analyseFinanzen: '/admin/analyse/finanzen',
     analyseKennzahlen: '/admin/analyse/kennzahlen',
+    analyseNutzung: '/admin/analyse/nutzung',
     analyseWirkung: '/admin/analyse/wirkung',
     analyseTransparenz: '/admin/analyse/transparenz',
     settings: '/admin/settings',

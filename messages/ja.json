@@ -5205,6 +5205,7 @@
       "reviews": "レビュー",
       "analytics": "分析",
       "kennzahlen": "指標",
+      "nutzung": "利用状況",
       "wirkung": "インパクト",
       "transparenz": "透明性",
       "appointments": "予約",
@@ -5808,6 +5809,26 @@
     "templateSuffix": "プロジェクト"
   },
   "admin": {
+    "usage": {
+      "title": "利用状況",
+      "lead": "誰が登録し、evigが何に使われているか（チームを除く）",
+      "unreadable": "数値を読み込めませんでした。ページを再読み込みしてください。",
+      "via": {
+        "password": "パスワード",
+        "link": "メールリンク"
+      },
+      "did": {
+        "appointment": "予約した",
+        "workshop": "ワークショップに申し込んだ",
+        "proposal": "ワークショップを提案した",
+        "help": "ITサポートを依頼した",
+        "listing": "出品した",
+        "order": "マーケットプレイスで注文した",
+        "donation": "寄付した",
+        "message": "メッセージを書いた",
+        "hirn": "Hirnに質問した"
+      }
+    },
     "approvals": {
       "approve": "承認",
       "release": "公開",
