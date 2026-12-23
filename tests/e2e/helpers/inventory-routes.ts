@@ -99,7 +99,9 @@ export const PUBLIC_ROUTES: InventoryRoute[] = [
   { id: 39, label: 'Marketplace search', path: '/marketplace?search=laptop' },
   { id: 40, label: 'Cart', path: '/marketplace/cart' },
   { id: 42, label: 'Sell listing', path: ROUTES.public.marketplaceSell },
-  { id: 50, label: 'Legacy shop redirect', path: '/shop', urlPattern: /marketplace/ },
+  // This smoke opens the LIVE site, so on a PR it sees the previous release.
+  // /machines is where the 0.6.0 release sent /shop; it renders the marketplace.
+  { id: 50, label: 'Legacy shop redirect', path: '/shop', urlPattern: /\/(marketplace|machines)/ },
   { id: 51, label: 'Workshop catalog', path: ROUTES.public.workshops },
   { id: 56, label: 'Propose workshop', path: ROUTES.public.workshopsPropose },
   { id: 68, label: 'Services landing', path: ROUTES.public.services },
