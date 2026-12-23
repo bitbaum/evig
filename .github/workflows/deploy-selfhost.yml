@@ -31,9 +31,12 @@ on:
 # and a merged fix took three attempts to reach production. Cancelling is safe
 # only if the newer run is guaranteed to finish, and at 13 minutes it is not.
 #
-# Queuing plus the supersede check in the CI gate below gives the intended
-# behaviour without the loss: a superseded commit exits early and cheaply,
-# and the newest commit always deploys.
+# The group is the branch, not the commit: two deploys must not rsync the same
+# box at once. Queuing plus the supersede check in the CI gate below means a
+# newer merge waits, the older ship path is never cancelled, a superseded
+# commit exits early, and the newest commit always deploys. CI itself is
+# per-commit on main, so a newer merge cannot cancel the previous commit's
+# CI run that this workflow chains off.
 concurrency:
   group: deploy-selfhost-${{ github.ref }}
   cancel-in-progress: false
