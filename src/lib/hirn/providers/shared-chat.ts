@@ -1,4 +1,5 @@
 import { complete, freeChain, providerModels } from '@bitbaum/ai-kit';
+import { paidFlagForModel } from '../model-cost';
 import type { ChatCompletionOptions, ChatCompletionResponse } from './types';
 
 /** Hirn owns routing and embeddings; AI Kit owns ordinary vendor HTTP behavior. */
@@ -20,10 +21,23 @@ export async function completeProvider(
   options: ChatCompletionOptions,
   extraHeaders?: Record<string, string>,
 ): Promise<ChatCompletionResponse> {
+  const base = sharedProvider(id);
   const result = await complete({
     messages: options.messages,
-    chain: [{ provider: { ...sharedProvider(id), keyEnv: 'HIRN_API_KEY', byok: ownKey }, model }],
-    env: { HIRN_API_KEY: apiKey },
+    app: 'EVIG',
+    feature: 'hirn-chat',
+    chain: [
+      {
+        provider: {
+          ...base,
+          keyEnv: 'HIRN_API_KEY',
+          byok: ownKey,
+          paid: paidFlagForModel({ routed: base.routed, byok: ownKey }, model),
+        },
+        model,
+      },
+    ],
+    env: { ...process.env, HIRN_API_KEY: apiKey },
     maxTokens: options.maxTokens ?? 2048,
     temperature: options.temperature ?? 0.7,
     timeoutMs: 30_000,

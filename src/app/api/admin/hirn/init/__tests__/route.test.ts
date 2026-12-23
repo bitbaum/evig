@@ -127,6 +127,15 @@ describe('POST /api/admin/hirn/init — success', () => {
     expect(mockValues).toHaveBeenCalledTimes(3);
     expect(mockOnConflictDoNothing).toHaveBeenCalledTimes(3);
   });
+
+  it('seeds a :free OpenRouter model, never a paid routed id', async () => {
+    await POST(makeRequest());
+    const openrouter = mockValues.mock.calls
+      .map(([row]) => row as { provider?: string; settings?: { model?: string } })
+      .find((row) => row.provider === 'openrouter');
+    expect(openrouter?.settings?.model).toMatch(/:free$/);
+    expect(openrouter?.settings?.model).not.toBe('meta-llama/llama-3.3-70b-instruct');
+  });
 });
 
 describe('POST /api/admin/hirn/init — errors', () => {
