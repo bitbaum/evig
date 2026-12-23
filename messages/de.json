@@ -2182,6 +2182,7 @@
       "regularLabel": "Regulär",
       "reducedLabel": "Ermässigt",
       "reducedSubLabel": "Studierende, Lernende",
+      "feePerYear": "{currency} {fee} / Jahr",
       "nameLabel": "Name",
       "emailLabel": "E-Mail",
       "streetLabel": "Strasse",
@@ -4699,7 +4700,7 @@
     },
     "hero": {
       "title": "Mitglied werden",
-      "body": "Trage den Verein mit — rechtlich, finanziell und demokratisch. Formular ausfüllen, Beitrag überweisen, fertig."
+      "body": "Trage den Verein mit — rechtlich, finanziell und demokratisch. evig ist in Gründung: Melde dich jetzt als Gründungsmitglied an; der Beitrag wird erst fällig, wenn der Verein besteht."
     },
     "whatYouGet": [
       {
@@ -4717,7 +4718,7 @@
     ],
     "form": {
       "heading": "Jetzt beitreten",
-      "subtitle": "Sofortige Mitgliedschaft — kein Warten"
+      "subtitle": "Gründungsmitglieder — der Verein ist in Gründung"
     },
     "member": {
       "title": "Du bist Mitglied",
@@ -4738,11 +4739,11 @@
         },
         {
           "question": "Wie funktioniert die Aufnahme?",
-          "answer": "Formular ausfüllen, Jahresbeitrag überweisen — fertig. Du bist sofort Mitglied. Kein Warten, keine Genehmigung."
+          "answer": "Formular ausfüllen, und du bist als Gründungsmitglied vorgemerkt. Mitgliedschaft und Stimmrecht beginnen mit der Gründungsversammlung; wir laden dich per E-Mail ein."
         },
         {
           "question": "Wie zahle ich den Jahresbeitrag?",
-          "answer": "Nach dem Beitritt siehst du die Bankverbindung direkt auf der Bestätigungsseite. Überweisung oder TWINT."
+          "answer": "Noch gar nicht. Bis zur Gründung hat der Verein kein Bankkonto, deshalb zahlt jetzt niemand. Die Zahlungsangaben schicken wir nach der Gründungsversammlung."
         },
         {
           "question": "Kann ich jederzeit austreten?",

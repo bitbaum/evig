@@ -3157,6 +3157,7 @@
       "regularLabel": "Ordinario",
       "reducedLabel": "Ridotto",
       "reducedSubLabel": "Studenti, apprendisti",
+      "feePerYear": "{currency} {fee} / anno",
       "nameLabel": "Nome",
       "emailLabel": "E-mail",
       "streetLabel": "Via",
@@ -4643,7 +4644,7 @@
     },
     "hero": {
       "title": "Diventare membro",
-      "body": "Sostieni l'associazione — legalmente, finanziariamente e democraticamente. Compila il modulo, trasferisci la quota, fatto."
+      "body": "Sostieni l'associazione — legalmente, finanziariamente e democraticamente. evig è in fase di fondazione: registrati ora come socio fondatore; la quota sarà dovuta solo quando l'associazione esisterà."
     },
     "whatYouGet": [
       {
@@ -4661,7 +4662,7 @@
     ],
     "form": {
       "heading": "Iscriviti ora",
-      "subtitle": "Adesione immediata — nessuna attesa"
+      "subtitle": "Soci fondatori — l'associazione è in fase di fondazione"
     },
     "member": {
       "title": "Sei membro",
@@ -4681,12 +4682,12 @@
           "answer": "Diritto di voto sulle decisioni associative e un posto nella lista ufficiale dei membri. Non promettiamo vantaggi esclusivi."
         },
         {
-          "question": "Come funziona l'iscrizione?",
-          "answer": "Compila il modulo, trasferisci la quota annuale — fatto. Sei immediatamente membro."
+          "question": "Come funziona l'adesione?",
+          "answer": "Compila il modulo e sei registrato come socio fondatore. L'adesione e il diritto di voto iniziano con l'assemblea costitutiva, a cui ti inviteremo via e-mail."
         },
         {
           "question": "Come pago la quota annuale?",
-          "answer": "Dopo l'iscrizione vedrai i dati bancari direttamente nella pagina di conferma. Bonifico o TWINT."
+          "answer": "Non ancora. Fino alla fondazione l'associazione non ha un conto bancario, quindi ora nessuno paga. Invieremo i dati di pagamento dopo l'assemblea costitutiva."
         },
         {
           "question": "Posso uscire in qualsiasi momento?",

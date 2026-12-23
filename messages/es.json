@@ -3157,6 +3157,7 @@
       "regularLabel": "Regular",
       "reducedLabel": "Reducida",
       "reducedSubLabel": "Estudiantes, aprendices",
+      "feePerYear": "{currency} {fee} / año",
       "nameLabel": "Nombre",
       "emailLabel": "E-mail",
       "streetLabel": "Calle",
@@ -4643,7 +4644,7 @@
     },
     "hero": {
       "title": "Hacerse socio",
-      "body": "Apoya la asociación — legal, financiera y democráticamente. Rellena el formulario, transfiere la cuota, listo."
+      "body": "Apoya la asociación — legal, económica y democráticamente. evig aún se está fundando: inscríbete ahora como socio fundador; la cuota solo se paga cuando la asociación exista."
     },
     "whatYouGet": [
       {
@@ -4661,7 +4662,7 @@
     ],
     "form": {
       "heading": "Únete ahora",
-      "subtitle": "Membresía inmediata — sin esperas"
+      "subtitle": "Socios fundadores — la asociación se está fundando"
     },
     "member": {
       "title": "Eres socio",
@@ -4682,11 +4683,11 @@
         },
         {
           "question": "¿Cómo funciona la incorporación?",
-          "answer": "Rellena el formulario, transfiere la cuota anual — listo. Eres miembro inmediatamente."
+          "answer": "Rellena el formulario y quedas inscrito como socio fundador. La membresía y el derecho a voto empiezan en la asamblea fundacional, a la que te invitaremos por correo."
         },
         {
           "question": "¿Cómo pago la cuota anual?",
-          "answer": "Después de la incorporación verás los datos bancarios directamente en la página de confirmación. Transferencia bancaria o TWINT."
+          "answer": "Todavía no. Hasta su fundación la asociación no tiene cuenta bancaria, así que ahora nadie paga. Enviaremos los datos de pago tras la asamblea fundacional."
         },
         {
           "question": "¿Puedo salir en cualquier momento?",
