@@ -45,6 +45,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     email: session.user.email,
     is_staff: session.user.isStaff,
     staff_permissions: session.user.staffPermissions,
+    is_super_admin: session.user.isSuperAdmin,
   });
 
   if (accessibleSections.length === 0) {

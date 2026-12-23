@@ -3,12 +3,12 @@
  */
 
 import { Metadata } from 'next';
-import { auth } from '@/auth';
 import { redirect, notFound } from 'next/navigation';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import CategoryForm from '@/components/admin/CategoryForm';
 import { DEFAULT_CATEGORY_COLOR } from '@/config/ui-colors';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Kategorie bearbeiten',
@@ -46,11 +46,7 @@ async function getCategory(id: string): Promise<CategoryData | null> {
 }
 
 export default async function EditCategoryPage({ params }: EditCategoryPageProps) {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/content/categories');
-  }
+  await requireSection('content');
 
   const { id } = await params;
   const category = await getCategory(id);

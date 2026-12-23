@@ -8,8 +8,6 @@
 import { Metadata } from 'next';
 import { adminInteractive } from '@/lib/admin-ui';
 import Link from 'next/link';
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -28,6 +26,7 @@ import {
 import Heading from '@/components/admin/AdminHeading';
 import { AdminHeroStatus } from '@/components/admin/AdminHeroStatus';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Medienbibliothek',
@@ -35,11 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminMediaPage() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/content/media');
-  }
+  await requireSection('content');
 
   return (
     <div className="space-y-8">

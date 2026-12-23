@@ -46,7 +46,7 @@ const SUPER_ADMIN_GUARD: readonly ReviewGuard<PermissionRequestRow>[] = [
 export const POST = withAdmin<{ id: string }>(async (request, session, context) => {
   try {
     // Only super admins can approve/reject
-    if (!isSuperAdmin(session.user.email)) {
+    if (!isSuperAdmin(session.user.email, session.user.isSuperAdmin)) {
       return apiForbidden('Nur Super-Admins können Berechtigungsanfragen genehmigen');
     }
 

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import Heading from '@/components/admin/AdminHeading';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Inhalte',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ContentPage() {
+  await requireSection('content');
   const t = await getTranslations('admin.content');
   return (
     <AdminPageWrapper

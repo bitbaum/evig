@@ -20,7 +20,7 @@ const reviewer = alias(users, 'reviewer');
 export const GET = withAdmin('users', async (request, session) => {
   try {
     // Only super admins can view permission requests
-    if (!isSuperAdmin(session.user.email)) {
+    if (!isSuperAdmin(session.user.email, session.user.isSuperAdmin)) {
       return apiForbidden('Nur Super-Admins können Berechtigungsanfragen einsehen');
     }
 

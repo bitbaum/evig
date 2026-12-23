@@ -11,13 +11,15 @@ import { ArrowLeft, ClipboardList } from 'lucide-react';
 import TaskFormClient from './TaskFormClient';
 import Heading from '@/components/admin/AdminHeading';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Neue Aufgabe',
   description: 'Neue Aufgabe erstellen.',
 };
 
-export default function NewTaskPage() {
+export default async function NewTaskPage() {
+  await requireSection('tasks');
   return (
     <div className="space-y-6">
       {/* Header */}

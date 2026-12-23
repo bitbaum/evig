@@ -8,9 +8,7 @@
 import { Metadata } from 'next';
 import { publishStatusLabel } from '@/config/content-status';
 import Link from 'next/link';
-import { auth } from '@/auth';
 import { formatDateNumeric } from '@/lib/date-formats';
-import { redirect } from 'next/navigation';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import { Plus, FileText, Eye, Edit, CheckCircle, Clock, Globe, AlertTriangle } from 'lucide-react';
@@ -20,6 +18,7 @@ import { AdminStatsStrip, type StatItem } from '@/components/admin/AdminStatsStr
 import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable';
 import { AdminButton } from '@/components/admin/AdminButton';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Statische Seiten',
@@ -125,11 +124,7 @@ const SUGGESTED_PAGES = [
 ] as const;
 
 export default async function AdminPagesPage() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/content/pages');
-  }
+  await requireSection('content');
 
   const [stats, pages] = await Promise.all([getPageStats(), getStaticPages()]);
 

@@ -15,6 +15,7 @@ import { logger } from '@/lib/logger';
 import type { TaskEditItem } from '@/lib/schemas/tasks';
 import TaskEditFormClient from './TaskEditFormClient';
 import Heading from '@/components/admin/AdminHeading';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Aufgabe bearbeiten',
@@ -37,6 +38,7 @@ async function getTask(id: string): Promise<TaskEditItem | null> {
 }
 
 export default async function EditTaskPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireSection('tasks');
   const { id } = await params;
   const task = await getTask(id);
 

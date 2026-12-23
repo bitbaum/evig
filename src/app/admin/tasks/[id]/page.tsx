@@ -16,6 +16,7 @@ import { TaskHeader } from './detail/TaskHeader';
 import { TaskAlerts } from './detail/TaskAlerts';
 import { TaskMainContent } from './detail/TaskMainContent';
 import { TaskStatusBadges, TaskSidebar } from './detail/TaskSidebar';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Aufgabe Details',
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TaskDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireSection('tasks');
   const { id } = await params;
   const task = await getTask(id);
 

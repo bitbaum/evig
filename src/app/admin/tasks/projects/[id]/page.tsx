@@ -20,6 +20,7 @@ import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import { cn } from '@/lib/utils';
 import { designPrimitive } from '@/lib/design-system';
 import { FolderKanban, Plus, Clock, Calendar } from 'lucide-react';
+import { requireSection } from '@/lib/admin/guards';
 
 async function getProject(id: string) {
   try {
@@ -75,6 +76,7 @@ export default async function TaskProjectDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireSection('tasks');
   const { id } = await params;
   const [project, projectTasks] = await Promise.all([getProject(id), getProjectTasks(id)]);
 

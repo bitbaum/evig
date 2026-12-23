@@ -6,6 +6,7 @@ import Heading from '@/components/admin/AdminHeading';
 import { ROUTES } from '@/config/routes';
 import { getDeliverable, getFeedback } from '@/lib/services/deliverables';
 import DeliverableReviewClient from './DeliverableReviewClient';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Liefergegenstand',
@@ -16,6 +17,7 @@ export default async function DeliverableDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireSection('deliverables');
   const { id } = await params;
   const deliverable = await getDeliverable(id);
   if (!deliverable) notFound();

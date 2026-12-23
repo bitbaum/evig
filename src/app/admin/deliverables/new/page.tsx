@@ -4,13 +4,15 @@ import { ArrowLeft, PackageCheck } from 'lucide-react';
 import Heading from '@/components/admin/AdminHeading';
 import { ROUTES } from '@/config/routes';
 import DeliverableFormClient from './DeliverableFormClient';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Neuer Liefergegenstand',
   description: 'Einen Bericht, eine Präsentation oder ein Mockup erfassen.',
 };
 
-export default function NewDeliverablePage() {
+export default async function NewDeliverablePage() {
+  await requireSection('deliverables');
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">

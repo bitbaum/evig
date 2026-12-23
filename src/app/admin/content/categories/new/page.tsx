@@ -3,9 +3,8 @@
  */
 
 import { Metadata } from 'next';
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
 import CategoryForm from '@/components/admin/CategoryForm';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Neue Kategorie',
@@ -13,11 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function NewCategoryPage() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/content/categories/new');
-  }
+  await requireSection('content');
 
   return <CategoryForm />;
 }

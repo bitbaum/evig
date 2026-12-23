@@ -16,6 +16,7 @@ import {
 } from '@/config/deliverables';
 import { formatDateNumeric } from '@/lib/date-formats';
 import { logger } from '@/lib/logger';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Liefergegenstände',
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DeliverablesAdminPage() {
+  await requireSection('deliverables');
   let rows: DeliverableListItem[] = [];
   let listError = false;
   try {

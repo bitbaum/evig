@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { designPrimitive } from '@/lib/design-system';
 import { NeedsPanel } from '@/components/admin/projects/NeedsPanel';
 import { ContributionsPanel } from '@/components/admin/projects/ContributionsPanel';
+import { requireSection } from '@/lib/admin/guards';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -62,6 +63,7 @@ async function loadProject(slug: string) {
 }
 
 export default async function AdminProjectDetail({ params }: PageProps) {
+  await requireSection('projects');
   const { slug } = await params;
   const [data, t] = await Promise.all([loadProject(slug), getTranslations('admin.projects')]);
   if (!data) notFound();
