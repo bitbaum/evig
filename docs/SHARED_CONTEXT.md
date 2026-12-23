@@ -1,7 +1,7 @@
 ---
 created_date: 2026-01-07
-last_modified_date: 2026-07-16
-last_modified_summary: Access Points — production URL (evig.orangecat.ch; revampit.orangecat.ch 308-redirects) + legacy-Joomla warning
+last_modified_date: 2026-12-23
+last_modified_summary: Production deploy now chains off green main CI; merge-to-live path is in docs/guides/deployment.md
 ---
 
 # evig Shared Context (SSOT)
@@ -64,7 +64,7 @@ Redis is optional and not part of `docker-compose.yml`; set `REDIS_URL` to enabl
 
 ### Production (this codebase)
 
-- **App**: https://evig.orangecat.ch — self-hosted on the Hetzner box, deployed from `main` via `deploy-selfhost.yml` (systemd `evig-app`)
+- **App**: https://evig.orangecat.ch — self-hosted on the Hetzner box, deployed from `main` after green CI via `deploy-selfhost.yml` (systemd `evig-app`). Merge-to-live path: `docs/guides/deployment.md`
 - **Health**: https://evig.orangecat.ch/api/health (DB + Meilisearch status)
 - **Admin**: https://evig.orangecat.ch/admin
 - **Zeiterfassung (staff time entry)**: https://evig.orangecat.ch/admin/zeiterfassung (same shared `TimecardsClient` also at `/dashboard/timecards`)

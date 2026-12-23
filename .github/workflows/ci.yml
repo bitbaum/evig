@@ -22,6 +22,34 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # Subject-only squash marker. Job `if:` cannot read the first line of the
+  # commit message, and `contains(head_commit.message, '(#')` also matches a
+  # revert body. This job runs only on a push to main; every heavy pack waits
+  # on it there and ignores it on pull_request / workflow_dispatch (skipped).
+  classify:
+    name: Classify main gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      fast_main: ${{ steps.gate.outputs.fast_main }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Read the squash marker from the commit subject
+        id: gate
+        run: |
+          set -euo pipefail
+          subject=$(git log -1 --format=%s)
+          if bash scripts/ci/is-squash-main-subject.sh "$subject"; then
+            echo "fast_main=true" >> "$GITHUB_OUTPUT"
+            echo "squash merge subject ($subject) — fast main gate"
+          else
+            echo "fast_main=false" >> "$GITHUB_OUTPUT"
+            echo "main subject without (#N) ($subject) — full suite"
+          fi
+
   # Quality checks - runs on all branches and PRs
   # Self-host deploy: .github/workflows/deploy-selfhost.yml on push to main
   quality:
@@ -77,22 +105,18 @@ jobs:
       # MERGE → LIVE: ONE FULL PROOF PER CHANGE, ON THE PULL REQUEST. A squash
       # merge onto main has already passed the whole bundle on its PR, and the
       # deploy builds the app again, so repeating tests + build here only
-      # doubled merge→live (main CI 9.3 min median, 2026-10-27). A main tip whose
-      # subject names a PR — squash merges end in `(#N)` — gets `verify:main`
-      # (formatting, lint, the repo's own checks, typecheck). Pull requests and a
-      # main push WITHOUT `(#N)` keep the full bundle. Same rule as bitbaum/loki.
+      # doubled merge→live. A push to main whose SUBJECT contains `(#N)` gets
+      # `verify:main` (format, lint, repo checks, typecheck). Pull requests, a
+      # dispatched run, and a main push WITHOUT `(#N)` keep the full bundle.
       - name: Verify (lint + umlauts + typecheck + test + build)
         run: |
           set -euo pipefail
           subject=$(git log -1 --format=%s)
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            echo "PR — full verify"
-            pnpm run verify
-          elif [ "${{ github.ref }}" = "refs/heads/main" ] && echo "$subject" | grep -Eq '\(#[0-9]+\)'; then
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && bash scripts/ci/is-squash-main-subject.sh "$subject"; then
             echo "main tip looks like a PR merge ($subject) — fast verify:main"
             pnpm run verify:main
           else
-            echo "main without PR subject ($subject) — full verify"
+            echo "full verify ($subject, event=${{ github.event_name }})"
             pnpm run verify
           fi
         env:
@@ -109,15 +133,12 @@ jobs:
     name: Auth Smoke Test
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # Already proven on the pull request; a PR-merge push to main (subject has
-    # `(#N)`) skips it. Dispatched and non-PR main runs still run it.
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '(#')
-    # Deliberately NO `needs:`. This job tests the ALREADY-DEPLOYED production
-    # site (PLAYWRIGHT_BASE_URL defaults to https://evig.orangecat.ch); it
-    # never builds this branch and reads nothing `quality` produced. Waiting on
-    # `quality` (429s) was ordering, not dependency — and after #303 unblocked
-    # the e2e job, this pair became the new critical path: quality 429s →
-    # inventory-smoke 181s = 610s of a 634s run.
+    needs: [classify]
+    # Already proven on the pull request; a squash-merge push to main (subject
+    # has `(#N)`) skips it. Dispatched and non-squash main runs still run it.
+    # `needs: classify` is only the subject check — this job still does not
+    # wait on `quality`. It tests the ALREADY-DEPLOYED production site.
+    if: ${{ always() && !cancelled() && (needs.classify.result == 'skipped' || needs.classify.result == 'success') && (github.event_name != 'push' || needs.classify.outputs.fast_main != 'true') }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -166,13 +187,11 @@ jobs:
     name: Dual-Persona Inventory Smoke
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # Already proven on the pull request; a PR-merge push to main (subject has
-    # `(#N)`) skips it. Dispatched and non-PR main runs still run it.
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '(#')
-    # Deliberately NO `needs:` — same reason as auth-smoke above. This walks 186
-    # routes on the LIVE site via scripts/e2e-inventory-prod.sh; nothing about
-    # that verdict depends on whether this branch lints. Removing the wait moves
-    # 181s off the critical path without changing what is checked.
+    needs: [classify]
+    # Already proven on the pull request; a squash-merge push to main (subject
+    # has `(#N)`) skips it. Dispatched and non-squash main runs still run it.
+    # Same `needs: classify` rule as auth-smoke: subject check only, not quality.
+    if: ${{ always() && !cancelled() && (needs.classify.result == 'skipped' || needs.classify.result == 'success') && (github.event_name != 'push' || needs.classify.outputs.fast_main != 'true') }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -278,14 +297,12 @@ jobs:
     name: Local E2E Journeys
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    # Already proven on the pull request; a PR-merge push to main (subject has
-    # `(#N)`) skips it. Dispatched and non-PR main runs still run it.
-    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '(#')
-    # Deliberately NO `needs:`. This job is self-contained — it brings its own
-    # postgres service, applies its own migrations, seeds its own data, builds
-    # the app and starts its own server. It consumed no output from `quality`
-    # or `migrations`; both were gates expressed as dependencies, and they cost
-    # the full 373s of `quality` on the critical path of the second-longest job.
+    needs: [classify]
+    # Already proven on the pull request; a squash-merge push to main (subject
+    # has `(#N)`) skips it. Dispatched and non-squash main runs still run it.
+    # `needs: classify` is the subject check only. This job is self-contained —
+    # it brings its own postgres, migrations, seed, build and server — and must
+    # not wait on `quality` or `migrations`.
     #
     # Measured before: quality 373s → e2e 336s = 709s wall-clock.
     # `needs:` is for "I use what that job produced", not "I prefer to run
@@ -293,6 +310,7 @@ jobs:
     #
     # Trade-off, stated: a PR that fails lint now also spends the e2e minutes
     # rather than being cut off early.
+    if: ${{ always() && !cancelled() && (needs.classify.result == 'skipped' || needs.classify.result == 'success') && (github.event_name != 'push' || needs.classify.outputs.fast_main != 'true') }}
     services:
       postgres:
         image: pgvector/pgvector:pg17
@@ -455,7 +473,10 @@ jobs:
     name: Run Tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: github.event_name == 'pull_request'
+    needs: [classify]
+    # Full suite on pull requests, dispatched runs, and a main push without
+    # `(#N)`. A squash-merge push skips this pack: the pull request already ran it.
+    if: ${{ always() && !cancelled() && (needs.classify.result == 'skipped' || needs.classify.result == 'success') && (github.event_name != 'push' || needs.classify.outputs.fast_main != 'true') }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -536,7 +557,7 @@ jobs:
     # conclusion — which every job contributes to. Enforced by
     # src/__tests__/ci/main-red-verdict.test.ts, because this list has already
     # drifted once (see the commit that added this comment).
-    needs: [quality, auth-smoke, inventory-smoke, migrations, e2e-local, test, security]
+    needs: [classify, quality, auth-smoke, inventory-smoke, migrations, e2e-local, test, security]
     if: always() && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -552,6 +573,7 @@ jobs:
       - name: Resolve this run's verdict
         id: verdict
         env:
+          R_CLASSIFY: ${{ needs.classify.result }}
           R_QUALITY: ${{ needs.quality.result }}
           R_AUTH: ${{ needs.auth-smoke.result }}
           R_INVENTORY: ${{ needs.inventory-smoke.result }}
@@ -570,7 +592,7 @@ jobs:
           # hard as a failing one; treating it as a non-event is what let main
           # sit red and SILENT for ~14h on 2026-08-07 while 11 PRs waited.
           # (`skipped` stays green: jobs here are conditional on event type.)
-          results="$R_QUALITY $R_AUTH $R_INVENTORY $R_MIGRATIONS $R_E2E $R_TEST $R_SECURITY"
+          results="$R_CLASSIFY $R_QUALITY $R_AUTH $R_INVENTORY $R_MIGRATIONS $R_E2E $R_TEST $R_SECURITY"
           conclusion=success
           for result in $results; do
             case "$result" in
