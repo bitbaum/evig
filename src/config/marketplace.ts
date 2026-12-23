@@ -8,6 +8,7 @@
  * source of truth for product categorization across the entire platform.
  */
 
+import { BASE_REGION } from '@/config/org';
 import { KATEGORIEN } from '@/config/erfassung/categories';
 import { UI_STATUS } from '@/config/ui/status';
 import type { TransitionTable } from '@/lib/lifecycle';
@@ -209,7 +210,7 @@ export interface ShippingAddress {
 export const REVAMPIT_LISTING_DELIVERY = {
   options: 'both',
   shippingCostChf: '12.00',
-  pickupLocation: 'Zürich',
+  pickupLocation: BASE_REGION.city,
 } as const satisfies {
   options: DeliveryOption;
   shippingCostChf: string | null;
