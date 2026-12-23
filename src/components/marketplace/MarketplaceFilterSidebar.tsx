@@ -70,6 +70,7 @@ function PillGroup({
             key={opt.value || 'all'}
             active={value === opt.value}
             onClick={() => onSelect(opt.value)}
+            className="max-w-full shrink whitespace-normal text-left"
           >
             {opt.label}
           </FilterPill>

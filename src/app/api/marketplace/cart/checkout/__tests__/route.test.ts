@@ -252,7 +252,7 @@ describe('cart checkout — listing guards', () => {
     const res = await POST(makeRequest({ listing_ids: [A] }));
     expect(res.status).toBe(400);
     const body = await res.json();
-    expect(body.error).toMatch(/Revamp-IT/i);
+    expect(body.error).toMatch(/nur evig-Geräte/i);
   });
 
   it('400 when buying your own listing', async () => {
