@@ -15,6 +15,9 @@ import { defaultSharedModel } from './shared-chat';
 import { OllamaProvider } from './ollama';
 import { OpenRouterProvider } from './openrouter';
 import { recordLLMFailure, recordLLMSuccess } from '../health';
+import { callerMayUsePaidHirn } from '../paid-access';
+import { paidFlagForModel, restrictChainForCaller } from '../model-cost';
+import { HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
 import type {
   AIProvider,
   ProviderConfig,
@@ -242,20 +245,35 @@ function buildChatChain(
     // vendor costs nothing when the vendor is fine and rescues the call when
     // only that id is gone. It cannot mask an exhausted day: a DAILY 429
     // condemns the whole vendor, both links with it.
-    const models = [settings.settings.model?.trim(), defaultSharedModel(spec.id)].filter(
-      (m, i, all): m is string => Boolean(m) && all.indexOf(m) === i,
+    const fallbackModel =
+      spec.id === 'openrouter' ? HIRN_OPENROUTER_FREE_MODEL : defaultSharedModel(spec.id);
+    const models = [
+      settings.settings.model?.trim(),
+      fallbackModel,
+      defaultSharedModel(spec.id),
+    ].filter((m, i, all): m is string => Boolean(m) && all.indexOf(m) === i);
+
+    // User-scoped keys are the reader's own (BYOK). A key stored on the
+    // system row in /admin/hirn is still OUR key, even though it beats env.
+    const ownKey = Boolean(
+      userDefault && settings === userDefault && settings.settings.api_key?.trim(),
     );
 
-    const provider: Provider = {
-      id: spec.id,
-      baseUrl: settings.settings.base_url?.trim() || spec.baseUrl,
-      keyEnv: spec.keyEnv,
-      models,
-      dailyTokens: spec.dailyTokens,
-      routed: spec.routed,
-    };
-
-    for (const model of models) chain.push({ provider, model });
+    // One provider object per model: `paid` lives on the provider, and a
+    // paid configured id must not paint the `:free` fallback as paid too.
+    for (const model of models) {
+      const provider: Provider = {
+        id: spec.id,
+        baseUrl: settings.settings.base_url?.trim() || spec.baseUrl,
+        keyEnv: spec.keyEnv,
+        models: [model],
+        dailyTokens: spec.dailyTokens,
+        routed: spec.routed,
+        byok: ownKey,
+        paid: paidFlagForModel({ routed: spec.routed, byok: ownKey }, model),
+      };
+      chain.push({ provider, model });
+    }
   }
 
   return { chain, env };
@@ -330,7 +348,12 @@ export async function getChatResponse(
       }
     }
 
-    const { chain, env } = buildChatChain(systemSettings, userDefault);
+    const built = buildChatChain(systemSettings, userDefault);
+    const paying = await callerMayUsePaidHirn(userId);
+    const chain = restrictChainForCaller(built.chain, paying);
+    // ai-kit reads AI_PAID_DISABLED / AI_PAID_OK from the env object we pass.
+    // A keys-only object would hide the kill switch and keep paid off forever.
+    const env = { ...process.env, ...built.env };
     if (chain.length === 0) {
       const tried = systemSettings
         .filter((s) => s.is_enabled)
@@ -344,6 +367,8 @@ export async function getChatResponse(
     const result = await complete({
       chain,
       env,
+      app: 'EVIG',
+      feature: 'hirn-chat',
       messages: options.messages,
       temperature: options.temperature ?? 0.7,
       // Generous on purpose: the chain leads with reasoning models, which spend
@@ -397,7 +422,8 @@ export async function currentChatChain(): Promise<{
   chain: Link[];
   env: Record<string, string | undefined>;
 }> {
-  return buildChatChain(await getProviderSettings('system'));
+  const built = buildChatChain(await getProviderSettings('system'));
+  return { chain: built.chain, env: { ...process.env, ...built.env } };
 }
 
 /**
