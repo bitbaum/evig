@@ -220,16 +220,6 @@ const nextConfig = {
         destination: '/:locale/donate',
         permanent: true,
       },
-      {
-        source: '/workshops',
-        destination: '/learn',
-        permanent: true,
-      },
-      {
-        source: '/:locale(en|fr|it|es|ja|ko|ru)/workshops',
-        destination: '/:locale/learn',
-        permanent: true,
-      },
       // hard redirects so crawlers and users do not render a parallel
       // shop shell before landing on products.
       {
