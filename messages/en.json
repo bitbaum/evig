@@ -2182,6 +2182,7 @@
       "regularLabel": "Regular",
       "reducedLabel": "Reduced",
       "reducedSubLabel": "Students, apprentices",
+      "feePerYear": "{currency} {fee} / year",
       "nameLabel": "Name",
       "emailLabel": "Email",
       "streetLabel": "Street",
@@ -4643,7 +4644,7 @@
     },
     "hero": {
       "title": "Become a member",
-      "body": "Support the association — legally, financially and democratically. Fill out the form, transfer the fee, done."
+      "body": "Support the association — legally, financially and democratically. evig is still being founded: register now as a founding member; the fee is due only once the association exists."
     },
     "whatYouGet": [
       {
@@ -4661,7 +4662,7 @@
     ],
     "form": {
       "heading": "Join now",
-      "subtitle": "Immediate membership — no waiting"
+      "subtitle": "Founding members — the association is being founded"
     },
     "member": {
       "title": "You are a member",
@@ -4682,11 +4683,11 @@
         },
         {
           "question": "How does joining work?",
-          "answer": "Fill out the form, transfer the annual fee — done. You're a member immediately. No waiting, no approval needed."
+          "answer": "Fill in the form and you are registered as a founding member. Membership and voting rights begin at the founding assembly, which we will invite you to by e-mail."
         },
         {
-          "question": "How do I pay the annual fee?",
-          "answer": "After joining, you'll see the bank details directly on the confirmation page. Bank transfer or TWINT."
+          "question": "How do I pay the annual membership fee?",
+          "answer": "Not yet. The association has no bank account until it is founded, so nobody is asked to pay now. We will send payment details after the founding assembly."
         },
         {
           "question": "Can I leave at any time?",

@@ -2181,6 +2181,7 @@
       "regularLabel": "Régulier",
       "reducedLabel": "Réduit",
       "reducedSubLabel": "Étudiants, apprentis",
+      "feePerYear": "{currency} {fee} / an",
       "nameLabel": "Nom",
       "emailLabel": "E-mail",
       "streetLabel": "Rue",
@@ -4643,7 +4644,7 @@
     },
     "hero": {
       "title": "Devenir membre",
-      "body": "Soutenez l'association — légalement, financièrement et démocratiquement. Remplissez le formulaire, virez la cotisation, c'est fait."
+      "body": "Soutenez l'association — juridiquement, financièrement et démocratiquement. evig est en cours de fondation : inscrivez-vous comme membre fondateur ; la cotisation ne sera due qu'une fois l'association constituée."
     },
     "whatYouGet": [
       {
@@ -4661,7 +4662,7 @@
     ],
     "form": {
       "heading": "Rejoindre maintenant",
-      "subtitle": "Adhésion immédiate — sans attente"
+      "subtitle": "Membres fondateurs — l'association est en cours de fondation"
     },
     "member": {
       "title": "Vous êtes membre",
@@ -4682,11 +4683,11 @@
         },
         {
           "question": "Comment fonctionne l'adhésion?",
-          "answer": "Remplissez le formulaire, virez la cotisation annuelle — c'est fait. Vous êtes immédiatement membre."
+          "answer": "Remplissez le formulaire : vous êtes inscrit·e comme membre fondateur. L'adhésion et le droit de vote commencent à l'assemblée constitutive, à laquelle nous vous inviterons par e-mail."
         },
         {
-          "question": "Comment puis-je payer la cotisation annuelle?",
-          "answer": "Après l'adhésion, vous verrez les coordonnées bancaires directement sur la page de confirmation. Virement ou TWINT."
+          "question": "Comment payer la cotisation annuelle?",
+          "answer": "Pas encore. L'association n'a pas de compte bancaire avant sa fondation : personne ne paie maintenant. Nous enverrons les coordonnées de paiement après l'assemblée constitutive."
         },
         {
           "question": "Puis-je partir à tout moment?",

@@ -176,27 +176,31 @@ export function MembershipApplicationForm() {
           type="button"
           variant="ghost"
           onClick={() => setMemberType('regular')}
-          className={`h-auto px-4 py-3 rounded-lg border-2 text-left flex-col items-start ${
+          className={`h-auto min-w-0 whitespace-normal px-4 py-3 rounded-lg border-2 text-left flex-col items-start ${
             memberType === 'regular'
               ? 'border-action bg-action-muted'
               : 'border-strong hover:border-strong'
           }`}
         >
           <div className="font-semibold text-text-primary">{t('regularLabel')}</div>
-          <div className="text-sm text-text-secondary">CHF {MEMBERSHIP.fees.regular} / Jahr</div>
+          <div className="text-sm text-text-secondary">
+            {t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.regular })}
+          </div>
         </Button>
         <Button
           type="button"
           variant="ghost"
           onClick={() => setMemberType('reduced')}
-          className={`h-auto px-4 py-3 rounded-lg border-2 text-left flex-col items-start ${
+          className={`h-auto min-w-0 whitespace-normal px-4 py-3 rounded-lg border-2 text-left flex-col items-start ${
             memberType === 'reduced'
               ? 'border-action bg-action-muted'
               : 'border-strong hover:border-strong'
           }`}
         >
           <div className="font-semibold text-text-primary">{t('reducedLabel')}</div>
-          <div className="text-sm text-text-secondary">CHF {MEMBERSHIP.fees.reduced} / Jahr</div>
+          <div className="text-sm text-text-secondary">
+            {t('feePerYear', { currency: MEMBERSHIP.currency, fee: MEMBERSHIP.fees.reduced })}
+          </div>
           <div className="text-xs text-text-tertiary mt-0.5">{t('reducedSubLabel')}</div>
         </Button>
       </div>
