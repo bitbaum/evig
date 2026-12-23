@@ -166,6 +166,13 @@ export const BANK = {
 } as const;
 
 /**
+ * Membership fees are collected only once evig has its own bank account, i.e.
+ * after the founding assembly. Until then sign-up registers a founding member
+ * and asks for no money (the app must never show an empty IBAN to pay into).
+ */
+export const COLLECTS_MEMBERSHIP_FEES = BANK.iban !== '';
+
+/**
  * evig payment identity (SSOT) — BTC-native + OrangeCat maker profile.
  * TODO: set evig's real BTC address and OrangeCat profile URL.
  */

@@ -9,7 +9,7 @@ import Heading from '@/components/ui/Heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { IconBadge } from '@/components/ui/IconBadge';
-import { BANK, MEMBERSHIP, ORG } from '@/config/org';
+import { BANK, COLLECTS_MEMBERSHIP_FEES, MEMBERSHIP, ORG } from '@/config/org';
 import { UI_FEEDBACK_MS } from '@/config/limits';
 
 function CopyButton({
@@ -96,61 +96,67 @@ export function MembershipApplicationForm() {
         <div className="bg-action-muted border border-strong rounded-xl p-6 text-center">
           <IconBadge icon={CheckCircle} shape="circle" size="lg" className="mb-4" />
           <Heading level={3} className="text-xl text-action mb-2">
-            {t('welcome')}
+            {COLLECTS_MEMBERSHIP_FEES ? t('welcome') : t('foundingWelcome')}
           </Heading>
-          <p className="text-action">{t('welcomeDesc', { orgName: ORG.name })}</p>
+          <p className="text-action">
+            {COLLECTS_MEMBERSHIP_FEES
+              ? t('welcomeDesc', { orgName: ORG.name })
+              : t('foundingWelcomeDesc', { orgName: ORG.name })}
+          </p>
         </div>
 
-        {/* Payment instructions */}
-        <div className="bg-surface-base border border-strong rounded-xl p-6">
-          <Heading level={3} className="text-lg text-text-primary mb-4">
-            {t('paymentHeading')}
-          </Heading>
-          <p className="text-sm text-text-secondary mb-4">
-            {t('paymentDesc', { currency: MEMBERSHIP.currency, fee })}
-          </p>
-          <div className="bg-surface-raised rounded-lg p-4 space-y-3 text-sm">
-            <div className="flex justify-between items-center">
-              <div>
-                <span className="text-text-tertiary">{t('recipientLabel')}</span>
-                <p className="font-medium text-text-primary">{BANK.accountHolder}</p>
+        {/* Payment instructions: only once evig has its own account */}
+        {COLLECTS_MEMBERSHIP_FEES && (
+          <div className="bg-surface-base border border-strong rounded-xl p-6">
+            <Heading level={3} className="text-lg text-text-primary mb-4">
+              {t('paymentHeading')}
+            </Heading>
+            <p className="text-sm text-text-secondary mb-4">
+              {t('paymentDesc', { currency: MEMBERSHIP.currency, fee })}
+            </p>
+            <div className="bg-surface-raised rounded-lg p-4 space-y-3 text-sm">
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-text-tertiary">{t('recipientLabel')}</span>
+                  <p className="font-medium text-text-primary">{BANK.accountHolder}</p>
+                </div>
+              </div>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-text-tertiary">{t('ibanLabel')}</span>
+                  <p className="font-mono font-medium text-text-primary">{BANK.iban}</p>
+                </div>
+                <CopyButton value={BANK.iban} label={t('copy')} copiedLabel={t('copied')} />
+              </div>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-text-tertiary">{t('bankLabel')}</span>
+                  <p className="text-text-primary">{BANK.name}</p>
+                </div>
+              </div>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-text-tertiary">{t('purposeLabel')}</span>
+                  <p className="font-medium text-text-primary">{paymentRef}</p>
+                </div>
+                <CopyButton value={paymentRef} label={t('copy')} copiedLabel={t('copied')} />
+              </div>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-text-tertiary">{t('amountLabel')}</span>
+                  <p className="font-bold text-action">
+                    {MEMBERSHIP.currency} {fee}
+                  </p>
+                </div>
               </div>
             </div>
-            <div className="flex justify-between items-center">
-              <div>
-                <span className="text-text-tertiary">{t('ibanLabel')}</span>
-                <p className="font-mono font-medium text-text-primary">{BANK.iban}</p>
-              </div>
-              <CopyButton value={BANK.iban} label={t('copy')} copiedLabel={t('copied')} />
-            </div>
-            <div className="flex justify-between items-center">
-              <div>
-                <span className="text-text-tertiary">{t('bankLabel')}</span>
-                <p className="text-text-primary">{BANK.name}</p>
-              </div>
-            </div>
-            <div className="flex justify-between items-center">
-              <div>
-                <span className="text-text-tertiary">{t('purposeLabel')}</span>
-                <p className="font-medium text-text-primary">{paymentRef}</p>
-              </div>
-              <CopyButton value={paymentRef} label={t('copy')} copiedLabel={t('copied')} />
-            </div>
-            <div className="flex justify-between items-center">
-              <div>
-                <span className="text-text-tertiary">{t('amountLabel')}</span>
-                <p className="font-bold text-action">
-                  {MEMBERSHIP.currency} {fee}
-                </p>
-              </div>
-            </div>
+            <p className="text-xs text-text-tertiary mt-3">
+              {t('twintNote', {
+                suffix: session?.user?.email ? t('twintNoteEmail') : t('twintNoteNoEmail'),
+              })}
+            </p>
           </div>
-          <p className="text-xs text-text-tertiary mt-3">
-            {t('twintNote', {
-              suffix: session?.user?.email ? t('twintNoteEmail') : t('twintNoteNoEmail'),
-            })}
-          </p>
-        </div>
+        )}
       </div>
     );
   }
@@ -278,8 +284,10 @@ export function MembershipApplicationForm() {
             <Loader2 className="w-5 h-5 animate-spin" />
             {t('submitting')}
           </>
-        ) : (
+        ) : COLLECTS_MEMBERSHIP_FEES ? (
           t('submitButton', { currency: MEMBERSHIP.currency, fee })
+        ) : (
+          t('foundingSubmit')
         )}
       </Button>
       <p className="text-xs text-text-tertiary">{t('legalNote')}</p>
