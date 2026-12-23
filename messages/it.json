@@ -5542,6 +5542,7 @@
       "reviews": "Recensioni",
       "analytics": "Analisi",
       "kennzahlen": "Indicatori",
+      "nutzung": "Utilizzo",
       "wirkung": "Impatto",
       "transparenz": "Trasparenza",
       "appointments": "Appuntamenti",
@@ -6145,6 +6146,26 @@
     "templateSuffix": "Progetti"
   },
   "admin": {
+    "usage": {
+      "title": "Utilizzo",
+      "lead": "Chi si iscrive e per cosa si usa evig, senza il team",
+      "unreadable": "Non è stato possibile leggere le cifre. Ricarica la pagina.",
+      "via": {
+        "password": "Password",
+        "link": "Link via e-mail"
+      },
+      "did": {
+        "appointment": "Ha prenotato un appuntamento",
+        "workshop": "Iscrizione a un workshop",
+        "proposal": "Ha proposto un workshop",
+        "help": "Ha chiesto aiuto informatico",
+        "listing": "Ha pubblicato un annuncio",
+        "order": "Ha ordinato sul marketplace",
+        "donation": "Ha donato",
+        "message": "Ha scritto un messaggio",
+        "hirn": "Ha chiesto qualcosa a Hirn"
+      }
+    },
     "approvals": {
       "approve": "Approva",
       "release": "Rilascia",

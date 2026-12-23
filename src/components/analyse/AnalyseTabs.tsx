@@ -2,11 +2,12 @@
 
 import { Link, usePathname } from '@/i18n/navigation';
 import { navLinkClass } from '@/lib/design/nav';
-import { PiggyBank, TrendingUp, Target, Eye } from 'lucide-react';
+import { PiggyBank, TrendingUp, Target, Eye, Users } from 'lucide-react';
 
 const TABS = [
   { href: '/admin/analyse/finanzen', label: 'Finanzen', icon: PiggyBank },
   { href: '/admin/analyse/kennzahlen', label: 'Kennzahlen', icon: TrendingUp },
+  { href: '/admin/analyse/nutzung', label: 'Nutzung', icon: Users },
   { href: '/admin/analyse/wirkung', label: 'Wirkung', icon: Target },
   { href: '/admin/analyse/transparenz', label: 'Transparenz', icon: Eye },
 ];

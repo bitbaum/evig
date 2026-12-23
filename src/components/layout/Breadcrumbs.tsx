@@ -64,6 +64,7 @@ const SEGMENT_KEYS: Record<string, string> = {
   reviews: 'reviews',
   analytics: 'analytics',
   kennzahlen: 'kennzahlen',
+  nutzung: 'nutzung',
   wirkung: 'wirkung',
   transparenz: 'transparenz',
   appointments: 'appointments',

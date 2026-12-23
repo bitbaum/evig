@@ -5545,6 +5545,7 @@
       "vacancies": "Vacancies",
       "applications": "Applications",
       "kennzahlen": "Metrics",
+      "nutzung": "Usage",
       "wirkung": "Impact",
       "transparenz": "Transparency",
       "appointments": "Appointments",
@@ -6145,6 +6146,26 @@
     "templateSuffix": "Projects"
   },
   "admin": {
+    "usage": {
+      "title": "Usage",
+      "lead": "Who signs up and what evig is used for, without the team",
+      "unreadable": "The figures could not be read just now. Please reload the page.",
+      "via": {
+        "password": "Password",
+        "link": "Email link"
+      },
+      "did": {
+        "appointment": "Booked an appointment",
+        "workshop": "Signed up for a workshop",
+        "proposal": "Proposed a workshop",
+        "help": "Asked for IT help",
+        "listing": "Posted a listing",
+        "order": "Ordered on the marketplace",
+        "donation": "Donated",
+        "message": "Wrote a message",
+        "hirn": "Asked Hirn something"
+      }
+    },
     "approvals": {
       "approve": "Approve",
       "release": "Release",
