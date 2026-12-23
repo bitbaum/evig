@@ -10,7 +10,7 @@ tags:
   - zusammenarbeit
   - mission
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Under our logo stand three words: **menschen, hardware, knowhow**. Two of them — people and know-how — are not about devices at all, but about persons: about what they can do, learn and become. That is no accident. A used laptop that others wrote off long ago works again after being repaired — and reaches, via our [marketplace](/marketplace), someone who needs it. That is the visible half of our mission. The other half is about people who have fallen out of working life or never properly found their way into it, and who find with us a place where their contribution counts.

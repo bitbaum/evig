@@ -15,7 +15,7 @@ published: true
 
 Es ist immer dieselbe Geschichte. Ein fünf Jahre altes Tablet, Display intakt, Akku hält noch Ladung, landet in der Schublade — oder schlimmer, im Abfall. Der Grund ist fast nie ein Defekt. Er lautet: „Es kriegt keine Updates mehr“ oder „Eine App läuft nicht mehr“. Das sind keine Hardware-Tode. Das sind künstliche Tode, und man kann sie rückgängig machen.
 
-Bei RevampIT sehen wir diese Geräte täglich. Dieser Beitrag zeigt, warum ein altes Tablet fast immer mehr wert ist als sein Materialpreis — technisch, ökologisch und praktisch.
+Dieser Beitrag zeigt, warum ein altes Tablet fast immer mehr wert ist als sein Materialpreis — technisch, ökologisch und praktisch.
 
 ## Das Problem in Zahlen
 
@@ -63,7 +63,7 @@ Nicht jedes Tablet braucht einen kompletten OS-Wechsel, um nützlich zu bleiben.
 
 **So machst du eins draus — und sperrst es im Kiosk-Modus.** Der Weg ist kurz. Wähl die Rolle und stell das Tablet dorthin, wo Strom ist — die meisten bleiben dauerhaft eingesteckt, ein müder Akku spielt dann keine Rolle. Spiel optional ein schlankes, freies OS auf (nächster Abschnitt), vor allem wenn das Gerät ins Netz soll, und richte die eine App ein, die es künftig zeigt. Der entscheidende Schritt ist, das Gerät auf genau diese App zu sperren, damit niemand durch Menüs wandert oder versehentlich etwas anderes öffnet — das nennt sich **Kiosk-Modus**. Android bringt dafür ab Werk die *Bildschirm-Fixierung* (Screen Pinning) mit; für fest verbaute Panels gibt es dedizierte Kiosk-Apps, die noch strenger auf eine einzige Web-Oberfläche oder App festnageln. Auf dem iPad heisst dieselbe Funktion *Geführter Zugriff* (Einstellungen → Bedienungshilfen) — genau richtig für das Kinder- oder das letzte-iPadOS-Gerät von weiter oben. Zum Schluss hängst du das Gerät ins Gäste- oder IoT-WLAN und schaltest nicht gebrauchte Konten und Sensoren ab. Fertig ist ein Terminal, das jahrelang genau eine Sache tut.
 
-**Wer so etwas braucht.** Mehr Leute, als man denkt. Haushalte: Smart-Home-Panel, Kinder-Lerngerät, Rezept- oder Fotobildschirm. Cafés, Läden und Praxen: Menü- und Infotafeln (Digital Signage), Anmelde- und Feedback-Terminals, Warte- und Buchungsanzeigen. Schulen, Bibliotheken und Makerspaces: günstige, fest zugeordnete Lern- und Infostationen. Pflege und Barrierefreiheit: ein auf eine Video- oder Fotoapp gesperrtes Gerät ist für ältere Menschen oder Menschen mit Unterstützungsbedarf oft brauchbarer als ein voll offenes Tablet. Für all das ist ein aufbereitetes Tablet im Kiosk-Modus deutlich günstiger — und ökologisch weit sinnvoller — als eigens gekaufte Kiosk-Hardware. Genau solche Geräte kann RevampIT aus Spenden aufbereiten und weitergeben.
+**Wer so etwas braucht.** Mehr Leute, als man denkt. Haushalte: Smart-Home-Panel, Kinder-Lerngerät, Rezept- oder Fotobildschirm. Cafés, Läden und Praxen: Menü- und Infotafeln (Digital Signage), Anmelde- und Feedback-Terminals, Warte- und Buchungsanzeigen. Schulen, Bibliotheken und Makerspaces: günstige, fest zugeordnete Lern- und Infostationen. Pflege und Barrierefreiheit: ein auf eine Video- oder Fotoapp gesperrtes Gerät ist für ältere Menschen oder Menschen mit Unterstützungsbedarf oft brauchbarer als ein voll offenes Tablet. Für all das ist ein aufbereitetes Tablet im Kiosk-Modus deutlich günstiger — und ökologisch weit sinnvoller — als eigens gekaufte Kiosk-Hardware.
 
 **Geht das komplett mit Open Source?** Auf Android: ja, durchgehend. Der Unterbau ist ein freies OS wie LineageOS oder /e/OS (nächster Abschnitt), die Apps kommen aus dem quelloffenen App-Store *F-Droid*, die Sperre übernimmt eine quelloffene Kiosk-App (etwa *Webview Kiosk* oder *WallPanel*), und ein Dashboard liefert das ebenfalls quelloffene *Home Assistant*. Kein Google-Konto, kein Tracking, keine Lizenzkosten — ideal für Vereine, Schulen und alle, die volle Kontrolle wollen. Nur das iPad bleibt aussen vor: Der gesperrte Bootloader lässt kein freies OS zu, hier bleibt es beim *Geführten Zugriff* auf dem originalen iPadOS.
 
@@ -98,7 +98,7 @@ Ein eigenes Betriebssystem zu installieren folgt auf fast jedem Android-Tablet d
 
 ## Wenn Weiternutzung nicht mehr geht
 
-Ist ein Tablet wirklich am Ende, gehört es trotzdem nicht in den Abfall: Versiegelte Akkus sind ein Brandrisiko, und die Materialien sind wertvoll. Bring es zu RevampIT — wir reparieren es für jemanden, der es braucht, gewinnen Ersatzteile daraus oder recyceln es fachgerecht, so wie es die anderen 77,7 Prozent nie wurden.
+Ist ein Tablet wirklich am Ende, gehört es trotzdem nicht in den Abfall: Versiegelte Akkus sind ein Brandrisiko, und die Materialien sind wertvoll. Bring es zu einer Sammelstelle, damit es fachgerecht recycelt wird, so wie es die anderen 77,7 Prozent nie wurden.
 
 **Gebrauchte Computer werden repariert und weitergegeben — nicht entsorgt.**
 

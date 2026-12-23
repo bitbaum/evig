@@ -9,7 +9,7 @@ tags:
   - reparatur
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 La domanda sullo shop partiva da una premessa sbagliata. Non ci serve una seconda pagina shop che, accanto al marketplace, spieghi dove si può comprare. Chi clicca su "Shop" vuole vedere i prodotti, confrontarli e arrivare il più rapidamente possibile alla decisione d'acquisto. Per questo lo shop online è ora il marketplace.

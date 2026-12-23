@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 In the first part, [«The Second Life of a Tablet»](/blog/tablets-second-life), we settled the fundamentals: almost no tablet in the drawer is broken. It was abandoned by its software — and with a free operating system and a single, fixed job it can keep working for years. «Give the old device a new job», we said. That was the theory.

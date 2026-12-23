@@ -9,7 +9,7 @@ tags:
   - reparatur
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 The shop question had a false premise. We do not need a second shop page that, alongside the marketplace, explains where you can buy. Anyone who clicks "Shop" wants to see products, compare them, and reach a purchase decision as quickly as possible. That is why the online shop is now the marketplace.

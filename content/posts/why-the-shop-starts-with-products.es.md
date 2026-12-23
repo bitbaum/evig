@@ -9,7 +9,7 @@ tags:
   - reparatur
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 La pregunta de la tienda partía de una premisa falsa. No necesitamos una segunda página de tienda que, junto al marketplace, explique dónde se puede comprar. Quien hace clic en "Tienda" quiere ver productos, compararlos y llegar lo antes posible a la decisión de compra. Por eso la tienda online es ahora el marketplace.

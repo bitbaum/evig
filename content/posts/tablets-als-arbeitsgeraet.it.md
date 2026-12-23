@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 Nella prima parte, [«La seconda vita di un tablet»](/blog/tablets-second-life), abbiamo chiarito le basi: quasi nessun tablet nel cassetto è rotto. È stato abbandonato dal suo software — e con un sistema operativo libero e un unico compito fisso può funzionare ancora per anni. «Dai al vecchio dispositivo un nuovo compito», dicevamo. Quella era la teoria.

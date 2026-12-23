@@ -9,7 +9,7 @@ tags:
   - reparatur
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 Die Shop-Frage hatte eine falsche Prämisse. Wir brauchen keine zweite Shop-Seite, die neben dem Marktplatz erklärt, wo man kaufen kann. Wer auf "Shop" klickt, will Produkte sehen, vergleichen und möglichst schnell zur Kaufentscheidung kommen. Deshalb ist der Online-Shop jetzt der Marktplatz.

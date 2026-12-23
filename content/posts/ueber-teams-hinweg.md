@@ -9,7 +9,7 @@ tags:
   - fundraising
   - upcycling
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Eine Plattform, die den ganzen Verein trägt — vom öffentlichen Marktplatz bis zur internen Zeiterfassung — entsteht nicht in einem abgeschlossenen Raum. Sie berührt fast jeden Bereich der Organisation, und an vielen Stellen ist die Arbeit bewusst über die Grenzen des eigenen Teams hinausgegangen: dorthin, wo gerade ein Bedarf war, oder dorthin, wo jemand um Hilfe gebeten hat. Dieser Beitrag macht diese Stellen sichtbar.

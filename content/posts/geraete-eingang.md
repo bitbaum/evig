@@ -13,7 +13,7 @@ tags:
   - architektur
   - automatisierung
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Jedes Gerät, das bei Revamp-IT ein zweites Leben bekommt, muss zuerst *ins System*. Klingt banal. War es nicht. Genau an dieser unscheinbaren Stelle — dem Erfassen — verlor die Werkstatt über Jahre am meisten Zeit, und genau hier ist am wenigsten Wertschöpfung: Ein Laptop wird nicht besser, nur weil jemand seine Daten abtippt. Diese Geschichte handelt davon, wie wir aus fünfzehn Minuten Handarbeit eine Aufnahme in Sekunden gemacht haben — und was technisch dahintersteckt.

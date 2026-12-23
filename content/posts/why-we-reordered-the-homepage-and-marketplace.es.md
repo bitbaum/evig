@@ -14,7 +14,7 @@ published: true
 
 Hemos vuelto a ponderar la página de inicio, el punto de entrada al marketplace y el hub de ayuda informática. El detonante fue una pregunta sencilla: ¿qué deben hacer primero las visitantes y los visitantes?
 
-La antigua jerarquía no daba una respuesta clara. La llamada a la acción más visible era "Donar dispositivo". Eso es importante para RevampIT, pero no siempre es la necesidad más importante de las personas que llegan a la web. Muchas quieren comprar un dispositivo económico y verificado. Otras tienen un dispositivo roto y buscan reparación o apoyo. Y otras quieren colaborar más adelante, donar dispositivos o convertirse en técnicas.
+La antigua jerarquía no daba una respuesta clara. La llamada a la acción más visible era "Donar dispositivo". Eso es importante para nosotros, pero no siempre es la necesidad más importante de las personas que llegan a la web. Muchas quieren comprar un dispositivo económico y verificado. Otras tienen un dispositivo roto y buscan reparación o apoyo. Y otras quieren colaborar más adelante, donar dispositivos o convertirse en técnicas.
 
 Desde el punto de vista del negocio, la tienda, el marketplace y la búsqueda de reparación deben guiar con más fuerza. Generan uso directo, ingresos, confianza y relaciones recurrentes. Las donaciones de hardware siguen siendo parte de la economía circular, pero pertenecen a "Participar", a las campañas y a caminos secundarios adecuados.
 

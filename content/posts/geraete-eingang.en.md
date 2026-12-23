@@ -13,7 +13,7 @@ tags:
   - architektur
   - automatisierung
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Every device that gets a second life at Revamp-IT first has to get *into the system*. Sounds trivial. It wasn't. This unremarkable step — intake — is where the workshop lost the most time for years, and it's where there is the least value to add: a laptop doesn't get better because someone types out its specs. This is the story of how we turned fifteen minutes of manual work into an intake that takes seconds — and what's underneath it, technically.

@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 1부 [「태블릿의 두 번째 삶」](/blog/tablets-second-life)에서 기본을 정리했습니다. 서랍 속 태블릿은 거의 고장 나지 않았습니다. 소프트웨어에 버려졌을 뿐입니다 — 자유로운 운영체제와 고정된 하나의 역할을 주면 몇 년을 더 쓸 수 있습니다. 「오래된 기기에 새 역할을 주자」고 했습니다. 그것이 이론이었습니다.

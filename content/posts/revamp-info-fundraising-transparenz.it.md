@@ -9,7 +9,7 @@ tags:
   - stiftungen
   - gesuche
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Dall'esterno, la raccolta fondi per un'associazione di pubblica utilità sembra più semplice di quanto sia. Si pensa: buona causa, cifre oneste, qualche richiesta — i soldi arriveranno. In realtà la raccolta fondi è lavoro manuale. Ore di faticoso lavoro manuale che nessuno vede e che comunque decidono della sopravvivenza di un progetto.

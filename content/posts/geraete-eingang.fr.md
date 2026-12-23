@@ -13,7 +13,7 @@ tags:
   - architektur
   - automatisierung
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Chaque appareil qui reçoit une seconde vie chez Revamp-IT doit d'abord entrer *dans le système*. Cela paraît anodin. Ça ne l'était pas. C'est précisément à cette étape discrète — l'enregistrement — que l'atelier a perdu le plus de temps pendant des années, et c'est là que la valeur ajoutée est la plus faible : un ordinateur portable ne s'améliore pas parce que quelqu'un tape ses caractéristiques. Cette histoire raconte comment nous avons transformé quinze minutes de travail manuel en une saisie qui prend quelques secondes — et ce qui se cache derrière, techniquement.

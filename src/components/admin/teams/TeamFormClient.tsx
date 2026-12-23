@@ -136,14 +136,14 @@ export default function TeamFormClient({ team }: { team?: TeamDetail }) {
         <FormField
           label="Betreute Mailordner"
           htmlFor="mail_folders"
-          hint="Ein Eintrag pro Zeile (oder mit Komma getrennt), z.B. finanz@revamp-it.ch"
+          hint="Ein Eintrag pro Zeile (oder mit Komma getrennt), z.B. finanz@example.org"
         >
           <Textarea
             id="mail_folders"
             value={form.mail_folders}
             onChange={set('mail_folders')}
             rows={4}
-            placeholder={'finanz@revamp-it.ch\nintern@revamp-it.ch'}
+            placeholder={'finanz@example.org\nintern@example.org'}
           />
         </FormField>
 

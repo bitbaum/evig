@@ -9,7 +9,7 @@ tags:
   - reparatur
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 La question de la boutique partait d'une fausse prémisse. Nous n'avons pas besoin d'une deuxième page de boutique qui, à côté du marché, explique où l'on peut acheter. Quand on clique sur « Boutique », on veut voir des produits, les comparer et arriver le plus vite possible à une décision d'achat. C'est pourquoi la boutique en ligne, c'est maintenant le marché.

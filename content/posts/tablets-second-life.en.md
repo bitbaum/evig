@@ -15,7 +15,7 @@ published: true
 
 It's always the same story. A five-year-old tablet, screen intact, battery still holding a charge, ends up in a drawer — or worse, in the bin. The reason is almost never a fault. It's "it won't update any more" or "an app stopped working." These aren't hardware deaths. They're artificial deaths, and they can be undone.
 
-At RevampIT we see these devices every day. This post lays out why an old tablet is almost always worth more than its scrap value — technically, environmentally, and practically.
+This post lays out why an old tablet is almost always worth more than its scrap value — technically, environmentally, and practically.
 
 ## The problem in numbers
 
@@ -63,7 +63,7 @@ Not every tablet needs a full OS transplant to stay useful. A device that's too 
 
 **How to make one — and lock it into kiosk mode.** The path is short. Pick the role and put the tablet where there's power — most stay permanently plugged in, so a tired battery no longer matters. Optionally flash a lean, free OS (next section), especially if it's going online, and set up the one app it will show from now on. The decisive step is locking the device to exactly that app, so nobody wanders through menus or opens something else by accident — this is called **kiosk mode**. Android has *screen pinning* built in; for permanently mounted panels there are dedicated kiosk apps that pin the device even more strictly to a single web dashboard or app. On the iPad the same feature is called *Guided Access* (Settings → Accessibility) — exactly right for the kids' device or the last-supported-iPadOS tablet from earlier. Finally, put the device on a guest or IoT Wi-Fi and switch off any accounts and sensors it doesn't need. The result is a terminal that does exactly one thing, for years.
 
-**Who wants one.** More people than you'd think. Households: smart-home panel, kids' learning device, recipe or photo screen. Cafés, shops, and clinics: menu and info boards (digital signage), sign-in and feedback terminals, queue and booking displays. Schools, libraries, and makerspaces: cheap, dedicated learning and info stations. Care and accessibility: a device locked to a single video-call or photo app is often more usable for older people or people who need support than a fully open tablet. For all of these, a refurbished tablet in kiosk mode is far cheaper — and far greener — than purpose-built kiosk hardware. These are exactly the devices RevampIT can refurbish from donations and pass on.
+**Who wants one.** More people than you'd think. Households: smart-home panel, kids' learning device, recipe or photo screen. Cafés, shops, and clinics: menu and info boards (digital signage), sign-in and feedback terminals, queue and booking displays. Schools, libraries, and makerspaces: cheap, dedicated learning and info stations. Care and accessibility: a device locked to a single video-call or photo app is often more usable for older people or people who need support than a fully open tablet. For all of these, a refurbished tablet in kiosk mode is far cheaper — and far greener — than purpose-built kiosk hardware.
 
 **Can it be fully open source?** On Android: yes, end to end. The base is a free OS like LineageOS or /e/OS (next section), the apps come from the open-source store *F-Droid*, the lockdown is handled by an open-source kiosk app (such as *Webview Kiosk* or *WallPanel*), and a dashboard is served by the equally open-source *Home Assistant*. No Google account, no tracking, no licence fees — ideal for associations, schools, and anyone who wants full control. Only the iPad is left out: its locked bootloader allows no free OS, so there it stays with *Guided Access* on the original iPadOS.
 
@@ -98,7 +98,7 @@ Installing a custom operating system follows the same arc on almost every Androi
 
 ## When reuse is no longer possible
 
-If a tablet is genuinely finished, it still doesn't belong in the bin: sealed batteries are a fire risk, and the materials are valuable. Bring it to RevampIT — we'll repair it for someone who needs it, harvest it for parts, or recycle it properly, the way the other 77.7 percent never was.
+If a tablet is genuinely finished, it still doesn't belong in the bin: sealed batteries are a fire risk, and the materials are valuable. Take it to a collection point so it is recycled properly, the way the other 77.7 percent never was.
 
 **Used computers repaired and rehomed — not landfilled.**
 

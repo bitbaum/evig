@@ -10,6 +10,7 @@ tags:
   - runbook
 publishedAt: "2026-07-09"
 visibility: unlisted
+published: false
 ---
 
 Bring **net.miaumuh.ch** (RevampIT's Mastodon) from an old release to the latest — cleanly, reversibly, without dropping off the network — and keep it healthy afterward. Written for the actual box, not a generic install.

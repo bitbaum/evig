@@ -14,7 +14,7 @@ published: true
 
 Nous avons repondéré la page d'accueil, l'entrée du marché et le hub d'aide informatique. Le déclencheur était une question simple : que doivent faire les visiteuses et visiteurs en premier ?
 
-L'ancienne hiérarchie n'y apportait pas de réponse claire. L'appel le plus visible était « Faire don d'un appareil ». C'est important pour RevampIT, mais ce n'est pas toujours le besoin le plus important des personnes qui arrivent sur le site. Beaucoup veulent acheter un appareil abordable et contrôlé. D'autres ont un appareil en panne et cherchent une réparation ou du soutien. D'autres encore souhaitent aider plus tard, faire don d'appareils ou devenir technicien.
+L'ancienne hiérarchie n'y apportait pas de réponse claire. L'appel le plus visible était « Faire don d'un appareil ». C'est important pour nous, mais ce n'est pas toujours le besoin le plus important des personnes qui arrivent sur le site. Beaucoup veulent acheter un appareil abordable et contrôlé. D'autres ont un appareil en panne et cherchent une réparation ou du soutien. D'autres encore souhaitent aider plus tard, faire don d'appareils ou devenir technicien.
 
 Du point de vue business, la boutique, le marché et la recherche de réparation doivent guider davantage. Ils génèrent une utilisation directe, du chiffre d'affaires, de la confiance et des relations récurrentes. Les dons de matériel restent une partie de l'économie circulaire, mais ils ont leur place dans « Participer », dans les campagnes et dans les chemins secondaires appropriés.
 

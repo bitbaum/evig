@@ -84,7 +84,7 @@ export default function InviteByEmailForm({ teamId }: Props) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="name@revamp-it.ch"
+            placeholder="name@example.org"
             maxLength={200}
             required
           />

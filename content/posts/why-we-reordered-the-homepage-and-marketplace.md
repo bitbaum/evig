@@ -14,7 +14,7 @@ published: true
 
 Wir haben die Startseite, den Marktplatz-Einstieg und den IT-Hilfe-Hub neu gewichtet. Der Auslöser war eine einfache Frage: Was sollen Besucherinnen und Besucher als Erstes tun?
 
-Die alte Hierarchie gab darauf keine klare Antwort. Der sichtbarste Aufruf war "Gerät spenden". Das ist für RevampIT wichtig, aber es ist nicht immer der wichtigste Bedarf der Menschen, die auf die Website kommen. Viele wollen ein günstiges, geprüftes Gerät kaufen. Andere haben ein kaputtes Gerät und suchen Reparatur oder Unterstützung. Wieder andere möchten später mithelfen, Geräte spenden oder Techniker werden.
+Die alte Hierarchie gab darauf keine klare Antwort. Der sichtbarste Aufruf war "Gerät spenden". Das ist für uns wichtig, aber es ist nicht immer der wichtigste Bedarf der Menschen, die auf die Website kommen. Viele wollen ein günstiges, geprüftes Gerät kaufen. Andere haben ein kaputtes Gerät und suchen Reparatur oder Unterstützung. Wieder andere möchten später mithelfen, Geräte spenden oder Techniker werden.
 
 Aus Business-Sicht müssen Shop, Marktplatz und Reparatur-Suche stärker führen. Sie erzeugen direkte Nutzung, Umsatz, Vertrauen und wiederkehrende Beziehungen. Hardware-Spenden bleiben Teil der Kreislaufwirtschaft, aber sie gehören in "Mitmachen", in Kampagnen und in passende Nebenpfade.
 

@@ -9,7 +9,7 @@ tags:
   - stiftungen
   - gesuche
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 De l'extérieur, la collecte de fonds pour une association d'utilité publique paraît plus simple qu'elle ne l'est. On se dit : bonne cause, chiffres honnêtes, quelques demandes — l'argent finira bien par arriver. En réalité, la collecte de fonds est un travail manuel. Des heures de travail fastidieux que personne ne voit et qui décident pourtant de la survie d'un projet.

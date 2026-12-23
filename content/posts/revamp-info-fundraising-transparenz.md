@@ -9,7 +9,7 @@ tags:
   - stiftungen
   - gesuche
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Fundraising für einen gemeinnützigen Verein sieht von aussen einfacher aus, als es ist. Man denkt: gute Sache, ehrliche Zahlen, ein paar Anträge — das Geld kommt schon. In Wirklichkeit ist Fundraising Handarbeit. Stundenlange, mühsame Handarbeit, die niemand sieht und die trotzdem über das Überleben eines Projekts entscheidet.

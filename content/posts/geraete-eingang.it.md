@@ -13,7 +13,7 @@ tags:
   - architektur
   - automatisierung
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Ogni dispositivo che ottiene una seconda vita da Revamp-IT deve prima *entrare nel sistema*. Sembra banale. Non lo era. Proprio in questo punto poco appariscente — la registrazione — l'officina ha perso per anni più tempo di ogni altra fase, ed è qui che il valore aggiunto è minimo: un laptop non diventa migliore solo perché qualcuno ne digita i dati. Questa è la storia di come abbiamo trasformato quindici minuti di lavoro manuale in una registrazione che richiede pochi secondi — e di che cosa c'è dietro, dal punto di vista tecnico.

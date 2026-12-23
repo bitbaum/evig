@@ -10,7 +10,7 @@ tags:
   - monitoring
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 RevampIT는 현재 `revampit.orangecat.ch`에서 Hetzner 위의 셀프 호스트 앱으로 실행됩니다. 공개 도메인 `revamp-it.ch`는 아직 오래된 Joomla/Apache 사이트를 가리키므로 새 플랫폼의 프로덕션 대상이 아닙니다.

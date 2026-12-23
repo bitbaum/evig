@@ -9,7 +9,7 @@ tags:
   - stiftungen
   - gesuche
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Desde fuera, la captación de fondos para una asociación de utilidad pública parece más sencilla de lo que es. Uno piensa: buena causa, cifras honestas, unas cuantas solicitudes — el dinero ya llegará. En realidad, la captación de fondos es trabajo manual. Horas de trabajo tedioso que nadie ve y que, sin embargo, decide la supervivencia de un proyecto.
