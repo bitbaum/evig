@@ -157,7 +157,6 @@ export function SiliconPlanet() {
       <picture>
         <source media="(max-width: 767px)" srcSet="/home/planet-tall.webp" />
         {/* The one picture that decides how fast the page feels: sent as it is. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/home/planet-wide.webp"
           alt=""
