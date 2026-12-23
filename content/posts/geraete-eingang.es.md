@@ -13,7 +13,7 @@ tags:
   - architektur
   - automatisierung
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Cada dispositivo que recibe una segunda vida en Revamp-IT primero tiene que entrar *en el sistema*. Suena trivial. No lo era. Justo en este paso discreto — el registro — es donde el taller perdió más tiempo durante años, y es donde hay menos valor que aportar: un portátil no mejora porque alguien teclee sus especificaciones. Esta es la historia de cómo convertimos quince minutos de trabajo manual en un registro que tarda segundos — y qué hay debajo, técnicamente.

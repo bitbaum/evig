@@ -1,7 +1,6 @@
 ---
 title: "Wie ich mit KI entwickle — und warum gute Software so entsteht"
 excerpt: "Software, die mit KI gebaut wird, entsteht anders als ein klassisches Projekt: nicht Plan, dann Umsetzung, sondern bauen, um zu lernen. Warum das lauffähige System der eigentliche Vorschlag ist — und warum es wenig Sinn ergibt, jeden Schritt vorab abzunehmen."
-featuredImage: "/blog/showcase-revampit-home.png"
 category: "Technik"
 tags:
   - entwicklung
@@ -12,7 +11,7 @@ publishedAt: "2026-07-21"
 published: true
 ---
 
-Wer die Revamp-IT-Plattform benutzt, sieht das Ergebnis: einen Marktplatz, eine IT-Hilfe, die Geräte-Erfassung, die Zeiterfassung, acht Sprachen. Was man nicht sieht, ist die Art, wie das entstanden ist. Und weil diese Art oft missverstanden wird, ist dieser Beitrag ein Blick in die Werkstatt — nicht auf das *Was*, sondern auf das *Wie*.
+Wer die evig-Plattform benutzt, sieht das Ergebnis: einen Marktplatz, eine IT-Hilfe, die Geräte-Erfassung, die Zeiterfassung, acht Sprachen. Was man nicht sieht, ist die Art, wie das entstanden ist. Und weil diese Art oft missverstanden wird, ist dieser Beitrag ein Blick in die Werkstatt — nicht auf das *Was*, sondern auf das *Wie*.
 
 ## Klassische Software: erst der Plan, dann der Bau
 
@@ -32,7 +31,7 @@ Hier liegt der häufigste Reibungspunkt. In der klassischen Welt gilt: Bevor du 
 
 Man kann ein Experiment nicht sinnvoll vorab abnehmen, dessen Ergebnis noch niemand kennt — auch der nicht, der es macht. Was man abnehmen kann, ist das **Resultat**: das lauffähige Stück Software, das man anschauen, ausprobieren und beurteilen kann. Genau darum ist bei dieser Arbeitsweise nicht der Plan die Einheit der Überprüfung, sondern das fertige, sichtbare Ergebnis.
 
-Und dieses Ergebnis ist maximal offen gelegt. Alles läuft live auf **revampit.orangecat.ch**. Jede Änderung steht in der Versionsgeschichte. Nichts passiert im Verborgenen. Das lauffähige System *ist* der Vorschlag — und der ist für alle einsehbar und für alle kritisierbar.
+Und dieses Ergebnis ist maximal offen gelegt. Alles läuft live auf **evig.orangecat.ch**. Jede Änderung steht in der Versionsgeschichte. Nichts passiert im Verborgenen. Das lauffähige System *ist* der Vorschlag — und der ist für alle einsehbar und für alle kritisierbar.
 
 ## Zusammenarbeit hat hier eine andere Form — nicht weniger davon
 
@@ -44,4 +43,4 @@ Feedback ist ausdrücklich willkommen. Was sich unterscheidet, ist nur die *Reih
 
 Am Ende zählt nicht, wie man über Arbeitsweisen redet, sondern was dabei herauskommt. Aus drei getrennten Alt-Systemen ist eine zusammenhängende Plattform geworden, die heute läuft, mehrsprachig ist und den ganzen Weg vom gespendeten Altgerät bis zur neuen Besitzerin abbildet. Das ist in dieser Zeit, mit diesen Mitteln, kein Ergebnis von endlosen Abstimmungsrunden — es ist das Ergebnis einer Arbeitsweise, die schnell baut, alles offenlegt und sich am Resultat messen lässt.
 
-Wer wissen will, wie ich arbeite, muss nicht auf mein Wort vertrauen. Es steht alles offen da: unter **revampit.orangecat.ch**, und Zeile für Zeile in der Versionsgeschichte.
+Wer wissen will, wie ich arbeite, muss nicht auf mein Wort vertrauen. Es steht alles offen da: unter **evig.orangecat.ch**, und Zeile für Zeile in der Versionsgeschichte.

@@ -33,6 +33,16 @@ export type BlogCategoryKey = (typeof BLOG_CATEGORY_KEYS)[number];
 export const RETIRED_POST_REDIRECTS: Record<string, string> = {
   // Retired 2026-08 (commit 9159b4ff1) — superseded by `gebaut-nicht-gewollt`.
   'die-revamp-it-plattform': '/blog',
+  // Offline since 2026-12-23: about Revamp-IT, not evig. `gebaut-nicht-gewollt`
+  // stays, because it tells how evig spun off.
+  'ein-platz-an-dem-beitrag-zaehlt': '/blog', // URL slug
+  'revamp-info-fundraising-transparenz': '/blog',
+  'tablets-als-arbeitsgeraet': '/blog',
+  'why-the-shop-starts-with-products': '/blog',
+  'why-we-hardened-the-self-host-deploy': '/blog',
+  'ueber-teams-hinweg': '/blog',
+  'geraete-eingang': '/blog',
+  'mastodon-upgrade-runbook-abd1e5f1': '/blog',
 };
 
 // AUDIENCE — access-control axis. The SSOT lives in `@/config/content-audience`

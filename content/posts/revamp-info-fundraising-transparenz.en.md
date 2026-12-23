@@ -9,7 +9,7 @@ tags:
   - stiftungen
   - gesuche
 publishedAt: "2026-07-21"
-published: true
+published: false
 ---
 
 Fundraising for a non-profit association looks easier from the outside than it is. You think: good cause, honest numbers, a few applications — the money will come. In reality, fundraising is manual labour. Hours of tedious manual work that nobody sees and that nonetheless decides whether a project survives.

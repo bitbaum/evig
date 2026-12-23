@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 Im ersten Teil, [«Das zweite Leben eines Tablets»](/blog/tablets-second-life), haben wir das Grundsätzliche geklärt: Fast kein Tablet in der Schublade ist defekt. Es wurde von seiner Software im Stich gelassen — und lässt sich mit einem freien Betriebssystem und einer einzigen, fest zugewiesenen Aufgabe jahrelang weiter nutzen. «Gib dem alten Gerät eine neue Aufgabe», hiess es dort. Das war die Theorie.

@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 Dans la première partie, [«La seconde vie d'une tablette»](/blog/tablets-second-life), nous avons posé les bases : presque aucune tablette au fond d'un tiroir n'est cassée. Elle a été abandonnée par son logiciel — et avec un système d'exploitation libre et une seule tâche fixe, elle peut servir des années encore. «Donne une nouvelle tâche au vieil appareil», disions-nous. C'était la théorie.

@@ -41,7 +41,7 @@ const ALLOW = [
   /src\/lib\/permissions\.ts$/,
   /src\/config\/e2e-test-accounts\.ts$/,
   /src\/config\/blog-authors\.ts$/,
-  /src\/lib\/marketplace\/publish-revampit-listing\.ts$/,
+  /src\/config\/shop-seller\.ts$/,
   /src\/lib\/ai\/config\/prompts\//,
   /src\/components\/admin\/teams\//,
   /src\/app\/einladung\//,

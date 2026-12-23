@@ -136,7 +136,7 @@ Antworte NUR mit folgendem JSON (lass Felder weg, die nicht genannt oder klar ab
 {
   "name": "Kurzer Team-Name (z.B. 'Orga-Team')",
   "purpose": "Zweck / Zuständigkeit in 1-3 Sätzen",
-  "mail_folders": ["betreute Mailadressen, z.B. finanz@revamp-it.ch"],
+  "mail_folders": ["betreute Mailadressen, z.B. finanz@example.org"],
   "meeting_cadence": "Sitzungsrhythmus in einem Wort/Satz (z.B. 'wöchentlich')",
   "accent": "eine Option aus: ${TEAM_ACCENT_LISTE}"
 }

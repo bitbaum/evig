@@ -10,7 +10,7 @@ tags:
   - monitoring
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 RevampIT funciona actualmente como app self-host en Hetzner bajo `revampit.orangecat.ch`. El dominio público `revamp-it.ch` todavía apunta a la vieja página Joomla/Apache y por eso no es el objetivo de producción de la nueva plataforma.

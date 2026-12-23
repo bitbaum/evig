@@ -14,7 +14,7 @@ published: true
 
 Abbiamo ridefinito i pesi della pagina iniziale, dell'ingresso al marketplace e dell'hub di aiuto IT. Il punto di partenza era una domanda semplice: cosa dovrebbero fare per primi i visitatori?
 
-La vecchia gerarchia non dava una risposta chiara. L'invito più visibile era "Dona un dispositivo". Questo è importante per RevampIT, ma non è sempre il bisogno più importante delle persone che arrivano sul sito. Molti vogliono comprare un dispositivo economico e verificato. Altri hanno un dispositivo rotto e cercano riparazione o supporto. Altri ancora vorrebbero più avanti dare una mano, donare dispositivi o diventare tecnici.
+La vecchia gerarchia non dava una risposta chiara. L'invito più visibile era "Dona un dispositivo". Questo è importante per noi, ma non è sempre il bisogno più importante delle persone che arrivano sul sito. Molti vogliono comprare un dispositivo economico e verificato. Altri hanno un dispositivo rotto e cercano riparazione o supporto. Altri ancora vorrebbero più avanti dare una mano, donare dispositivi o diventare tecnici.
 
 Dal punto di vista del business, shop, marketplace e ricerca di riparazioni devono guidare di più. Generano uso diretto, fatturato, fiducia e relazioni ricorrenti. Le donazioni di hardware restano parte dell'economia circolare, ma appartengono a "Partecipa", alle campagne e a percorsi secondari adeguati.
 

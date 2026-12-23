@@ -14,7 +14,7 @@ published: true
 
 We have reweighted the homepage, the marketplace entry point, and the IT help hub. The trigger was a simple question: what should visitors do first?
 
-The old hierarchy gave no clear answer to that. The most visible call to action was "Donate a device". That is important for RevampIT, but it is not always the most pressing need of the people who come to the website. Many want to buy an affordable, tested device. Others have a broken device and are looking for repair or support. Still others would like to help later, donate devices, or become technicians.
+The old hierarchy gave no clear answer to that. The most visible call to action was "Donate a device". That is important to us, but it is not always the most pressing need of the people who come to the website. Many want to buy an affordable, tested device. Others have a broken device and are looking for repair or support. Still others would like to help later, donate devices, or become technicians.
 
 From a business perspective, the shop, marketplace, and repair search have to lead more strongly. They generate direct usage, revenue, trust, and recurring relationships. Hardware donations remain part of the circular economy, but they belong in "Get involved", in campaigns, and in suitable side paths.
 

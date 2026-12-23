@@ -92,7 +92,9 @@ export default async function DonatePage({ params }: DonatePageProps) {
           <div className="grid gap-x-16 gap-y-20 md:grid-cols-2">
             <div>
               <Eyebrow as="div">{t('paths.money.eyebrow')}</Eyebrow>
-              <h3 className="ui-public-display-md mt-3">{t('paths.money.title')}</h3>
+              <h3 className="ui-public-display-md mt-3">
+                {hasBank ? t('paths.money.title') : t('hero.ctaMoney')}
+              </h3>
               <p className="ui-public-section-lede mt-6">
                 {hasBank ? t('paths.money.body') : t('noAccount')}
               </p>
@@ -234,7 +236,7 @@ export default async function DonatePage({ params }: DonatePageProps) {
               href={`mailto:${CONTACT.email}`}
               className="ui-public-card-meta mt-4 inline-flex items-center gap-1 hover:text-text-primary transition-colors"
             >
-              {t('devices.questionsLink')} →
+              {t('devices.questionsLink')}
             </a>
           </div>
         </div>

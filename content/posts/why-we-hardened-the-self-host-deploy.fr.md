@@ -10,7 +10,7 @@ tags:
   - monitoring
   - ssot
 publishedAt: "2026-06-16"
-published: true
+published: false
 ---
 
 RevampIT tourne actuellement comme application auto-hébergée sur Hetzner à l'adresse `revampit.orangecat.ch`. Le domaine public `revamp-it.ch` pointe encore vers l'ancien site Joomla/Apache et n'est donc pas la cible de production de la nouvelle plateforme.

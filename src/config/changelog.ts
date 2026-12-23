@@ -48,6 +48,10 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         de: 'Drucker, Festplatten, Kabel und PC-Kleinteile sind nicht mehr im Shop; Freiwilligenarbeit, Praktika und Wiedereinstieg bieten wir nicht mehr an.',
         en: 'Printers, drives, cables and small PC parts are out of the shop; volunteering, internships and return-to-work places are no longer offered.',
       },
+      {
+        de: 'Artikel und Gutscheine von Revamp-IT sind weg; wie evig daraus entstand, steht weiterhin da. Der Shop verkauft als evig, und Nachrichten von Käuferinnen und Käufern kommen bei evig an. Der Assistent gibt Geschichte und Zahlen von Revamp-IT nicht mehr als die von evig aus.',
+        en: "Articles and vouchers of Revamp-IT are gone; evig still tells how it spun off from it. The shop sells as evig, and messages from buyers reach evig. The assistant no longer presents Revamp-IT's history and figures as evig's.",
+      },
     ],
   },
   {
@@ -399,10 +403,6 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
       en: 'Self-host deploy hardened',
     },
     changes: [
-      {
-        de: 'Produktionsziel eindeutig auf revampit.orangecat.ch dokumentiert; revamp-it.ch bleibt als Legacy-Domain markiert',
-        en: 'Production target clearly documented as revampit.orangecat.ch; revamp-it.ch remains marked as the legacy domain',
-      },
       {
         de: 'Deploy-Skript legt vor dem Aktivieren ein Release-Backup an und rollt bei fehlgeschlagenem Healthcheck automatisch zurück',
         en: 'Deploy script now keeps a release backup before activation and automatically rolls back when the health check fails',

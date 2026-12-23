@@ -10,7 +10,7 @@ tags:
   - kreislaufwirtschaft
 featuredImage: "/blog/tablets-hero.svg"
 publishedAt: "2026-07-20"
-published: true
+published: false
 ---
 
 第一部[「タブレットの第二の人生」](/blog/tablets-second-life)で、基本を整理しました。引き出しの中のタブレットは、ほとんど壊れていません。ソフトウェアに見捨てられただけです——自由なオペレーティングシステムと、たった一つの固定された仕事を与えれば、何年も使い続けられます。「古い機器に新しい仕事を与えよう」と述べました。それが理論でした。

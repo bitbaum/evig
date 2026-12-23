@@ -15,7 +15,7 @@ published: true
 
 È sempre la stessa storia. Un tablet di cinque anni, display intatto, batteria che tiene ancora la carica, finisce nel cassetto — o peggio, nella spazzatura. Il motivo non è quasi mai un difetto. Suona così: «Non riceve più aggiornamenti» oppure «Un'app non funziona più». Queste non sono morti hardware. Sono morti artificiali, e si possono annullare.
 
-Da RevampIT vediamo questi dispositivi ogni giorno. Questo articolo mostra perché un vecchio tablet vale quasi sempre più del suo prezzo dei materiali — dal punto di vista tecnico, ecologico e pratico.
+Questo articolo mostra perché un vecchio tablet vale quasi sempre più del suo prezzo dei materiali — dal punto di vista tecnico, ecologico e pratico.
 
 ## Il problema in cifre
 
@@ -63,7 +63,7 @@ Non tutti i tablet hanno bisogno di un cambio completo di OS per restare utili. 
 
 **Come realizzarne uno — e bloccarlo in modalità chiosco.** Il percorso è breve. Scegli il ruolo e metti il tablet dove c'è corrente — la maggior parte resta collegata in permanenza, così una batteria stanca non conta più. Se vuoi, installa un OS libero e alleggerito (prossima sezione), soprattutto se andrà online, e configura l'unica app che mostrerà d'ora in poi. Il passo decisivo è bloccare il dispositivo esattamente su quell'app, così nessuno vaga tra i menu o apre qualcos'altro per errore — questa si chiama **modalità chiosco**. Android ha il *blocco su schermata (screen pinning)* integrato; per i pannelli montati in permanenza esistono app chiosco dedicate che fissano il dispositivo in modo ancora più rigoroso a un'unica dashboard web o app. Sull'iPad la stessa funzione si chiama **Accesso Guidato** (Impostazioni → Accessibilità) — perfetta per il dispositivo dei bambini o per il tablet all'ultima versione supportata di iPadOS di cui parlavamo prima. Infine, metti il dispositivo su una rete Wi-Fi ospiti o IoT e disattiva tutti gli account e i sensori di cui non ha bisogno. Il risultato è un terminale che fa esattamente una cosa, per anni.
 
-**Chi ne vuole uno.** Più persone di quanto pensi. Le famiglie: pannello per la smart home, dispositivo per l'apprendimento dei bambini, schermo per ricette o foto. Bar, negozi e studi medici: bacheche di menu e informazioni (segnaletica digitale, *digital signage*), terminali di registrazione e feedback, display per code e prenotazioni. Scuole, biblioteche e makerspace: stazioni di apprendimento e informazione economiche e dedicate. Assistenza e accessibilità: un dispositivo bloccato su un'unica app di videochiamata o foto è spesso più utilizzabile, per le persone anziane o che hanno bisogno di supporto, di un tablet completamente aperto. Per tutti questi casi, un tablet ricondizionato in modalità chiosco è molto più economico — e molto più ecologico — di un hardware chiosco costruito appositamente. Sono esattamente i dispositivi che RevampIT può ricondizionare a partire dalle donazioni e ridistribuire.
+**Chi ne vuole uno.** Più persone di quanto pensi. Le famiglie: pannello per la smart home, dispositivo per l'apprendimento dei bambini, schermo per ricette o foto. Bar, negozi e studi medici: bacheche di menu e informazioni (segnaletica digitale, *digital signage*), terminali di registrazione e feedback, display per code e prenotazioni. Scuole, biblioteche e makerspace: stazioni di apprendimento e informazione economiche e dedicate. Assistenza e accessibilità: un dispositivo bloccato su un'unica app di videochiamata o foto è spesso più utilizzabile, per le persone anziane o che hanno bisogno di supporto, di un tablet completamente aperto. Per tutti questi casi, un tablet ricondizionato in modalità chiosco è molto più economico — e molto più ecologico — di un hardware chiosco costruito appositamente.
 
 **Può essere completamente open source?** Su Android: sì, dall'inizio alla fine. La base è un OS libero come LineageOS o /e/OS (prossima sezione), le app arrivano dallo store open source *F-Droid*, il blocco è gestito da un'app chiosco open source (come *Webview Kiosk* o *WallPanel*) e una dashboard è servita dall'altrettanto open source *Home Assistant*. Nessun account Google, nessun tracciamento, nessun costo di licenza — ideale per associazioni, scuole e chiunque voglia il controllo completo. Solo l'iPad resta escluso: il suo bootloader bloccato non ammette alcun OS libero, quindi lì si resta con l'**Accesso Guidato** sull'iPadOS originale.
 
@@ -98,7 +98,7 @@ Installare un sistema operativo proprio segue su quasi ogni tablet Android lo st
 
 ## Quando il riutilizzo non è più possibile
 
-Se un tablet è davvero alla fine, non appartiene comunque alla spazzatura: le batterie sigillate sono un rischio d'incendio e i materiali sono preziosi. Portalo da RevampIT — lo ripariamo per qualcuno che ne ha bisogno, ne recuperiamo pezzi di ricambio o lo ricicliamo a regola d'arte, come non è mai accaduto all'altro 77,7 per cento.
+Se un tablet è davvero alla fine, non appartiene comunque alla spazzatura: le batterie sigillate sono un rischio d'incendio e i materiali sono preziosi. Portalo a un punto di raccolta, perché venga riciclato a regola d'arte, come non è mai accaduto all'altro 77,7 per cento.
 
 **I computer usati vengono riparati e ridistribuiti — non smaltiti.**
 

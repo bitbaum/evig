@@ -8,6 +8,7 @@ What changed on evig, newest first, in the words of someone using it. This file 
 - Homepage, menus, marketplace with every listing, services, about and donate pages are restored after 0.6.0 had cut them.
 - The donate page still shows no bank details until evig has an account.
 - Printers, drives, cables and small PC parts are out of the shop, and volunteering, internships and return-to-work places are no longer offered.
+- Articles and vouchers of Revamp-IT are gone; evig still tells how it spun off from it. The shop sells as evig, and messages from buyers reach evig. The assistant no longer presents Revamp-IT's history and figures as evig's.
 
 ## [0.6.0] - 2026-12-23
 
@@ -111,7 +112,6 @@ What changed on evig, newest first, in the words of someone using it. This file 
 ## [0.1.2] - 2026-06-16
 
 - **Self-host deploy hardened.**
-- Production target clearly documented as revampit.orangecat.ch; revamp-it.ch remains marked as the legacy domain.
 - Deploy script now keeps a release backup before activation and automatically rolls back when the health check fails.
 - Self-host releases inherit server-local .env and launch.sh files so secrets and systemd launch logic stay out of the repository.
 - GitHub deploy workflow now runs lint and typecheck before production deploy.
