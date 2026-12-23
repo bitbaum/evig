@@ -193,31 +193,6 @@ export const mainNavigation: NavigationItem[] = [
     isMultiColumn: true,
     dropdownAlignment: 'right',
     subItems: [
-      // Section: Engagement
-      {
-        name: 'Engagement',
-        nameKey: 'engagement',
-        href: '/get-involved',
-        isSection: true,
-      },
-      {
-        name: 'Freiwilligenarbeit',
-        nameKey: 'volunteer',
-        href: '/get-involved/volunteer',
-        descriptionKey: 'volunteerDesc',
-      },
-      {
-        name: 'Praktikum',
-        nameKey: 'internship',
-        href: '/get-involved/internships',
-        descriptionKey: 'internshipDesc',
-      },
-      {
-        name: 'Wiedereinstieg',
-        nameKey: 'reintegration',
-        href: '/get-involved/work-reintegration',
-        descriptionKey: 'reintegrationDesc',
-      },
       // Section: Unterstützen
       {
         name: 'Unterstützen',

@@ -107,9 +107,6 @@
       "workshopsDesc": "Cours sur Linux, la réparation et l'informatique durable",
       "blogDesc": "Conseils et histoires",
       "getInvolvedDesc": "Faire partie du mouvement",
-      "volunteerDesc": "Contribuer votre temps et vos compétences",
-      "internshipDesc": "Acquérir de l'expérience",
-      "reintegrationDesc": "Retour à la vie professionnelle",
       "itHelpTechnicianDesc": "Partager des connaissances informatiques et aider les autres",
       "donateDesc": "Soutenir notre mission",
       "donateDevicesDesc": "Donner une seconde vie au matériel",
@@ -142,10 +139,6 @@
       "workshops": "Ateliers",
       "blog": "Blog",
       "getInvolved": "Participer",
-      "engagement": "Engagement",
-      "volunteer": "Bénévolat",
-      "internship": "Stage",
-      "reintegration": "Réinsertion",
       "itHelpTechnician": "Technicien aide informatique",
       "support": "Soutenir",
       "donate": "Faire un don",
@@ -3152,7 +3145,7 @@
           },
           {
             "q": "Comment puis-je participer ou soutenir ?",
-            "a": "En tant que bénévole, partenaire ou donateur. Partager vos connaissances est également le bienvenu – ensemble, nous créons un impact.",
+            "a": "En tant que membre, partenaire ou donateur. Partager vos connaissances est également le bienvenu – ensemble, nous créons un impact.",
             "link": {
               "href": "/get-involved",
               "label": "Impliquez-vous"
@@ -3165,7 +3158,7 @@
   "getInvolved": {
     "meta": {
       "title": "Participer",
-      "description": "Rejoignez notre mission de réduction des déchets électroniques et rendez la technologie accessible à tous. Devenez bénévole, stagiaire ou partenaire."
+      "description": "Rejoignez notre mission de réduction des déchets électroniques et rendez la technologie accessible à tous. Devenez membre ou partenaire."
     },
     "hero": {
       "title": "Rejoignez notre mission",
@@ -3214,17 +3207,6 @@
       "heading": "Comment s'impliquer",
       "items": [
         {
-          "title": "Bénévolat",
-          "description": "Rejoignez notre équipe de bénévoles dévoués. Aucune expérience préalable requise.",
-          "features": [
-            "Travailler avec du matériel et des logiciels",
-            "Apprendre de nouvelles compétences",
-            "Faire une différence dans votre communauté",
-            "Rencontrer des personnes partageant les mêmes idées"
-          ],
-          "cta": "Commencer le bénévolat"
-        },
-        {
           "title": "Experts techniques",
           "description": "Si vous avez de l'expérience avec les logiciels open-source, le matériel ou l'électronique, nous serions ravis de vous avoir.",
           "features": [
@@ -3236,36 +3218,9 @@
           "cta": "Partager votre expertise"
         },
         {
-          "title": "Stages",
-          "description": "Nous offrons des opportunités de stage pour ceux qui veulent acquérir de l'expérience en technologie.",
-          "features": [
-            "Expérience pratique",
-            "Développement professionnel",
-            "Opportunités de mentorat",
-            "Arrangements flexibles"
-          ],
-          "cta": "Postuler pour un stage"
-        },
-        {
-          "title": "Réintégration professionnelle",
-          "description": "Nous travaillons avec des institutions pour offrir des opportunités de réintégration professionnelle.",
-          "features": [
-            "Développement des compétences",
-            "Intégration sociale",
-            "Soutien professionnel",
-            "Travail significatif"
-          ],
-          "cta": "En savoir plus"
-        },
-        {
           "title": "Partenariats",
           "description": "Nous collaborons avec des établissements d'enseignement et des organisations pour créer des programmes significatifs.",
-          "features": [
-            "Programmes éducatifs",
-            "Placements de stage",
-            "Initiatives communautaires",
-            "Solutions durables"
-          ],
+          "features": ["Programmes éducatifs", "Initiatives communautaires", "Solutions durables"],
           "cta": "Devenir partenaire"
         },
         {
@@ -3311,87 +3266,6 @@
       "readyBody": "Des questions ou envie d'en savoir plus? Nous sommes là pour vous aider dans votre prochaine étape.",
       "expressInterestBtn": "Exprimer son intérêt",
       "exploreOptionsBtn": "Explorer d'autres options"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Bénévolat",
-        "description": "Rejoignez notre équipe de bénévoles engagés et faites une différence dans votre communauté grâce à la technologie et à la durabilité."
-      },
-      "title": "Devenir bénévole",
-      "description": "Rejoignez notre équipe de bénévoles engagés et aidez à rendre la technologie durable et accessible à tous.",
-      "ctaText": "Manifester son intérêt",
-      "overview": {
-        "title": "Pourquoi faire du bénévolat chez evig?",
-        "content": "Chez evig, nous croyons que tout le monde devrait avoir accès à la technologie. En tant que bénévole, vous ferez partie d'une communauté qui concrétise cette vision."
-      },
-      "benefitsHeading": "Avantages du bénévolat",
-      "benefits": [
-        {
-          "title": "Expérience pratique",
-          "description": "Travaillez directement avec du matériel et des logiciels et acquérez une expérience pratique."
-        },
-        {
-          "title": "Apprendre de nouvelles compétences",
-          "description": "Développez des compétences techniques et sociales grâce à nos programmes de formation."
-        },
-        {
-          "title": "Impact communautaire",
-          "description": "Faites une vraie différence dans votre communauté en aidant à rendre la technologie accessible."
-        },
-        {
-          "title": "Rejoindre notre équipe",
-          "description": "Faites partie d'une équipe diversifiée et passionnée travaillant vers un objectif commun."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Rôles de bénévoles",
-          "items": [
-            "Aider à la remise en état et à la réparation des ordinateurs",
-            "Assister dans nos ateliers et programmes de formation",
-            "Soutenir nos initiatives communautaires",
-            "Contribuer à la documentation",
-            "Aider aux tâches administratives"
-          ]
-        },
-        {
-          "title": "Engagement en temps",
-          "description": "Nous comprenons que tout le monde a des horaires différents. Nous offrons des options flexibles.",
-          "items": [
-            "Options d'horaires flexibles",
-            "Opportunités régulières et occasionnelles",
-            "Options à distance et sur site"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Aucune expérience requise",
-          "content": "Ne vous inquiétez pas si vous n'avez pas d'expérience technique. Nous fournissons toute la formation nécessaire."
-        },
-        {
-          "title": "Votre impact",
-          "content": "En tant que bénévole, vous ferez partie d'un mouvement qui rend la technologie plus durable et accessible."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment commencer",
-        "steps": [
-          "Contactez-nous pour exprimer votre intérêt",
-          "Rencontrez notre équipe pour discuter de vos compétences",
-          "Participez à une brève séance d'orientation",
-          "Commencez à faire une différence!"
-        ]
-      },
-      "benefitsTitle": "Avantages du bénévolat",
-      "flexibilityNote": "Nous comprenons que chacun a des horaires différents. Nous proposons des activités bénévoles flexibles qui s'adaptent à vos autres engagements. Que vous puissiez consacrer quelques heures par semaine ou davantage — votre contribution fera la différence.",
-      "howToStartTitle": "Comment commencer",
-      "steps": [
-        "Contactez-nous pour manifester votre intérêt",
-        "Rencontrez notre équipe pour discuter de vos compétences et de vos centres d'intérêt",
-        "Participez à une brève séance d'introduction",
-        "Commencez à faire la différence !"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -3478,94 +3352,6 @@
         "Discutez des projets et contributions possibles",
         "Consultez nos directives et processus de développement",
         "Commencez à contribuer à nos projets"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Stages",
-        "description": "Acquérez une expérience pratique en technologie et en durabilité grâce à notre programme de stages."
-      },
-      "title": "Opportunités de stage",
-      "description": "Acquérez une expérience précieuse en technologie et en durabilité tout en ayant un impact réel.",
-      "ctaText": "Manifester son intérêt",
-      "benefitsHeading": "Avantages du programme",
-      "overview": {
-        "title": "Notre programme de stage",
-        "content": "Notre programme offre une opportunité unique d'acquérir une expérience pratique en technologie durable."
-      },
-      "benefits": [
-        {
-          "title": "Expérience pratique",
-          "description": "Travaillez sur de vrais projets."
-        },
-        {
-          "title": "Développement professionnel",
-          "description": "Apprenez de mentors expérimentés."
-        },
-        {
-          "title": "Collaboration en équipe",
-          "description": "Travaillez avec une équipe diverse."
-        },
-        {
-          "title": "Opportunités d'apprentissage",
-          "description": "Accès aux ressources de formation."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Postes disponibles",
-          "items": [
-            "Remise à neuf et réparation hardware",
-            "Développement logiciel",
-            "Administration système",
-            "Gestion de projet",
-            "Travail communautaire",
-            "Documentation technique"
-          ]
-        },
-        {
-          "title": "Ce que vous apprendrez",
-          "items": [
-            "Dépannage hardware et logiciel",
-            "Gestion de projet",
-            "Documentation technique",
-            "Engagement communautaire",
-            "Pratiques technologiques durables"
-          ]
-        },
-        {
-          "title": "Exigences",
-          "items": [
-            "Inscrit ou diplômé dans des études pertinentes",
-            "Passion pour la technologie et la durabilité",
-            "Capacité à s'engager pour la durée du programme",
-            "Compétences informatiques de base",
-            "Prêt à apprendre et à contribuer"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Arrangements flexibles",
-          "content": "Nous offrons des arrangements flexibles pour s'adapter à vos engagements."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment postuler",
-        "steps": [
-          "Envoyez-nous votre CV et une lettre de motivation",
-          "Indiquez votre domaine d'intérêt et votre disponibilité",
-          "Participez à un bref entretien",
-          "Commencez votre aventure de stage!"
-        ]
-      },
-      "benefitsTitle": "Avantages du programme",
-      "howToApplyTitle": "Comment postuler",
-      "howToApplySteps": [
-        "Envoyez-nous votre CV et une lettre de motivation",
-        "Indiquez votre domaine d'intérêt et votre disponibilité",
-        "Participez à un court entretien",
-        "Commencez votre stage !"
       ]
     },
     "partnerships": {
@@ -3665,97 +3451,6 @@
         "Commencez votre parcours de partenariat"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Réinsertion professionnelle",
-        "description": "Participez à notre programme de réinsertion professionnelle pour acquérir des compétences et de l'expérience précieuses dans le domaine technologique tout en reconstruisant votre carrière."
-      },
-      "title": "Programme de réinsertion professionnelle",
-      "description": "Rejoignez notre programme de soutien pour reconstruire votre carrière dans la technologie et la durabilité.",
-      "ctaText": "Manifester son intérêt",
-      "benefitsHeading": "Avantages du programme",
-      "overview": {
-        "title": "Notre programme",
-        "content": "Notre programme est conçu pour aider les personnes à reconstruire leur carrière dans un environnement de soutien."
-      },
-      "benefits": [
-        {
-          "title": "Développement des compétences",
-          "description": "Apprenez des compétences pratiques."
-        },
-        {
-          "title": "Croissance professionnelle",
-          "description": "Enrichissez votre CV avec une expérience réelle."
-        },
-        {
-          "title": "Environnement de soutien",
-          "description": "Travaillez dans une équipe compréhensive."
-        },
-        {
-          "title": "Travail significatif",
-          "description": "Contribuez à des projets qui font la différence."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Caractéristiques du programme",
-          "items": [
-            "Expérience de travail structurée",
-            "Formation et développement professionnel",
-            "Soutien et mentorat individuels",
-            "Options d'horaires flexibles",
-            "Augmentation progressive de la charge de travail"
-          ]
-        },
-        {
-          "title": "Ce que vous apprendrez",
-          "items": [
-            "Hardware et logiciel informatique",
-            "Dépannage technique",
-            "Service client",
-            "Collaboration en équipe",
-            "Gestion de projet"
-          ]
-        },
-        {
-          "title": "Services de soutien",
-          "items": [
-            "Bilans réguliers",
-            "Accès aux services de conseil",
-            "Aménagements du lieu de travail",
-            "Orientation et planification de carrière",
-            "Opportunités de networking"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Approche individualisée",
-          "content": "Notre programme est flexible et peut être adapté à vos besoins spécifiques."
-        },
-        {
-          "title": "Confidentialité",
-          "content": "Nous maintenons une stricte confidentialité tout au long du programme."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment commencer",
-        "steps": [
-          "Contactez-nous pour discuter de votre situation",
-          "Rencontrez notre équipe pour une évaluation",
-          "Développez votre plan personnalisé",
-          "Commencez votre parcours de réintégration"
-        ]
-      },
-      "benefitsTitle": "Avantages du programme",
-      "howToStartTitle": "Comment commencer",
-      "howToStartSteps": [
-        "Contactez-nous pour discuter de votre situation",
-        "Rencontrez notre équipe pour une évaluation",
-        "Développez votre plan personnalisé",
-        "Commencez votre parcours de réinsertion professionnelle"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "Technicien aide informatique",
@@ -3842,9 +3537,6 @@
       "body": "Dites-nous brièvement qui vous êtes et ce qui vous intéresse. Nous vous répondrons personnellement.",
       "defaultTopic": "S'impliquer",
       "topics": {
-        "freiwilligenarbeit": "Bénévolat",
-        "praktikum": "Stage",
-        "wiedereinstieg": "Réinsertion professionnelle",
         "technische-experten": "Experts techniques",
         "partnerschaft": "Partenariat",
         "it-hilfe-techniker": "Technicien aide informatique",

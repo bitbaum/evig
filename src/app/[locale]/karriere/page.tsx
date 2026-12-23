@@ -16,7 +16,7 @@ interface PageProps {
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = `Karriere | ${ORG.name}`;
-  const description = 'Offene Stellen bei evig — Freiwilligenarbeit, Praktika und Anstellungen.';
+  const description = 'Offene Stellen bei evig — Anstellungen und Aufträge.';
   return {
     title: { absolute: title },
     description,
@@ -36,7 +36,7 @@ export default async function CareersPage({ searchParams }: PageProps) {
         theme="getInvolved"
         icon={Briefcase}
         title="Karriere bei evig"
-        subtitle="Mach mit — ob Freiwilligenarbeit, Praktikum, Wiedereinstieg oder Festanstellung."
+        subtitle="Offene Stellen bei evig — Anstellungen und Aufträge."
       />
 
       <Section density="default" contained={false}>

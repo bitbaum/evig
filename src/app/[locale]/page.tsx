@@ -76,7 +76,7 @@ export default async function Home() {
     {
       title: t('community.volunteer.title'),
       body: t('community.volunteer.desc'),
-      href: '/get-involved/volunteer',
+      href: '/get-involved/it-hilfe-techniker',
       ctaLabel: t('community.volunteer.cta'),
     },
     {

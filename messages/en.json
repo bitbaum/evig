@@ -101,9 +101,6 @@
       "workshopsDesc": "Courses on Linux, repair and sustainable IT",
       "blogDesc": "Tips and stories",
       "getInvolvedDesc": "Become part of the movement",
-      "volunteerDesc": "Contribute your time and skills",
-      "internshipDesc": "Gain experience",
-      "reintegrationDesc": "Return to working life",
       "itHelpTechnicianDesc": "Share IT knowledge and help others",
       "donateDesc": "Support our mission",
       "donateDevicesDesc": "Give hardware a second life",
@@ -136,10 +133,6 @@
       "workshops": "Workshops",
       "blog": "Blog",
       "getInvolved": "Get involved",
-      "engagement": "Engagement",
-      "volunteer": "Volunteering",
-      "internship": "Internship",
-      "reintegration": "Return to work",
       "itHelpTechnician": "IT help technician",
       "support": "Support us",
       "donate": "Donate",
@@ -3152,7 +3145,7 @@
           },
           {
             "q": "How can I get involved or support you?",
-            "a": "As a volunteer, partner or donor. Sharing your knowledge is also very welcome – together we create real impact.",
+            "a": "As a member, partner or donor. Sharing your knowledge is also very welcome – together we create real impact.",
             "link": {
               "href": "/get-involved",
               "label": "Get Involved"
@@ -3165,7 +3158,7 @@
   "getInvolved": {
     "meta": {
       "title": "Get involved",
-      "description": "Join our mission to reduce e-waste and make technology accessible to everyone. Become a volunteer, intern, or partner."
+      "description": "Join our mission to reduce e-waste and make technology accessible to everyone. Become a member or partner."
     },
     "hero": {
       "title": "Join our mission",
@@ -3214,17 +3207,6 @@
       "heading": "Ways to get involved",
       "items": [
         {
-          "title": "Volunteering",
-          "description": "Join our team of dedicated volunteers. No prior experience required — just bring your interest and enthusiasm for our mission.",
-          "features": [
-            "Work with hardware and software",
-            "Learn new skills",
-            "Make a difference in your community",
-            "Meet like-minded people"
-          ],
-          "cta": "Start volunteering"
-        },
-        {
           "title": "Technical experts",
           "description": "If you have experience with open-source software, hardware or electronics, we'd love to have you on our team.",
           "features": [
@@ -3236,36 +3218,9 @@
           "cta": "Share your expertise"
         },
         {
-          "title": "Internships",
-          "description": "We offer internship opportunities for those who want to gain experience in technology and sustainability.",
-          "features": [
-            "Hands-on experience",
-            "Professional development",
-            "Mentoring opportunities",
-            "Flexible arrangements"
-          ],
-          "cta": "Apply for internship"
-        },
-        {
-          "title": "Work reintegration",
-          "description": "We work with institutions to provide work reintegration opportunities for people who want to re-enter the workforce.",
-          "features": [
-            "Skills development",
-            "Social integration",
-            "Professional support",
-            "Meaningful work"
-          ],
-          "cta": "Learn more"
-        },
-        {
           "title": "Partnerships",
           "description": "We collaborate with educational institutions and organizations to create meaningful programs and opportunities.",
-          "features": [
-            "Education programs",
-            "Internship placements",
-            "Community initiatives",
-            "Sustainable solutions"
-          ],
+          "features": ["Education programs", "Community initiatives", "Sustainable solutions"],
           "cta": "Become a partner"
         },
         {
@@ -3311,87 +3266,6 @@
       "readyBody": "Have questions or want to learn more? We are here to help you with your next step.",
       "expressInterestBtn": "Express interest",
       "exploreOptionsBtn": "Explore other options"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Volunteering",
-        "description": "Join our team of dedicated volunteers and make a difference in your community through technology and sustainability."
-      },
-      "title": "Become a volunteer",
-      "description": "Join our team of dedicated volunteers and help make technology sustainable and accessible to everyone.",
-      "ctaText": "Express interest",
-      "overview": {
-        "title": "Why volunteer at evig?",
-        "content": "At evig we believe everyone should have access to technology and the skills to use it. As a volunteer you'll be part of a community that makes this vision a reality. Whether you're passionate about technology, sustainability or community service — there's a place for you on our team."
-      },
-      "benefitsHeading": "Benefits of volunteering",
-      "benefits": [
-        {
-          "title": "Hands-on experience",
-          "description": "Work directly with hardware and software and gain practical experience in technology and sustainability."
-        },
-        {
-          "title": "Learn new skills",
-          "description": "Develop technical and social skills through our training programs and mentoring opportunities."
-        },
-        {
-          "title": "Community impact",
-          "description": "Make a real difference in your community by helping to make technology accessible to everyone."
-        },
-        {
-          "title": "Join our team",
-          "description": "Become part of a diverse and passionate team working towards a shared goal."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Volunteer roles",
-          "items": [
-            "Help with computer refurbishment and repair",
-            "Assist in our workshops and training programs",
-            "Support our community initiatives",
-            "Contribute to documentation and knowledge base",
-            "Help with administrative tasks and event organization"
-          ]
-        },
-        {
-          "title": "Time commitment",
-          "description": "We understand everyone has different schedules. We offer flexible volunteering that adapts to your other commitments.",
-          "items": [
-            "Flexible scheduling options",
-            "Regular and occasional opportunities",
-            "Remote and on-site options"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "No experience required",
-          "content": "Don't worry if you don't have technical experience. We provide all the training you need and there are many ways to contribute beyond technical work."
-        },
-        {
-          "title": "Your impact",
-          "content": "As a volunteer you'll be part of a movement making technology more sustainable and accessible. Your contribution helps us reduce e-waste and build a more inclusive digital future."
-        }
-      ],
-      "howToStart": {
-        "title": "How to get started",
-        "steps": [
-          "Contact us to express your interest",
-          "Meet with our team to discuss your skills and interests",
-          "Attend a brief orientation session",
-          "Start making a difference!"
-        ]
-      },
-      "benefitsTitle": "Benefits of volunteering",
-      "flexibilityNote": "We understand that everyone has different schedules. We offer flexible volunteer activities that fit around your other commitments. Whether you can spare a few hours a week or more — your contribution will make a difference.",
-      "howToStartTitle": "How to get started",
-      "steps": [
-        "Contact us to express your interest",
-        "Meet with our team to discuss your skills and interests",
-        "Attend a brief introductory session",
-        "Start making a difference!"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -3478,94 +3352,6 @@
         "Discuss possible projects and contributions",
         "Review our development guidelines and processes",
         "Start contributing to our projects"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Internships",
-        "description": "Gain hands-on experience in technology and sustainability through our internship programme."
-      },
-      "title": "Internship opportunities",
-      "description": "Gain valuable experience in technology and sustainability while making a real difference.",
-      "ctaText": "Express interest",
-      "benefitsHeading": "Program benefits",
-      "overview": {
-        "title": "About our internship program",
-        "content": "Our internship program offers a unique opportunity to gain hands-on experience in sustainable technology while contributing to meaningful projects."
-      },
-      "benefits": [
-        {
-          "title": "Hands-on experience",
-          "description": "Work on real projects that make a difference in the community."
-        },
-        {
-          "title": "Professional development",
-          "description": "Learn from experienced mentors and develop valuable skills."
-        },
-        {
-          "title": "Team collaboration",
-          "description": "Work with a diverse team of professionals and volunteers."
-        },
-        {
-          "title": "Learning opportunities",
-          "description": "Access to training resources and workshops."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Available positions",
-          "items": [
-            "Hardware refurbishment and repair",
-            "Software development",
-            "System administration",
-            "Project management",
-            "Community work",
-            "Technical documentation"
-          ]
-        },
-        {
-          "title": "What you will learn",
-          "items": [
-            "Hardware and software troubleshooting",
-            "Project management and collaboration",
-            "Technical documentation and communication",
-            "Community engagement and outreach",
-            "Sustainable technology practices"
-          ]
-        },
-        {
-          "title": "Requirements",
-          "items": [
-            "Enrolled in or completed relevant studies",
-            "Passion for technology and sustainability",
-            "Able to commit for the program duration",
-            "Basic computer skills",
-            "Willing to learn and contribute"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Flexible arrangements",
-          "content": "We understand that students and professionals have different schedules. We offer flexible arrangements to accommodate your commitments."
-        }
-      ],
-      "howToStart": {
-        "title": "How to apply",
-        "steps": [
-          "Send us your CV and a cover letter",
-          "State your area of interest and availability",
-          "Have a brief conversation",
-          "Start your internship journey!"
-        ]
-      },
-      "benefitsTitle": "Programme benefits",
-      "howToApplyTitle": "How to apply",
-      "howToApplySteps": [
-        "Send us your CV and a cover letter",
-        "State your area of interest and availability",
-        "Have a brief conversation with us",
-        "Start your internship journey!"
       ]
     },
     "partnerships": {
@@ -3665,97 +3451,6 @@
         "Begin your partnership journey"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Work reintegration",
-        "description": "Join our work reintegration programme to gain valuable skills and experience in technology while rebuilding your career."
-      },
-      "title": "Work reintegration programme",
-      "description": "Join our supportive programme to rebuild your career in technology and sustainability.",
-      "ctaText": "Express interest",
-      "benefitsHeading": "Program benefits",
-      "overview": {
-        "title": "About our program",
-        "content": "Our work reintegration program is designed to help people rebuild their careers in a supportive and understanding environment."
-      },
-      "benefits": [
-        {
-          "title": "Skills development",
-          "description": "Learn practical skills in technology and sustainability."
-        },
-        {
-          "title": "Professional growth",
-          "description": "Build your CV with real experience."
-        },
-        {
-          "title": "Supportive environment",
-          "description": "Work in a supportive and understanding team."
-        },
-        {
-          "title": "Meaningful work",
-          "description": "Contribute to projects that make a difference."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Program features",
-          "items": [
-            "Structured work experience in technology",
-            "Professional development and training",
-            "Individual support and mentoring",
-            "Flexible scheduling options",
-            "Gradual workload increase"
-          ]
-        },
-        {
-          "title": "What you will learn",
-          "items": [
-            "Computer hardware and software",
-            "Technical troubleshooting",
-            "Customer service",
-            "Team collaboration",
-            "Project management"
-          ]
-        },
-        {
-          "title": "Support services",
-          "items": [
-            "Regular check-ins and progress reviews",
-            "Access to counseling services",
-            "Workplace accommodations",
-            "Career guidance and planning",
-            "Networking opportunities"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Individualized approach",
-          "content": "We understand that every journey is unique. Our program is flexible and can be tailored to your specific needs and goals."
-        },
-        {
-          "title": "Confidentiality",
-          "content": "We maintain strict confidentiality throughout the program. Your privacy and dignity are our top priorities."
-        }
-      ],
-      "howToStart": {
-        "title": "How to get started",
-        "steps": [
-          "Contact us to discuss your situation",
-          "Meet with our team for an assessment",
-          "Develop your personalized plan",
-          "Begin your work reintegration journey"
-        ]
-      },
-      "benefitsTitle": "Programme benefits",
-      "howToStartTitle": "How to get started",
-      "howToStartSteps": [
-        "Contact us to discuss your situation",
-        "Meet with our team for an assessment",
-        "Develop your personalised plan",
-        "Begin your work reintegration journey"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "IT Help technician",
@@ -3842,9 +3537,6 @@
       "body": "Tell us briefly who you are and what interests you. We'll get back to you personally.",
       "defaultTopic": "Getting involved",
       "topics": {
-        "freiwilligenarbeit": "Volunteering",
-        "praktikum": "Internship",
-        "wiedereinstieg": "Work reintegration",
         "technische-experten": "Technical experts",
         "partnerschaft": "Partnership",
         "it-hilfe-techniker": "IT Help technician",

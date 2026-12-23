@@ -7,6 +7,7 @@ What changed on evig, newest first, in the words of someone using it. This file 
 - **The full site is back.**
 - Homepage, menus, marketplace with every listing, services, about and donate pages are restored after 0.6.0 had cut them.
 - The donate page still shows no bank details until evig has an account.
+- Printers, drives, cables and small PC parts are out of the shop, and volunteering, internships and return-to-work places are no longer offered.
 
 ## [0.6.0] - 2026-12-23
 

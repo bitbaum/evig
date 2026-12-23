@@ -44,6 +44,10 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         de: 'Die Spendenseite zeigt erst Kontodaten, wenn evig ein Konto hat.',
         en: 'The donate page shows bank details only once evig has an account.',
       },
+      {
+        de: 'Drucker, Festplatten, Kabel und PC-Kleinteile sind nicht mehr im Shop; Freiwilligenarbeit, Praktika und Wiedereinstieg bieten wir nicht mehr an.',
+        en: 'Printers, drives, cables and small PC parts are out of the shop; volunteering, internships and return-to-work places are no longer offered.',
+      },
     ],
   },
   {

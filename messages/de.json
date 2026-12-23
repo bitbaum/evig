@@ -92,13 +92,6 @@
       "blogDesc": "Tipps und Geschichten",
       "getInvolved": "Mitmachen",
       "getInvolvedDesc": "Teil der Bewegung werden",
-      "engagement": "Engagement",
-      "volunteer": "Freiwilligenarbeit",
-      "volunteerDesc": "Zeit und Können einbringen",
-      "internship": "Praktikum",
-      "internshipDesc": "Erfahrung sammeln",
-      "reintegration": "Wiedereinstieg",
-      "reintegrationDesc": "Zurück ins Berufsleben",
       "itHelpTechnician": "IT-Hilfe Techniker",
       "itHelpTechnicianDesc": "IT-Wissen teilen und helfen",
       "support": "Unterstützen",
@@ -3016,7 +3009,7 @@
   "getInvolved": {
     "meta": {
       "title": "Mitmachen",
-      "description": "Schliess dich unserer Mission an, Elektroschrott zu reduzieren und Technologie für alle zugänglich zu machen. Werde Freiwilliger, Praktikant oder Partner."
+      "description": "Schliess dich unserer Mission an, Elektroschrott zu reduzieren und Technologie für alle zugänglich zu machen. Werde Mitglied oder Partner."
     },
     "hero": {
       "title": "Schliesse dich unserer Mission an",
@@ -3065,17 +3058,6 @@
       "heading": "Wege zum Mitmachen",
       "items": [
         {
-          "title": "Freiwilligenarbeit",
-          "description": "Schliesse dich unserem Team engagierter Freiwilliger an. Keine Vorerfahrung erforderlich — bring einfach dein Interesse und deine Begeisterung für unsere Mission mit.",
-          "features": [
-            "Mit Hardware und Software arbeiten",
-            "Neue Fähigkeiten erlernen",
-            "Einen Unterschied in deiner Gemeinschaft machen",
-            "Gleichgesinnte Menschen treffen"
-          ],
-          "cta": "Freiwilligenarbeit beginnen"
-        },
-        {
           "title": "Technische Experten",
           "description": "Wenn du Erfahrung mit Open-Source-Software, Hardware oder Elektronik hast, würden wir uns freuen, dich in unserem Team zu haben.",
           "features": [
@@ -3087,36 +3069,9 @@
           "cta": "Deine Expertise teilen"
         },
         {
-          "title": "Praktika",
-          "description": "Wir bieten Praktikumsmöglichkeiten für diejenigen, die Erfahrungen in Technologie und Nachhaltigkeit sammeln möchten.",
-          "features": [
-            "Praktische Erfahrung",
-            "Berufliche Entwicklung",
-            "Mentoring-Möglichkeiten",
-            "Flexible Vereinbarungen"
-          ],
-          "cta": "Für Praktikum bewerben"
-        },
-        {
-          "title": "Arbeitsintegration",
-          "description": "Wir arbeiten mit Institutionen zusammen, um Arbeitsintegrationsmöglichkeiten für Menschen zu bieten, die wieder ins Berufsleben einsteigen möchten.",
-          "features": [
-            "Fähigkeitsentwicklung",
-            "Soziale Integration",
-            "Professionelle Unterstützung",
-            "Sinnvolle Arbeit"
-          ],
-          "cta": "Mehr erfahren"
-        },
-        {
           "title": "Partnerschaften",
           "description": "Wir arbeiten mit Bildungseinrichtungen und Organisationen zusammen, um sinnvolle Programme und Möglichkeiten zu schaffen.",
-          "features": [
-            "Bildungsprogramme",
-            "Praktikumsplätze",
-            "Gemeinschaftsinitiativen",
-            "Nachhaltige Lösungen"
-          ],
+          "features": ["Bildungsprogramme", "Gemeinschaftsinitiativen", "Nachhaltige Lösungen"],
           "cta": "Partner werden"
         },
         {
@@ -3162,87 +3117,6 @@
       "readyBody": "Hast du Fragen oder möchtest du mehr erfahren? Wir sind da, um dir beim nächsten Schritt zu helfen.",
       "expressInterestBtn": "Interesse bekunden",
       "exploreOptionsBtn": "Andere Optionen erkunden"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Freiwilligenarbeit",
-        "description": "Schliess dich unserem Team engagierter Freiwilliger an und bewirke etwas in deiner Gemeinschaft durch Technologie und Nachhaltigkeit."
-      },
-      "title": "Freiwilliger werden",
-      "description": "Schliess dich unserem Team engagierter Freiwilliger an und hilf, Technologie nachhaltig und für alle zugänglich zu machen.",
-      "ctaText": "Interesse bekunden",
-      "overview": {
-        "title": "Warum Freiwilligenarbeit bei evig?",
-        "content": "Bei evig glauben wir, dass jeder Zugang zu Technologie und den Fähigkeiten haben sollte, sie zu nutzen. Als Freiwillige/r wirst du Teil einer Gemeinschaft, die diese Vision verwirklicht. Ob du dich für Technologie, Nachhaltigkeit oder Gemeindedienst begeisterst — in unserem Team ist Platz für dich."
-      },
-      "benefitsHeading": "Vorteile der Freiwilligenarbeit",
-      "benefits": [
-        {
-          "title": "Praktische Erfahrung",
-          "description": "Arbeite direkt mit Hardware und Software und sammle praktische Erfahrungen in Technologie und Nachhaltigkeit."
-        },
-        {
-          "title": "Neue Fähigkeiten erlernen",
-          "description": "Entwickle technische und soziale Fähigkeiten durch unsere Schulungsprogramme und Mentoring-Möglichkeiten."
-        },
-        {
-          "title": "Gemeinschaftswirkung",
-          "description": "Bewirke einen echten Unterschied in deiner Gemeinschaft, indem du dabei hilfst, Technologie für alle zugänglich zu machen."
-        },
-        {
-          "title": "Unserem Team beitreten",
-          "description": "Werde Teil eines vielfältigen und leidenschaftlichen Teams, das auf ein gemeinsames Ziel hinarbeitet."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Freiwilligenrollen",
-          "items": [
-            "Bei der Aufarbeitung und Reparatur von Computern helfen",
-            "In unseren Workshops und Schulungsprogrammen mithelfen",
-            "Unsere Gemeinschaftsinitiativen unterstützen",
-            "Zur Dokumentation und Wissensdatenbank beitragen",
-            "Bei administrativen Aufgaben und Veranstaltungsorganisation helfen"
-          ]
-        },
-        {
-          "title": "Zeitaufwand",
-          "description": "Wir verstehen, dass jeder unterschiedliche Zeitpläne hat. Wir bieten flexible Freiwilligentätigkeiten, die sich an deine anderen Verpflichtungen anpassen lassen.",
-          "items": [
-            "Flexible Terminplanungsoptionen",
-            "Regelmässige und gelegentliche Möglichkeiten",
-            "Remote- und Vor-Ort-Optionen"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Keine Erfahrung erforderlich",
-          "content": "Mach dir keine Sorgen, wenn du keine technischen Erfahrungen hast. Wir bieten alle Schulungen, die du benötigst, und es gibt viele Möglichkeiten, über die technische Arbeit hinaus beizutragen."
-        },
-        {
-          "title": "Deine Wirkung",
-          "content": "Als Freiwillige/r wirst du Teil einer Bewegung, die Technologie nachhaltiger und zugänglicher macht. Dein Beitrag hilft uns, Elektroschrott zu reduzieren und eine inklusivere digitale Zukunft zu bauen."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du anfangen kannst",
-        "steps": [
-          "Kontaktiere uns, um dein Interesse zu bekunden",
-          "Triff dich mit unserem Team, um deine Fähigkeiten und Interessen zu besprechen",
-          "Nimm an einer kurzen Einführungssitzung teil",
-          "Beginne, einen Unterschied zu machen!"
-        ]
-      },
-      "benefitsTitle": "Vorteile der Freiwilligenarbeit",
-      "flexibilityNote": "Wir verstehen, dass jeder unterschiedliche Zeitpläne hat. Wir bieten flexible Freiwilligentätigkeiten, die sich an deine anderen Verpflichtungen anpassen lassen. Ob du ein paar Stunden pro Woche oder mehr erübrigen kannst — dein Beitrag wird einen Unterschied machen.",
-      "howToStartTitle": "Wie du anfangen kannst",
-      "steps": [
-        "Kontaktiere uns, um dein Interesse zu bekunden",
-        "Triff dich mit unserem Team, um deine Fähigkeiten und Interessen zu besprechen",
-        "Nimm an einer kurzen Einführungssitzung teil",
-        "Beginne, einen Unterschied zu machen!"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -3329,94 +3203,6 @@
         "Besprich mögliche Projekte und Beiträge",
         "Überprüfe unsere Entwicklungsrichtlinien und -prozesse",
         "Beginne, zu unseren Projekten beizutragen"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Praktika",
-        "description": "Sammle praktische Erfahrungen in Technologie und Nachhaltigkeit durch unser Praktikumsprogramm."
-      },
-      "title": "Praktikumsmöglichkeiten",
-      "description": "Sammle wertvolle Erfahrungen in Technologie und Nachhaltigkeit und bewirke echte Veränderungen.",
-      "ctaText": "Interesse bekunden",
-      "benefitsHeading": "Programmvorteile",
-      "overview": {
-        "title": "Über unser Praktikumsprogramm",
-        "content": "Unser Praktikumsprogramm bietet eine einzigartige Gelegenheit, praktische Erfahrungen in nachhaltiger Technologie zu sammeln und gleichzeitig zu sinnvollen Projekten beizutragen."
-      },
-      "benefits": [
-        {
-          "title": "Praktische Erfahrung",
-          "description": "Arbeite an echten Projekten, die einen Unterschied in der Gemeinschaft machen."
-        },
-        {
-          "title": "Berufliche Entwicklung",
-          "description": "Lerne von erfahrenen Mentoren und entwickle wertvolle Fähigkeiten."
-        },
-        {
-          "title": "Teamzusammenarbeit",
-          "description": "Arbeite mit einem vielfältigen Team von Fachleuten und Freiwilligen."
-        },
-        {
-          "title": "Lernmöglichkeiten",
-          "description": "Zugang zu Schulungsressourcen und Workshops."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Verfügbare Positionen",
-          "items": [
-            "Hardware-Aufarbeitung und -Reparatur",
-            "Softwareentwicklung",
-            "Systemadministration",
-            "Projektmanagement",
-            "Gemeinschaftsarbeit",
-            "Technische Dokumentation"
-          ]
-        },
-        {
-          "title": "Was du lernen wirst",
-          "items": [
-            "Hardware- und Software-Fehlerbehebung",
-            "Projektmanagement und Zusammenarbeit",
-            "Technische Dokumentation und Kommunikation",
-            "Gemeinschaftsengagement und Öffentlichkeitsarbeit",
-            "Nachhaltige Technologiepraktiken"
-          ]
-        },
-        {
-          "title": "Anforderungen",
-          "items": [
-            "In relevanten Studien eingeschrieben sein oder diese abgeschlossen haben",
-            "Leidenschaft für Technologie und Nachhaltigkeit haben",
-            "Sich für die Programmdauer verpflichten können",
-            "Grundlegende Computerfähigkeiten haben",
-            "Bereit sein zu lernen und beizutragen"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Flexible Vereinbarungen",
-          "content": "Wir verstehen, dass Studenten und Berufstätige unterschiedliche Zeitpläne haben. Wir bieten flexible Vereinbarungen."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du dich bewerben kannst",
-        "steps": [
-          "Sende uns deinen Lebenslauf und ein Anschreiben",
-          "Gib deinen Interessensbereich und deine Verfügbarkeit an",
-          "Führe ein kurzes Gespräch",
-          "Beginne deine Praktikumsreise!"
-        ]
-      },
-      "benefitsTitle": "Programmvorteile",
-      "howToApplyTitle": "Wie du dich bewerben kannst",
-      "howToApplySteps": [
-        "Sende uns deinen Lebenslauf und ein Anschreiben",
-        "Gib deinen Interessensbereich und deine Verfügbarkeit an",
-        "Führe ein kurzes Gespräch",
-        "Beginne deine Praktikumsreise!"
       ]
     },
     "partnerships": {
@@ -3516,97 +3302,6 @@
         "Beginne deine Partnerschaftsreise"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Arbeitsreintegration",
-        "description": "Nimm an unserem Arbeitsreintegrationsprogramm teil, um wertvolle Fähigkeiten und Erfahrungen in der Technologie zu sammeln und dabei deine Karriere wieder aufzubauen."
-      },
-      "title": "Arbeitsreintegrationsprogramm",
-      "description": "Schliess dich unserem unterstützenden Programm an, um deine Karriere in Technologie und Nachhaltigkeit wieder aufzubauen.",
-      "ctaText": "Interesse bekunden",
-      "benefitsHeading": "Programmvorteile",
-      "overview": {
-        "title": "Über unser Programm",
-        "content": "Unser Arbeitsreintegrationsprogramm ist darauf ausgelegt, Menschen dabei zu helfen, ihre Karriere in einem unterstützenden Umfeld wieder aufzubauen."
-      },
-      "benefits": [
-        {
-          "title": "Fähigkeitsentwicklung",
-          "description": "Lerne praktische Fähigkeiten in Technologie und Nachhaltigkeit."
-        },
-        {
-          "title": "Berufliches Wachstum",
-          "description": "Erweitere deinen Lebenslauf mit realer Erfahrung."
-        },
-        {
-          "title": "Unterstützendes Umfeld",
-          "description": "Arbeite in einem unterstützenden und verständnisvollen Team."
-        },
-        {
-          "title": "Sinnvolle Arbeit",
-          "description": "Trage zu Projekten bei, die einen Unterschied machen."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Programmmerkmale",
-          "items": [
-            "Strukturierte Arbeitserfahrung in der Technologie",
-            "Berufliche Entwicklung und Ausbildung",
-            "Individuelle Unterstützung und Betreuung",
-            "Flexible Terminplanungsoptionen",
-            "Schrittweise Arbeitsbelastungserhöhung"
-          ]
-        },
-        {
-          "title": "Was du lernen wirst",
-          "items": [
-            "Computer-Hardware und -Software",
-            "Technische Fehlerbehebung",
-            "Kundenservice",
-            "Teamzusammenarbeit",
-            "Projektmanagement"
-          ]
-        },
-        {
-          "title": "Unterstützungsdienstleistungen",
-          "items": [
-            "Regelmässige Check-ins und Fortschrittsüberprüfungen",
-            "Zugang zu Beratungsdienstleistungen",
-            "Arbeitsplatzanpassungen",
-            "Karriereführung und -planung",
-            "Networking-Möglichkeiten"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Individualisierter Ansatz",
-          "content": "Wir verstehen, dass jeder Weg einzigartig ist. Unser Programm ist flexibel und kann auf deine spezifischen Bedürfnisse zugeschnitten werden."
-        },
-        {
-          "title": "Vertraulichkeit",
-          "content": "Wir wahren während des gesamten Programms strenge Vertraulichkeit. Deine Privatsphäre und Würde sind unsere obersten Prioritäten."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du anfangen kannst",
-        "steps": [
-          "Kontaktiere uns, um deine Situation zu besprechen",
-          "Triff dich mit unserem Team für eine Bewertung",
-          "Entwickle deinen personalisierten Plan",
-          "Beginne deine Arbeitsreintegrationsreise"
-        ]
-      },
-      "benefitsTitle": "Programmvorteile",
-      "howToStartTitle": "Wie du anfangen kannst",
-      "howToStartSteps": [
-        "Kontaktiere uns, um deine Situation zu besprechen",
-        "Triff dich mit unserem Team für eine Bewertung",
-        "Entwickle deinen personalisierten Plan",
-        "Beginne deine Arbeitsreintegrationsreise"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "IT-Hilfe Techniker",
@@ -3693,9 +3388,6 @@
       "body": "Schreib uns kurz, wer du bist und was dich interessiert. Wir melden uns persönlich bei dir.",
       "defaultTopic": "Mitmachen",
       "topics": {
-        "freiwilligenarbeit": "Freiwilligenarbeit",
-        "praktikum": "Praktikum",
-        "wiedereinstieg": "Wiedereinstieg",
         "technische-experten": "Technische Experten",
         "partnerschaft": "Partnerschaft",
         "it-hilfe-techniker": "IT-Hilfe Techniker",
@@ -4538,7 +4230,7 @@
           },
           {
             "q": "Wie kann ich mitmachen oder unterstützen?",
-            "a": "Als Freiwillige:r, Partner:in oder Spender:in. Auch Wissen teilen ist willkommen – gemeinsam schaffen wir Wirkung.",
+            "a": "Als Mitglied, Partner:in oder Spender:in. Auch Wissen teilen ist willkommen – gemeinsam schaffen wir Wirkung.",
             "link": {
               "href": "/get-involved",
               "label": "Engagiere dich"

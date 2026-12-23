@@ -92,13 +92,6 @@
       "blogDesc": "Consejos e historias",
       "getInvolved": "Participa",
       "getInvolvedDesc": "Forma parte del movimiento",
-      "engagement": "Compromiso",
-      "volunteer": "Voluntariado",
-      "volunteerDesc": "Aporta tu tiempo y talento",
-      "internship": "Prácticas",
-      "internshipDesc": "Ganar experiencia",
-      "reintegration": "Reinserción laboral",
-      "reintegrationDesc": "Volver al mundo laboral",
       "itHelpTechnician": "Técnico de ayuda TI",
       "itHelpTechnicianDesc": "Compartir conocimientos TI y ayudar",
       "support": "Apoyar",
@@ -1267,7 +1260,7 @@
           },
           {
             "q": "¿Cómo puedo participar o colaborar?",
-            "a": "Como voluntario/a, socio/a o donante. También es bienvenido compartir conocimiento — juntos logramos un mayor impacto.",
+            "a": "Como miembro, socio/a o donante. También es bienvenido compartir conocimiento — juntos logramos un mayor impacto.",
             "link": {
               "href": "/get-involved",
               "label": "Participa"
@@ -1280,7 +1273,7 @@
   "getInvolved": {
     "meta": {
       "title": "Participa",
-      "description": "Únete a nuestra misión de reducir los residuos electrónicos y hacer la tecnología accesible para todos. Hazte voluntario/a, haz prácticas o conviértete en socio."
+      "description": "Únete a nuestra misión de reducir los residuos electrónicos y hacer la tecnología accesible para todos. Hazte miembro o socio colaborador."
     },
     "hero": {
       "title": "Únete a nuestra misión",
@@ -1329,17 +1322,6 @@
       "heading": "Formas de participar",
       "items": [
         {
-          "title": "Voluntariado",
-          "description": "Únete a nuestro equipo de voluntarios dedicados. No se requiere experiencia previa.",
-          "features": [
-            "Trabajar con hardware y software",
-            "Aprender nuevas habilidades",
-            "Marcar la diferencia en tu comunidad",
-            "Conocer personas con ideas afines"
-          ],
-          "cta": "Comenzar el voluntariado"
-        },
-        {
           "title": "Expertos técnicos",
           "description": "Si tienes experiencia con software de código abierto, hardware o electrónica, nos encantaría tenerte en nuestro equipo.",
           "features": [
@@ -1351,33 +1333,10 @@
           "cta": "Compartir tu experiencia"
         },
         {
-          "title": "Prácticas",
-          "description": "Ofrecemos oportunidades de prácticas para quienes quieren ganar experiencia en tecnología.",
-          "features": [
-            "Experiencia práctica",
-            "Desarrollo profesional",
-            "Oportunidades de mentoría",
-            "Arreglos flexibles"
-          ],
-          "cta": "Solicitar prácticas"
-        },
-        {
-          "title": "Reintegración laboral",
-          "description": "Trabajamos con instituciones para ofrecer oportunidades de reintegración laboral.",
-          "features": [
-            "Desarrollo de habilidades",
-            "Integración social",
-            "Apoyo profesional",
-            "Trabajo significativo"
-          ],
-          "cta": "Saber más"
-        },
-        {
           "title": "Alianzas",
           "description": "Colaboramos con instituciones educativas y organizaciones para crear programas significativos.",
           "features": [
             "Programas educativos",
-            "Colocaciones de prácticas",
             "Iniciativas comunitarias",
             "Soluciones sostenibles"
           ],
@@ -1426,87 +1385,6 @@
       "readyBody": "¿Tienes preguntas o quieres saber más? Estamos aquí para ayudarte con el siguiente paso.",
       "expressInterestBtn": "Expresar interés",
       "exploreOptionsBtn": "Explorar otras opciones"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Voluntariado",
-        "description": "Únete a nuestro equipo de voluntarios/as comprometidos/as y genera un impacto en tu comunidad a través de la tecnología y la sostenibilidad."
-      },
-      "title": "Ser voluntario/a",
-      "description": "Únete a nuestro equipo de voluntarios/as comprometidos/as y ayuda a hacer la tecnología sostenible y accesible para todos.",
-      "ctaText": "Expresar interés",
-      "overview": {
-        "title": "¿Por qué hacer voluntariado en evig?",
-        "content": "En evig creemos que todos deberían tener acceso a la tecnología. Como voluntario serás parte de una comunidad que hace realidad esta visión."
-      },
-      "benefitsHeading": "Ventajas del voluntariado",
-      "benefits": [
-        {
-          "title": "Experiencia práctica",
-          "description": "Trabaja directamente con hardware y software y adquiere experiencia práctica."
-        },
-        {
-          "title": "Aprender nuevas habilidades",
-          "description": "Desarrolla habilidades técnicas y sociales a través de nuestros programas de formación."
-        },
-        {
-          "title": "Impacto comunitario",
-          "description": "Marca una diferencia real en tu comunidad ayudando a hacer la tecnología accesible."
-        },
-        {
-          "title": "Unirte a nuestro equipo",
-          "description": "Forma parte de un equipo diverso y apasionado que trabaja hacia un objetivo común."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Roles de voluntariado",
-          "items": [
-            "Ayudar con la reacondicionación y reparación de computadoras",
-            "Asistir en nuestros talleres y programas de formación",
-            "Apoyar nuestras iniciativas comunitarias",
-            "Contribuir a la documentación",
-            "Ayudar con tareas administrativas"
-          ]
-        },
-        {
-          "title": "Compromiso de tiempo",
-          "description": "Entendemos que todos tienen horarios diferentes. Ofrecemos opciones flexibles.",
-          "items": [
-            "Opciones de programación flexible",
-            "Oportunidades regulares y ocasionales",
-            "Opciones remotas y presenciales"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "No se requiere experiencia",
-          "content": "No te preocupes si no tienes experiencia técnica. Proporcionamos toda la formación necesaria."
-        },
-        {
-          "title": "Tu impacto",
-          "content": "Como voluntario serás parte de un movimiento que hace la tecnología más sostenible y accesible."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo empezar",
-        "steps": [
-          "Contáctanos para expresar tu interés",
-          "Reúnete con nuestro equipo para discutir tus habilidades",
-          "Asiste a una breve sesión de orientación",
-          "¡Empieza a marcar la diferencia!"
-        ]
-      },
-      "benefitsTitle": "Beneficios del voluntariado",
-      "flexibilityNote": "Entendemos que cada persona tiene horarios distintos. Ofrecemos actividades de voluntariado flexibles que se adaptan a tus otros compromisos. Tanto si puedes dedicar unas pocas horas a la semana como más — tu aportación marcará la diferencia.",
-      "howToStartTitle": "Cómo empezar",
-      "steps": [
-        "Contáctanos para expresar tu interés",
-        "Reúnete con nuestro equipo para hablar sobre tus habilidades e intereses",
-        "Participa en una breve sesión introductoria",
-        "¡Empieza a marcar la diferencia!"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -1593,94 +1471,6 @@
         "Habla sobre posibles proyectos y contribuciones",
         "Revisa nuestras directrices y procesos de desarrollo",
         "Empieza a contribuir a nuestros proyectos"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Prácticas",
-        "description": "Adquiere experiencia práctica en tecnología y sostenibilidad a través de nuestro programa de prácticas."
-      },
-      "title": "Oportunidades de prácticas",
-      "description": "Adquiere experiencia valiosa en tecnología y sostenibilidad y genera un cambio real.",
-      "ctaText": "Expresar interés",
-      "benefitsHeading": "Ventajas del programa",
-      "overview": {
-        "title": "Sobre nuestro programa de prácticas",
-        "content": "Nuestro programa de prácticas ofrece una oportunidad única de adquirir experiencia práctica en tecnología sostenible mientras se contribuye a proyectos con sentido."
-      },
-      "benefits": [
-        {
-          "title": "Experiencia práctica",
-          "description": "Trabaja en proyectos reales que marcan la diferencia en la comunidad."
-        },
-        {
-          "title": "Desarrollo profesional",
-          "description": "Aprende de mentores con experiencia y desarrolla habilidades valiosas."
-        },
-        {
-          "title": "Trabajo en equipo",
-          "description": "Trabaja con un equipo diverso de profesionales y voluntarios."
-        },
-        {
-          "title": "Oportunidades de aprendizaje",
-          "description": "Acceso a recursos de formación y talleres."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Posiciones disponibles",
-          "items": [
-            "Reacondicionamiento y reparación de hardware",
-            "Desarrollo de software",
-            "Administración de sistemas",
-            "Gestión de proyectos",
-            "Trabajo comunitario",
-            "Documentación técnica"
-          ]
-        },
-        {
-          "title": "Qué aprenderás",
-          "items": [
-            "Resolución de problemas de hardware y software",
-            "Gestión y colaboración en proyectos",
-            "Documentación técnica y comunicación",
-            "Participación comunitaria y divulgación",
-            "Prácticas tecnológicas sostenibles"
-          ]
-        },
-        {
-          "title": "Requirements",
-          "items": [
-            "Estar matriculado/a o haber completado estudios relacionados",
-            "Pasión por la tecnología y la sostenibilidad",
-            "Poder comprometerse durante la duración del programa",
-            "Conocimientos básicos de informática",
-            "Disposición a aprender y aportar"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Acuerdos flexibles",
-          "content": "Sabemos que estudiantes y profesionales tienen agendas distintas. Ofrecemos prácticas a tiempo parcial, completo y remotas para adaptarnos a tus necesidades."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo solicitarlo",
-        "steps": [
-          "Envíanos tu currículum y una carta de presentación",
-          "Indica tu área de interés y disponibilidad",
-          "Mantén una entrevista breve",
-          "¡Empieza tu camino como becario/a!"
-        ]
-      },
-      "benefitsTitle": "Beneficios del programa",
-      "howToApplyTitle": "Cómo solicitar una plaza",
-      "howToApplySteps": [
-        "Envíanos tu CV y una carta de motivación",
-        "Indica tu área de interés y disponibilidad",
-        "Mantén una breve entrevista",
-        "¡Empieza tu camino de prácticas!"
       ]
     },
     "partnerships": {
@@ -1780,97 +1570,6 @@
         "Inicia tu camino de alianza"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Reinserción laboral",
-        "description": "Participa en nuestro programa de reinserción laboral para adquirir habilidades y experiencia en tecnología mientras reconstruyes tu carrera."
-      },
-      "title": "Programa de reinserción laboral",
-      "description": "Únete a nuestro programa de apoyo para reconstruir tu carrera en tecnología y sostenibilidad.",
-      "ctaText": "Expresar interés",
-      "benefitsHeading": "Ventajas del programa",
-      "overview": {
-        "title": "Sobre nuestro programa",
-        "content": "Nuestro programa de reinserción laboral está diseñado para ayudar a las personas a reconstruir su carrera en un entorno de apoyo."
-      },
-      "benefits": [
-        {
-          "title": "Desarrollo de habilidades",
-          "description": "Aprende habilidades prácticas en tecnología y sostenibilidad."
-        },
-        {
-          "title": "Crecimiento profesional",
-          "description": "Amplía tu currículum con experiencia real."
-        },
-        {
-          "title": "Entorno de apoyo",
-          "description": "Trabaja en un equipo que te apoya y te entiende."
-        },
-        {
-          "title": "Trabajo con sentido",
-          "description": "Contribuye a proyectos que marcan la diferencia."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Características del programa",
-          "items": [
-            "Experiencia laboral estructurada en tecnología",
-            "Desarrollo profesional y formación",
-            "Apoyo y acompañamiento individualizados",
-            "Opciones flexibles de horario",
-            "Aumento gradual de la carga de trabajo"
-          ]
-        },
-        {
-          "title": "Qué aprenderás",
-          "items": [
-            "Hardware y software de ordenadores",
-            "Resolución de problemas técnicos",
-            "Atención al cliente",
-            "Trabajo en equipo",
-            "Gestión de proyectos"
-          ]
-        },
-        {
-          "title": "Servicios de apoyo",
-          "items": [
-            "Check-ins regulares y revisiones de progreso",
-            "Acceso a servicios de orientación",
-            "Adaptaciones del puesto de trabajo",
-            "Orientación y planificación profesional",
-            "Oportunidades de networking"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Enfoque personalizado",
-          "content": "Entendemos que cada trayectoria es única. Nuestro programa es flexible y se adapta a tus necesidades específicas."
-        },
-        {
-          "title": "Confidentiality",
-          "content": "Mantenemos estricta confidencialidad durante todo el programa. Tu privacidad y tu dignidad son nuestra máxima prioridad."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo empezar",
-        "steps": [
-          "Contáctanos para hablar sobre tu situación",
-          "Reúnete con nuestro equipo para una evaluación",
-          "Desarrolla tu plan personalizado",
-          "Comienza tu camino de reincorporación laboral"
-        ]
-      },
-      "benefitsTitle": "Beneficios del programa",
-      "howToStartTitle": "Cómo empezar",
-      "howToStartSteps": [
-        "Contáctanos para hablar sobre tu situación",
-        "Reúnete con nuestro equipo para una evaluación",
-        "Desarrolla tu plan personalizado",
-        "Inicia tu camino de reinserción laboral"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "Técnico de ayuda TI",
@@ -1957,9 +1656,6 @@
       "body": "Cuéntanos brevemente quién eres y qué te interesa. Te responderemos personalmente.",
       "defaultTopic": "Participar",
       "topics": {
-        "freiwilligenarbeit": "Voluntariado",
-        "praktikum": "Prácticas",
-        "wiedereinstieg": "Reinserción laboral",
         "technische-experten": "Expertos técnicos",
         "partnerschaft": "Alianza",
         "it-hilfe-techniker": "Técnico de ayuda TI",

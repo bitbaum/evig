@@ -200,6 +200,18 @@ const nextConfig = {
         destination: '/:locale/get-involved/donate',
         permanent: true,
       },
+      // Not offered by evig (owner, 2026-12-23).
+      {
+        source: '/get-involved/:page(volunteer|internships|work-reintegration)',
+        destination: '/get-involved',
+        permanent: false,
+      },
+      {
+        source:
+          '/:locale(en|fr|it|es|ja|ko|ru)/get-involved/:page(volunteer|internships|work-reintegration)',
+        destination: '/:locale/get-involved',
+        permanent: false,
+      },
       // /machines and /learn were public for part of 2026-12-23. Browsers that
       // visited then cached permanent redirects /marketplace -> /machines and
       // /get-involved/donate -> /donate, so those two are real pages (see
