@@ -3125,7 +3125,7 @@
     },
     "hero": {
       "title": "Diventa membro",
-      "description": "Sostieni l'associazione — legalmente, finanziariamente e democraticamente. Compila il modulo, versa la quota, fatto."
+      "description": "Sostieni l'associazione — legalmente, finanziariamente e democraticamente. evig è in fase di fondazione: registrati ora come socio fondatore; la quota sarà dovuta solo quando l'associazione esisterà."
     },
     "benefits": {
       "votingTitle": "Diritto di voto nelle decisioni dell'associazione",
@@ -3137,9 +3137,11 @@
     },
     "form": {
       "title": "Iscriviti ora",
-      "subtitle": "Iscrizione immediata — nessuna attesa",
+      "subtitle": "Soci fondatori — l'associazione è in fase di fondazione",
       "welcome": "Benvenuto nell'associazione!",
       "welcomeDesc": "Sei ora membro di {orgName}. Il tuo diritto di voto nelle decisioni dell'associazione è immediatamente attivo.",
+      "foundingWelcome": "Sei registrato!",
+      "foundingWelcomeDesc": "{orgName} è in fase di fondazione. Sei registrato come socio fondatore; ti inviteremo via e-mail all'assemblea costitutiva. Per ora non c'è nulla da pagare.",
       "paymentHeading": "Trasferisci la quota annuale",
       "paymentDesc": "Trasferisci la quota annuale di {currency} {fee} sul seguente conto:",
       "recipientLabel": "Destinatario",
@@ -3161,6 +3163,7 @@
       "plzLabel": "CAP",
       "cityLabel": "Città",
       "submitButton": "Diventa membro — {currency} {fee}/anno",
+      "foundingSubmit": "Registrami come socio fondatore",
       "submitting": "Elaborazione in corso...",
       "legalNote": "L'indirizzo è richiesto per il registro ufficiale dei soci (diritto associativo svizzero)."
     },
@@ -3183,11 +3186,11 @@
         },
         {
           "question": "Come funziona l'adesione?",
-          "answer": "Compila il modulo, versa la quota annuale — fatto. Sei subito membro. Nessuna attesa, nessuna approvazione."
+          "answer": "Compila il modulo e sei registrato come socio fondatore. L'adesione e il diritto di voto iniziano con l'assemblea costitutiva, a cui ti inviteremo via e-mail."
         },
         {
           "question": "Come pago la quota annuale?",
-          "answer": "Dopo l'adesione, vedrai le coordinate bancarie direttamente sulla pagina di conferma. Bonifico bancario o TWINT."
+          "answer": "Non ancora. Fino alla fondazione l'associazione non ha un conto bancario, quindi ora nessuno paga. Invieremo i dati di pagamento dopo l'assemblea costitutiva."
         },
         {
           "question": "Posso recedere in qualsiasi momento?",

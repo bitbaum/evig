@@ -3125,7 +3125,7 @@
     },
     "hero": {
       "title": "Hazte socio/a",
-      "description": "Apoya la asociación — legal, financiera y democráticamente. Rellena el formulario, transfiere la cuota, y listo."
+      "description": "Apoya la asociación — legal, económica y democráticamente. evig aún se está fundando: inscríbete ahora como socio fundador; la cuota solo se paga cuando la asociación exista."
     },
     "benefits": {
       "votingTitle": "Derecho de voto en las decisiones",
@@ -3137,9 +3137,11 @@
     },
     "form": {
       "title": "Unirse ahora",
-      "subtitle": "Membresía inmediata — sin esperas",
+      "subtitle": "Socios fundadores — la asociación se está fundando",
       "welcome": "¡Bienvenido a la asociación!",
       "welcomeDesc": "Ahora eres miembro de {orgName}. Tu derecho a voto en las decisiones de la asociación está activo de inmediato.",
+      "foundingWelcome": "¡Estás inscrito!",
+      "foundingWelcomeDesc": "{orgName} aún se está fundando. Estás inscrito como socio fundador; te invitaremos por correo a la asamblea fundacional. Ahora no hay nada que pagar.",
       "paymentHeading": "Transferir cuota anual",
       "paymentDesc": "Por favor transfiere la cuota anual de {currency} {fee} a la siguiente cuenta:",
       "recipientLabel": "Destinatario",
@@ -3161,6 +3163,7 @@
       "plzLabel": "Código postal",
       "cityLabel": "Ciudad",
       "submitButton": "Hacerse socio — {currency} {fee}/año",
+      "foundingSubmit": "Inscribirme como socio fundador",
       "submitting": "Procesando...",
       "legalNote": "La dirección es necesaria para el registro oficial de socios (derecho de asociaciones suizo)."
     },
@@ -3183,11 +3186,11 @@
         },
         {
           "question": "¿Cómo funciona la incorporación?",
-          "answer": "Rellena el formulario, transfiere la cuota anual — listo. Eres socio/a de inmediato. Sin esperas, sin aprobaciones."
+          "answer": "Rellena el formulario y quedas inscrito como socio fundador. La membresía y el derecho a voto empiezan en la asamblea fundacional, a la que te invitaremos por correo."
         },
         {
           "question": "¿Cómo pago la cuota anual?",
-          "answer": "Tras unirte, verás los datos bancarios directamente en la página de confirmación. Transferencia o TWINT."
+          "answer": "Todavía no. Hasta su fundación la asociación no tiene cuenta bancaria, así que ahora nadie paga. Enviaremos los datos de pago tras la asamblea fundacional."
         },
         {
           "question": "¿Puedo darme de baja en cualquier momento?",

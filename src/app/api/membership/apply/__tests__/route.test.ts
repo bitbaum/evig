@@ -28,7 +28,12 @@ vi.mock('@/lib/email', () => ({
   sendCustomEmail: (...args: unknown[]) => mockSendCustomEmail(...args),
 }));
 
+const fees = vi.hoisted(() => ({ collected: true }));
+
 vi.mock('@/config/org', () => ({
+  get COLLECTS_MEMBERSHIP_FEES() {
+    return fees.collected;
+  },
   BANK: { iban: 'CH00 0000 0000 0000 0000 0', name: 'Test Bank', accountHolder: 'RevampIT' },
   MEMBERSHIP: { fees: { regular: 60, reduced: 30 } },
   ORG: { name: 'RevampIT', legalName: 'RevampIT' },
@@ -305,5 +310,34 @@ describe('POST /api/membership/apply — success logged in', () => {
     // insert for application + update for user membership
     expect(mockInsert).toHaveBeenCalledTimes(1);
     expect(mockUpdate).toHaveBeenCalledTimes(1);
+  });
+});
+
+// ============================================================================
+// POST — before the founding assembly (no bank account yet)
+// ============================================================================
+
+describe('POST /api/membership/apply — association still being founded', () => {
+  it('registers a founding member and asks for no payment', async () => {
+    fees.collected = false;
+    try {
+      mockAuth.mockResolvedValueOnce(null);
+      mockLimit.mockResolvedValueOnce([]);
+
+      const req = new NextRequest('http://localhost/api/membership/apply', {
+        method: 'POST',
+        body: JSON.stringify(VALID_BODY),
+        headers: { 'Content-Type': 'application/json' },
+      });
+      const response = await POST(req);
+      expect(response.status).toBe(200);
+
+      const mail = mockSendCustomEmail.mock.calls.at(-1)?.[1] as { subject: string; text: string };
+      expect(mail.subject).toContain('Gründungsmitglied');
+      expect(mail.text).not.toContain('IBAN');
+      expect(mail.text).not.toContain('du bist jetzt Mitglied');
+    } finally {
+      fees.collected = true;
+    }
   });
 });

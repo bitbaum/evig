@@ -9,7 +9,7 @@ import { db } from '@/db';
 import { users, membershipApplications } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { sendCustomEmail } from '@/lib/email';
-import { BANK, MEMBERSHIP, ORG } from '@/config/org';
+import { BANK, COLLECTS_MEMBERSHIP_FEES, MEMBERSHIP, ORG } from '@/config/org';
 import { MEMBERSHIP_APPLICATION_STATUS } from '@/config/membership-status';
 import { escapeHtml } from '@/lib/utils/escape-html';
 
@@ -130,11 +130,20 @@ export async function POST(request: NextRequest) {
     const fee =
       result.data.memberType === 'reduced' ? MEMBERSHIP.fees.reduced : MEMBERSHIP.fees.regular;
     const eName = escapeHtml(result.data.applicantName);
-    sendCustomEmail(result.data.applicantEmail, {
-      subject: `Willkommen im ${ORG.legalName}!`,
-      html: `<p>Hallo ${eName},</p><p>du bist jetzt Mitglied von ${ORG.name}! Bitte überweise den Jahresbeitrag von CHF ${fee} an:</p><p><strong>IBAN:</strong> ${BANK.iban}<br><strong>Bank:</strong> ${BANK.name}<br><strong>Empfänger:</strong> ${BANK.accountHolder}</p><p>Vielen Dank!</p>`,
-      text: `Hallo ${result.data.applicantName}, du bist jetzt Mitglied von ${ORG.name}! Jahresbeitrag CHF ${fee} an IBAN ${BANK.iban} (${BANK.name}, ${BANK.accountHolder}).`,
-    }).catch((err) =>
+    // Before the founding assembly there is no account: confirm the founding-member
+    // registration and ask for no money.
+    const mail = COLLECTS_MEMBERSHIP_FEES
+      ? {
+          subject: `Willkommen im ${ORG.legalName}!`,
+          html: `<p>Hallo ${eName},</p><p>du bist jetzt Mitglied von ${ORG.name}! Bitte überweise den Jahresbeitrag von CHF ${fee} an:</p><p><strong>IBAN:</strong> ${BANK.iban}<br><strong>Bank:</strong> ${BANK.name}<br><strong>Empfänger:</strong> ${BANK.accountHolder}</p><p>Vielen Dank!</p>`,
+          text: `Hallo ${result.data.applicantName}, du bist jetzt Mitglied von ${ORG.name}! Jahresbeitrag CHF ${fee} an IBAN ${BANK.iban} (${BANK.name}, ${BANK.accountHolder}).`,
+        }
+      : {
+          subject: `Du bist als Gründungsmitglied von ${ORG.name} vorgemerkt`, // i18n-ok: the welcome mail is German, like the fee mail above (the route has no locale)
+          html: `<p>Hallo ${eName},</p><p>danke! ${ORG.name} ist ein Verein in Gründung. Du bist als Gründungsmitglied vorgemerkt; wir laden dich per E-Mail zur Gründungsversammlung ein. Mitgliedschaft und Stimmrecht beginnen dort.</p><p>Jetzt ist nichts zu bezahlen. Die Zahlungsangaben für den Jahresbeitrag schicken wir nach der Gründung.</p>`, // i18n-ok: the welcome mail is German, like the fee mail above (the route has no locale)
+          text: `Hallo ${result.data.applicantName}, danke! ${ORG.name} ist ein Verein in Gründung. Du bist als Gründungsmitglied vorgemerkt; wir laden dich per E-Mail zur Gründungsversammlung ein. Jetzt ist nichts zu bezahlen.`, // i18n-ok: the welcome mail is German, like the fee mail above (the route has no locale)
+        };
+    sendCustomEmail(result.data.applicantEmail, mail).catch((err) =>
       logger.error('Failed to send membership welcome email', {
         err,
         applicationId: application.id,

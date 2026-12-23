@@ -2158,13 +2158,15 @@
     "join": "Become a member now",
     "hero": {
       "title": "Become a member",
-      "description": "Support the association — legally, financially, and democratically. Fill in the form, transfer your membership fee, done."
+      "description": "Support the association — legally, financially and democratically. evig is still being founded: register now as a founding member; the fee is due only once the association exists."
     },
     "form": {
       "title": "Join now",
-      "subtitle": "Immediate membership — no waiting",
+      "subtitle": "Founding members — the association is being founded",
       "welcome": "Welcome to the association!",
       "welcomeDesc": "You are now a member of {orgName}. Your voting rights for association decisions are active immediately.",
+      "foundingWelcome": "You're on the list!",
+      "foundingWelcomeDesc": "{orgName} is still being founded. You are registered as a founding member; we will invite you to the founding assembly by e-mail. Nothing to pay now.",
       "paymentHeading": "Transfer annual fee",
       "paymentDesc": "Please transfer the annual fee of {currency} {fee} to the following account:",
       "recipientLabel": "Recipient",
@@ -2186,6 +2188,7 @@
       "plzLabel": "Postal code",
       "cityLabel": "City",
       "submitButton": "Become a member — {currency} {fee}/year",
+      "foundingSubmit": "Register as a founding member",
       "submitting": "Processing...",
       "legalNote": "Address is required for the official membership register (Swiss association law)."
     },
@@ -2208,11 +2211,11 @@
         },
         {
           "question": "How does joining work?",
-          "answer": "Fill in the form, transfer the annual fee — done. You're a member immediately. No waiting, no approval process."
+          "answer": "Fill in the form and you are registered as a founding member. Membership and voting rights begin at the founding assembly, which we will invite you to by e-mail."
         },
         {
           "question": "How do I pay the annual membership fee?",
-          "answer": "After joining, you'll see the bank details directly on the confirmation page. Bank transfer or TWINT."
+          "answer": "Not yet. The association has no bank account until it is founded, so nobody is asked to pay now. We will send payment details after the founding assembly."
         },
         {
           "question": "Can I leave at any time?",
