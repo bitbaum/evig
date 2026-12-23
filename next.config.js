@@ -192,64 +192,94 @@ const nextConfig = {
       // channels — Ko-fi, GitHub Sponsors, contribute — now live there).
       {
         source: '/support',
-        destination: '/get-involved/donate',
+        destination: '/donate',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/support',
-        destination: '/:locale/get-involved/donate',
+        destination: '/:locale/donate',
+        permanent: true,
+      },
+      {
+        source: '/marketplace',
+        destination: '/machines',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/marketplace',
+        destination: '/:locale/machines',
+        permanent: true,
+      },
+      {
+        source: '/get-involved/donate',
+        destination: '/donate',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/get-involved/donate',
+        destination: '/:locale/donate',
+        permanent: true,
+      },
+      {
+        source: '/workshops',
+        destination: '/learn',
+        permanent: true,
+      },
+      {
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/workshops',
+        destination: '/:locale/learn',
         permanent: true,
       },
       // hard redirects so crawlers and users do not render a parallel
       // shop shell before landing on products.
       {
         source: '/shop',
-        destination: '/marketplace',
+        destination: '/machines',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop',
-        destination: '/:locale/marketplace',
+        destination: '/:locale/machines',
         permanent: true,
       },
       {
         source: '/shop/search',
-        destination: '/marketplace',
+        destination: '/machines',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/search',
-        destination: '/:locale/marketplace',
+        destination: '/:locale/machines',
         permanent: true,
       },
       {
         source: '/shop/category/business-laptops',
-        destination: '/marketplace?category=10',
+        destination: '/machines',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/category/business-laptops',
-        destination: '/:locale/marketplace?category=10',
+        destination: '/:locale/machines',
         permanent: true,
       },
       {
         source: '/shop/category/:slug',
-        destination: '/marketplace',
+        destination: '/machines',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/category/:slug',
-        destination: '/:locale/marketplace',
+        destination: '/:locale/machines',
         permanent: true,
       },
       {
         source: '/shop/product/:uuid',
-        destination: '/marketplace',
+        destination: '/machines',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/product/:uuid',
-        destination: '/:locale/marketplace',
+        destination: '/:locale/machines',
         permanent: true,
       },
     ];

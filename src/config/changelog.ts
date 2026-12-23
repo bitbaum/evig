@@ -28,6 +28,29 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-6-0',
+    version: '0.6.0',
+    date: '2026-12-23',
+    title: {
+      de: 'Maschinen, Lernen, Spenden, Über uns',
+      en: 'Machines, Learn, Donate, About',
+    },
+    changes: [
+      {
+        de: 'Die öffentliche Site hat vier Bereiche: Maschinen, Lernen, Spenden, Über uns.',
+        en: 'The public site has four sections: Machines, Learn, Donate, About.',
+      },
+      {
+        de: 'Der Shop zeigt geprüfte Business-Laptops oder einen ehrlichen Leerzustand mit Anfrage.',
+        en: 'The shop shows checked business laptops, or an honest empty state with a request step.',
+      },
+      {
+        de: 'Spenden zeigt keine leeren Kontodaten und keine unbelegten Wirkungsstufen.',
+        en: 'Donate no longer shows empty bank details or unsourced impact tiers.',
+      },
+    ],
+  },
+  {
     id: 'v0-5-4',
     version: '0.5.4',
     date: '2026-11-15',

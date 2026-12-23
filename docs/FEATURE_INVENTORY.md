@@ -1,7 +1,7 @@
 ---
 created_date: 2026-06-19
-last_modified_date: 2026-07-05
-last_modified_summary: IT-Hilfe magic-link claim E2E (#27)
+last_modified_date: 2026-12-23
+last_modified_summary: Public routes refocused to Machines, Learn, Donate and About
 ---
 
 # Feature Inventory (SSOT)

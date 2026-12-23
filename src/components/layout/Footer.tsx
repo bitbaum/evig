@@ -6,7 +6,6 @@ import { Logo } from '@/components/ui/Logo';
 import { Mail } from 'lucide-react';
 import { ORG, CONTACT } from '@/config/org';
 import { ROUTES } from '@/config/routes';
-import { EVIG_DIVISIONS } from '@/config/divisions';
 import { NewsletterSignup } from '@/components/community/NewsletterSignup';
 import Heading from '@/components/ui/Heading';
 import { useTranslations } from 'next-intl';
@@ -28,7 +27,6 @@ const FOOTER_LEGAL_LINK =
 export default function Footer() {
   const tFooter = useTranslations('footer');
   const tNav = useTranslations('nav');
-  const tDivisions = useTranslations('divisions');
 
   return (
     <footer className="bg-surface-raised text-text-primary border-t">
@@ -75,22 +73,24 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Divisions — the four evig lenses (SSOT: config/divisions.ts) */}
-          <nav aria-label={tDivisions('overview.eyebrow')}>
+          <nav aria-label={tFooter('navigation')}>
             <Heading
               level={3}
               className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4"
             >
-              {tDivisions('overview.eyebrow')}
+              {tNav('learn')}
             </Heading>
             <ul>
-              {EVIG_DIVISIONS.map((division) => (
-                <li key={division.id}>
-                  <Link href={division.href} className={FOOTER_LINK}>
-                    {division.wordmark}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href={ROUTES.public.learn} className={FOOTER_LINK}>
+                  {tNav('learn')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className={FOOTER_LINK}>
+                  {tNav('blog')}
+                </Link>
+              </li>
             </ul>
           </nav>
 

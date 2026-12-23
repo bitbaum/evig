@@ -35,7 +35,7 @@ export function ListingInfoPanel({ listing, isVerified, isGratis }: ListingInfoP
         <span className="px-3 py-1 rounded-full text-xs font-medium bg-surface-raised text-text-secondary">
           {getCategoryLabel(listing.category)}
         </span>
-        {isVerified && (
+        {listing.is_revampit && isVerified && (
           <span
             className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${VERIFICATION_CONFIG.badge.color}`}
           >

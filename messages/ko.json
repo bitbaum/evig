@@ -25,7 +25,7 @@
     "services": "서비스",
     "workshops": "워크숍",
     "blog": "블로그",
-    "about": "소개",
+    "about": "About",
     "faq": "FAQ",
     "getInvolved": "참여하기",
     "itHelp": "IT 지원",
@@ -44,8 +44,8 @@
     "toDashboard": "대시보드로 이동",
     "defaultUser": "사용자",
     "items": {
-      "about": "소개",
-      "aboutDesc": "미션, 영향력 및 프로젝트",
+      "about": "About",
+      "aboutDesc": "Association in formation, Zürich",
       "missionHistory": "미션 & 역사",
       "missionHistoryDesc": "우리가 누구이며 무엇이 우리를 이끄는지",
       "impact": "우리의 영향력",
@@ -84,8 +84,8 @@
       "findTechnicianDesc": "커뮤니티 및 전문 기술자",
       "becomeTechnician": "기술자 되기",
       "becomeTechnicianDesc": "IT 지식을 나누고 도움 주기",
-      "learn": "배우기",
-      "learnDesc": "워크숍, 가이드 및 리소스",
+      "learn": "Learn",
+      "learnDesc": "From first boot to a first made thing",
       "workshops": "워크숍",
       "workshopsDesc": "리눅스, 수리, 지속 가능한 IT 강좌",
       "blog": "블로그",
@@ -102,8 +102,8 @@
       "itHelpTechnician": "IT 지원 기술자",
       "itHelpTechnicianDesc": "IT 지식을 나누고 도움 주기",
       "support": "후원하기",
-      "donate": "기부",
-      "donateDesc": "우리의 미션 지원",
+      "donate": "Donate",
+      "donateDesc": "Support the association",
       "donateDevices": "기기 기부",
       "donateDevicesDesc": "하드웨어에 두 번째 삶을",
       "partnership": "파트너십",
@@ -156,7 +156,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "AI와 로보틱스",
       "aiAdoptionDesc": "현장에 들이기",
-      "organisations": "조직을 위해"
+      "organisations": "조직을 위해",
+      "machines": "Machines",
+      "machinesDesc": "Checked laptops for building"
     },
     "language": "언어",
     "missionHistory": "미션 & 역사",
@@ -183,7 +185,7 @@
     "internship": "인턴십",
     "workReintegration": "직장 복귀",
     "itHelpTechnician": "IT 기술자",
-    "donate": "기부",
+    "donate": "Donate",
     "donateDevices": "기기 기부",
     "partnership": "파트너십",
     "becomeMember": "회원 가입",
@@ -194,7 +196,7 @@
     "sectionEngagement": "참여",
     "sectionSupport": "지원",
     "sectionMembership": "회원",
-    "learn": "배우기",
+    "learn": "Learn",
     "sectionAbos": "구독 교환소",
     "aboPools": "구독 풀",
     "badge": {
@@ -303,8 +305,8 @@
     "irreversible": "이 작업은 취소할 수 없습니다."
   },
   "footer": {
-    "tagline": "지능을, 모두가 누릴 수 있는 가격으로.",
-    "mission": "evig는 지능에 대한 접근을 누구나 누릴 수 있게 만듭니다 — 엄선된 기술, AI와 로보틱스, 공정한 수리, 그리고 순환형 마켓플레이스.",
+    "tagline": "Intelligence, for everyone.",
+    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
     "navigation": "내비게이션",
     "services": "서비스",
     "community": "커뮤니티",
@@ -886,21 +888,18 @@
   },
   "about": {
     "meta": {
-      "title": "소개",
-      "description": "evig가 존재하는 이유, 우리가 지향하는 가치, 그리고 지능에 대한 접근을 모두가 감당할 수 있게 만드는 방법."
+      "title": "About",
+      "description": "evig is an association in formation in Zürich."
     },
     "hero": {
-      "title": "evig가 존재하는 이유",
-      "subtitle": "evig는 스위스 순환형 IT에서 갈라져 나온 스핀오프입니다. 하나의 분명한 신념과 함께. 지능에 대한 접근은 모두의 것이라는."
+      "title": "Access to intelligence.",
+      "subtitle": "So anyone can build.",
+      "eyebrow": "About",
+      "cta": "See machines"
     },
     "mission": {
-      "badge": "우리의 미션",
-      "title": "지능은 모두의 것",
-      "yearsExperience": "년의 경험",
-      "quote": "AI와 로보틱스에 대한 접근은 누가 참여할 수 있는지를 결정합니다. 그것이 지갑 사정에 좌우되어서는 안 됩니다.",
-      "paragraph1": "evig는 지능에 대한 접근을 누구나 감당할 수 있게 만듭니다. <strong>엄선한 기술과 AI, 로보틱스</strong>를 합리적인 가격에. 설립 준비 중인 비영리 단체로, 시장과 품질의 모델로 운영합니다. 기술이 쓰레기가 되지 않고 순환 속에 머물기에, 좋으면서도 저렴할 수 있습니다.",
-      "paragraph2": "여기에 IT 도움에서 요청할 수 있는 수리가 더해집니다. 또한 검증된 중고 기술을 위한 순환 마켓플레이스도. 작동하는 것은 계속 순환해야 합니다.",
-      "imageAlt": "evig의 엄선한 기술"
+      "title": "What evig is for",
+      "body": "Hardware, software, information, skills. Together they are access to intelligence."
     },
     "impactAreas": {
       "title": "우리가 집중하는 것",
@@ -927,7 +926,17 @@
     "team": "팀",
     "history": "연혁",
     "values": "우리의 가치",
-    "join": "함께하기"
+    "join": "함께하기",
+    "org": {
+      "title": "The association",
+      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
+      "person": "In public, evig names the person behind it as Cato."
+    },
+    "membership": {
+      "title": "Membership",
+      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
+      "cta": "More on membership"
+    }
   },
   "blog": {
     "meta": {
@@ -2044,18 +2053,15 @@
   },
   "home": {
     "meta": {
-      "title": "누구나 감당할 수 있는 지능 — 기기, 수리, 리눅스",
-      "description": "진짜 일에 충분한 중고 노트북과 하드웨어. 가까운 곳의 수리와 IT 도움, 리눅스와 열린 소프트웨어, 워크숍, 그리고 AI와 로보틱스 도입 동행.",
-      "keywords": "중고 노트북, AI용 노트북, 중고 GPU, 컴퓨터 수리 스위스, 기술자 찾기, 리눅스 설치, 오픈소스, AI 교육, AI와 로보틱스 도입, 취리히, 바젤, 루체른"
+      "title": "Intelligence, for everyone",
+      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
+      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
     },
     "hero": {
-      "title": "지능에 대한 접근을, 모두가 감당할 수 있는 가격으로.",
-      "titlePrimary": "지능에 대한 접근을.",
-      "ctaDiscover": "수리 찾기",
-      "positioning": "모두를 위한 AI · 기기, 도움, 교육 · 취리히",
-      "titleSecondary": "모두가 감당할 수 있는 가격으로.",
-      "lede": "엄선한 기술과 AI, 로보틱스를 합리적인 가격에. 그리고 정말로 손닿는 곳에 있는 수리까지.",
-      "ctaDonate": "기술 둘러보기"
+      "positioning": "evig · Zürich",
+      "title": "Intelligence, for everyone.",
+      "lede": "Hardware, software, knowledge. So you can build.",
+      "cta": "See machines"
     },
     "community": {
       "heading": "커뮤니티의 일원이 되세요",
@@ -2108,6 +2114,37 @@
       "submitting": "구독 중...",
       "successMessage": "감사합니다! 뉴스레터를 활성화하려면 이메일을 확인해 주세요.",
       "networkError": "네트워크 오류입니다. 나중에 다시 시도해 주세요."
+    },
+    "slot": {
+      "alt": "Image forthcoming",
+      "label": "Machine"
+    },
+    "access": {
+      "eyebrow": "Access",
+      "heading": "Four things that make intelligence reachable.",
+      "items": {
+        "hardware": {
+          "title": "Hardware",
+          "body": "A computer you can work on from day one."
+        },
+        "software": {
+          "title": "Software",
+          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+        },
+        "information": {
+          "title": "Information",
+          "body": "Open guides, honest about what works."
+        },
+        "skills": {
+          "title": "Skills",
+          "body": "Courses from a fresh machine to a first made thing."
+        }
+      }
+    },
+    "close": {
+      "heading": "Begin.",
+      "learn": "Learn",
+      "donate": "Donate"
     }
   },
   "itHelp": {
@@ -4406,19 +4443,14 @@
   },
   "donate": {
     "meta": {
-      "title": "기부하기",
-      "description": "직접 돕기. 모든 기부는 전자 폐기물에서 기기를 구하고 모든 사람이 기술에 접근할 수 있게 합니다."
+      "title": "Donate",
+      "description": "Support evig. No association bank account yet."
     },
     "hero": {
-      "title": "직접 돕기.",
-      "body": "모든 기부는 전자 폐기물에서 기기를 구하고, 수명을 연장하며, 그렇지 않으면 감당할 수 없는 사람들이 기술에 접근할 수 있게 합니다.",
-      "cta": "지금 이체하기",
-      "positioning": "후원 · 순환 경제 · 취리히",
-      "titleSecondary": "즉시 효과적.",
-      "lede": "모든 기부는 장치를 전자 폐기물에서 구해내고, 그렇지 않으면 살 수 없는 사람들에게 기술을 제공합니다.",
-      "sublede": "계좌로 송금하거나 아직 쓸 수 있는 기기를 기부하세요 — 둘 다 직접적인 도움이 됩니다.",
-      "ctaMoney": "돈 기부하기",
-      "ctaDevice": "장치 기부하기"
+      "title": "Donate",
+      "lede": "Help make intelligence accessible.",
+      "ledeBank": "Transfer to the association account.",
+      "cta": "Donate"
     },
     "transparency": {
       "label": "투명성",
@@ -4460,18 +4492,8 @@
       "eyebrow": "은행 송금"
     },
     "devices": {
-      "heading": "기기 기부하기",
-      "intro": "더 이상 필요 없는 하드웨어가 다른 사람에게 진정한 기회를 줄 수 있습니다.",
-      "items": ["노트북", "데스크톱 PC", "모니터", "주변 장치"],
-      "acceptLabel": "수락하는 것:",
-      "acceptText": "노트북, 데스크톱 PC, GPU, 모니터, 키보드, 마우스 — 작동하거나 수리 가능한 것.",
-      "notAcceptLabel": "수락하지 않는 것:",
-      "notAcceptText": "물리적 손상이 있는 기기, 프레임 없이 파손된 화면.",
-      "prepLabel": "준비:",
-      "prepText": "인계 전 개인 데이터를 삭제해 주세요 (필요한 경우 도와드립니다).",
-      "addressLabel": "반납 주소",
-      "questionsLink": "질문이 있으신가요? 문의하기 →",
-      "eyebrow": "장치 기부"
+      "heading": "Give a device",
+      "intro": "A laptop that can still work can keep building in someone else’s hands."
     },
     "dropoff": {
       "heading": "기기 반납 신청",
@@ -4547,7 +4569,8 @@
           "purpose": "기부: Ersa i-CON Pico"
         }
       }
-    }
+    },
+    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4611,7 +4634,7 @@
   "abos": {
     "tagline": "공동 구독",
     "title": "혼자 결제하지 말고 접근을 나누세요",
-    "subtitle": "AI 구독은 혼자면 월 22프랑입니다. 넷이 나누면 5.50프랑이 됩니다. evig 커뮤니티와 하나의 구독을 나누고, 각자 자기 몫만 냅니다.",
+    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
     "createPool": "풀 만들기",
     "filterAll": "전체",
     "perMonthPerson": "월/인당",
@@ -6023,8 +6046,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "지능을, 모두가 누릴 수 있는 가격으로.",
-    "description": "{orgName}는 지능에 대한 접근을 누구나 누릴 수 있게 만듭니다: 엄선된 기술, AI와 로보틱스, 공정한 수리, 그리고 검증된 중고 기술을 위한 순환형 마켓플레이스."
+    "tagline": "Intelligence, for everyone.",
+    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
   },
   "projectsMeta": {
     "title": "우리의 프로젝트",
@@ -8343,7 +8366,7 @@
           },
           "sharing": {
             "title": "공유 접근",
-            "body": "좋은 AI 구독은 혼자면 월 22프랑 정도입니다. 격차가 벌어지는 지점이 바로 이 문턱입니다. 넷이 나누면 5.50프랑이 됩니다. 이 플랫폼에서는 하나의 구독을 다른 사람들과 나누고 자기 몫만 낼 수 있습니다.",
+            "body": "On this platform you can share a subscription with others and pay only your share.",
             "link": "공동 구독 보기"
           },
           "hardware": {
@@ -8489,6 +8512,69 @@
       "body": "요청에 적어 주시거나, 무엇이 막히는지 저희에게 알려 주세요.",
       "primary": "요청하기",
       "secondary": "문의하기"
+    }
+  },
+  "machines": {
+    "meta": {
+      "title": "Machines",
+      "description": "Checked used business laptops. Empty while there is no stock."
+    },
+    "hero": {
+      "title": "Machines",
+      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
+      "cta": "Request a machine"
+    },
+    "empty": {
+      "title": "No machine in stock yet.",
+      "line": "When a checked machine is ready, it will stand here.",
+      "cta": "Request a machine"
+    },
+    "later": "New hardware comes later.",
+    "trust": {
+      "checked": "Checked by evig",
+      "unchecked": "Not yet checked by evig",
+      "community": "Private listing"
+    },
+    "product": {
+      "os": "{os} is preinstalled.",
+      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
+      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
+      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
+      "cta": "Request this machine"
+    },
+    "request": {
+      "metaTitle": "Request a machine",
+      "metaDescription": "Tell us which machine you need.",
+      "title": "Request a machine",
+      "lede": "Say what you need the computer for. We reply when we can.",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sent": "Thank you. We have the request.",
+      "error": "The request could not be sent. Write to us directly.",
+      "prefill": "I am interested in: {title}",
+      "prefillEmpty": "I am looking for a machine to build, write or make with."
+    }
+  },
+  "learn": {
+    "meta": {
+      "title": "Learn",
+      "description": "From a fresh machine to a first made thing with AI."
+    },
+    "hero": {
+      "title": "Learn",
+      "lede": "From first boot to the thing you make.",
+      "cta": "Start"
+    },
+    "courses": {
+      "heading": "Courses",
+      "empty": "No course is listed right now. Write to us if you need one."
+    },
+    "guides": {
+      "heading": "The path",
+      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
     }
   }
 }

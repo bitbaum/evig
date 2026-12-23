@@ -45,7 +45,7 @@
     "defaultUser": "Benutzer",
     "items": {
       "about": "Über uns",
-      "aboutDesc": "Mission, Wirkung und Projekte",
+      "aboutDesc": "Verein in Gründung, Zürich",
       "missionHistory": "Mission & Geschichte",
       "missionHistoryDesc": "Wer wir sind und was uns antreibt",
       "impact": "Unsere Wirkung",
@@ -85,7 +85,7 @@
       "becomeTechnician": "Techniker werden",
       "becomeTechnicianDesc": "IT-Wissen teilen und helfen",
       "learn": "Lernen",
-      "learnDesc": "Workshops, Guides und Ressourcen",
+      "learnDesc": "Vom ersten Start zum ersten eigenen Werk",
       "workshops": "Workshops",
       "workshopsDesc": "Kurse zu Linux, Reparatur und nachhaltiger IT",
       "blog": "Blog",
@@ -103,7 +103,7 @@
       "itHelpTechnicianDesc": "IT-Wissen teilen und helfen",
       "support": "Unterstützen",
       "donate": "Spenden",
-      "donateDesc": "Unsere Mission fördern",
+      "donateDesc": "Den Verein unterstützen",
       "donateDevices": "Geräte spenden",
       "donateDevicesDesc": "Hardware ein zweites Leben geben",
       "partnership": "Partnerschaft",
@@ -156,7 +156,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "KI & Robotik",
       "aiAdoptionDesc": "Im Betrieb einführen",
-      "organisations": "Für Organisationen"
+      "organisations": "Für Organisationen",
+      "machines": "Maschinen",
+      "machinesDesc": "Geprüfte Laptops zum Bauen"
     },
     "language": "Sprache",
     "missionHistory": "Mission & Geschichte",
@@ -303,8 +305,8 @@
     "irreversible": "Diese Aktion kann nicht rückgängig gemacht werden."
   },
   "footer": {
-    "tagline": "Intelligenz, für alle bezahlbar.",
-    "mission": "evig macht Zugang zu Intelligenz bezahlbar — kuratierte Technik, KI und Robotik, faire Reparatur und ein Kreislauf-Marktplatz.",
+    "tagline": "Intelligenz, für alle.",
+    "mission": "Zugang zu Intelligenz, damit alle bauen, schaffen, programmieren, Kunst und Musik machen und Probleme lösen können.",
     "navigation": "Navigation",
     "services": "Dienstleistungen",
     "community": "Community",
@@ -333,18 +335,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligenz, für alle bezahlbar — Geräte, Reparatur, Linux",
-      "description": "Gebrauchte Notebooks und Hardware, die für echte Arbeit reicht. Reparatur und IT-Hilfe in der Nähe, Linux und offene Software, Workshops und Begleitung bei KI und Robotik.",
-      "keywords": "gebrauchte Laptops, Notebook für KI, GPU gebraucht, Computer Reparatur Schweiz, Techniker finden, Linux Installation, Open Source, KI Weiterbildung, KI und Robotik im Betrieb, Zürich, Basel, Luzern"
+      "title": "Intelligenz, für alle",
+      "description": "Zugang zu Hardware, Linux, Wissen und Fähigkeiten, damit alle bauen, schaffen und Probleme lösen können.",
+      "keywords": "Laptop, Linux, Fedora, Tlonix, lernen, bauen, Zürich, Intelligenz, Workshop, spenden"
     },
     "hero": {
-      "title": "Zugang zu Intelligenz. Für alle bezahlbar.",
-      "titlePrimary": "Zugang zu Intelligenz.",
-      "titleSecondary": "Für alle bezahlbar.",
-      "lede": "Kuratierte Technik, KI und Robotik zu fairen Preisen — plus wirklich zugängliche Reparatur.",
-      "ctaDonate": "Technik entdecken",
-      "ctaDiscover": "Reparatur finden",
-      "positioning": "KI für alle · Geräte, Hilfe, Ausbildung · Zürich"
+      "positioning": "evig · Zürich",
+      "title": "Intelligenz, für alle.",
+      "lede": "Hardware, Software, Wissen. Damit du bauen kannst.",
+      "cta": "Maschinen ansehen"
     },
     "community": {
       "eyebrow": "MITMACHEN",
@@ -397,6 +396,37 @@
       "submitting": "Wird angemeldet...",
       "successMessage": "Danke! Bestätige deine E-Mail, um den Newsletter zu aktivieren.",
       "networkError": "Netzwerkfehler. Bitte versuche es später."
+    },
+    "slot": {
+      "alt": "Bild folgt",
+      "label": "Maschine"
+    },
+    "access": {
+      "eyebrow": "Zugang",
+      "heading": "Vier Dinge, die Intelligenz erreichbar machen.",
+      "items": {
+        "hardware": {
+          "title": "Hardware",
+          "body": "Ein Computer, mit dem du am ersten Tag arbeiten kannst."
+        },
+        "software": {
+          "title": "Software",
+          "body": "Linux. Fedora zuerst. Tlonix als frühe Vorschau, optional."
+        },
+        "information": {
+          "title": "Information",
+          "body": "Offene Anleitungen, ehrlich darüber, was geht."
+        },
+        "skills": {
+          "title": "Fähigkeiten",
+          "body": "Kurse vom frischen Gerät bis zum ersten eigenen Werk."
+        }
+      }
+    },
+    "close": {
+      "heading": "Anfangen.",
+      "learn": "Lernen",
+      "donate": "Spenden"
     }
   },
   "shop": {
@@ -2044,25 +2074,22 @@
   "about": {
     "meta": {
       "title": "Über uns",
-      "description": "Warum es evig gibt, wofür wir stehen und wie wir Zugang zu Intelligenz für alle bezahlbar machen."
+      "description": "evig ist ein Verein in Gründung in Zürich."
     },
     "title": "Über uns",
     "mission": {
-      "badge": "Unsere Mission",
-      "title": "Intelligenz gehört allen",
-      "yearsExperience": "Jahre Erfahrung",
-      "quote": "Der Zugang zu KI und Robotik entscheidet über Teilhabe — er darf nicht vom Geldbeutel abhängen.",
-      "paragraph1": "evig macht den Zugang zu Intelligenz bezahlbar: <strong>kuratierte Technik, KI und Robotik</strong> zu fairen Preisen. Ein gemeinnütziger Verein in Gründung, geführt nach einem Markt- und Qualitätsmodell — gut und günstig, weil Technik im Kreislauf bleibt statt im Müll zu landen.",
-      "paragraph2": "Dazu kommt Reparatur, die man über die IT-Hilfe anfragen kann — und ein Kreislauf-Marktplatz für geprüfte gebrauchte Technik. Was funktioniert, soll im Umlauf bleiben.",
-      "imageAlt": "Kuratierte Technik bei evig"
+      "title": "Wofür evig da ist",
+      "body": "Hardware, Software, Information, Fähigkeiten. Zusammen ergeben sie Zugang zu Intelligenz."
     },
     "team": "Das Team",
     "history": "Geschichte",
     "values": "Unsere Werte",
     "join": "Mitmachen",
     "hero": {
-      "title": "Warum es evig gibt",
-      "subtitle": "evig ist eine Abspaltung aus der Schweizer Kreislauf-IT — mit einer klaren Überzeugung: Zugang zu Intelligenz gehört allen."
+      "title": "Zugang zu Intelligenz.",
+      "subtitle": "Damit alle bauen können.",
+      "eyebrow": "Über uns",
+      "cta": "Maschinen ansehen"
     },
     "impactAreas": {
       "title": "Worauf wir uns konzentrieren",
@@ -2084,6 +2111,16 @@
       "title": "Mach mit bei evig",
       "description": "Ob du Technik suchst, ein Gerät reparieren lassen willst oder die Idee unterstützen möchtest — bei evig bist du willkommen. Gemeinsam machen wir Intelligenz und gute Technik für alle zugänglich.",
       "button": "Mitmachen"
+    },
+    "org": {
+      "title": "Der Verein",
+      "body": "{name} ist ein Verein {form}, {year}, {place}. Noch nicht eingetragen, noch nicht steuerbefreit.",
+      "person": "Öffentlich nennt evig die Person dahinter Cato."
+    },
+    "membership": {
+      "title": "Mitgliedschaft",
+      "body": "Die Mitgliedschaft beginnt mit der Gründungsversammlung. Bis dahin nehmen wir niemanden zur Zahlung auf.",
+      "cta": "Mehr zur Mitgliedschaft"
     }
   },
   "contact": {
@@ -4551,18 +4588,13 @@
   "donate": {
     "meta": {
       "title": "Spenden",
-      "description": "Direkt helfen. Jede Spende rettet Geräte vor dem Elektroschrott und macht Technologie für alle zugänglich."
+      "description": "evig unterstützen. Noch ohne Vereinskonto."
     },
     "hero": {
-      "positioning": "Unterstützen · Kreislaufwirtschaft · Zürich",
-      "title": "Direkt helfen.",
-      "titleSecondary": "Sofort wirksam.",
-      "lede": "Jede Spende rettet Geräte vor dem Elektroschrott und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
-      "sublede": "Geld an unser Konto oder ein Gerät, das weiterleben kann — beides hilft direkt.",
-      "ctaMoney": "Geld spenden",
-      "ctaDevice": "Gerät abgeben",
-      "body": "Jede Spende rettet Geräte vor dem Elektroschrott, verlängert Lebenszyklen und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
-      "cta": "Jetzt überweisen"
+      "title": "Spenden",
+      "lede": "Hilf mit, Intelligenz zugänglich zu machen.",
+      "ledeBank": "Überweise auf das Vereinskonto.",
+      "cta": "Spenden"
     },
     "paths": {
       "money": {
@@ -4616,18 +4648,8 @@
       "copyIbanBtn": "IBAN kopieren"
     },
     "devices": {
-      "eyebrow": "GERÄT SPENDEN",
-      "heading": "Geräte spenden",
-      "intro": "Hardware, die du nicht mehr brauchst, kann einem anderen Menschen eine echte Chance geben. Wir nehmen funktionierende oder reparierbare Geräte entgegen, bereiten sie auf und geben sie weiter.",
-      "items": ["Laptops", "Desktop-PCs", "Monitore", "Peripherie"],
-      "acceptLabel": "Was wir annehmen:",
-      "acceptText": "Laptops, Desktop-PCs, GPUs, Monitore, Tastaturen, Mäuse — funktionierend oder reparierbar.",
-      "notAcceptLabel": "Was wir nicht annehmen:",
-      "notAcceptText": "Geräte mit physischen Schäden, defekte Bildschirme ohne Rahmen.",
-      "prepLabel": "Vorbereitung:",
-      "prepText": "Bitte lösche deine persönlichen Daten vor der Abgabe (wir helfen dir dabei falls nötig).",
-      "addressLabel": "Abgabe-Adresse",
-      "questionsLink": "Fragen? Schreib uns →"
+      "heading": "Gerät abgeben",
+      "intro": "Ein Laptop, der noch arbeiten kann, kann bei jemand anderem weiterbauen."
     },
     "dropoff": {
       "eyebrow": "TERMIN ANMELDEN",
@@ -4691,7 +4713,8 @@
           "purpose": "Spende: Ersa i-CON Pico"
         }
       }
-    }
+    },
+    "noAccount": "evig hat noch kein eigenes Bankkonto. Schreib uns, wenn du unterstützen willst. Wir zeigen keine leeren Kontodaten."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4755,7 +4778,7 @@
   "abos": {
     "tagline": "Geteilte Abos",
     "title": "Zugang teilen statt einzeln bezahlen",
-    "subtitle": "Ein KI-Abo kostet allein 22 Franken im Monat. Zu viert sind es 5.50. Teile ein Abo mit der evig-Community — jede und jeder zahlt nur den eigenen Anteil.",
+    "subtitle": "Teile ein Abo mit der evig-Community. Jede und jeder zahlt nur den eigenen Anteil.",
     "createPool": "Pool erstellen",
     "filterAll": "Alle",
     "perMonthPerson": "pro Monat/Person",
@@ -6280,8 +6303,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligenz, für alle bezahlbar.",
-    "description": "{orgName} macht Zugang zu Intelligenz bezahlbar: kuratierte Technik, KI und Robotik, faire Reparatur und ein Kreislauf-Marktplatz für geprüfte gebrauchte Technik."
+    "tagline": "Intelligenz, für alle.",
+    "description": "{orgName} macht Intelligenz für alle zugänglich: Hardware, Linux, Wissen und Fähigkeiten, damit jede Person bauen kann."
   },
   "projectsMeta": {
     "title": "Unsere Projekte",
@@ -8561,7 +8584,7 @@
           },
           "sharing": {
             "title": "Geteilter Zugang",
-            "body": "Ein gutes KI-Abo kostet allein rund 22 Franken im Monat — genau die Schwelle, an der die Lücke entsteht. Zu viert sind es 5.50. Auf dieser Plattform kann man ein Abo mit anderen teilen und zahlt nur den eigenen Anteil.",
+            "body": "Auf dieser Plattform kann man ein Abo mit anderen teilen und zahlt nur den eigenen Anteil.",
             "link": "Abo-Pools ansehen"
           },
           "hardware": {
@@ -8707,6 +8730,69 @@
       "body": "Beschreib es in einer Anfrage, oder schreib uns, woran es hängt.",
       "primary": "Anfrage stellen",
       "secondary": "Kontakt aufnehmen"
+    }
+  },
+  "machines": {
+    "meta": {
+      "title": "Maschinen",
+      "description": "Geprüfte gebrauchte Business-Laptops. Leer, solange kein Bestand da ist."
+    },
+    "hero": {
+      "title": "Maschinen",
+      "lede": "Business-Laptops ab 2016, 16 GB RAM, SSD. {os} ist vorinstalliert.",
+      "cta": "Maschine anfragen"
+    },
+    "empty": {
+      "title": "Noch keine Maschine im Bestand.",
+      "line": "Sobald eine geprüfte Maschine bereit ist, steht sie hier.",
+      "cta": "Maschine anfragen"
+    },
+    "later": "Neue Hardware folgt später.",
+    "trust": {
+      "checked": "Von evig geprüft",
+      "unchecked": "Noch nicht von evig geprüft",
+      "community": "Privates Inserat"
+    },
+    "product": {
+      "os": "{os} ist vorinstalliert.",
+      "canDo": "Für Schreiben, Code, Gestaltung und kleine lokale Modelle auf dem Prozessor. Für Cloud-KI eingerichtet, sobald du ein Konto hast.",
+      "tlonixTested": "Tlonix 0.2 als frühe Vorschau, optional. Auf diesem Modell getestet.",
+      "tlonixNext": "Tlonix ist auf diesem Modell als Nächstes vorgesehen, noch nicht angeboten.",
+      "cta": "Diese Maschine anfragen"
+    },
+    "request": {
+      "metaTitle": "Maschine anfragen",
+      "metaDescription": "Sag uns, welche Maschine du brauchst.",
+      "title": "Maschine anfragen",
+      "lede": "Beschreib, wofür du den Computer brauchst. Wir antworten, sobald wir können.",
+      "name": "Name",
+      "email": "E-Mail",
+      "message": "Nachricht",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "sent": "Danke. Wir haben die Anfrage erhalten.",
+      "error": "Die Anfrage konnte nicht gesendet werden. Schreib uns direkt.",
+      "prefill": "Ich interessiere mich für: {title}",
+      "prefillEmpty": "Ich suche eine Maschine zum Bauen, Schreiben oder Gestalten."
+    }
+  },
+  "learn": {
+    "meta": {
+      "title": "Lernen",
+      "description": "Vom frischen Gerät zum ersten eigenen Werk mit KI."
+    },
+    "hero": {
+      "title": "Lernen",
+      "lede": "Vom ersten Start bis zu dem, was du selbst baust.",
+      "cta": "Starten"
+    },
+    "courses": {
+      "heading": "Kurse",
+      "empty": "Gerade ist kein Kurs ausgeschrieben. Schreib uns, wenn du einen brauchst."
+    },
+    "guides": {
+      "heading": "Der Weg",
+      "body": "Maschine einrichten. Linux verstehen. Ein erstes Stück Code, Text, Bild oder Musik machen."
     }
   }
 }
