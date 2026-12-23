@@ -2,6 +2,13 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.6.1] - 2026-12-23
+
+- **The full site is back.**
+- Homepage, menus, marketplace with every listing, services, about and donate pages are restored after 0.6.0 had cut them.
+- The donate page still shows no bank details until evig has an account.
+- Printers, drives, cables and small PC parts are out of the shop, and volunteering, internships and return-to-work places are no longer offered.
+
 ## [0.6.0] - 2026-12-23
 
 - **The public site is Machines, Learn, Donate and About.**

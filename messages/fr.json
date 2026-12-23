@@ -62,7 +62,7 @@
     "internship": "Stage",
     "workReintegration": "Réinsertion professionnelle",
     "itHelpTechnician": "Technicien IT",
-    "donate": "Donner",
+    "donate": "Faire un don",
     "donateDevices": "Donner des appareils",
     "partnership": "Partenariat",
     "becomeMember": "Devenir membre",
@@ -83,7 +83,7 @@
     "toDashboard": "Tableau de bord",
     "defaultUser": "Utilisateur",
     "items": {
-      "aboutDesc": "Association en formation, Zurich",
+      "aboutDesc": "Mission, impact et projets",
       "missionHistoryDesc": "Qui nous sommes et ce qui nous anime",
       "impactDesc": "Résultats mesurables et transparence",
       "projectsDesc": "Nos initiatives",
@@ -103,15 +103,12 @@
       "becomeTechnicianDesc": "Partager des connaissances informatiques et aider les autres",
       "aboPools": "Partager les abonnements",
       "aboPoolsDesc": "Un abonnement d'IA à quatre — chacun paie sa part",
-      "learnDesc": "Du premier démarrage à une première création",
+      "learnDesc": "Ateliers, guides et ressources",
       "workshopsDesc": "Cours sur Linux, la réparation et l'informatique durable",
       "blogDesc": "Conseils et histoires",
       "getInvolvedDesc": "Faire partie du mouvement",
-      "volunteerDesc": "Contribuer votre temps et vos compétences",
-      "internshipDesc": "Acquérir de l'expérience",
-      "reintegrationDesc": "Retour à la vie professionnelle",
       "itHelpTechnicianDesc": "Partager des connaissances informatiques et aider les autres",
-      "donateDesc": "Soutenir l’association",
+      "donateDesc": "Soutenir notre mission",
       "donateDevicesDesc": "Donner une seconde vie au matériel",
       "partnershipDesc": "Devenir partenaire en tant qu'entreprise",
       "becomeMemberDesc": "Rejoindre l'association et avoir votre mot à dire",
@@ -142,13 +139,9 @@
       "workshops": "Ateliers",
       "blog": "Blog",
       "getInvolved": "Participer",
-      "engagement": "Engagement",
-      "volunteer": "Bénévolat",
-      "internship": "Stage",
-      "reintegration": "Réinsertion",
       "itHelpTechnician": "Technicien aide informatique",
       "support": "Soutenir",
-      "donate": "Donner",
+      "donate": "Faire un don",
       "donateDevices": "Donner des appareils",
       "partnership": "Partenariat",
       "membership": "Adhésion",
@@ -195,15 +188,12 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA et robotique",
       "aiAdoptionDesc": "Les mettre au travail",
-      "organisations": "Pour les organisations",
-      "machines": "Machines",
-      "machinesDesc": "Ordinateurs contrôlés pour construire"
+      "organisations": "Pour les organisations"
     },
     "badge": {
       "new": "Nouveau"
     },
-    "projectsDesc": "Ce que construit evig — nos propres projets open source",
-    "machines": "Machines"
+    "projectsDesc": "Ce que construit evig — nos propres projets open source"
   },
   "common": {
     "loading": "Chargement...",
@@ -306,8 +296,8 @@
     "irreversible": "Cette action ne peut pas être annulée."
   },
   "footer": {
-    "tagline": "L’intelligence, pour tous.",
-    "mission": "L’accès à l’intelligence, pour que chacun puisse construire, créer, coder, faire de l’art et de la musique, et résoudre des problèmes.",
+    "tagline": "L'intelligence, abordable pour tous.",
+    "mission": "evig rend l'accès à l'intelligence abordable : technique sélectionnée, IA et robotique, réparation équitable et une place de marché circulaire.",
     "navigation": "Navigation",
     "services": "Services",
     "community": "Communauté",
@@ -335,15 +325,18 @@
   },
   "home": {
     "meta": {
-      "title": "L’intelligence, pour tous",
-      "description": "Accès au matériel, à Linux, au savoir et aux compétences, pour que chacun puisse construire, créer et résoudre des problèmes.",
-      "keywords": "ordinateur, Linux, Fedora, Tlonix, apprendre, construire, Zurich, intelligence, atelier, don"
+      "title": "L'intelligence à la portée de tous : appareils, réparation, Linux",
+      "description": "Des portables et du matériel d'occasion qui suffisent pour du vrai travail. Réparation et aide informatique à proximité, Linux et logiciels libres, ateliers et accompagnement sur l'IA et la robotique.",
+      "keywords": "portables d'occasion, portable pour l'IA, GPU d'occasion, réparation d'ordinateurs Suisse, trouver un technicien, installation Linux, open source, formation IA, adoption de l'IA et de la robotique, Zurich, Bâle, Lucerne"
     },
     "hero": {
-      "positioning": "evig · Zurich",
-      "title": "L’intelligence, pour tous.",
-      "lede": "Matériel, logiciel, savoir. Pour que vous puissiez construire.",
-      "cta": "Voir les machines"
+      "title": "L'accès à l'intelligence. Abordable pour tous.",
+      "titlePrimary": "L'accès à l'intelligence.",
+      "ctaDiscover": "Trouver une réparation",
+      "positioning": "L'IA pour tous · Appareils, aide, formation · Zurich",
+      "titleSecondary": "Abordable pour tous.",
+      "lede": "Une technologie sélectionnée, de l'IA et de la robotique à des prix justes — plus une réparation vraiment accessible.",
+      "ctaDonate": "Découvrir la technologie"
     },
     "community": {
       "heading": "Rejoignez la communauté",
@@ -396,37 +389,6 @@
       "submitting": "Inscription en cours...",
       "successMessage": "Merci! Confirmez votre e-mail pour activer la newsletter.",
       "networkError": "Erreur réseau. Veuillez réessayer plus tard."
-    },
-    "slot": {
-      "alt": "Image à venir",
-      "label": "Machine"
-    },
-    "access": {
-      "eyebrow": "Accès",
-      "heading": "Quatre choses qui rendent l’intelligence atteignable.",
-      "items": {
-        "hardware": {
-          "title": "Matériel",
-          "body": "Un ordinateur avec lequel vous pouvez travailler dès le premier jour."
-        },
-        "software": {
-          "title": "Logiciel",
-          "body": "Linux. Fedora d’abord. Tlonix en aperçu précoce, facultatif."
-        },
-        "information": {
-          "title": "Information",
-          "body": "Des guides ouverts, honnêtes sur ce qui fonctionne."
-        },
-        "skills": {
-          "title": "Compétences",
-          "body": "Des cours, de la machine neuve jusqu’à une première création."
-        }
-      }
-    },
-    "close": {
-      "heading": "Commencer.",
-      "learn": "Apprendre",
-      "donate": "Donner"
     }
   },
   "shop": {
@@ -2074,22 +2036,25 @@
   "about": {
     "meta": {
       "title": "À propos",
-      "description": "evig est une association en formation à Zurich."
+      "description": "Pourquoi evig existe, ce que nous défendons et comment nous rendons l'accès à l'intelligence abordable pour tous."
     },
     "title": "À propos",
     "mission": {
-      "title": "À quoi sert evig",
-      "body": "Matériel, logiciel, information, compétences. Ensemble, c’est l’accès à l’intelligence."
+      "badge": "Notre mission",
+      "title": "L'intelligence appartient à tous",
+      "yearsExperience": "ans d'expérience",
+      "quote": "L'accès à l'IA et à la robotique décide de qui peut participer — il ne doit pas dépendre du porte-monnaie.",
+      "paragraph1": "evig rend l'accès à l'intelligence abordable : <strong>une technologie sélectionnée, de l'IA et de la robotique</strong> à des prix justes. Une association à but non lucratif en cours de constitution, gérée selon un modèle de marché et de qualité — bon et abordable parce que la technologie reste en circulation au lieu de finir à la poubelle.",
+      "paragraph2": "S'y ajoute une réparation que l'on peut demander via l'aide informatique — ainsi qu'un marché circulaire de technologie d'occasion vérifiée. Ce qui fonctionne doit rester en circulation.",
+      "imageAlt": "Technologie sélectionnée chez evig"
     },
     "team": "L'équipe",
     "history": "Histoire",
     "values": "Nos valeurs",
     "join": "Participer",
     "hero": {
-      "title": "L’accès à l’intelligence.",
-      "subtitle": "Pour que chacun puisse construire.",
-      "eyebrow": "À propos",
-      "cta": "Voir les machines"
+      "title": "Pourquoi evig existe",
+      "subtitle": "evig est une scission de l'informatique circulaire suisse — avec une conviction claire : l'accès à l'intelligence appartient à tous."
     },
     "impactAreas": {
       "title": "Ce sur quoi nous nous concentrons",
@@ -2111,16 +2076,6 @@
       "title": "Rejoignez evig",
       "description": "Que vous cherchiez de la technologie, souhaitiez faire réparer un appareil ou vouliez soutenir l'idée — chez evig, vous êtes le bienvenu. Ensemble, nous rendons l'intelligence et la bonne technologie accessibles à tous.",
       "button": "Participer"
-    },
-    "org": {
-      "title": "L’association",
-      "body": "{name} est une association {form}, {year}, {place}. Pas encore inscrite, pas encore exonérée d’impôt.",
-      "person": "En public, evig nomme la personne derrière le projet Cato."
-    },
-    "membership": {
-      "title": "Adhésion",
-      "body": "L’adhésion commence à l’assemblée constitutive. D’ici là, nous n’encaissons aucune cotisation.",
-      "cta": "En savoir plus sur l’adhésion"
     }
   },
   "contact": {
@@ -3190,7 +3145,7 @@
           },
           {
             "q": "Comment puis-je participer ou soutenir ?",
-            "a": "En tant que bénévole, partenaire ou donateur. Partager vos connaissances est également le bienvenu – ensemble, nous créons un impact.",
+            "a": "En tant que membre, partenaire ou donateur. Partager vos connaissances est également le bienvenu – ensemble, nous créons un impact.",
             "link": {
               "href": "/get-involved",
               "label": "Impliquez-vous"
@@ -3203,7 +3158,7 @@
   "getInvolved": {
     "meta": {
       "title": "Participer",
-      "description": "Rejoignez notre mission de réduction des déchets électroniques et rendez la technologie accessible à tous. Devenez bénévole, stagiaire ou partenaire."
+      "description": "Rejoignez notre mission de réduction des déchets électroniques et rendez la technologie accessible à tous. Devenez membre ou partenaire."
     },
     "hero": {
       "title": "Rejoignez notre mission",
@@ -3252,17 +3207,6 @@
       "heading": "Comment s'impliquer",
       "items": [
         {
-          "title": "Bénévolat",
-          "description": "Rejoignez notre équipe de bénévoles dévoués. Aucune expérience préalable requise.",
-          "features": [
-            "Travailler avec du matériel et des logiciels",
-            "Apprendre de nouvelles compétences",
-            "Faire une différence dans votre communauté",
-            "Rencontrer des personnes partageant les mêmes idées"
-          ],
-          "cta": "Commencer le bénévolat"
-        },
-        {
           "title": "Experts techniques",
           "description": "Si vous avez de l'expérience avec les logiciels open-source, le matériel ou l'électronique, nous serions ravis de vous avoir.",
           "features": [
@@ -3274,36 +3218,9 @@
           "cta": "Partager votre expertise"
         },
         {
-          "title": "Stages",
-          "description": "Nous offrons des opportunités de stage pour ceux qui veulent acquérir de l'expérience en technologie.",
-          "features": [
-            "Expérience pratique",
-            "Développement professionnel",
-            "Opportunités de mentorat",
-            "Arrangements flexibles"
-          ],
-          "cta": "Postuler pour un stage"
-        },
-        {
-          "title": "Réintégration professionnelle",
-          "description": "Nous travaillons avec des institutions pour offrir des opportunités de réintégration professionnelle.",
-          "features": [
-            "Développement des compétences",
-            "Intégration sociale",
-            "Soutien professionnel",
-            "Travail significatif"
-          ],
-          "cta": "En savoir plus"
-        },
-        {
           "title": "Partenariats",
           "description": "Nous collaborons avec des établissements d'enseignement et des organisations pour créer des programmes significatifs.",
-          "features": [
-            "Programmes éducatifs",
-            "Placements de stage",
-            "Initiatives communautaires",
-            "Solutions durables"
-          ],
+          "features": ["Programmes éducatifs", "Initiatives communautaires", "Solutions durables"],
           "cta": "Devenir partenaire"
         },
         {
@@ -3349,87 +3266,6 @@
       "readyBody": "Des questions ou envie d'en savoir plus? Nous sommes là pour vous aider dans votre prochaine étape.",
       "expressInterestBtn": "Exprimer son intérêt",
       "exploreOptionsBtn": "Explorer d'autres options"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Bénévolat",
-        "description": "Rejoignez notre équipe de bénévoles engagés et faites une différence dans votre communauté grâce à la technologie et à la durabilité."
-      },
-      "title": "Devenir bénévole",
-      "description": "Rejoignez notre équipe de bénévoles engagés et aidez à rendre la technologie durable et accessible à tous.",
-      "ctaText": "Manifester son intérêt",
-      "overview": {
-        "title": "Pourquoi faire du bénévolat chez evig?",
-        "content": "Chez evig, nous croyons que tout le monde devrait avoir accès à la technologie. En tant que bénévole, vous ferez partie d'une communauté qui concrétise cette vision."
-      },
-      "benefitsHeading": "Avantages du bénévolat",
-      "benefits": [
-        {
-          "title": "Expérience pratique",
-          "description": "Travaillez directement avec du matériel et des logiciels et acquérez une expérience pratique."
-        },
-        {
-          "title": "Apprendre de nouvelles compétences",
-          "description": "Développez des compétences techniques et sociales grâce à nos programmes de formation."
-        },
-        {
-          "title": "Impact communautaire",
-          "description": "Faites une vraie différence dans votre communauté en aidant à rendre la technologie accessible."
-        },
-        {
-          "title": "Rejoindre notre équipe",
-          "description": "Faites partie d'une équipe diversifiée et passionnée travaillant vers un objectif commun."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Rôles de bénévoles",
-          "items": [
-            "Aider à la remise en état et à la réparation des ordinateurs",
-            "Assister dans nos ateliers et programmes de formation",
-            "Soutenir nos initiatives communautaires",
-            "Contribuer à la documentation",
-            "Aider aux tâches administratives"
-          ]
-        },
-        {
-          "title": "Engagement en temps",
-          "description": "Nous comprenons que tout le monde a des horaires différents. Nous offrons des options flexibles.",
-          "items": [
-            "Options d'horaires flexibles",
-            "Opportunités régulières et occasionnelles",
-            "Options à distance et sur site"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Aucune expérience requise",
-          "content": "Ne vous inquiétez pas si vous n'avez pas d'expérience technique. Nous fournissons toute la formation nécessaire."
-        },
-        {
-          "title": "Votre impact",
-          "content": "En tant que bénévole, vous ferez partie d'un mouvement qui rend la technologie plus durable et accessible."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment commencer",
-        "steps": [
-          "Contactez-nous pour exprimer votre intérêt",
-          "Rencontrez notre équipe pour discuter de vos compétences",
-          "Participez à une brève séance d'orientation",
-          "Commencez à faire une différence!"
-        ]
-      },
-      "benefitsTitle": "Avantages du bénévolat",
-      "flexibilityNote": "Nous comprenons que chacun a des horaires différents. Nous proposons des activités bénévoles flexibles qui s'adaptent à vos autres engagements. Que vous puissiez consacrer quelques heures par semaine ou davantage — votre contribution fera la différence.",
-      "howToStartTitle": "Comment commencer",
-      "steps": [
-        "Contactez-nous pour manifester votre intérêt",
-        "Rencontrez notre équipe pour discuter de vos compétences et de vos centres d'intérêt",
-        "Participez à une brève séance d'introduction",
-        "Commencez à faire la différence !"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -3516,94 +3352,6 @@
         "Discutez des projets et contributions possibles",
         "Consultez nos directives et processus de développement",
         "Commencez à contribuer à nos projets"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Stages",
-        "description": "Acquérez une expérience pratique en technologie et en durabilité grâce à notre programme de stages."
-      },
-      "title": "Opportunités de stage",
-      "description": "Acquérez une expérience précieuse en technologie et en durabilité tout en ayant un impact réel.",
-      "ctaText": "Manifester son intérêt",
-      "benefitsHeading": "Avantages du programme",
-      "overview": {
-        "title": "Notre programme de stage",
-        "content": "Notre programme offre une opportunité unique d'acquérir une expérience pratique en technologie durable."
-      },
-      "benefits": [
-        {
-          "title": "Expérience pratique",
-          "description": "Travaillez sur de vrais projets."
-        },
-        {
-          "title": "Développement professionnel",
-          "description": "Apprenez de mentors expérimentés."
-        },
-        {
-          "title": "Collaboration en équipe",
-          "description": "Travaillez avec une équipe diverse."
-        },
-        {
-          "title": "Opportunités d'apprentissage",
-          "description": "Accès aux ressources de formation."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Postes disponibles",
-          "items": [
-            "Remise à neuf et réparation hardware",
-            "Développement logiciel",
-            "Administration système",
-            "Gestion de projet",
-            "Travail communautaire",
-            "Documentation technique"
-          ]
-        },
-        {
-          "title": "Ce que vous apprendrez",
-          "items": [
-            "Dépannage hardware et logiciel",
-            "Gestion de projet",
-            "Documentation technique",
-            "Engagement communautaire",
-            "Pratiques technologiques durables"
-          ]
-        },
-        {
-          "title": "Exigences",
-          "items": [
-            "Inscrit ou diplômé dans des études pertinentes",
-            "Passion pour la technologie et la durabilité",
-            "Capacité à s'engager pour la durée du programme",
-            "Compétences informatiques de base",
-            "Prêt à apprendre et à contribuer"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Arrangements flexibles",
-          "content": "Nous offrons des arrangements flexibles pour s'adapter à vos engagements."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment postuler",
-        "steps": [
-          "Envoyez-nous votre CV et une lettre de motivation",
-          "Indiquez votre domaine d'intérêt et votre disponibilité",
-          "Participez à un bref entretien",
-          "Commencez votre aventure de stage!"
-        ]
-      },
-      "benefitsTitle": "Avantages du programme",
-      "howToApplyTitle": "Comment postuler",
-      "howToApplySteps": [
-        "Envoyez-nous votre CV et une lettre de motivation",
-        "Indiquez votre domaine d'intérêt et votre disponibilité",
-        "Participez à un court entretien",
-        "Commencez votre stage !"
       ]
     },
     "partnerships": {
@@ -3703,97 +3451,6 @@
         "Commencez votre parcours de partenariat"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Réinsertion professionnelle",
-        "description": "Participez à notre programme de réinsertion professionnelle pour acquérir des compétences et de l'expérience précieuses dans le domaine technologique tout en reconstruisant votre carrière."
-      },
-      "title": "Programme de réinsertion professionnelle",
-      "description": "Rejoignez notre programme de soutien pour reconstruire votre carrière dans la technologie et la durabilité.",
-      "ctaText": "Manifester son intérêt",
-      "benefitsHeading": "Avantages du programme",
-      "overview": {
-        "title": "Notre programme",
-        "content": "Notre programme est conçu pour aider les personnes à reconstruire leur carrière dans un environnement de soutien."
-      },
-      "benefits": [
-        {
-          "title": "Développement des compétences",
-          "description": "Apprenez des compétences pratiques."
-        },
-        {
-          "title": "Croissance professionnelle",
-          "description": "Enrichissez votre CV avec une expérience réelle."
-        },
-        {
-          "title": "Environnement de soutien",
-          "description": "Travaillez dans une équipe compréhensive."
-        },
-        {
-          "title": "Travail significatif",
-          "description": "Contribuez à des projets qui font la différence."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Caractéristiques du programme",
-          "items": [
-            "Expérience de travail structurée",
-            "Formation et développement professionnel",
-            "Soutien et mentorat individuels",
-            "Options d'horaires flexibles",
-            "Augmentation progressive de la charge de travail"
-          ]
-        },
-        {
-          "title": "Ce que vous apprendrez",
-          "items": [
-            "Hardware et logiciel informatique",
-            "Dépannage technique",
-            "Service client",
-            "Collaboration en équipe",
-            "Gestion de projet"
-          ]
-        },
-        {
-          "title": "Services de soutien",
-          "items": [
-            "Bilans réguliers",
-            "Accès aux services de conseil",
-            "Aménagements du lieu de travail",
-            "Orientation et planification de carrière",
-            "Opportunités de networking"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Approche individualisée",
-          "content": "Notre programme est flexible et peut être adapté à vos besoins spécifiques."
-        },
-        {
-          "title": "Confidentialité",
-          "content": "Nous maintenons une stricte confidentialité tout au long du programme."
-        }
-      ],
-      "howToStart": {
-        "title": "Comment commencer",
-        "steps": [
-          "Contactez-nous pour discuter de votre situation",
-          "Rencontrez notre équipe pour une évaluation",
-          "Développez votre plan personnalisé",
-          "Commencez votre parcours de réintégration"
-        ]
-      },
-      "benefitsTitle": "Avantages du programme",
-      "howToStartTitle": "Comment commencer",
-      "howToStartSteps": [
-        "Contactez-nous pour discuter de votre situation",
-        "Rencontrez notre équipe pour une évaluation",
-        "Développez votre plan personnalisé",
-        "Commencez votre parcours de réinsertion professionnelle"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "Technicien aide informatique",
@@ -3880,9 +3537,6 @@
       "body": "Dites-nous brièvement qui vous êtes et ce qui vous intéresse. Nous vous répondrons personnellement.",
       "defaultTopic": "S'impliquer",
       "topics": {
-        "freiwilligenarbeit": "Bénévolat",
-        "praktikum": "Stage",
-        "wiedereinstieg": "Réinsertion professionnelle",
         "technische-experten": "Experts techniques",
         "partnerschaft": "Partenariat",
         "it-hilfe-techniker": "Technicien aide informatique",
@@ -3982,6 +3636,10 @@
         "monitor": "Moniteurs",
         "peripherals": "Périphériques"
       }
+    },
+    "careers": {
+      "title": "Travailler chez evig",
+      "subtitle": "Postes ouverts chez evig : emplois et mandats."
     }
   },
   "knowhow": {
@@ -4532,14 +4190,19 @@
   },
   "donate": {
     "meta": {
-      "title": "Donner",
-      "description": "Soutenir evig. Pas encore de compte bancaire de l’association."
+      "title": "Faire un don",
+      "description": "Aider directement. Chaque don sauve des appareils des déchets électroniques et rend la technologie accessible à tous."
     },
     "hero": {
-      "title": "Donner",
-      "lede": "Aidez à rendre l’intelligence accessible.",
-      "ledeBank": "Virez sur le compte de l’association.",
-      "cta": "Donner"
+      "title": "Aider directement.",
+      "body": "Chaque don sauve des appareils des déchets électroniques, prolonge les cycles de vie et permet à des personnes qui ne pourraient autrement pas se le permettre d'accéder à la technologie.",
+      "cta": "Virer maintenant",
+      "positioning": "Soutenir · Économie circulaire · Zurich",
+      "titleSecondary": "Immédiatement efficace.",
+      "lede": "Chaque don sauve des appareils du gaspillage électronique et offre la technologie à ceux qui ne pourraient pas se le permettre.",
+      "sublede": "De l'argent sur notre compte ou un appareil qui peut encore servir — les deux aident directement.",
+      "ctaMoney": "Donner de l'argent",
+      "ctaDevice": "Donner un appareil"
     },
     "transparency": {
       "label": "Transparence",
@@ -4581,8 +4244,18 @@
       "eyebrow": "VIREMENT BANCAIRE"
     },
     "devices": {
-      "heading": "Donner un appareil",
-      "intro": "Un portable qui peut encore travailler peut continuer à construire ailleurs."
+      "heading": "Donner des appareils",
+      "intro": "Le matériel dont vous n'avez plus besoin peut donner une vraie chance à une autre personne.",
+      "items": ["Laptops", "PC de bureau", "Moniteurs", "Périphériques"],
+      "acceptLabel": "Ce que nous acceptons:",
+      "acceptText": "Laptops, PC de bureau, GPU, moniteurs, claviers, souris — fonctionnels ou réparables.",
+      "notAcceptLabel": "Ce que nous n'acceptons pas:",
+      "notAcceptText": "Appareils avec dommages physiques, écrans défectueux sans cadre.",
+      "prepLabel": "Préparation:",
+      "prepText": "Veuillez supprimer vos données personnelles avant le dépôt (nous pouvons vous aider si nécessaire).",
+      "addressLabel": "Adresse de dépôt",
+      "questionsLink": "Questions ? Écrivez-nous →",
+      "eyebrow": "DONNER UN APPAREIL"
     },
     "dropoff": {
       "heading": "Annoncer un dépôt d'appareils",
@@ -4659,7 +4332,7 @@
         }
       }
     },
-    "noAccount": "evig n’a pas encore de compte bancaire à son nom. Écrivez-nous si vous voulez aider. Nous n’affichons pas de coordonnées vides."
+    "noAccount": "evig n’a pas encore de compte bancaire à son nom. Écrivez-nous si vous voulez aider."
   },
   "mitgliedWerden": {
     "meta": {
@@ -6136,8 +5809,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "L’intelligence, pour tous.",
-    "description": "{orgName} rend l’intelligence accessible : matériel, Linux, savoir et compétences, pour que chacun puisse construire."
+    "tagline": "L'intelligence, abordable pour tous.",
+    "description": "{orgName} rend l'accès à l'intelligence abordable : technique sélectionnée, IA et robotique, réparation équitable et une place de marché circulaire pour du matériel d'occasion contrôlé."
   },
   "projectsMeta": {
     "title": "Nos projets",
@@ -8624,69 +8297,6 @@
       "body": "Décris-le dans une demande, ou écris-nous ce qui te bloque.",
       "primary": "Faire une demande",
       "secondary": "Nous contacter"
-    }
-  },
-  "machines": {
-    "meta": {
-      "title": "Machines",
-      "description": "Ordinateurs portables professionnels d’occasion contrôlés. Vide tant qu’il n’y a pas de stock."
-    },
-    "hero": {
-      "title": "Machines",
-      "lede": "Portables professionnels dès 2016, 16 Go de RAM, SSD. {os} est préinstallé.",
-      "cta": "Demander une machine"
-    },
-    "empty": {
-      "title": "Pas encore de machine en stock.",
-      "line": "Dès qu’une machine contrôlée est prête, elle sera ici.",
-      "cta": "Demander une machine"
-    },
-    "later": "Le matériel neuf viendra plus tard.",
-    "trust": {
-      "checked": "Contrôlé par evig",
-      "unchecked": "Pas encore contrôlé par evig",
-      "community": "Annonce privée"
-    },
-    "product": {
-      "os": "{os} est préinstallé.",
-      "canDo": "Pour écrire, coder, créer, et de petits modèles locaux sur le processeur. Prêt pour l’IA en ligne dès que vous avez un compte.",
-      "tlonixTested": "Tlonix 0.2 en aperçu précoce, facultatif. Testé sur ce modèle.",
-      "tlonixNext": "Tlonix est prévu ensuite sur ce modèle, et n’est pas encore proposé.",
-      "cta": "Demander cette machine"
-    },
-    "request": {
-      "metaTitle": "Demander une machine",
-      "metaDescription": "Dites-nous quelle machine il vous faut.",
-      "title": "Demander une machine",
-      "lede": "Dites pour quoi vous avez besoin de l’ordinateur. Nous répondons dès que possible.",
-      "name": "Nom",
-      "email": "E-mail",
-      "message": "Message",
-      "submit": "Envoyer la demande",
-      "sending": "Envoi…",
-      "sent": "Merci. Nous avons bien reçu la demande.",
-      "error": "La demande n’a pas pu être envoyée. Écrivez-nous directement.",
-      "prefill": "Je m’intéresse à : {title}",
-      "prefillEmpty": "Je cherche une machine pour construire, écrire ou créer."
-    }
-  },
-  "learn": {
-    "meta": {
-      "title": "Apprendre",
-      "description": "De la machine neuve à une première création avec l’IA."
-    },
-    "hero": {
-      "title": "Apprendre",
-      "lede": "Du premier démarrage jusqu’à ce que vous créez.",
-      "cta": "Commencer"
-    },
-    "courses": {
-      "heading": "Cours",
-      "empty": "Aucun cours n’est annoncé pour le moment. Écrivez-nous si vous en avez besoin."
-    },
-    "guides": {
-      "heading": "Le chemin",
-      "body": "Installer la machine. Comprendre Linux. Faire un premier morceau de code, de texte, d’image ou de musique."
     }
   }
 }

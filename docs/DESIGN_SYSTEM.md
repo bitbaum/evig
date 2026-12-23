@@ -1,12 +1,6 @@
----
-created_date: 2026-06-27
-last_modified_date: 2026-12-23
-last_modified_summary: Public refocus — cinematic type, warm paper and night surfaces, image slots without stock photos.
----
-
 # Design System — The Final Solution
 
-**Last updated:** 2026-12-23 (Public refocus: cinematic type, warm paper and night surfaces, image slots)
+**Last updated:** 2026-06-27 (Marketplace/profile UX pass, compact type scale, single-button theme toggle)
 
 ## TL;DR
 
@@ -24,15 +18,10 @@ design primitives. The fix:
 3. **Lint** warns on raw `<select>`, `<textarea>`, and text `<input>` in
    feature code so the bug class can't return.
 
-The colour direction: **black, white and warm greys**, with the Evig lime
-used rarely — buttons, focus, and little else. Day mode is warm paper;
-night mode is warm near-black. Public pages use the existing Space Grotesk,
-Inter and IBM Plex Mono faces from `@bitbaum/design-tokens`. No new font
-families.
-
-Public image slots take real listing photos when they exist. Until those
-photos are shot, the slot shows a typographic fallback. No stock photos,
-no renders, no borrowed brand assets.
+The colour direction: **achromatic surfaces + RevampIT green only on
+action elements** (primary buttons, links, focus rings, key icons).
+Everything else neutral. This preserves the brand pulse without making
+the whole UI green.
 
 ## 2026-06-27 UI/UX Guardrails
 

@@ -25,7 +25,7 @@
     "services": "Servicios",
     "workshops": "Talleres",
     "blog": "Blog",
-    "about": "Acerca de",
+    "about": "Sobre nosotros",
     "faq": "FAQ",
     "getInvolved": "Participa",
     "itHelp": "Ayuda TI",
@@ -44,8 +44,8 @@
     "toDashboard": "Ir al panel",
     "defaultUser": "Usuario",
     "items": {
-      "about": "Acerca de",
-      "aboutDesc": "Asociación en formación, Zúrich",
+      "about": "Sobre nosotros",
+      "aboutDesc": "Misión, impacto y proyectos",
       "missionHistory": "Misión e historia",
       "missionHistoryDesc": "Quiénes somos y qué nos impulsa",
       "impact": "Nuestro impacto",
@@ -85,25 +85,18 @@
       "becomeTechnician": "Ser técnico",
       "becomeTechnicianDesc": "Compartir conocimientos TI y ayudar",
       "learn": "Aprender",
-      "learnDesc": "Del primer arranque a una primera creación",
+      "learnDesc": "Talleres, guías y recursos",
       "workshops": "Talleres",
       "workshopsDesc": "Cursos de Linux, reparación e informática sostenible",
       "blog": "Blog",
       "blogDesc": "Consejos e historias",
       "getInvolved": "Participa",
       "getInvolvedDesc": "Forma parte del movimiento",
-      "engagement": "Compromiso",
-      "volunteer": "Voluntariado",
-      "volunteerDesc": "Aporta tu tiempo y talento",
-      "internship": "Prácticas",
-      "internshipDesc": "Ganar experiencia",
-      "reintegration": "Reinserción laboral",
-      "reintegrationDesc": "Volver al mundo laboral",
       "itHelpTechnician": "Técnico de ayuda TI",
       "itHelpTechnicianDesc": "Compartir conocimientos TI y ayudar",
       "support": "Apoyar",
       "donate": "Donar",
-      "donateDesc": "Apoyar la asociación",
+      "donateDesc": "Apoyar nuestra misión",
       "donateDevices": "Donar dispositivos",
       "donateDevicesDesc": "Dar una segunda vida al hardware",
       "partnership": "Alianza",
@@ -156,9 +149,7 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA y robótica",
       "aiAdoptionDesc": "Llevarla al trabajo",
-      "organisations": "Para organizaciones",
-      "machines": "Máquinas",
-      "machinesDesc": "Portátiles revisados para construir"
+      "organisations": "Para organizaciones"
     },
     "language": "Idioma",
     "missionHistory": "Misión & Historia",
@@ -202,8 +193,7 @@
     "badge": {
       "new": "Nuevo"
     },
-    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto",
-    "machines": "Máquinas"
+    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto"
   },
   "common": {
     "loading": "Cargando...",
@@ -306,8 +296,8 @@
     "irreversible": "Esta acción no se puede deshacer."
   },
   "footer": {
-    "tagline": "Inteligencia, para todos.",
-    "mission": "Acceso a la inteligencia, para que cualquiera pueda construir, crear, programar, hacer arte y música, y resolver problemas.",
+    "tagline": "Inteligencia, asequible para todos.",
+    "mission": "evig hace asequible el acceso a la inteligencia: tecnología curada, IA y robótica, reparación justa y un mercado circular.",
     "navigation": "Navegación",
     "services": "Servicios",
     "community": "Comunidad",
@@ -889,18 +879,21 @@
   },
   "about": {
     "meta": {
-      "title": "Acerca de",
-      "description": "evig es una asociación en formación en Zúrich."
+      "title": "Sobre nosotros",
+      "description": "Por qué existe evig, qué defendemos y cómo hacemos que el acceso a la inteligencia sea asequible para todos."
     },
     "hero": {
-      "title": "Acceso a la inteligencia.",
-      "subtitle": "Para que cualquiera pueda construir.",
-      "eyebrow": "Acerca de",
-      "cta": "Ver las máquinas"
+      "title": "Por qué existe evig",
+      "subtitle": "evig es una escisión de la IT circular suiza, con una convicción clara: el acceso a la inteligencia es de todos."
     },
     "mission": {
-      "title": "Para qué está evig",
-      "body": "Hardware, software, información, destrezas. Juntos son el acceso a la inteligencia."
+      "badge": "Nuestra misión",
+      "title": "La inteligencia es de todos",
+      "yearsExperience": "años de experiencia",
+      "quote": "El acceso a la IA y la robótica determina quién puede participar, y no debe depender del bolsillo.",
+      "paragraph1": "evig hace que el acceso a la inteligencia sea asequible: <strong>tecnología seleccionada, IA y robótica</strong> a precios justos. Una asociación sin ánimo de lucro en constitución, gestionada con un modelo de mercado y calidad: bueno y económico porque la tecnología permanece en circulación en lugar de terminar en la basura.",
+      "paragraph2": "A esto se suma la reparación que puedes solicitar a través de la ayuda informática, y un mercado circular de tecnología usada y verificada. Lo que funciona debe seguir en circulación.",
+      "imageAlt": "Tecnología seleccionada en evig"
     },
     "impactAreas": {
       "title": "En qué nos enfocamos",
@@ -927,17 +920,7 @@
     "team": "El equipo",
     "history": "Historia",
     "values": "Nuestros valores",
-    "join": "Participar",
-    "org": {
-      "title": "La asociación",
-      "body": "{name} es una asociación {form}, {year}, {place}. Aún no inscrita, aún no exenta de impuestos.",
-      "person": "En público, evig nombra Cato a la persona detrás del proyecto."
-    },
-    "membership": {
-      "title": "Membresía",
-      "body": "La membresía empieza en la asamblea fundacional. Hasta entonces no cobramos cuotas.",
-      "cta": "Más sobre la membresía"
-    }
+    "join": "Participar"
   },
   "blog": {
     "meta": {
@@ -1277,7 +1260,7 @@
           },
           {
             "q": "¿Cómo puedo participar o colaborar?",
-            "a": "Como voluntario/a, socio/a o donante. También es bienvenido compartir conocimiento — juntos logramos un mayor impacto.",
+            "a": "Como miembro, socio/a o donante. También es bienvenido compartir conocimiento — juntos logramos un mayor impacto.",
             "link": {
               "href": "/get-involved",
               "label": "Participa"
@@ -1290,7 +1273,7 @@
   "getInvolved": {
     "meta": {
       "title": "Participa",
-      "description": "Únete a nuestra misión de reducir los residuos electrónicos y hacer la tecnología accesible para todos. Hazte voluntario/a, haz prácticas o conviértete en socio."
+      "description": "Únete a nuestra misión de reducir los residuos electrónicos y hacer la tecnología accesible para todos. Hazte miembro o socio colaborador."
     },
     "hero": {
       "title": "Únete a nuestra misión",
@@ -1339,17 +1322,6 @@
       "heading": "Formas de participar",
       "items": [
         {
-          "title": "Voluntariado",
-          "description": "Únete a nuestro equipo de voluntarios dedicados. No se requiere experiencia previa.",
-          "features": [
-            "Trabajar con hardware y software",
-            "Aprender nuevas habilidades",
-            "Marcar la diferencia en tu comunidad",
-            "Conocer personas con ideas afines"
-          ],
-          "cta": "Comenzar el voluntariado"
-        },
-        {
           "title": "Expertos técnicos",
           "description": "Si tienes experiencia con software de código abierto, hardware o electrónica, nos encantaría tenerte en nuestro equipo.",
           "features": [
@@ -1361,33 +1333,10 @@
           "cta": "Compartir tu experiencia"
         },
         {
-          "title": "Prácticas",
-          "description": "Ofrecemos oportunidades de prácticas para quienes quieren ganar experiencia en tecnología.",
-          "features": [
-            "Experiencia práctica",
-            "Desarrollo profesional",
-            "Oportunidades de mentoría",
-            "Arreglos flexibles"
-          ],
-          "cta": "Solicitar prácticas"
-        },
-        {
-          "title": "Reintegración laboral",
-          "description": "Trabajamos con instituciones para ofrecer oportunidades de reintegración laboral.",
-          "features": [
-            "Desarrollo de habilidades",
-            "Integración social",
-            "Apoyo profesional",
-            "Trabajo significativo"
-          ],
-          "cta": "Saber más"
-        },
-        {
           "title": "Alianzas",
           "description": "Colaboramos con instituciones educativas y organizaciones para crear programas significativos.",
           "features": [
             "Programas educativos",
-            "Colocaciones de prácticas",
             "Iniciativas comunitarias",
             "Soluciones sostenibles"
           ],
@@ -1436,87 +1385,6 @@
       "readyBody": "¿Tienes preguntas o quieres saber más? Estamos aquí para ayudarte con el siguiente paso.",
       "expressInterestBtn": "Expresar interés",
       "exploreOptionsBtn": "Explorar otras opciones"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Voluntariado",
-        "description": "Únete a nuestro equipo de voluntarios/as comprometidos/as y genera un impacto en tu comunidad a través de la tecnología y la sostenibilidad."
-      },
-      "title": "Ser voluntario/a",
-      "description": "Únete a nuestro equipo de voluntarios/as comprometidos/as y ayuda a hacer la tecnología sostenible y accesible para todos.",
-      "ctaText": "Expresar interés",
-      "overview": {
-        "title": "¿Por qué hacer voluntariado en evig?",
-        "content": "En evig creemos que todos deberían tener acceso a la tecnología. Como voluntario serás parte de una comunidad que hace realidad esta visión."
-      },
-      "benefitsHeading": "Ventajas del voluntariado",
-      "benefits": [
-        {
-          "title": "Experiencia práctica",
-          "description": "Trabaja directamente con hardware y software y adquiere experiencia práctica."
-        },
-        {
-          "title": "Aprender nuevas habilidades",
-          "description": "Desarrolla habilidades técnicas y sociales a través de nuestros programas de formación."
-        },
-        {
-          "title": "Impacto comunitario",
-          "description": "Marca una diferencia real en tu comunidad ayudando a hacer la tecnología accesible."
-        },
-        {
-          "title": "Unirte a nuestro equipo",
-          "description": "Forma parte de un equipo diverso y apasionado que trabaja hacia un objetivo común."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Roles de voluntariado",
-          "items": [
-            "Ayudar con la reacondicionación y reparación de computadoras",
-            "Asistir en nuestros talleres y programas de formación",
-            "Apoyar nuestras iniciativas comunitarias",
-            "Contribuir a la documentación",
-            "Ayudar con tareas administrativas"
-          ]
-        },
-        {
-          "title": "Compromiso de tiempo",
-          "description": "Entendemos que todos tienen horarios diferentes. Ofrecemos opciones flexibles.",
-          "items": [
-            "Opciones de programación flexible",
-            "Oportunidades regulares y ocasionales",
-            "Opciones remotas y presenciales"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "No se requiere experiencia",
-          "content": "No te preocupes si no tienes experiencia técnica. Proporcionamos toda la formación necesaria."
-        },
-        {
-          "title": "Tu impacto",
-          "content": "Como voluntario serás parte de un movimiento que hace la tecnología más sostenible y accesible."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo empezar",
-        "steps": [
-          "Contáctanos para expresar tu interés",
-          "Reúnete con nuestro equipo para discutir tus habilidades",
-          "Asiste a una breve sesión de orientación",
-          "¡Empieza a marcar la diferencia!"
-        ]
-      },
-      "benefitsTitle": "Beneficios del voluntariado",
-      "flexibilityNote": "Entendemos que cada persona tiene horarios distintos. Ofrecemos actividades de voluntariado flexibles que se adaptan a tus otros compromisos. Tanto si puedes dedicar unas pocas horas a la semana como más — tu aportación marcará la diferencia.",
-      "howToStartTitle": "Cómo empezar",
-      "steps": [
-        "Contáctanos para expresar tu interés",
-        "Reúnete con nuestro equipo para hablar sobre tus habilidades e intereses",
-        "Participa en una breve sesión introductoria",
-        "¡Empieza a marcar la diferencia!"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -1603,94 +1471,6 @@
         "Habla sobre posibles proyectos y contribuciones",
         "Revisa nuestras directrices y procesos de desarrollo",
         "Empieza a contribuir a nuestros proyectos"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Prácticas",
-        "description": "Adquiere experiencia práctica en tecnología y sostenibilidad a través de nuestro programa de prácticas."
-      },
-      "title": "Oportunidades de prácticas",
-      "description": "Adquiere experiencia valiosa en tecnología y sostenibilidad y genera un cambio real.",
-      "ctaText": "Expresar interés",
-      "benefitsHeading": "Ventajas del programa",
-      "overview": {
-        "title": "Sobre nuestro programa de prácticas",
-        "content": "Nuestro programa de prácticas ofrece una oportunidad única de adquirir experiencia práctica en tecnología sostenible mientras se contribuye a proyectos con sentido."
-      },
-      "benefits": [
-        {
-          "title": "Experiencia práctica",
-          "description": "Trabaja en proyectos reales que marcan la diferencia en la comunidad."
-        },
-        {
-          "title": "Desarrollo profesional",
-          "description": "Aprende de mentores con experiencia y desarrolla habilidades valiosas."
-        },
-        {
-          "title": "Trabajo en equipo",
-          "description": "Trabaja con un equipo diverso de profesionales y voluntarios."
-        },
-        {
-          "title": "Oportunidades de aprendizaje",
-          "description": "Acceso a recursos de formación y talleres."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Posiciones disponibles",
-          "items": [
-            "Reacondicionamiento y reparación de hardware",
-            "Desarrollo de software",
-            "Administración de sistemas",
-            "Gestión de proyectos",
-            "Trabajo comunitario",
-            "Documentación técnica"
-          ]
-        },
-        {
-          "title": "Qué aprenderás",
-          "items": [
-            "Resolución de problemas de hardware y software",
-            "Gestión y colaboración en proyectos",
-            "Documentación técnica y comunicación",
-            "Participación comunitaria y divulgación",
-            "Prácticas tecnológicas sostenibles"
-          ]
-        },
-        {
-          "title": "Requirements",
-          "items": [
-            "Estar matriculado/a o haber completado estudios relacionados",
-            "Pasión por la tecnología y la sostenibilidad",
-            "Poder comprometerse durante la duración del programa",
-            "Conocimientos básicos de informática",
-            "Disposición a aprender y aportar"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Acuerdos flexibles",
-          "content": "Sabemos que estudiantes y profesionales tienen agendas distintas. Ofrecemos prácticas a tiempo parcial, completo y remotas para adaptarnos a tus necesidades."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo solicitarlo",
-        "steps": [
-          "Envíanos tu currículum y una carta de presentación",
-          "Indica tu área de interés y disponibilidad",
-          "Mantén una entrevista breve",
-          "¡Empieza tu camino como becario/a!"
-        ]
-      },
-      "benefitsTitle": "Beneficios del programa",
-      "howToApplyTitle": "Cómo solicitar una plaza",
-      "howToApplySteps": [
-        "Envíanos tu CV y una carta de motivación",
-        "Indica tu área de interés y disponibilidad",
-        "Mantén una breve entrevista",
-        "¡Empieza tu camino de prácticas!"
       ]
     },
     "partnerships": {
@@ -1790,97 +1570,6 @@
         "Inicia tu camino de alianza"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Reinserción laboral",
-        "description": "Participa en nuestro programa de reinserción laboral para adquirir habilidades y experiencia en tecnología mientras reconstruyes tu carrera."
-      },
-      "title": "Programa de reinserción laboral",
-      "description": "Únete a nuestro programa de apoyo para reconstruir tu carrera en tecnología y sostenibilidad.",
-      "ctaText": "Expresar interés",
-      "benefitsHeading": "Ventajas del programa",
-      "overview": {
-        "title": "Sobre nuestro programa",
-        "content": "Nuestro programa de reinserción laboral está diseñado para ayudar a las personas a reconstruir su carrera en un entorno de apoyo."
-      },
-      "benefits": [
-        {
-          "title": "Desarrollo de habilidades",
-          "description": "Aprende habilidades prácticas en tecnología y sostenibilidad."
-        },
-        {
-          "title": "Crecimiento profesional",
-          "description": "Amplía tu currículum con experiencia real."
-        },
-        {
-          "title": "Entorno de apoyo",
-          "description": "Trabaja en un equipo que te apoya y te entiende."
-        },
-        {
-          "title": "Trabajo con sentido",
-          "description": "Contribuye a proyectos que marcan la diferencia."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Características del programa",
-          "items": [
-            "Experiencia laboral estructurada en tecnología",
-            "Desarrollo profesional y formación",
-            "Apoyo y acompañamiento individualizados",
-            "Opciones flexibles de horario",
-            "Aumento gradual de la carga de trabajo"
-          ]
-        },
-        {
-          "title": "Qué aprenderás",
-          "items": [
-            "Hardware y software de ordenadores",
-            "Resolución de problemas técnicos",
-            "Atención al cliente",
-            "Trabajo en equipo",
-            "Gestión de proyectos"
-          ]
-        },
-        {
-          "title": "Servicios de apoyo",
-          "items": [
-            "Check-ins regulares y revisiones de progreso",
-            "Acceso a servicios de orientación",
-            "Adaptaciones del puesto de trabajo",
-            "Orientación y planificación profesional",
-            "Oportunidades de networking"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Enfoque personalizado",
-          "content": "Entendemos que cada trayectoria es única. Nuestro programa es flexible y se adapta a tus necesidades específicas."
-        },
-        {
-          "title": "Confidentiality",
-          "content": "Mantenemos estricta confidencialidad durante todo el programa. Tu privacidad y tu dignidad son nuestra máxima prioridad."
-        }
-      ],
-      "howToStart": {
-        "title": "Cómo empezar",
-        "steps": [
-          "Contáctanos para hablar sobre tu situación",
-          "Reúnete con nuestro equipo para una evaluación",
-          "Desarrolla tu plan personalizado",
-          "Comienza tu camino de reincorporación laboral"
-        ]
-      },
-      "benefitsTitle": "Beneficios del programa",
-      "howToStartTitle": "Cómo empezar",
-      "howToStartSteps": [
-        "Contáctanos para hablar sobre tu situación",
-        "Reúnete con nuestro equipo para una evaluación",
-        "Desarrolla tu plan personalizado",
-        "Inicia tu camino de reinserción laboral"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "Técnico de ayuda TI",
@@ -1967,9 +1656,6 @@
       "body": "Cuéntanos brevemente quién eres y qué te interesa. Te responderemos personalmente.",
       "defaultTopic": "Participar",
       "topics": {
-        "freiwilligenarbeit": "Voluntariado",
-        "praktikum": "Prácticas",
-        "wiedereinstieg": "Reinserción laboral",
         "technische-experten": "Expertos técnicos",
         "partnerschaft": "Alianza",
         "it-hilfe-techniker": "Técnico de ayuda TI",
@@ -2069,19 +1755,26 @@
         "monitor": "Monitores",
         "peripherals": "Periféricos"
       }
+    },
+    "careers": {
+      "title": "Trabajar en evig",
+      "subtitle": "Puestos vacantes en evig: empleo y encargos."
     }
   },
   "home": {
     "meta": {
-      "title": "Inteligencia, para todos",
-      "description": "Acceso a hardware, Linux, saber y destrezas, para que cualquiera pueda construir, crear y resolver problemas.",
-      "keywords": "portátil, Linux, Fedora, Tlonix, aprender, construir, Zúrich, inteligencia, taller, donar"
+      "title": "Inteligencia al alcance de todos: dispositivos, reparación, Linux",
+      "description": "Portátiles y hardware de segunda mano que sirven para trabajar de verdad. Reparación y ayuda informática cerca, Linux y software abierto, talleres y acompañamiento con IA y robótica.",
+      "keywords": "portátiles de segunda mano, portátil para IA, GPU de segunda mano, reparación de ordenadores Suiza, encontrar técnico, instalación de Linux, código abierto, formación en IA, adopción de IA y robótica, Zúrich, Basilea, Lucerna"
     },
     "hero": {
-      "positioning": "evig · Zúrich",
-      "title": "Inteligencia, para todos.",
-      "lede": "Hardware, software, saber. Para que puedas construir.",
-      "cta": "Ver las máquinas"
+      "title": "Acceso a la inteligencia. Asequible para todos.",
+      "titlePrimary": "Acceso a la inteligencia.",
+      "ctaDiscover": "Encontrar reparación",
+      "positioning": "IA para todos · Dispositivos, ayuda, formación · Zúrich",
+      "titleSecondary": "Asequible para todos.",
+      "lede": "Tecnología seleccionada, IA y robótica a precios justos, más una reparación realmente accesible.",
+      "ctaDonate": "Descubrir tecnología"
     },
     "community": {
       "heading": "Únete a la comunidad",
@@ -2134,37 +1827,6 @@
       "submitting": "Suscribiendo...",
       "successMessage": "¡Gracias! Confirma tu correo para activar el newsletter.",
       "networkError": "Error de red. Por favor, inténtalo más tarde."
-    },
-    "slot": {
-      "alt": "Imagen pendiente",
-      "label": "Máquina"
-    },
-    "access": {
-      "eyebrow": "Acceso",
-      "heading": "Cuatro cosas que hacen alcanzable la inteligencia.",
-      "items": {
-        "hardware": {
-          "title": "Hardware",
-          "body": "Un ordenador con el que puedes trabajar desde el primer día."
-        },
-        "software": {
-          "title": "Software",
-          "body": "Linux. Primero Fedora. Tlonix como vista previa temprana, opcional."
-        },
-        "information": {
-          "title": "Información",
-          "body": "Guías abiertas, honestas sobre lo que funciona."
-        },
-        "skills": {
-          "title": "Destrezas",
-          "body": "Cursos desde la máquina nueva hasta una primera creación."
-        }
-      }
-    },
-    "close": {
-      "heading": "Empezar.",
-      "learn": "Aprender",
-      "donate": "Donar"
     }
   },
   "itHelp": {
@@ -4533,13 +4195,18 @@
   "donate": {
     "meta": {
       "title": "Donar",
-      "description": "Apoyar a evig. Aún sin cuenta bancaria de la asociación."
+      "description": "Ayudar directamente. Cada donación rescata dispositivos de los residuos electrónicos y hace la tecnología accesible para todos."
     },
     "hero": {
-      "title": "Donar",
-      "lede": "Ayuda a hacer accesible la inteligencia.",
-      "ledeBank": "Transfiere a la cuenta de la asociación.",
-      "cta": "Donar"
+      "title": "Ayudar directamente.",
+      "body": "Cada donación rescata dispositivos de los residuos electrónicos, extiende los ciclos de vida y permite el acceso a la tecnología a personas que de otro modo no podrían permitírselo.",
+      "cta": "Transferir ahora",
+      "positioning": "Apoyar · Economía circular · Zúrich",
+      "titleSecondary": "Efectivo de inmediato.",
+      "lede": "Cada donación rescata dispositivos de la basura electrónica y ofrece tecnología a quienes no podrían permitírsela.",
+      "sublede": "Dinero a nuestra cuenta o un dispositivo que pueda seguir sirviendo — ambos ayudan directamente.",
+      "ctaMoney": "Donar dinero",
+      "ctaDevice": "Donar un dispositivo"
     },
     "transparency": {
       "label": "Transparencia",
@@ -4581,8 +4248,18 @@
       "eyebrow": "TRANSFERENCIA BANCARIA"
     },
     "devices": {
-      "heading": "Entregar un aparato",
-      "intro": "Un portátil que aún puede trabajar puede seguir construyendo en otras manos."
+      "heading": "Donar dispositivos",
+      "intro": "El hardware que ya no necesitas puede darle a otra persona una oportunidad real.",
+      "items": ["Laptops", "PCs de escritorio", "Monitores", "Periféricos"],
+      "acceptLabel": "Lo que aceptamos:",
+      "acceptText": "Portátiles, ordenadores de sobremesa, GPU, monitores, teclados, ratones — en funcionamiento o reparables.",
+      "notAcceptLabel": "Lo que no aceptamos:",
+      "notAcceptText": "Dispositivos con daños físicos, pantallas defectuosas sin marco.",
+      "prepLabel": "Preparación:",
+      "prepText": "Por favor elimina tus datos personales antes de la entrega (podemos ayudarte si es necesario).",
+      "addressLabel": "Dirección de entrega",
+      "questionsLink": "¿Preguntas? Escríbenos →",
+      "eyebrow": "DONAR UN DISPOSITIVO"
     },
     "dropoff": {
       "heading": "Anunciar una entrega de dispositivos",
@@ -4659,7 +4336,7 @@
         }
       }
     },
-    "noAccount": "evig aún no tiene una cuenta bancaria propia. Escríbenos si quieres ayudar. No mostramos datos vacíos."
+    "noAccount": "evig aún no tiene una cuenta bancaria propia. Escríbenos si quieres ayudar."
   },
   "mitgliedWerden": {
     "meta": {
@@ -6136,8 +5813,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Inteligencia, para todos.",
-    "description": "{orgName} hace accesible la inteligencia: hardware, Linux, saber y destrezas, para que cualquiera pueda construir."
+    "tagline": "Inteligencia, asequible para todos.",
+    "description": "{orgName} hace asequible el acceso a la inteligencia: tecnología curada, IA y robótica, reparación justa y un mercado circular de tecnología usada verificada."
   },
   "projectsMeta": {
     "title": "Nuestros proyectos",
@@ -8622,69 +8299,6 @@
       "body": "Descríbelo en una solicitud, o escríbenos qué te frena.",
       "primary": "Hacer una solicitud",
       "secondary": "Contactar"
-    }
-  },
-  "machines": {
-    "meta": {
-      "title": "Máquinas",
-      "description": "Portátiles profesionales de segunda mano revisados. Vacío mientras no hay existencias."
-    },
-    "hero": {
-      "title": "Máquinas",
-      "lede": "Portátiles profesionales desde 2016, 16 GB de RAM, SSD. {os} viene instalado.",
-      "cta": "Pedir una máquina"
-    },
-    "empty": {
-      "title": "Aún no hay ninguna máquina en existencias.",
-      "line": "Cuando una máquina revisada esté lista, estará aquí.",
-      "cta": "Pedir una máquina"
-    },
-    "later": "El hardware nuevo llega más tarde.",
-    "trust": {
-      "checked": "Revisado por evig",
-      "unchecked": "Aún no revisado por evig",
-      "community": "Anuncio privado"
-    },
-    "product": {
-      "os": "{os} viene instalado.",
-      "canDo": "Para escribir, programar, crear y modelos locales pequeños en el procesador. Listo para IA en la nube cuando tengas una cuenta.",
-      "tlonixTested": "Tlonix 0.2 como vista previa temprana, opcional. Probado en este modelo.",
-      "tlonixNext": "Tlonix está previsto después en este modelo, y aún no se ofrece.",
-      "cta": "Pedir esta máquina"
-    },
-    "request": {
-      "metaTitle": "Pedir una máquina",
-      "metaDescription": "Dinos qué máquina necesitas.",
-      "title": "Pedir una máquina",
-      "lede": "Di para qué necesitas el ordenador. Respondemos en cuanto podamos.",
-      "name": "Nombre",
-      "email": "Correo",
-      "message": "Mensaje",
-      "submit": "Enviar la petición",
-      "sending": "Enviando…",
-      "sent": "Gracias. Hemos recibido la petición.",
-      "error": "No se pudo enviar la petición. Escríbenos directamente.",
-      "prefill": "Me interesa: {title}",
-      "prefillEmpty": "Busco una máquina para construir, escribir o crear."
-    }
-  },
-  "learn": {
-    "meta": {
-      "title": "Aprender",
-      "description": "De la máquina nueva a una primera creación con IA."
-    },
-    "hero": {
-      "title": "Aprender",
-      "lede": "Del primer arranque hasta lo que tú creas.",
-      "cta": "Empezar"
-    },
-    "courses": {
-      "heading": "Cursos",
-      "empty": "Ahora mismo no hay ningún curso publicado. Escríbenos si necesitas uno."
-    },
-    "guides": {
-      "heading": "El camino",
-      "body": "Preparar la máquina. Entender Linux. Hacer una primera pieza de código, texto, imagen o música."
     }
   }
 }

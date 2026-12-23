@@ -30,9 +30,9 @@ export const ORG = {
   /** Legal form — evig is in formation */
   legalForm: 'in Gründung',
   /** Motto */
-  motto: 'Intelligenz, für alle.', // i18n-ok: identity SSOT, not page UI
+  motto: 'Intelligenz, für alle bezahlbar.',
   /** Short description */
-  description: 'Zugang zu Intelligenz, damit alle bauen können.', // i18n-ok: identity SSOT, not page UI
+  description: 'Gute, langlebige Technik für alle bezahlbar — kuratiert statt Ramsch.',
   /**
    * Current production app URL. `evig.orangecat.ch` is live (DNS + Caddy vhost →
    * the app on the Hetzner box, HTTPS). `revampit.orangecat.ch` remains a working

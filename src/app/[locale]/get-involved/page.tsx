@@ -16,10 +16,7 @@ import { getTranslations } from 'next-intl/server';
 const CORE_VALUE_ICONS = [Recycle, Users, Zap, Globe];
 
 const INVOLVEMENT_HREFS = [
-  '/get-involved/volunteer',
   '/get-involved/technical-experts',
-  '/get-involved/internships',
-  '/get-involved/work-reintegration',
   '/get-involved/partnerships',
   '/get-involved/donate',
   '/mitglied-werden',

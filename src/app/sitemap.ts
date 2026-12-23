@@ -35,8 +35,8 @@ const STATIC_PAGES: Array<{
   changeFrequency: MetadataRoute.Sitemap[0]['changeFrequency'];
 }> = [
   { path: R.home, priority: 1.0, changeFrequency: 'daily' },
-  { path: R.machines, priority: 0.9, changeFrequency: 'daily' },
-  { path: R.learn, priority: 0.8, changeFrequency: 'weekly' },
+  { path: R.marketplace, priority: 0.9, changeFrequency: 'daily' },
+  { path: R.workshops, priority: 0.8, changeFrequency: 'weekly' },
   { path: R.blog, priority: 0.8, changeFrequency: 'daily' },
   { path: '/services', priority: 0.8, changeFrequency: 'monthly' },
   { path: R.reparaturbonus, priority: 0.6, changeFrequency: 'monthly' },
@@ -45,11 +45,8 @@ const STATIC_PAGES: Array<{
   { path: R.itHilfeCreate, priority: 0.6, changeFrequency: 'monthly' },
   { path: R.techniker, priority: 0.7, changeFrequency: 'weekly' },
   { path: '/get-involved', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/get-involved/volunteer', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/get-involved/internships', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/get-involved/partnerships', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/get-involved/technical-experts', priority: 0.6, changeFrequency: 'monthly' },
-  { path: '/get-involved/work-reintegration', priority: 0.6, changeFrequency: 'monthly' },
   { path: R.donate, priority: 0.7, changeFrequency: 'monthly' },
   { path: '/get-involved/kontakt', priority: 0.6, changeFrequency: 'monthly' },
   { path: R.mitgliedWerden, priority: 0.7, changeFrequency: 'monthly' },
@@ -179,7 +176,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const listing of activeListings) {
       for (const locale of locales) {
         entries.push({
-          url: url(`/machines/${listing.id}`, locale),
+          url: url(`/marketplace/${listing.id}`, locale),
           lastModified: listing.updatedAt ? new Date(listing.updatedAt) : undefined,
           changeFrequency: 'weekly',
           priority: 0.7,

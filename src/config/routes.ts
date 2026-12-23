@@ -100,12 +100,8 @@ export const ROUTES = {
   },
   public: {
     home: '/',
-    /** Online shop canonical route. Legacy /shop and /marketplace URLs redirect here. */
-    shop: '/machines',
-    machines: '/machines',
-    machine: (id: string) => `/machines/${id}`,
-    machineRequest: '/machines/request',
-    learn: '/learn',
+    /** Online shop canonical route. Legacy /shop URLs redirect here. */
+    shop: '/marketplace',
     services: '/services',
     linuxOpenSource: '/services/linux-open-source',
     openSourceSolutions: '/services/open-source-solutions',
@@ -142,7 +138,7 @@ export const ROUTES = {
     // Donate hardware — the mission inflow. RevampIT exists because
     // people donate working computers; surface this from anywhere via
     // ROUTES.public.donate rather than the deeper /get-involved/donate.
-    donate: '/donate',
+    donate: '/get-involved/donate',
     // Legal + membership pages — surface in the footer SSOT instead of
     // being hardcoded across components. Add new public pages here.
     impressum: '/impressum',

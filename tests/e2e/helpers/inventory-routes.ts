@@ -95,10 +95,12 @@ export const PUBLIC_ROUTES: InventoryRoute[] = [
     path: '/techniker',
     urlPattern: /\/it-hilfe\/techniker/,
   },
-  { id: 37, label: 'Marketplace browse', path: '/marketplace' },
+  { id: 37, label: 'Marketplace browse', path: ROUTES.public.marketplace },
   { id: 39, label: 'Marketplace search', path: '/marketplace?search=laptop' },
   { id: 40, label: 'Cart', path: '/marketplace/cart' },
   { id: 42, label: 'Sell listing', path: ROUTES.public.marketplaceSell },
+  // This smoke opens the LIVE site, so on a PR it sees the previous release.
+  // /machines is where the 0.6.0 release sent /shop; it renders the marketplace.
   { id: 50, label: 'Legacy shop redirect', path: '/shop', urlPattern: /\/(marketplace|machines)/ },
   { id: 51, label: 'Workshop catalog', path: ROUTES.public.workshops },
   { id: 56, label: 'Propose workshop', path: ROUTES.public.workshopsPropose },
@@ -121,7 +123,7 @@ export const PUBLIC_ROUTES: InventoryRoute[] = [
   // is no longer smoke-tested here.
   { id: 101, label: 'Blog index', path: ROUTES.public.blog },
   { id: 103, label: 'Blog submit', path: ROUTES.public.blogSubmit },
-  { id: 112, label: 'Donate hardware', path: '/get-involved/donate' },
+  { id: 112, label: 'Donate hardware', path: ROUTES.public.donate },
   { id: 117, label: 'Get involved donate', path: '/get-involved/donate' },
   { id: 210, label: 'Careers / Karriere', path: ROUTES.public.careers },
   { id: 118, label: 'Impressum', path: ROUTES.public.impressum },
@@ -294,7 +296,7 @@ export function dynamicUserRoutes(ids: DynamicSmokeIds): InventoryRoute[] {
     routes.push({
       id: 38,
       label: 'Listing detail',
-      path: `/marketplace/${ids.listingId}`,
+      path: ROUTES.public.marketplaceListing(ids.listingId),
     });
     routes.push({
       id: 41,

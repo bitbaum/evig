@@ -45,7 +45,7 @@
     "defaultUser": "Benutzer",
     "items": {
       "about": "Über uns",
-      "aboutDesc": "Verein in Gründung, Zürich",
+      "aboutDesc": "Mission, Wirkung und Projekte",
       "missionHistory": "Mission & Geschichte",
       "missionHistoryDesc": "Wer wir sind und was uns antreibt",
       "impact": "Unsere Wirkung",
@@ -85,25 +85,18 @@
       "becomeTechnician": "Techniker werden",
       "becomeTechnicianDesc": "IT-Wissen teilen und helfen",
       "learn": "Lernen",
-      "learnDesc": "Vom ersten Start zum ersten eigenen Werk",
+      "learnDesc": "Workshops, Guides und Ressourcen",
       "workshops": "Workshops",
       "workshopsDesc": "Kurse zu Linux, Reparatur und nachhaltiger IT",
       "blog": "Blog",
       "blogDesc": "Tipps und Geschichten",
       "getInvolved": "Mitmachen",
       "getInvolvedDesc": "Teil der Bewegung werden",
-      "engagement": "Engagement",
-      "volunteer": "Freiwilligenarbeit",
-      "volunteerDesc": "Zeit und Können einbringen",
-      "internship": "Praktikum",
-      "internshipDesc": "Erfahrung sammeln",
-      "reintegration": "Wiedereinstieg",
-      "reintegrationDesc": "Zurück ins Berufsleben",
       "itHelpTechnician": "IT-Hilfe Techniker",
       "itHelpTechnicianDesc": "IT-Wissen teilen und helfen",
       "support": "Unterstützen",
       "donate": "Spenden",
-      "donateDesc": "Den Verein unterstützen",
+      "donateDesc": "Unsere Mission fördern",
       "donateDevices": "Geräte spenden",
       "donateDevicesDesc": "Hardware ein zweites Leben geben",
       "partnership": "Partnerschaft",
@@ -156,9 +149,7 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "KI & Robotik",
       "aiAdoptionDesc": "Im Betrieb einführen",
-      "organisations": "Für Organisationen",
-      "machines": "Maschinen",
-      "machinesDesc": "Geprüfte Laptops zum Bauen"
+      "organisations": "Für Organisationen"
     },
     "language": "Sprache",
     "missionHistory": "Mission & Geschichte",
@@ -202,8 +193,7 @@
     "badge": {
       "new": "Neu"
     },
-    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte",
-    "machines": "Maschinen"
+    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte"
   },
   "common": {
     "loading": "Laden...",
@@ -306,8 +296,8 @@
     "irreversible": "Diese Aktion kann nicht rückgängig gemacht werden."
   },
   "footer": {
-    "tagline": "Intelligenz, für alle.",
-    "mission": "Zugang zu Intelligenz, damit alle bauen, schaffen, programmieren, Kunst und Musik machen und Probleme lösen können.",
+    "tagline": "Intelligenz, für alle bezahlbar.",
+    "mission": "evig macht Zugang zu Intelligenz bezahlbar — kuratierte Technik, KI und Robotik, faire Reparatur und ein Kreislauf-Marktplatz.",
     "navigation": "Navigation",
     "services": "Dienstleistungen",
     "community": "Community",
@@ -336,15 +326,18 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligenz, für alle",
-      "description": "Zugang zu Hardware, Linux, Wissen und Fähigkeiten, damit alle bauen, schaffen und Probleme lösen können.",
-      "keywords": "Laptop, Linux, Fedora, Tlonix, lernen, bauen, Zürich, Intelligenz, Workshop, spenden"
+      "title": "Intelligenz, für alle bezahlbar — Geräte, Reparatur, Linux",
+      "description": "Gebrauchte Notebooks und Hardware, die für echte Arbeit reicht. Reparatur und IT-Hilfe in der Nähe, Linux und offene Software, Workshops und Begleitung bei KI und Robotik.",
+      "keywords": "gebrauchte Laptops, Notebook für KI, GPU gebraucht, Computer Reparatur Schweiz, Techniker finden, Linux Installation, Open Source, KI Weiterbildung, KI und Robotik im Betrieb, Zürich, Basel, Luzern"
     },
     "hero": {
-      "positioning": "evig · Zürich",
-      "title": "Intelligenz, für alle.",
-      "lede": "Hardware, Software, Wissen. Damit du bauen kannst.",
-      "cta": "Maschinen ansehen"
+      "title": "Zugang zu Intelligenz. Für alle bezahlbar.",
+      "titlePrimary": "Zugang zu Intelligenz.",
+      "titleSecondary": "Für alle bezahlbar.",
+      "lede": "Kuratierte Technik, KI und Robotik zu fairen Preisen — plus wirklich zugängliche Reparatur.",
+      "ctaDonate": "Technik entdecken",
+      "ctaDiscover": "Reparatur finden",
+      "positioning": "KI für alle · Geräte, Hilfe, Ausbildung · Zürich"
     },
     "community": {
       "eyebrow": "MITMACHEN",
@@ -397,37 +390,6 @@
       "submitting": "Wird angemeldet...",
       "successMessage": "Danke! Bestätige deine E-Mail, um den Newsletter zu aktivieren.",
       "networkError": "Netzwerkfehler. Bitte versuche es später."
-    },
-    "slot": {
-      "alt": "Bild folgt",
-      "label": "Maschine"
-    },
-    "access": {
-      "eyebrow": "Zugang",
-      "heading": "Vier Dinge, die Intelligenz erreichbar machen.",
-      "items": {
-        "hardware": {
-          "title": "Hardware",
-          "body": "Ein Computer, mit dem du am ersten Tag arbeiten kannst."
-        },
-        "software": {
-          "title": "Software",
-          "body": "Linux. Fedora zuerst. Tlonix als frühe Vorschau, optional."
-        },
-        "information": {
-          "title": "Information",
-          "body": "Offene Anleitungen, ehrlich darüber, was geht."
-        },
-        "skills": {
-          "title": "Fähigkeiten",
-          "body": "Kurse vom frischen Gerät bis zum ersten eigenen Werk."
-        }
-      }
-    },
-    "close": {
-      "heading": "Anfangen.",
-      "learn": "Lernen",
-      "donate": "Spenden"
     }
   },
   "shop": {
@@ -2075,22 +2037,25 @@
   "about": {
     "meta": {
       "title": "Über uns",
-      "description": "evig ist ein Verein in Gründung in Zürich."
+      "description": "Warum es evig gibt, wofür wir stehen und wie wir Zugang zu Intelligenz für alle bezahlbar machen."
     },
     "title": "Über uns",
     "mission": {
-      "title": "Wofür evig da ist",
-      "body": "Hardware, Software, Information, Fähigkeiten. Zusammen ergeben sie Zugang zu Intelligenz."
+      "badge": "Unsere Mission",
+      "title": "Intelligenz gehört allen",
+      "yearsExperience": "Jahre Erfahrung",
+      "quote": "Der Zugang zu KI und Robotik entscheidet über Teilhabe — er darf nicht vom Geldbeutel abhängen.",
+      "paragraph1": "evig macht den Zugang zu Intelligenz bezahlbar: <strong>kuratierte Technik, KI und Robotik</strong> zu fairen Preisen. Ein gemeinnütziger Verein in Gründung, geführt nach einem Markt- und Qualitätsmodell — gut und günstig, weil Technik im Kreislauf bleibt statt im Müll zu landen.",
+      "paragraph2": "Dazu kommt Reparatur, die man über die IT-Hilfe anfragen kann — und ein Kreislauf-Marktplatz für geprüfte gebrauchte Technik. Was funktioniert, soll im Umlauf bleiben.",
+      "imageAlt": "Kuratierte Technik bei evig"
     },
     "team": "Das Team",
     "history": "Geschichte",
     "values": "Unsere Werte",
     "join": "Mitmachen",
     "hero": {
-      "title": "Zugang zu Intelligenz.",
-      "subtitle": "Damit alle bauen können.",
-      "eyebrow": "Über uns",
-      "cta": "Maschinen ansehen"
+      "title": "Warum es evig gibt",
+      "subtitle": "evig ist eine Abspaltung aus der Schweizer Kreislauf-IT — mit einer klaren Überzeugung: Zugang zu Intelligenz gehört allen."
     },
     "impactAreas": {
       "title": "Worauf wir uns konzentrieren",
@@ -2112,16 +2077,6 @@
       "title": "Mach mit bei evig",
       "description": "Ob du Technik suchst, ein Gerät reparieren lassen willst oder die Idee unterstützen möchtest — bei evig bist du willkommen. Gemeinsam machen wir Intelligenz und gute Technik für alle zugänglich.",
       "button": "Mitmachen"
-    },
-    "org": {
-      "title": "Der Verein",
-      "body": "{name} ist ein Verein {form}, {year}, {place}. Noch nicht eingetragen, noch nicht steuerbefreit.",
-      "person": "Öffentlich nennt evig die Person dahinter Cato."
-    },
-    "membership": {
-      "title": "Mitgliedschaft",
-      "body": "Die Mitgliedschaft beginnt mit der Gründungsversammlung. Bis dahin nehmen wir niemanden zur Zahlung auf.",
-      "cta": "Mehr zur Mitgliedschaft"
     }
   },
   "contact": {
@@ -3054,7 +3009,7 @@
   "getInvolved": {
     "meta": {
       "title": "Mitmachen",
-      "description": "Schliess dich unserer Mission an, Elektroschrott zu reduzieren und Technologie für alle zugänglich zu machen. Werde Freiwilliger, Praktikant oder Partner."
+      "description": "Schliess dich unserer Mission an, Elektroschrott zu reduzieren und Technologie für alle zugänglich zu machen. Werde Mitglied oder Partner."
     },
     "hero": {
       "title": "Schliesse dich unserer Mission an",
@@ -3103,17 +3058,6 @@
       "heading": "Wege zum Mitmachen",
       "items": [
         {
-          "title": "Freiwilligenarbeit",
-          "description": "Schliesse dich unserem Team engagierter Freiwilliger an. Keine Vorerfahrung erforderlich — bring einfach dein Interesse und deine Begeisterung für unsere Mission mit.",
-          "features": [
-            "Mit Hardware und Software arbeiten",
-            "Neue Fähigkeiten erlernen",
-            "Einen Unterschied in deiner Gemeinschaft machen",
-            "Gleichgesinnte Menschen treffen"
-          ],
-          "cta": "Freiwilligenarbeit beginnen"
-        },
-        {
           "title": "Technische Experten",
           "description": "Wenn du Erfahrung mit Open-Source-Software, Hardware oder Elektronik hast, würden wir uns freuen, dich in unserem Team zu haben.",
           "features": [
@@ -3125,36 +3069,9 @@
           "cta": "Deine Expertise teilen"
         },
         {
-          "title": "Praktika",
-          "description": "Wir bieten Praktikumsmöglichkeiten für diejenigen, die Erfahrungen in Technologie und Nachhaltigkeit sammeln möchten.",
-          "features": [
-            "Praktische Erfahrung",
-            "Berufliche Entwicklung",
-            "Mentoring-Möglichkeiten",
-            "Flexible Vereinbarungen"
-          ],
-          "cta": "Für Praktikum bewerben"
-        },
-        {
-          "title": "Arbeitsintegration",
-          "description": "Wir arbeiten mit Institutionen zusammen, um Arbeitsintegrationsmöglichkeiten für Menschen zu bieten, die wieder ins Berufsleben einsteigen möchten.",
-          "features": [
-            "Fähigkeitsentwicklung",
-            "Soziale Integration",
-            "Professionelle Unterstützung",
-            "Sinnvolle Arbeit"
-          ],
-          "cta": "Mehr erfahren"
-        },
-        {
           "title": "Partnerschaften",
           "description": "Wir arbeiten mit Bildungseinrichtungen und Organisationen zusammen, um sinnvolle Programme und Möglichkeiten zu schaffen.",
-          "features": [
-            "Bildungsprogramme",
-            "Praktikumsplätze",
-            "Gemeinschaftsinitiativen",
-            "Nachhaltige Lösungen"
-          ],
+          "features": ["Bildungsprogramme", "Gemeinschaftsinitiativen", "Nachhaltige Lösungen"],
           "cta": "Partner werden"
         },
         {
@@ -3200,87 +3117,6 @@
       "readyBody": "Hast du Fragen oder möchtest du mehr erfahren? Wir sind da, um dir beim nächsten Schritt zu helfen.",
       "expressInterestBtn": "Interesse bekunden",
       "exploreOptionsBtn": "Andere Optionen erkunden"
-    },
-    "volunteer": {
-      "meta": {
-        "title": "Freiwilligenarbeit",
-        "description": "Schliess dich unserem Team engagierter Freiwilliger an und bewirke etwas in deiner Gemeinschaft durch Technologie und Nachhaltigkeit."
-      },
-      "title": "Freiwilliger werden",
-      "description": "Schliess dich unserem Team engagierter Freiwilliger an und hilf, Technologie nachhaltig und für alle zugänglich zu machen.",
-      "ctaText": "Interesse bekunden",
-      "overview": {
-        "title": "Warum Freiwilligenarbeit bei evig?",
-        "content": "Bei evig glauben wir, dass jeder Zugang zu Technologie und den Fähigkeiten haben sollte, sie zu nutzen. Als Freiwillige/r wirst du Teil einer Gemeinschaft, die diese Vision verwirklicht. Ob du dich für Technologie, Nachhaltigkeit oder Gemeindedienst begeisterst — in unserem Team ist Platz für dich."
-      },
-      "benefitsHeading": "Vorteile der Freiwilligenarbeit",
-      "benefits": [
-        {
-          "title": "Praktische Erfahrung",
-          "description": "Arbeite direkt mit Hardware und Software und sammle praktische Erfahrungen in Technologie und Nachhaltigkeit."
-        },
-        {
-          "title": "Neue Fähigkeiten erlernen",
-          "description": "Entwickle technische und soziale Fähigkeiten durch unsere Schulungsprogramme und Mentoring-Möglichkeiten."
-        },
-        {
-          "title": "Gemeinschaftswirkung",
-          "description": "Bewirke einen echten Unterschied in deiner Gemeinschaft, indem du dabei hilfst, Technologie für alle zugänglich zu machen."
-        },
-        {
-          "title": "Unserem Team beitreten",
-          "description": "Werde Teil eines vielfältigen und leidenschaftlichen Teams, das auf ein gemeinsames Ziel hinarbeitet."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Freiwilligenrollen",
-          "items": [
-            "Bei der Aufarbeitung und Reparatur von Computern helfen",
-            "In unseren Workshops und Schulungsprogrammen mithelfen",
-            "Unsere Gemeinschaftsinitiativen unterstützen",
-            "Zur Dokumentation und Wissensdatenbank beitragen",
-            "Bei administrativen Aufgaben und Veranstaltungsorganisation helfen"
-          ]
-        },
-        {
-          "title": "Zeitaufwand",
-          "description": "Wir verstehen, dass jeder unterschiedliche Zeitpläne hat. Wir bieten flexible Freiwilligentätigkeiten, die sich an deine anderen Verpflichtungen anpassen lassen.",
-          "items": [
-            "Flexible Terminplanungsoptionen",
-            "Regelmässige und gelegentliche Möglichkeiten",
-            "Remote- und Vor-Ort-Optionen"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Keine Erfahrung erforderlich",
-          "content": "Mach dir keine Sorgen, wenn du keine technischen Erfahrungen hast. Wir bieten alle Schulungen, die du benötigst, und es gibt viele Möglichkeiten, über die technische Arbeit hinaus beizutragen."
-        },
-        {
-          "title": "Deine Wirkung",
-          "content": "Als Freiwillige/r wirst du Teil einer Bewegung, die Technologie nachhaltiger und zugänglicher macht. Dein Beitrag hilft uns, Elektroschrott zu reduzieren und eine inklusivere digitale Zukunft zu bauen."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du anfangen kannst",
-        "steps": [
-          "Kontaktiere uns, um dein Interesse zu bekunden",
-          "Triff dich mit unserem Team, um deine Fähigkeiten und Interessen zu besprechen",
-          "Nimm an einer kurzen Einführungssitzung teil",
-          "Beginne, einen Unterschied zu machen!"
-        ]
-      },
-      "benefitsTitle": "Vorteile der Freiwilligenarbeit",
-      "flexibilityNote": "Wir verstehen, dass jeder unterschiedliche Zeitpläne hat. Wir bieten flexible Freiwilligentätigkeiten, die sich an deine anderen Verpflichtungen anpassen lassen. Ob du ein paar Stunden pro Woche oder mehr erübrigen kannst — dein Beitrag wird einen Unterschied machen.",
-      "howToStartTitle": "Wie du anfangen kannst",
-      "steps": [
-        "Kontaktiere uns, um dein Interesse zu bekunden",
-        "Triff dich mit unserem Team, um deine Fähigkeiten und Interessen zu besprechen",
-        "Nimm an einer kurzen Einführungssitzung teil",
-        "Beginne, einen Unterschied zu machen!"
-      ]
     },
     "technicalExperts": {
       "meta": {
@@ -3367,94 +3203,6 @@
         "Besprich mögliche Projekte und Beiträge",
         "Überprüfe unsere Entwicklungsrichtlinien und -prozesse",
         "Beginne, zu unseren Projekten beizutragen"
-      ]
-    },
-    "internships": {
-      "meta": {
-        "title": "Praktika",
-        "description": "Sammle praktische Erfahrungen in Technologie und Nachhaltigkeit durch unser Praktikumsprogramm."
-      },
-      "title": "Praktikumsmöglichkeiten",
-      "description": "Sammle wertvolle Erfahrungen in Technologie und Nachhaltigkeit und bewirke echte Veränderungen.",
-      "ctaText": "Interesse bekunden",
-      "benefitsHeading": "Programmvorteile",
-      "overview": {
-        "title": "Über unser Praktikumsprogramm",
-        "content": "Unser Praktikumsprogramm bietet eine einzigartige Gelegenheit, praktische Erfahrungen in nachhaltiger Technologie zu sammeln und gleichzeitig zu sinnvollen Projekten beizutragen."
-      },
-      "benefits": [
-        {
-          "title": "Praktische Erfahrung",
-          "description": "Arbeite an echten Projekten, die einen Unterschied in der Gemeinschaft machen."
-        },
-        {
-          "title": "Berufliche Entwicklung",
-          "description": "Lerne von erfahrenen Mentoren und entwickle wertvolle Fähigkeiten."
-        },
-        {
-          "title": "Teamzusammenarbeit",
-          "description": "Arbeite mit einem vielfältigen Team von Fachleuten und Freiwilligen."
-        },
-        {
-          "title": "Lernmöglichkeiten",
-          "description": "Zugang zu Schulungsressourcen und Workshops."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Verfügbare Positionen",
-          "items": [
-            "Hardware-Aufarbeitung und -Reparatur",
-            "Softwareentwicklung",
-            "Systemadministration",
-            "Projektmanagement",
-            "Gemeinschaftsarbeit",
-            "Technische Dokumentation"
-          ]
-        },
-        {
-          "title": "Was du lernen wirst",
-          "items": [
-            "Hardware- und Software-Fehlerbehebung",
-            "Projektmanagement und Zusammenarbeit",
-            "Technische Dokumentation und Kommunikation",
-            "Gemeinschaftsengagement und Öffentlichkeitsarbeit",
-            "Nachhaltige Technologiepraktiken"
-          ]
-        },
-        {
-          "title": "Anforderungen",
-          "items": [
-            "In relevanten Studien eingeschrieben sein oder diese abgeschlossen haben",
-            "Leidenschaft für Technologie und Nachhaltigkeit haben",
-            "Sich für die Programmdauer verpflichten können",
-            "Grundlegende Computerfähigkeiten haben",
-            "Bereit sein zu lernen und beizutragen"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Flexible Vereinbarungen",
-          "content": "Wir verstehen, dass Studenten und Berufstätige unterschiedliche Zeitpläne haben. Wir bieten flexible Vereinbarungen."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du dich bewerben kannst",
-        "steps": [
-          "Sende uns deinen Lebenslauf und ein Anschreiben",
-          "Gib deinen Interessensbereich und deine Verfügbarkeit an",
-          "Führe ein kurzes Gespräch",
-          "Beginne deine Praktikumsreise!"
-        ]
-      },
-      "benefitsTitle": "Programmvorteile",
-      "howToApplyTitle": "Wie du dich bewerben kannst",
-      "howToApplySteps": [
-        "Sende uns deinen Lebenslauf und ein Anschreiben",
-        "Gib deinen Interessensbereich und deine Verfügbarkeit an",
-        "Führe ein kurzes Gespräch",
-        "Beginne deine Praktikumsreise!"
       ]
     },
     "partnerships": {
@@ -3554,97 +3302,6 @@
         "Beginne deine Partnerschaftsreise"
       ]
     },
-    "workReintegration": {
-      "meta": {
-        "title": "Arbeitsreintegration",
-        "description": "Nimm an unserem Arbeitsreintegrationsprogramm teil, um wertvolle Fähigkeiten und Erfahrungen in der Technologie zu sammeln und dabei deine Karriere wieder aufzubauen."
-      },
-      "title": "Arbeitsreintegrationsprogramm",
-      "description": "Schliess dich unserem unterstützenden Programm an, um deine Karriere in Technologie und Nachhaltigkeit wieder aufzubauen.",
-      "ctaText": "Interesse bekunden",
-      "benefitsHeading": "Programmvorteile",
-      "overview": {
-        "title": "Über unser Programm",
-        "content": "Unser Arbeitsreintegrationsprogramm ist darauf ausgelegt, Menschen dabei zu helfen, ihre Karriere in einem unterstützenden Umfeld wieder aufzubauen."
-      },
-      "benefits": [
-        {
-          "title": "Fähigkeitsentwicklung",
-          "description": "Lerne praktische Fähigkeiten in Technologie und Nachhaltigkeit."
-        },
-        {
-          "title": "Berufliches Wachstum",
-          "description": "Erweitere deinen Lebenslauf mit realer Erfahrung."
-        },
-        {
-          "title": "Unterstützendes Umfeld",
-          "description": "Arbeite in einem unterstützenden und verständnisvollen Team."
-        },
-        {
-          "title": "Sinnvolle Arbeit",
-          "description": "Trage zu Projekten bei, die einen Unterschied machen."
-        }
-      ],
-      "sections": [
-        {
-          "title": "Programmmerkmale",
-          "items": [
-            "Strukturierte Arbeitserfahrung in der Technologie",
-            "Berufliche Entwicklung und Ausbildung",
-            "Individuelle Unterstützung und Betreuung",
-            "Flexible Terminplanungsoptionen",
-            "Schrittweise Arbeitsbelastungserhöhung"
-          ]
-        },
-        {
-          "title": "Was du lernen wirst",
-          "items": [
-            "Computer-Hardware und -Software",
-            "Technische Fehlerbehebung",
-            "Kundenservice",
-            "Teamzusammenarbeit",
-            "Projektmanagement"
-          ]
-        },
-        {
-          "title": "Unterstützungsdienstleistungen",
-          "items": [
-            "Regelmässige Check-ins und Fortschrittsüberprüfungen",
-            "Zugang zu Beratungsdienstleistungen",
-            "Arbeitsplatzanpassungen",
-            "Karriereführung und -planung",
-            "Networking-Möglichkeiten"
-          ]
-        }
-      ],
-      "callouts": [
-        {
-          "title": "Individualisierter Ansatz",
-          "content": "Wir verstehen, dass jeder Weg einzigartig ist. Unser Programm ist flexibel und kann auf deine spezifischen Bedürfnisse zugeschnitten werden."
-        },
-        {
-          "title": "Vertraulichkeit",
-          "content": "Wir wahren während des gesamten Programms strenge Vertraulichkeit. Deine Privatsphäre und Würde sind unsere obersten Prioritäten."
-        }
-      ],
-      "howToStart": {
-        "title": "Wie du anfangen kannst",
-        "steps": [
-          "Kontaktiere uns, um deine Situation zu besprechen",
-          "Triff dich mit unserem Team für eine Bewertung",
-          "Entwickle deinen personalisierten Plan",
-          "Beginne deine Arbeitsreintegrationsreise"
-        ]
-      },
-      "benefitsTitle": "Programmvorteile",
-      "howToStartTitle": "Wie du anfangen kannst",
-      "howToStartSteps": [
-        "Kontaktiere uns, um deine Situation zu besprechen",
-        "Triff dich mit unserem Team für eine Bewertung",
-        "Entwickle deinen personalisierten Plan",
-        "Beginne deine Arbeitsreintegrationsreise"
-      ]
-    },
     "itHilfeTechniker": {
       "meta": {
         "title": "IT-Hilfe Techniker",
@@ -3731,9 +3388,6 @@
       "body": "Schreib uns kurz, wer du bist und was dich interessiert. Wir melden uns persönlich bei dir.",
       "defaultTopic": "Mitmachen",
       "topics": {
-        "freiwilligenarbeit": "Freiwilligenarbeit",
-        "praktikum": "Praktikum",
-        "wiedereinstieg": "Wiedereinstieg",
         "technische-experten": "Technische Experten",
         "partnerschaft": "Partnerschaft",
         "it-hilfe-techniker": "IT-Hilfe Techniker",
@@ -3833,6 +3487,10 @@
         "monitor": "Monitore",
         "peripherals": "Peripherie"
       }
+    },
+    "careers": {
+      "title": "Karriere bei evig",
+      "subtitle": "Offene Stellen bei evig — Anstellungen und Aufträge."
     }
   },
   "knowhow": {
@@ -4576,7 +4234,7 @@
           },
           {
             "q": "Wie kann ich mitmachen oder unterstützen?",
-            "a": "Als Freiwillige:r, Partner:in oder Spender:in. Auch Wissen teilen ist willkommen – gemeinsam schaffen wir Wirkung.",
+            "a": "Als Mitglied, Partner:in oder Spender:in. Auch Wissen teilen ist willkommen – gemeinsam schaffen wir Wirkung.",
             "link": {
               "href": "/get-involved",
               "label": "Engagiere dich"
@@ -4589,13 +4247,18 @@
   "donate": {
     "meta": {
       "title": "Spenden",
-      "description": "evig unterstützen. Noch ohne Vereinskonto."
+      "description": "Direkt helfen. Jede Spende rettet Geräte vor dem Elektroschrott und macht Technologie für alle zugänglich."
     },
     "hero": {
-      "title": "Spenden",
-      "lede": "Hilf mit, Intelligenz zugänglich zu machen.",
-      "ledeBank": "Überweise auf das Vereinskonto.",
-      "cta": "Spenden"
+      "positioning": "Unterstützen · Kreislaufwirtschaft · Zürich",
+      "title": "Direkt helfen.",
+      "titleSecondary": "Sofort wirksam.",
+      "lede": "Jede Spende rettet Geräte vor dem Elektroschrott und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
+      "sublede": "Geld an unser Konto oder ein Gerät, das weiterleben kann — beides hilft direkt.",
+      "ctaMoney": "Geld spenden",
+      "ctaDevice": "Gerät abgeben",
+      "body": "Jede Spende rettet Geräte vor dem Elektroschrott, verlängert Lebenszyklen und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
+      "cta": "Jetzt überweisen"
     },
     "paths": {
       "money": {
@@ -4649,8 +4312,18 @@
       "copyIbanBtn": "IBAN kopieren"
     },
     "devices": {
-      "heading": "Gerät abgeben",
-      "intro": "Ein Laptop, der noch arbeiten kann, kann bei jemand anderem weiterbauen."
+      "eyebrow": "GERÄT SPENDEN",
+      "heading": "Geräte spenden",
+      "intro": "Hardware, die du nicht mehr brauchst, kann einem anderen Menschen eine echte Chance geben. Wir nehmen funktionierende oder reparierbare Geräte entgegen, bereiten sie auf und geben sie weiter.",
+      "items": ["Laptops", "Desktop-PCs", "Monitore", "Peripherie"],
+      "acceptLabel": "Was wir annehmen:",
+      "acceptText": "Laptops, Desktop-PCs, GPUs, Monitore, Tastaturen, Mäuse — funktionierend oder reparierbar.",
+      "notAcceptLabel": "Was wir nicht annehmen:",
+      "notAcceptText": "Geräte mit physischen Schäden, defekte Bildschirme ohne Rahmen.",
+      "prepLabel": "Vorbereitung:",
+      "prepText": "Bitte lösche deine persönlichen Daten vor der Abgabe (wir helfen dir dabei falls nötig).",
+      "addressLabel": "Abgabe-Adresse",
+      "questionsLink": "Fragen? Schreib uns →"
     },
     "dropoff": {
       "eyebrow": "TERMIN ANMELDEN",
@@ -4715,7 +4388,7 @@
         }
       }
     },
-    "noAccount": "evig hat noch kein eigenes Bankkonto. Schreib uns, wenn du unterstützen willst. Wir zeigen keine leeren Kontodaten."
+    "noAccount": "evig hat noch kein eigenes Bankkonto. Schreib uns, wenn du unterstützen willst."
   },
   "mitgliedWerden": {
     "meta": {
@@ -6305,8 +5978,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligenz, für alle.",
-    "description": "{orgName} macht Intelligenz für alle zugänglich: Hardware, Linux, Wissen und Fähigkeiten, damit jede Person bauen kann."
+    "tagline": "Intelligenz, für alle bezahlbar.",
+    "description": "{orgName} macht Zugang zu Intelligenz bezahlbar: kuratierte Technik, KI und Robotik, faire Reparatur und ein Kreislauf-Marktplatz für geprüfte gebrauchte Technik."
   },
   "projectsMeta": {
     "title": "Unsere Projekte",
@@ -8752,69 +8425,6 @@
       "body": "Beschreib es in einer Anfrage, oder schreib uns, woran es hängt.",
       "primary": "Anfrage stellen",
       "secondary": "Kontakt aufnehmen"
-    }
-  },
-  "machines": {
-    "meta": {
-      "title": "Maschinen",
-      "description": "Geprüfte gebrauchte Business-Laptops. Leer, solange kein Bestand da ist."
-    },
-    "hero": {
-      "title": "Maschinen",
-      "lede": "Business-Laptops ab 2016, 16 GB RAM, SSD. {os} ist vorinstalliert.",
-      "cta": "Maschine anfragen"
-    },
-    "empty": {
-      "title": "Noch keine Maschine im Bestand.",
-      "line": "Sobald eine geprüfte Maschine bereit ist, steht sie hier.",
-      "cta": "Maschine anfragen"
-    },
-    "later": "Neue Hardware folgt später.",
-    "trust": {
-      "checked": "Von evig geprüft",
-      "unchecked": "Noch nicht von evig geprüft",
-      "community": "Privates Inserat"
-    },
-    "product": {
-      "os": "{os} ist vorinstalliert.",
-      "canDo": "Für Schreiben, Code, Gestaltung und kleine lokale Modelle auf dem Prozessor. Für Cloud-KI eingerichtet, sobald du ein Konto hast.",
-      "tlonixTested": "Tlonix 0.2 als frühe Vorschau, optional. Auf diesem Modell getestet.",
-      "tlonixNext": "Tlonix ist auf diesem Modell als Nächstes vorgesehen, noch nicht angeboten.",
-      "cta": "Diese Maschine anfragen"
-    },
-    "request": {
-      "metaTitle": "Maschine anfragen",
-      "metaDescription": "Sag uns, welche Maschine du brauchst.",
-      "title": "Maschine anfragen",
-      "lede": "Beschreib, wofür du den Computer brauchst. Wir antworten, sobald wir können.",
-      "name": "Name",
-      "email": "E-Mail",
-      "message": "Nachricht",
-      "submit": "Anfrage senden",
-      "sending": "Wird gesendet…",
-      "sent": "Danke. Wir haben die Anfrage erhalten.",
-      "error": "Die Anfrage konnte nicht gesendet werden. Schreib uns direkt.",
-      "prefill": "Ich interessiere mich für: {title}",
-      "prefillEmpty": "Ich suche eine Maschine zum Bauen, Schreiben oder Gestalten."
-    }
-  },
-  "learn": {
-    "meta": {
-      "title": "Lernen",
-      "description": "Vom frischen Gerät zum ersten eigenen Werk mit KI."
-    },
-    "hero": {
-      "title": "Lernen",
-      "lede": "Vom ersten Start bis zu dem, was du selbst baust.",
-      "cta": "Starten"
-    },
-    "courses": {
-      "heading": "Kurse",
-      "empty": "Gerade ist kein Kurs ausgeschrieben. Schreib uns, wenn du einen brauchst."
-    },
-    "guides": {
-      "heading": "Der Weg",
-      "body": "Maschine einrichten. Linux verstehen. Ein erstes Stück Code, Text, Bild oder Musik machen."
     }
   }
 }

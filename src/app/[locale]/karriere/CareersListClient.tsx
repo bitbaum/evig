@@ -35,10 +35,7 @@ interface Props {
 
 const TRACK_FILTERS: { value: string; label: string }[] = [
   { value: '', label: 'Alle' },
-  { value: 'volunteer', label: 'Freiwilligenarbeit' },
-  { value: 'intern', label: 'Praktikum' },
   { value: 'employee', label: 'Anstellung' },
-  { value: 'reintegration', label: 'Wiedereinstieg' },
   { value: 'contractor', label: 'Auftrag' },
 ];
 
