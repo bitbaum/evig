@@ -58,3 +58,7 @@ overrides:
   # Zip Slip through a sibling-prefix path check.
   'ws@8': ^8.23.0
   unzipper: ^0.12.5
+  # 2026-12-23 (high): domutils CPU exhaustion (GHSA-42h4-gpjh-8xhf, via linkedom)
+  # and es-toolkit template injection (GHSA-mc5p-3gj7-h877, via mermaid).
+  domutils: ^4.1.0
+  es-toolkit: ^1.53.1
