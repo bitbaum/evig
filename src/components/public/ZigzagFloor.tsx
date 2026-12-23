@@ -16,7 +16,7 @@ export function ZigzagFloor() {
             d="M0 20 L12 8 L24 20 L36 8 L48 20"
             fill="none"
             stroke="currentColor"
-            strokeWidth="0.7"
+            strokeWidth="1.1"
           />
         </pattern>
       </defs>

@@ -36,7 +36,16 @@ for (const page of pages) {
     await tab.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: 1 });
     try {
       await tab.goto(base + page.path, { waitUntil: 'networkidle2', timeout: 60000 });
-      await new Promise((r) => setTimeout(r, 1500));
+      await tab.evaluate(() => {
+        try {
+          localStorage.setItem('cookie_consent', 'accepted');
+          window.dispatchEvent(new StorageEvent('storage'));
+        } catch {
+          // ignore
+        }
+      });
+      await tab.reload({ waitUntil: 'networkidle2', timeout: 60000 });
+      await new Promise((r) => setTimeout(r, 1200));
       const file = `${outDir}/${page.name}-${vp.name}.png`;
       await tab.screenshot({ path: file, fullPage: true });
       console.log('saved', file);
