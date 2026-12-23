@@ -34,7 +34,7 @@ describe('navigation links resolve', () => {
 
   it('sweeps a non-trivial tree', () => {
     // A sweep over an empty tree passes trivially. Fail loudly instead.
-    expect(items.length).toBeGreaterThan(3);
+    expect(items.length).toBeGreaterThan(15);
   });
 
   it('every href is present and non-empty', () => {

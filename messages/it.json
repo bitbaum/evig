@@ -45,7 +45,7 @@
     "defaultUser": "Utente",
     "items": {
       "about": "Chi siamo",
-      "aboutDesc": "Associazione in costituzione, Zurigo",
+      "aboutDesc": "Missione, impatto e progetti",
       "missionHistory": "Missione e storia",
       "missionHistoryDesc": "Chi siamo e cosa ci muove",
       "impact": "Il nostro impatto",
@@ -84,8 +84,8 @@
       "findTechnicianDesc": "Tecnici community e professionali",
       "becomeTechnician": "Diventa tecnico",
       "becomeTechnicianDesc": "Condividi le tue competenze IT",
-      "learn": "Imparare",
-      "learnDesc": "Dal primo avvio a una prima creazione",
+      "learn": "Impara",
+      "learnDesc": "Workshop, guide e risorse",
       "workshops": "Workshop",
       "workshopsDesc": "Corsi su Linux, riparazione e informatica sostenibile",
       "blog": "Blog",
@@ -102,8 +102,8 @@
       "itHelpTechnician": "Tecnico assistenza IT",
       "itHelpTechnicianDesc": "Condividi le tue competenze IT",
       "support": "Sostieni",
-      "donate": "Donare",
-      "donateDesc": "Sostenere l’associazione",
+      "donate": "Dona",
+      "donateDesc": "Sostieni la nostra missione",
       "donateDevices": "Dona dispositivi",
       "donateDevicesDesc": "Dai nuova vita all'hardware",
       "partnership": "Partnership",
@@ -156,9 +156,7 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA e robotica",
       "aiAdoptionDesc": "Portarle nel lavoro",
-      "organisations": "Per le organizzazioni",
-      "machines": "Macchine",
-      "machinesDesc": "Portatili controllati per costruire"
+      "organisations": "Per le organizzazioni"
     },
     "language": "Lingua",
     "missionHistory": "Missione & Storia",
@@ -185,7 +183,7 @@
     "internship": "Tirocinio",
     "workReintegration": "Reinserimento Lavorativo",
     "itHelpTechnician": "Tecnico IT",
-    "donate": "Donare",
+    "donate": "Dona",
     "donateDevices": "Dona Dispositivi",
     "partnership": "Partnership",
     "becomeMember": "Diventa Membro",
@@ -202,8 +200,7 @@
     "badge": {
       "new": "Nuovo"
     },
-    "projectsDesc": "Ciò che costruisce evig — progetti nostri, open source",
-    "machines": "Macchine"
+    "projectsDesc": "Ciò che costruisce evig — progetti nostri, open source"
   },
   "common": {
     "loading": "Caricamento...",
@@ -306,8 +303,8 @@
     "irreversible": "Questa azione non può essere annullata."
   },
   "footer": {
-    "tagline": "Intelligenza, per tutti.",
-    "mission": "Accesso all’intelligenza, perché chiunque possa costruire, creare, programmare, fare arte e musica e risolvere problemi.",
+    "tagline": "L'intelligenza, alla portata di tutti.",
+    "mission": "evig rende l'accesso all'intelligenza accessibile: tecnologia selezionata, IA e robotica, riparazione equa e un mercato circolare.",
     "navigation": "Navigazione",
     "services": "Servizi",
     "community": "Community",
@@ -890,17 +887,20 @@
   "about": {
     "meta": {
       "title": "Chi siamo",
-      "description": "evig è un’associazione in costituzione a Zurigo."
+      "description": "Perché evig esiste, in cosa crediamo e come rendiamo l'accesso all'intelligenza alla portata di tutti."
     },
     "hero": {
-      "title": "Accesso all’intelligenza.",
-      "subtitle": "Perché chiunque possa costruire.",
-      "eyebrow": "Chi siamo",
-      "cta": "Vedi le macchine"
+      "title": "Perché evig esiste",
+      "subtitle": "evig è uno spin-off dell'IT circolare svizzera — con una convinzione chiara: l'accesso all'intelligenza appartiene a tutti."
     },
     "mission": {
-      "title": "A cosa serve evig",
-      "body": "Hardware, software, informazione, competenze. Insieme sono l’accesso all’intelligenza."
+      "badge": "La nostra missione",
+      "title": "L'intelligenza appartiene a tutti",
+      "yearsExperience": "anni di esperienza",
+      "quote": "L'accesso all'IA e alla robotica decide chi può partecipare — non deve dipendere dal portafoglio.",
+      "paragraph1": "evig rende l'accesso all'intelligenza accessibile: <strong>tecnologia selezionata, IA e robotica</strong> a prezzi equi. Un'associazione senza scopo di lucro in costituzione, gestita con un modello di mercato e qualità — buono ed economico perché la tecnologia resta in circolazione invece di finire nella spazzatura.",
+      "paragraph2": "A questo si aggiunge la riparazione che puoi richiedere tramite l'aiuto informatico — e un mercato circolare di tecnologia usata e verificata. Ciò che funziona deve restare in circolazione.",
+      "imageAlt": "Tecnologia selezionata da evig"
     },
     "impactAreas": {
       "title": "Su cosa ci concentriamo",
@@ -927,17 +927,7 @@
     "team": "Il team",
     "history": "Storia",
     "values": "I nostri valori",
-    "join": "Partecipa",
-    "org": {
-      "title": "L’associazione",
-      "body": "{name} è un’associazione {form}, {year}, {place}. Non ancora iscritta, non ancora esente da imposte.",
-      "person": "In pubblico, evig chiama Cato la persona dietro al progetto."
-    },
-    "membership": {
-      "title": "Associazione soci",
-      "body": "L’adesione inizia con l’assemblea costitutiva. Fino ad allora non chiediamo quote.",
-      "cta": "Altro sull’adesione"
-    }
+    "join": "Partecipa"
   },
   "blog": {
     "meta": {
@@ -2073,15 +2063,18 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligenza, per tutti",
-      "description": "Accesso a hardware, Linux, sapere e competenze, perché chiunque possa costruire, creare e risolvere problemi.",
-      "keywords": "portatile, Linux, Fedora, Tlonix, imparare, costruire, Zurigo, intelligenza, laboratorio, donare"
+      "title": "Intelligenza alla portata di tutti: dispositivi, riparazione, Linux",
+      "description": "Portatili e hardware usati che bastano per lavorare sul serio. Riparazione e aiuto informatico vicino a te, Linux e software aperto, laboratori e accompagnamento su IA e robotica.",
+      "keywords": "portatili usati, portatile per IA, GPU usata, riparazione computer Svizzera, trovare un tecnico, installazione Linux, open source, formazione IA, adozione di IA e robotica, Zurigo, Basilea, Lucerna"
     },
     "hero": {
-      "positioning": "evig · Zurigo",
-      "title": "Intelligenza, per tutti.",
-      "lede": "Hardware, software, sapere. Perché tu possa costruire.",
-      "cta": "Vedi le macchine"
+      "title": "Accesso all'intelligenza. Alla portata di tutti.",
+      "titlePrimary": "Accesso all'intelligenza.",
+      "ctaDiscover": "Trova una riparazione",
+      "positioning": "IA per tutti · Dispositivi, aiuto, formazione · Zurigo",
+      "titleSecondary": "Alla portata di tutti.",
+      "lede": "Tecnologia selezionata, IA e robotica a prezzi equi — e una riparazione davvero accessibile.",
+      "ctaDonate": "Scopri la tecnologia"
     },
     "community": {
       "heading": "Entra a far parte della community",
@@ -2134,37 +2127,6 @@
       "submitting": "Iscrizione in corso...",
       "successMessage": "Grazie! Conferma la tua email per attivare la newsletter.",
       "networkError": "Errore di rete. Riprova più tardi."
-    },
-    "slot": {
-      "alt": "Immagine in arrivo",
-      "label": "Macchina"
-    },
-    "access": {
-      "eyebrow": "Accesso",
-      "heading": "Quattro cose che rendono l’intelligenza raggiungibile.",
-      "items": {
-        "hardware": {
-          "title": "Hardware",
-          "body": "Un computer con cui puoi lavorare dal primo giorno."
-        },
-        "software": {
-          "title": "Software",
-          "body": "Linux. Prima Fedora. Tlonix come anteprima iniziale, facoltativa."
-        },
-        "information": {
-          "title": "Informazione",
-          "body": "Guide aperte, oneste su ciò che funziona."
-        },
-        "skills": {
-          "title": "Competenze",
-          "body": "Corsi dalla macchina nuova fino a una prima creazione."
-        }
-      }
-    },
-    "close": {
-      "heading": "Iniziare.",
-      "learn": "Imparare",
-      "donate": "Donare"
     }
   },
   "itHelp": {
@@ -4533,13 +4495,18 @@
   "donate": {
     "meta": {
       "title": "Donare",
-      "description": "Sostenere evig. Ancora senza conto bancario dell’associazione."
+      "description": "Aiutare direttamente. Ogni donazione salva dispositivi dai rifiuti elettronici e rende la tecnologia accessibile a tutti."
     },
     "hero": {
-      "title": "Donare",
-      "lede": "Aiuta a rendere l’intelligenza accessibile.",
-      "ledeBank": "Bonifico sul conto dell’associazione.",
-      "cta": "Donare"
+      "title": "Aiutare direttamente.",
+      "body": "Ogni donazione salva dispositivi dai rifiuti elettronici, prolunga i cicli di vita e consente a persone che altrimenti non potrebbero permetterselo di accedere alla tecnologia.",
+      "cta": "Trasferisci ora",
+      "positioning": "Sostieni · Economia circolare · Zurigo",
+      "titleSecondary": "Immediatamente efficace.",
+      "lede": "Ogni donazione salva dispositivi dai rifiuti elettronici e dà la tecnologia a chi altrimenti non potrebbe permettersela.",
+      "sublede": "Denaro sul nostro conto o un dispositivo che può ancora servire — entrambi aiutano direttamente.",
+      "ctaMoney": "Dona denaro",
+      "ctaDevice": "Dona un dispositivo"
     },
     "transparency": {
       "label": "Trasparenza",
@@ -4581,8 +4548,18 @@
       "eyebrow": "BONIFICO BANCARIO"
     },
     "devices": {
-      "heading": "Consegnare un dispositivo",
-      "intro": "Un portatile che può ancora lavorare può continuare a costruire in altre mani."
+      "heading": "Donare dispositivi",
+      "intro": "L'hardware di cui non hai più bisogno può dare a un'altra persona una vera opportunità.",
+      "items": ["Laptop", "PC desktop", "Monitor", "Periferiche"],
+      "acceptLabel": "Cosa accettiamo:",
+      "acceptText": "Laptop, PC desktop, GPU, monitor, tastiere, mouse — funzionanti o riparabili.",
+      "notAcceptLabel": "Cosa non accettiamo:",
+      "notAcceptText": "Dispositivi con danni fisici, schermi rotti senza cornice.",
+      "prepLabel": "Preparazione:",
+      "prepText": "Elimina i tuoi dati personali prima della consegna (possiamo aiutarti se necessario).",
+      "addressLabel": "Indirizzo di consegna",
+      "questionsLink": "Domande? Scrivici →",
+      "eyebrow": "DONARE UN DISPOSITIVO"
     },
     "dropoff": {
       "heading": "Annunciare una consegna di dispositivi",
@@ -4659,7 +4636,7 @@
         }
       }
     },
-    "noAccount": "evig non ha ancora un conto bancario proprio. Scrivici se vuoi aiutare. Non mostriamo coordinate vuote."
+    "noAccount": "evig non ha ancora un conto bancario proprio. Scrivici se vuoi aiutare."
   },
   "mitgliedWerden": {
     "meta": {
@@ -6135,8 +6112,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligenza, per tutti.",
-    "description": "{orgName} rende l’intelligenza accessibile: hardware, Linux, sapere e competenze, perché chiunque possa costruire."
+    "tagline": "L'intelligenza, alla portata di tutti.",
+    "description": "{orgName} rende l'accesso all'intelligenza accessibile: tecnologia selezionata, IA e robotica, riparazione equa e un mercato circolare di tecnologia usata verificata."
   },
   "projectsMeta": {
     "title": "I nostri progetti",
@@ -8601,69 +8578,6 @@
       "body": "Descrivilo in una richiesta, oppure scrivici cosa ti blocca.",
       "primary": "Invia una richiesta",
       "secondary": "Contattaci"
-    }
-  },
-  "machines": {
-    "meta": {
-      "title": "Macchine",
-      "description": "Portatili aziendali usati e controllati. Vuoto finché non c’è disponibilità."
-    },
-    "hero": {
-      "title": "Macchine",
-      "lede": "Portatili aziendali dal 2016, 16 GB di RAM, SSD. {os} è preinstallato.",
-      "cta": "Richiedi una macchina"
-    },
-    "empty": {
-      "title": "Ancora nessuna macchina in magazzino.",
-      "line": "Quando una macchina controllata è pronta, sarà qui.",
-      "cta": "Richiedi una macchina"
-    },
-    "later": "L’hardware nuovo arriva più tardi.",
-    "trust": {
-      "checked": "Controllato da evig",
-      "unchecked": "Non ancora controllato da evig",
-      "community": "Annuncio privato"
-    },
-    "product": {
-      "os": "{os} è preinstallato.",
-      "canDo": "Per scrivere, programmare, creare e piccoli modelli locali sul processore. Pronto per l’IA in rete quando hai un account.",
-      "tlonixTested": "Tlonix 0.2 come anteprima iniziale, facoltativa. Provato su questo modello.",
-      "tlonixNext": "Tlonix è previsto dopo su questo modello, e non è ancora offerto.",
-      "cta": "Richiedi questa macchina"
-    },
-    "request": {
-      "metaTitle": "Richiedi una macchina",
-      "metaDescription": "Dicci quale macchina ti serve.",
-      "title": "Richiedi una macchina",
-      "lede": "Dicci a cosa ti serve il computer. Rispondiamo appena possiamo.",
-      "name": "Nome",
-      "email": "E-mail",
-      "message": "Messaggio",
-      "submit": "Invia la richiesta",
-      "sending": "Invio…",
-      "sent": "Grazie. Abbiamo ricevuto la richiesta.",
-      "error": "La richiesta non è partita. Scrivici direttamente.",
-      "prefill": "Mi interessa: {title}",
-      "prefillEmpty": "Cerco una macchina per costruire, scrivere o creare."
-    }
-  },
-  "learn": {
-    "meta": {
-      "title": "Imparare",
-      "description": "Dalla macchina nuova a una prima creazione con l’IA."
-    },
-    "hero": {
-      "title": "Imparare",
-      "lede": "Dal primo avvio fino a ciò che crei.",
-      "cta": "Inizia"
-    },
-    "courses": {
-      "heading": "Corsi",
-      "empty": "Al momento non c’è un corso in calendario. Scrivici se te ne serve uno."
-    },
-    "guides": {
-      "heading": "Il percorso",
-      "body": "Preparare la macchina. Capire Linux. Fare un primo pezzo di codice, testo, immagine o musica."
     }
   }
 }

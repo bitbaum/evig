@@ -1,13 +1,13 @@
 # evig
 
-> Intelligenz, für alle. Zugang zu Hardware, Linux, Wissen und Fähigkeiten, damit alle bauen können.
+> Intelligenz, für alle bezahlbar — gute, langlebige Technik, kuratiert statt Ramsch.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000.svg)](https://nextjs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Self--hosted-336791.svg)](https://www.postgresql.org/)
 
-evig makes intelligence accessible to everyone so they can build, create, code, make art and music, and solve problems. Founded 2026. This repository is the platform that runs it: a Machines shop, Learn courses, Donate, About, plus the staff intake, admin and account surfaces behind them.
+evig makes genuinely good computing affordable to everyone — curated, decent hardware people actually want to use, not junk refurb. Founded 2026. This repository is the platform that runs it: a storefront, a community marketplace, repair & IT-help, workshops, an AI-assisted intake pipeline, and an in-house AI assistant.
 
 ## What this platform does
 

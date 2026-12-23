@@ -192,84 +192,98 @@ const nextConfig = {
       // channels — Ko-fi, GitHub Sponsors, contribute — now live there).
       {
         source: '/support',
-        destination: '/donate',
+        destination: '/get-involved/donate',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/support',
-        destination: '/:locale/donate',
+        destination: '/:locale/get-involved/donate',
         permanent: true,
       },
+      // /machines and /learn were public for part of 2026-12-23. Browsers that
+      // visited then cached permanent redirects /marketplace -> /machines and
+      // /get-involved/donate -> /donate, so those two are real pages (see
+      // app/[locale]/machines and donate): redirecting them back would loop.
       {
-        source: '/marketplace',
-        destination: '/machines',
-        permanent: true,
+        source: '/machines/request',
+        destination: '/marketplace',
+        permanent: false,
       },
       {
-        source: '/:locale(en|fr|it|es|ja|ko|ru)/marketplace',
-        destination: '/:locale/machines',
-        permanent: true,
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/machines/request',
+        destination: '/:locale/marketplace',
+        permanent: false,
       },
       {
-        source: '/get-involved/donate',
-        destination: '/donate',
-        permanent: true,
+        source: '/machines/:id',
+        destination: '/marketplace/:id',
+        permanent: false,
       },
       {
-        source: '/:locale(en|fr|it|es|ja|ko|ru)/get-involved/donate',
-        destination: '/:locale/donate',
-        permanent: true,
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/machines/:id',
+        destination: '/:locale/marketplace/:id',
+        permanent: false,
+      },
+      {
+        source: '/learn',
+        destination: '/knowhow',
+        permanent: false,
+      },
+      {
+        source: '/:locale(en|fr|it|es|ja|ko|ru)/learn',
+        destination: '/:locale/knowhow',
+        permanent: false,
       },
       // hard redirects so crawlers and users do not render a parallel
       // shop shell before landing on products.
       {
         source: '/shop',
-        destination: '/machines',
+        destination: '/marketplace',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop',
-        destination: '/:locale/machines',
+        destination: '/:locale/marketplace',
         permanent: true,
       },
       {
         source: '/shop/search',
-        destination: '/machines',
+        destination: '/marketplace',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/search',
-        destination: '/:locale/machines',
+        destination: '/:locale/marketplace',
         permanent: true,
       },
       {
         source: '/shop/category/business-laptops',
-        destination: '/machines',
+        destination: '/marketplace?category=10',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/category/business-laptops',
-        destination: '/:locale/machines',
+        destination: '/:locale/marketplace?category=10',
         permanent: true,
       },
       {
         source: '/shop/category/:slug',
-        destination: '/machines',
+        destination: '/marketplace',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/category/:slug',
-        destination: '/:locale/machines',
+        destination: '/:locale/marketplace',
         permanent: true,
       },
       {
         source: '/shop/product/:uuid',
-        destination: '/machines',
+        destination: '/marketplace',
         permanent: true,
       },
       {
         source: '/:locale(en|fr|it|es|ja|ko|ru)/shop/product/:uuid',
-        destination: '/:locale/machines',
+        destination: '/:locale/marketplace',
         permanent: true,
       },
     ];

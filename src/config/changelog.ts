@@ -28,6 +28,25 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-6-1',
+    version: '0.6.1',
+    date: '2026-12-23',
+    title: {
+      de: 'Die ganze Site ist zurück',
+      en: 'The full site is back',
+    },
+    changes: [
+      {
+        de: 'Startseite, Menüs, Marktplatz mit allen Inseraten, Dienstleistungen, Über uns und Spenden sind wiederhergestellt.',
+        en: 'Homepage, menus, marketplace with every listing, services, about and donate pages are restored.',
+      },
+      {
+        de: 'Die Spendenseite zeigt erst Kontodaten, wenn evig ein Konto hat.',
+        en: 'The donate page shows bank details only once evig has an account.',
+      },
+    ],
+  },
+  {
     id: 'v0-6-0',
     version: '0.6.0',
     date: '2026-12-23',
