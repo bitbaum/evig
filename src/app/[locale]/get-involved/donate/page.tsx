@@ -82,13 +82,8 @@ export default async function DonatePage({ params }: DonatePageProps) {
       </section>
 
       {/* ── Two paths ribbon ──────────────────────────────────────── */}
-      <Section
-        density="spacious"
-        tone="tinted"
-        contained={false}
-        className="border-y border-subtle"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" tone="tinted" contained={false}>
+        <div className="ui-public-column">
           <div className="grid gap-x-16 gap-y-20 md:grid-cols-2">
             <div>
               <Eyebrow as="div">{t('paths.money.eyebrow')}</Eyebrow>
@@ -120,8 +115,8 @@ export default async function DonatePage({ params }: DonatePageProps) {
         <>
           {/* ── Impact tiers — text-only cards ────────────────────────── */}
           <Section density="spacious" contained={false}>
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-2xl mx-auto">
+            <div className="ui-public-column">
+              <div className="max-w-2xl">
                 <Eyebrow as="div">{t('tiers.eyebrow')}</Eyebrow>
                 <h2 className="ui-public-display-lg mt-4">{t('tiers.heading')}</h2>
               </div>
@@ -152,9 +147,9 @@ export default async function DonatePage({ params }: DonatePageProps) {
             density="spacious"
             tone="tinted"
             contained={false}
-            className="border-y border-subtle scroll-mt-8"
+            className="scroll-mt-8"
           >
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div className="ui-public-column ui-public-measure">
               <Eyebrow as="div">{t('transfer.eyebrow')}</Eyebrow>
               <h2 className="ui-public-display-md mt-3">{t('transfer.heading')}</h2>
               <p className="ui-public-section-lede mt-4">{t('transfer.intro')}</p>
@@ -209,7 +204,7 @@ export default async function DonatePage({ params }: DonatePageProps) {
 
       {/* ── Device donation — text-only ───────────────────────────── */}
       <Section id="geraete" density="spacious" contained={false} className="scroll-mt-8">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('devices.eyebrow')}</Eyebrow>
           <h2 className="ui-public-display-md mt-3">{t('devices.heading')}</h2>
           <p className="ui-public-section-lede mt-4">{t('devices.intro')}</p>
@@ -248,9 +243,9 @@ export default async function DonatePage({ params }: DonatePageProps) {
         density="spacious"
         tone="tinted"
         contained={false}
-        className="border-y border-subtle scroll-mt-8"
+        className="scroll-mt-8"
       >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('dropoff.eyebrow')}</Eyebrow>
           <h2 className="ui-public-display-md mt-3">{t('dropoff.heading')}</h2>
           <p className="ui-public-section-lede mt-4">{t('dropoff.intro')}</p>
@@ -262,9 +257,9 @@ export default async function DonatePage({ params }: DonatePageProps) {
       </Section>
 
       {/* ── More ways to support (consolidated from the former /support) ── */}
-      <Section density="spacious" contained={false} className="border-t border-subtle">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
+          <div className="max-w-2xl">
             <Eyebrow as="div">{tSupport('otherWays.title').toUpperCase()}</Eyebrow>
             <h2 className="ui-public-display-md mt-4">{tSupport('otherWays.title')}</h2>
           </div>
@@ -277,7 +272,7 @@ export default async function DonatePage({ params }: DonatePageProps) {
               "collect donations for someone else". The bank transfer above and
               the device donation below are evig's real paths. */}
 
-          <div className="ui-public-cta-row mt-8 justify-center">
+          <div className="ui-public-cta-row">
             <a
               href={EXTERNAL_LINKS.sourceCode}
               target="_blank"
@@ -294,8 +289,8 @@ export default async function DonatePage({ params }: DonatePageProps) {
       </Section>
 
       {/* ── Newsletter ─────────────────────────────────────────────── */}
-      <Section density="spacious" contained={false} className="border-t border-subtle">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <NewsletterSignup
             title={t('newsletter.title')}
             description={t('newsletter.description')}

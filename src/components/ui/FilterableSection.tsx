@@ -63,8 +63,8 @@ export function FilterableSection<T extends FilterableItem>({
 
   return (
     <section className={`py-20 ${className}`}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-12">
+      <div className="ui-public-column">
+        <div className="max-w-3xl mb-12">
           <Heading level={2} className="text-3xl font-bold mb-6">
             {title}
           </Heading>
@@ -100,7 +100,7 @@ export function FilterableSection<T extends FilterableItem>({
 
         {/* Results count */}
         {showResultsCount && (
-          <div className="text-center mt-8">
+          <div className="mt-8">
             <p className="text-text-tertiary text-sm">
               {t('resultsCount', { filtered: filteredItems.length, total: items.length })}
               {getFilterSummary() && ` (${getFilterSummary()})`}

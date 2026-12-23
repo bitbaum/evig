@@ -8,6 +8,7 @@ import { ORG, CONTACT } from '@/config/org';
 import { ROUTES } from '@/config/routes';
 import { EVIG_DIVISIONS } from '@/config/divisions';
 import { NewsletterSignup } from '@/components/community/NewsletterSignup';
+import { FeedbackLink } from '@/components/feedback/FeedbackLink';
 import Heading from '@/components/ui/Heading';
 import { useTranslations } from 'next-intl';
 
@@ -16,26 +17,21 @@ import { useTranslations } from 'next-intl';
 const FOOTER_LINK =
   'inline-flex min-h-touch min-w-touch items-center text-sm text-text-secondary hover:text-text-primary transition-colors';
 const FOOTER_LEGAL_LINK =
-  'inline-flex min-h-touch min-w-touch items-center justify-center hover:text-text-primary transition-colors';
+  'inline-flex min-h-touch min-w-touch items-center hover:text-text-primary transition-colors';
 
-/**
- * Footer — flips with theme like the rest of the site. The legacy
- * "always dark" treatment broke the visual rhythm of the page in
- * light mode. Surface uses neutral-50 / neutral-950 to match the
- * canvas, with border-only separators (no shadows, no gradients —
- * consistent with the design system rules).
- */
+/** Footer: every way onward, then the small print. Stands on the page itself. */
 export default function Footer() {
   const tFooter = useTranslations('footer');
   const tNav = useTranslations('nav');
   const tDivisions = useTranslations('divisions');
+  const tCookies = useTranslations('cookies');
 
   return (
-    <footer className="bg-surface-raised text-text-primary border-t">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="border-t border-subtle pb-[var(--bottom-nav-clearance,0px)] text-text-primary">
+      <div className="ui-public-column py-14 sm:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
           {/* Brand Section */}
-          <div>
+          <div className="col-span-2 max-w-xs lg:col-span-1">
             <Logo className="mb-4" showText={true} />
             <p className="text-sm text-text-secondary">{tFooter('mission')}</p>
           </div>
@@ -44,7 +40,7 @@ export default function Footer() {
           <nav aria-label={tFooter('navigation')}>
             <Heading
               level={3}
-              className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4"
+              className="mb-2 font-sans text-sm font-medium tracking-normal text-text-tertiary sm:text-sm"
             >
               {tFooter('navigation')}
             </Heading>
@@ -79,7 +75,7 @@ export default function Footer() {
           <nav aria-label={tDivisions('overview.eyebrow')}>
             <Heading
               level={3}
-              className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4"
+              className="mb-2 font-sans text-sm font-medium tracking-normal text-text-tertiary sm:text-sm"
             >
               {tDivisions('overview.eyebrow')}
             </Heading>
@@ -98,7 +94,7 @@ export default function Footer() {
           <div>
             <Heading
               level={3}
-              className="text-sm font-semibold uppercase tracking-wider text-text-tertiary mb-4"
+              className="mb-2 font-sans text-sm font-medium tracking-normal text-text-tertiary sm:text-sm"
             >
               {tNav('contact')}
             </Heading>
@@ -114,7 +110,7 @@ export default function Footer() {
         </div>
 
         {/* Newsletter */}
-        <div className="mt-10 pt-8 border-t">
+        <div className="mt-14 max-w-xl">
           <NewsletterSignup source="footer" />
         </div>
 
@@ -137,10 +133,10 @@ export default function Footer() {
         )}
 
         {/* Legal Links — routes from ROUTES.public SSOT */}
-        <div className="mt-6 pt-6 border-t">
+        <div className="mt-14 border-t border-subtle pt-6">
           <nav
             aria-label={tFooter('legal')}
-            className="flex flex-wrap justify-center gap-x-4 text-xs text-text-tertiary"
+            className="flex flex-wrap gap-x-6 text-sm text-text-tertiary"
           >
             <Link href={ROUTES.public.impressum} className={FOOTER_LEGAL_LINK}>
               {tFooter('impressum')}
@@ -163,12 +159,18 @@ export default function Footer() {
             <Link href={ROUTES.public.mitgliedWerden} className={FOOTER_LEGAL_LINK}>
               {tNav('membership')}
             </Link>
+            <FeedbackLink className={FOOTER_LEGAL_LINK} />
           </nav>
         </div>
 
         {/* Copyright */}
-        <div className="mt-6 text-center text-xs text-text-tertiary dark:text-text-tertiary">
-          &copy; {new Date().getFullYear()} {ORG.name}. {tFooter('allRightsReserved')}
+        <div className="mt-4 space-y-1 text-sm text-text-tertiary">
+          <p>
+            &copy; {new Date().getFullYear()} {ORG.name}. {tFooter('allRightsReserved')}
+          </p>
+          {/* Only essential cookies are set, so this is information, not a
+              question: it belongs here, not across the page. */}
+          <p>{tCookies('description')}</p>
         </div>
       </div>
     </footer>

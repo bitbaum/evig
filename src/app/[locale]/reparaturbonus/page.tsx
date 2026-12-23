@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { Coins, ArrowRight, Wrench, ExternalLink, HelpCircle, Info } from 'lucide-react';
+import { ArrowRight, Wrench, ExternalLink, HelpCircle, Info } from 'lucide-react';
 import { ORG, BASE_REGION } from '@/config/org';
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
@@ -58,14 +58,8 @@ export default async function ReparaturbonusPage({ params }: PageProps) {
 
   return (
     <>
-      <PageHero
-        theme="services"
-        icon={Coins}
-        size="display"
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle', figures)}
-      >
-        <div className="flex flex-wrap justify-center gap-3">
+      <PageHero size="display" title={t('hero.title')} subtitle={t('hero.subtitle', figures)}>
+        <div className="flex flex-wrap gap-3">
           <Button
             href={REPARATURBONUS.platformUrl}
             target="_blank"
@@ -262,12 +256,12 @@ export default async function ReparaturbonusPage({ params }: PageProps) {
 
       {/* CTA */}
       <Section density="compact" tone="inverse">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-2xl">
           <Heading level={2} className="text-2xl font-semibold sm:text-3xl">
             {t('cta.heading')}
           </Heading>
           <p className="mt-3 text-white/80">{t('cta.body', figures)}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button
               href={REPARATURBONUS.platformUrl}
               target="_blank"
@@ -298,7 +292,7 @@ export default async function ReparaturbonusPage({ params }: PageProps) {
 
       {/* Sources — every figure on this page traces here (credibility SSOT). */}
       <Section density="compact" tone="surface">
-        <div className="mx-auto max-w-3xl">
+        <div className="max-w-3xl">
           <h2 className="text-xs font-mono uppercase tracking-wider text-text-tertiary">
             {t('sources.heading')}
           </h2>

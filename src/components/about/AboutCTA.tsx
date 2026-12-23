@@ -20,8 +20,8 @@ interface AboutCTAProps {
 export default function AboutCTA({ title, description, buttonText, href }: AboutCTAProps) {
   return (
     <Section density="spacious" tone="inverse" contained={false}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <div className="ui-public-column">
+        <div className="max-w-4xl">
           <Heading level={2} className="text-3xl font-bold mb-6">
             {title}
           </Heading>

@@ -55,7 +55,7 @@ export default function TechnikerListClient() {
     <div className="bg-canvas min-h-screen">
       {/* ── Header — loki discipline ─────────────────────────── */}
       <section className="border-b border-subtle py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <Link
             href={ROUTES.public.itHilfe}
             className="mb-6 inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-action"
@@ -120,7 +120,7 @@ export default function TechnikerListClient() {
       </section>
 
       {/* ── Main content ───────────────────────────────────────────── */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="ui-public-column py-8">
         {/* Tier filter — text-only tab pills (no bg-action white) */}
         <div
           className="mb-5 flex flex-wrap gap-2 font-mono text-xs uppercase tracking-[0.14em]"
@@ -198,7 +198,7 @@ export default function TechnikerListClient() {
               }
             />
             {!hasActiveFilters && (
-              <p className="mt-4 text-center text-sm text-text-secondary">
+              <p className="mt-4 text-sm text-text-secondary">
                 <Link
                   href={IT_HILFE.routes.create}
                   className="font-medium text-action hover:underline"

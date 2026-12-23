@@ -15,6 +15,8 @@
   --color-surface-base: var(--surface-base);
   --color-surface-raised: var(--surface-raised);
   --color-surface-overlay: var(--surface-overlay);
+  --color-surface-product: var(--surface-product);
+  --color-surface-inset: var(--surface-inset);
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -247,7 +249,7 @@
 }
 
 /* ── Bottom-nav clearance (SSOT) ─────────────────────────────────────
- * Surfaces that render a fixed mobile bottom nav (admin, dashboard) set
+ * Surfaces that render a fixed mobile bottom nav (admin, dashboard, public) set
  * `.has-bottom-nav` on their shell. EVERY fixed/sticky bottom-anchored
  * element inside (FABs, submit bars, bulk bars, page padding) MUST offset
  * itself with var(--bottom-nav-clearance) instead of hardcoding the nav
@@ -311,46 +313,34 @@
   background-color: var(--surface-raised);
 }
 @utility ui-public-hero-fold {
-  /* ─── Public surface primitives (loki / x.ai-inspired) ──────────────
-   * SSOT for landing / marketing / public-info pages. JSX consumes semantic
-   * class names — never hardcodes typography, color, or surface chrome.
-   * Mobile-first: the hero-fold IS one viewport — actionable above-the-fold
-   * is the default, not an afterthought.
-   * ─────────────────────────────────────────────────────────────────────── */
-
-  /* Hero fold. JSX renders: badge → title → lede → CTA row → division rail,
-     centered. On phones the height follows the content: a forced 88vh fold
-     centred a short block inside a tall box, so the first screen was mostly
-     empty and the second CTA landed on the bottom edge under the FABs. From
-     sm: up there is vertical room to spare, so the full fold returns. */
-  @apply relative z-10 flex flex-col items-center justify-center px-4 sm:px-6 text-center;
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  /* The first screen of a page: words at the foot of a tall, quiet space,
+     on the same left edge as everything below. */
+  @apply relative flex flex-col items-start justify-end text-left;
+  padding: 6rem 1.25rem 3rem;
   @media (min-width: 640px) {
-    min-height: 88vh;
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    min-height: min(78svh, 52rem);
+    padding-inline: max(2rem, calc((100vw - 77.5rem) / 2));
+    padding-bottom: 5rem;
   }
 }
 @utility ui-public-eyebrow {
-  /* Eyebrow / kicker — small caps mono label above a title. */
-  @apply text-xs uppercase tracking-[0.18em];
-  font-family: var(--font-mono);
+  /* Kicker: one quiet word above a title. */
+  @apply text-xs font-medium uppercase tracking-[0.06em];
   color: var(--text-tertiary);
 }
 @utility ui-public-hero-badge {
-  /* Hero badge — pill above the title (positioning, mission anchor). */
-  @apply mb-6 inline-block rounded-full px-4 py-1 text-xs uppercase tracking-[0.15em];
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  /* One quiet line above the title. */
+  @apply mb-6 text-xs font-medium uppercase tracking-[0.06em];
+  color: var(--text-tertiary);
 }
 @utility ui-public-hero-title {
   /* Hero display title — fluid clamp() type, Space Grotesk display face. */
   font-family: var(--font-display);
   font-size: clamp(var(--hero-title-min), var(--hero-title-fluid), var(--hero-title-max));
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  @apply font-bold;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  @apply font-medium;
   color: var(--text-primary);
 }
 @utility ui-public-hero-title-fade {
@@ -378,42 +368,125 @@
 }
 @utility ui-public-hero-lede {
   /* Hero lede — primary subtitle, comfortable reading line-length. */
-  @apply mx-auto mt-6 sm:mt-8 max-w-2xl text-lg sm:text-xl leading-snug;
+  @apply mt-6 sm:mt-8 max-w-2xl text-lg sm:text-xl leading-relaxed;
   color: var(--text-secondary);
 }
 @utility ui-public-hero-sublede {
   /* Hero sublede — secondary subtitle / micro-context. */
-  @apply mx-auto mt-4 sm:mt-6 max-w-xl text-base sm:text-lg;
+  @apply mt-4 sm:mt-6 max-w-xl text-base sm:text-lg;
   color: var(--text-tertiary);
 }
 @utility ui-public-cta {
-  /* CTA primary — electric Ion Lime fill + ink text. Punchy and WCAG-AA in
-     both light and dark (ink on #B6F531 reads either way). */
-  @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90 active:opacity-80;
+  /* The one loud thing on a screen: a lime pill. */
+  @apply inline-flex items-center justify-center whitespace-nowrap rounded-full px-6 py-3 text-base font-semibold;
   background: var(--accent-strong);
   color: var(--accent-strong-text);
-  min-height: 48px;
-}
-@utility ui-public-cta-ghost {
-  /* CTA ghost — bordered, secondary action. */
-  @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold transition-colors;
-  border: 1px solid var(--border-default);
-  color: var(--text-secondary);
-  min-height: 48px;
+  min-height: 52px;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
   &:hover {
-    border-color: var(--border-strong);
-    color: var(--text-primary);
+    transform: translateY(-2px);
   }
 }
+@utility ui-public-cta-ghost {
+  /* The quiet second action: words on a lime line. */
+  @apply inline-flex items-center justify-center whitespace-nowrap text-base font-medium underline;
+  color: var(--text-primary);
+  text-decoration-color: var(--accent-action);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  min-height: 52px;
+}
+@utility ui-public-link {
+  /* A link that stands on its own line: words on a lime line. */
+  @apply inline-flex min-h-touch items-center font-medium underline;
+  color: var(--text-primary);
+  text-decoration-color: var(--accent-action);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
 @utility ui-public-cta-row {
-  /* CTA row container — wraps gracefully on mobile (stacks), aligns on sm+. */
-  @apply mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto;
+  /* Actions sit side by side and wrap when they must. */
+  @apply mt-8 sm:mt-10 flex flex-wrap items-center gap-x-6 gap-y-3;
+}
+@utility ui-public-column {
+  /* The one content column of the public site. Header, hero and sections share
+     its left edge. */
+  @apply mx-auto w-full px-5 sm:px-8;
+  max-width: 81.5rem;
+}
+@utility ui-public-measure {
+  /* Reading width, still on the column's left edge. */
+  & > * {
+    max-width: 48rem;
+  }
+}
+@utility ui-public-swipe {
+  /* A row you swipe on a phone; it runs to the screen edge. */
+  @apply scrollbar-hide flex snap-x snap-mandatory gap-4 overflow-x-auto;
+  @media (max-width: 767px) {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+}
+@utility ui-public-disclosure {
+  /* A large line of text that opens to its answer. */
+  border-top: 1px solid var(--border-default);
+  & > summary {
+    @apply flex cursor-pointer items-center justify-between gap-6 py-5 sm:gap-8 sm:py-6;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--text-tertiary);
+    transition: color 300ms ease;
+  }
+  & > summary::-webkit-details-marker {
+    display: none;
+  }
+  & > summary > span {
+    max-width: 38ch;
+    text-wrap: pretty;
+  }
+  & > summary::after {
+    content: '';
+    @apply h-4 w-4 shrink-0;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  & > summary:hover,
+  &[open] > summary {
+    color: var(--text-primary);
+  }
+  &[open] > summary::after {
+    transform: rotate(45deg);
+  }
+}
+@utility ui-home-hero {
+  /* One full screen under a see-through header, above the phone's bottom bar. */
+  @apply relative -mt-14 flex flex-col justify-end sm:-mt-16;
+  min-height: max(34rem, calc(100svh - var(--bottom-nav-clearance, 0px)));
+  padding: 0 1.25rem 1.75rem;
+  @media (min-width: 640px) {
+    padding: 0 max(2rem, calc((100vw - 77.5rem) / 2)) 4.5rem;
+  }
+}
+@utility ui-infinity-field {
+  /* The drawing steps back where the headline stands and ends in the page,
+     not at an edge. */
+  mask-image:
+    linear-gradient(#000 72%, transparent),
+    radial-gradient(90% 75% at 12% 88%, rgb(0 0 0 / 0.3), #000 80%);
+  mask-composite: intersect;
+}
+@utility ui-infinity-field-centered {
+  mask-image: radial-gradient(closest-side, #000 60%, transparent);
 }
 @utility ui-public-band {
-  /* Section band — tinted page-wide band for narrative beats. */
   background: var(--surface-raised);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 /* ─── Sticky sub-nav (canonical) ───────────────────────────────────
@@ -457,18 +530,21 @@
   transition: top 300ms cubic-bezier(0, 0, 0.2, 1);
 }
 @utility ui-public-display-lg {
-  /* Display headings for sections below the hero. */
-  font-size: clamp(1.875rem, 4vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: 0;
-  @apply font-semibold;
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  @apply font-medium;
   color: var(--text-primary);
 }
 @utility ui-public-display-md {
-  font-size: clamp(1.375rem, 3vw, 2rem);
-  line-height: 1.14;
-  letter-spacing: 0;
-  @apply font-semibold;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 3vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  @apply font-medium;
   color: var(--text-primary);
 }
 @utility ui-public-section-lede {
@@ -477,31 +553,32 @@
   color: var(--text-secondary);
 }
 @utility ui-public-card {
-  /* Surface card — loki-style content card for sections. */
-  @apply flex flex-col rounded-lg p-6 text-left;
-  border: 1px solid var(--border-subtle);
+  /* A surface, not a box: tone separates it, no outline. */
+  @apply flex flex-col rounded-2xl p-6 sm:p-7 text-left;
   background: var(--surface-base);
-  transition: border-color 200ms ease;
+  transition: background-color 400ms ease;
   &:hover {
-    border-color: var(--border-default);
+    background: var(--surface-raised);
   }
 }
 @utility ui-public-card-label {
-  @apply mb-6 font-mono text-xs uppercase tracking-[0.18em];
-  color: var(--text-muted);
+  @apply mb-6 text-sm tabular-nums;
+  color: var(--text-tertiary);
 }
 @utility ui-public-card-title {
-  @apply text-lg sm:text-xl font-semibold leading-tight;
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  @apply text-xl sm:text-2xl font-medium leading-tight;
   color: var(--text-primary);
 }
 @utility ui-public-card-body {
-  @apply mt-3 text-sm leading-relaxed;
+  @apply mt-3 text-base leading-relaxed;
   color: var(--text-secondary);
 }
 @utility ui-public-card-meta {
-  /* Bottom-anchored monospace meta line on surface cards (loki pattern) */
-  @apply mt-auto pt-8 font-mono text-xs;
-  color: var(--text-tertiary);
+  /* Bottom-anchored closing line of a card */
+  @apply mt-auto pt-8 text-sm font-medium;
+  color: var(--text-primary);
 }
 
 /* ─── Public-surface typography helpers ────────────────────────────────────
@@ -528,41 +605,44 @@
 /* Numbered step indicator — used in "how it works" sections. Monospaced,
  * fixed width so 01/02/03 line up visually. */
 @utility ui-public-step-num {
-  @apply w-8 shrink-0 font-mono text-sm;
+  @apply w-8 shrink-0 text-sm tabular-nums;
   color: var(--text-muted);
 }
 
 /* Large final-CTA — RevampIT brand green (accent action), sized for the
  * page-end "decide now" moment. Larger than the standard hero CTA. */
 @utility ui-public-cta-lg {
-  @apply inline-flex items-center justify-center rounded-lg px-8 py-4 text-base font-semibold transition-opacity hover:opacity-90 active:opacity-80;
-  background: var(--accent-action);
-  color: var(--accent-action-text);
+  @apply inline-flex items-center justify-center whitespace-nowrap rounded-full px-8 py-4 text-base font-semibold;
+  background: var(--accent-strong);
+  color: var(--accent-strong-text);
   min-height: 56px;
+  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Entry-point cards — bottom of homepage / nav landings. Same shape as
  * ui-public-card but tuned for "click here to start" affordance: title,
  * body, and an underlined link at the bottom. No icons. */
 @utility ui-public-start-card {
-  @apply flex min-h-[260px] flex-col rounded-lg p-6 text-left transition-colors;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-base);
-  &:hover {
-    border-color: var(--border-default);
-  }
+  @apply flex flex-col border-t border-default py-6 pr-6 text-left;
 }
 @utility ui-public-start-card-title {
-  @apply text-xl font-semibold leading-tight;
+  font-family: var(--font-display);
+  @apply text-xl font-medium leading-tight;
   color: var(--text-primary);
 }
 @utility ui-public-start-card-body {
-  @apply mt-4 text-sm leading-relaxed;
+  @apply mt-2 text-base leading-relaxed;
   color: var(--text-secondary);
 }
 @utility ui-public-start-card-link {
-  @apply mt-auto pt-8 text-sm font-medium underline underline-offset-4;
+  @apply mt-4 inline-flex min-h-touch items-center text-base font-medium underline;
   color: var(--text-primary);
+  text-decoration-color: var(--accent-action);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 
 /* Hero stat display — the single biggest number on the page (e.g. "73'412
@@ -616,10 +696,17 @@
     --text-inverted: #fafafa; /* text on dark/action surfaces */
 
     /* Surfaces — role-based */
-    --surface-page: #fafafa; /* body bg */
+    --surface-page: #f6f6f3; /* body bg */
     --surface-base: #ffffff; /* cards, panels, modals */
-    --surface-raised: #f1f1f1; /* sections, secondary fills — wider step for separation */
+    --surface-raised: #edede8; /* sections, secondary fills — wider step for separation */
     --surface-overlay: #e8e8e8; /* dropdowns, tooltips */
+
+    /* A band across the page: felt more than seen. */
+    --surface-inset: #f0f0ec;
+
+    /* The tile a product photo stands on. Light in both modes: the photos
+       have white grounds, which multiply into it. */
+    --surface-product: #e9eae5;
 
     /* Borders — role-based */
     --border-subtle: rgba(0, 0, 0, 0.08);
@@ -644,9 +731,9 @@
     --accent-strong-text: #ffffff; /* white on deep lime */
 
     /* Fluid display type — single SSOT, used by .ui-public-hero-title */
-    --hero-title-min: 2.25rem; /* 36px — fits iPhone SE */
+    --hero-title-min: 2.375rem; /* 38px — fits iPhone SE */
     --hero-title-fluid: 7vw;
-    --hero-title-max: 4.75rem; /* 76px */
+    --hero-title-max: 5.75rem; /* 92px */
     --display-tracking: 0;
     --text-micro: 0.625rem; /* 10px */
     /* Mobile chrome safety */
@@ -666,14 +753,15 @@
     /* Text — role-based */
     --text-primary: #ffffff;
     --text-secondary: #a3a3a3;
-    --text-tertiary: #737373;
-    --text-muted: #525252;
+    --text-tertiary: #969b90; /* AA on every dark surface */
+    --text-muted: #7f847a;
     --text-inverted: #0a0a0a;
 
     /* Surfaces — role-based (Obsidian) */
-    --surface-page: #0a0b0a;
-    --surface-base: #111311;
-    --surface-raised: #171a15;
+    --surface-page: #070807;
+    --surface-inset: #0c0d0b;
+    --surface-base: #111210;
+    --surface-raised: #191b17;
     --surface-overlay: #1e221b;
 
     /* Borders — role-based */
@@ -1588,11 +1676,10 @@
   flex: 1;
 }
 /* The public panel follows the VISUAL viewport (the composer rides above the
-   phone keyboard) and stops above the cookie banner, which stacks over
-   everything, the same clearance the Hirn button keeps. */
+   phone keyboard). */
 .hirn-screen.ck-screen-viewport {
   flex: none;
-  height: calc(var(--ck-viewport-height, 100dvh) - var(--cookie-banner-clearance, 0px));
+  height: var(--ck-viewport-height, 100dvh);
 }
 .hirn-screen .hirn-glass-title {
   min-width: 0;

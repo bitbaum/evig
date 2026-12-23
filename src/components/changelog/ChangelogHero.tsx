@@ -9,8 +9,8 @@ interface ChangelogHeroProps {
 
 export function ChangelogHero({ eyebrow, badge, title, subtitle }: ChangelogHeroProps) {
   return (
-    <header className="border-b border-subtle bg-surface-base">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16 lg:px-8">
+    <header className="border-b border-subtle">
+      <div className="ui-public-column pb-10 pt-12 sm:pb-14 sm:pt-16">
         <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Eyebrow as="div">{eyebrow}</Eyebrow>

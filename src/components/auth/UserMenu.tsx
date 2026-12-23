@@ -79,7 +79,12 @@ export function UserMenu() {
   // on laptop widths (the full nav + actions are tight at ≤1440px).
   if (status === 'loading' || !session?.user) {
     return (
-      <Button href={ROUTES.public.login} variant="primary" size="sm" className="min-h-touch">
+      <Button
+        href={ROUTES.public.login}
+        variant="ghost"
+        size="sm"
+        className="min-h-touch text-text-primary hover:bg-transparent"
+      >
         {t('login')}
         <ArrowRight className="w-3.5 h-3.5" />
       </Button>

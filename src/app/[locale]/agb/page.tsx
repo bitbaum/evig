@@ -27,7 +27,7 @@ export default async function AGBPage({ params }: AGBPageProps) {
   const section2Items = t.raw('section2.items') as string[];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-16 min-h-screen">
+    <main className="ui-public-column ui-public-measure py-16 min-h-screen">
       <Heading level={1} className="mb-8 text-3xl">
         {t('title')}
       </Heading>

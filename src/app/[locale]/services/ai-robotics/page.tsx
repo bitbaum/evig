@@ -9,7 +9,6 @@ import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
 import { ROUTES } from '@/config/routes';
 import { getTranslations } from 'next-intl/server';
-import { Factory } from 'lucide-react';
 
 /**
  * Pillar 5 — putting AI and robotics to work inside an organisation.
@@ -52,17 +51,11 @@ export default async function AiRoboticsPage({ params }: Props) {
 
   return (
     <main className="min-h-screen">
-      <PageHero
-        theme="ai"
-        icon={Factory}
-        size="display"
-        title={t('hero.title')}
-        subtitle={t('hero.lede')}
-      />
+      <PageHero size="display" title={t('hero.title')} subtitle={t('hero.lede')} />
 
       {/* ── Why — the problem an organisation actually has ───────────── */}
       <Section density="spacious" contained={false}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('thesis.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-md mt-3">
             {t('thesis.title')}
@@ -72,13 +65,8 @@ export default async function AiRoboticsPage({ params }: Props) {
       </Section>
 
       {/* ── How it goes, numbered ────────────────────────────────────── */}
-      <Section
-        density="spacious"
-        tone="tinted"
-        contained={false}
-        className="border-y border-subtle"
-      >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" tone="tinted" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('steps.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-lg mt-4">
             {t('steps.heading')}
@@ -102,7 +90,7 @@ export default async function AiRoboticsPage({ params }: Props) {
 
       {/* ── Honesty boundary — what this is NOT, before the CTA ──────── */}
       <Section density="spacious" contained={false}>
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <Eyebrow as="div">{t('boundary.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-md mt-3">
             {t('boundary.heading')}
@@ -122,12 +110,12 @@ export default async function AiRoboticsPage({ params }: Props) {
       </Section>
 
       {/* ── CTA ──────────────────────────────────────────────────────── */}
-      <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Heading level={2} className="ui-public-display-lg">
             {t('cta.heading')}
           </Heading>
-          <p className="ui-public-section-lede mt-6 mx-auto">{t('cta.body')}</p>
+          <p className="ui-public-section-lede mt-6">{t('cta.body')}</p>
           <div className="mt-10">
             <Link href={ROUTES.public.contact} className="ui-public-cta-lg">
               {t('cta.button')}

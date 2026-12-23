@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { BookOpen, FileText, Users, LinkIcon, Lightbulb } from 'lucide-react';
+import { BookOpen, FileText, Users, LinkIcon } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
 import Heading from '@/components/ui/Heading';
@@ -135,16 +135,11 @@ export default async function WissenPage() {
 
   return (
     <main>
-      <PageHero
-        theme="knowhow"
-        icon={Lightbulb}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
       {/* Main Sections Grid */}
-      <Section density="default" contained={false} className="px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">
+      <Section density="default" contained={false}>
+        <div className="ui-public-column">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {sections.map((section) => {
               const Icon = section.icon;
@@ -160,7 +155,7 @@ export default async function WissenPage() {
                   <p className="text-sm sm:text-base mb-4 sm:mb-6 grow text-text-secondary">
                     {t(section.descriptionKey as Parameters<typeof t>[0])}
                   </p>
-                  <Link href={section.href} className={btnClass({ variant: 'primary' })}>
+                  <Link href={section.href} className="ui-public-link self-start">
                     {t(section.ctaKey as Parameters<typeof t>[0])}
                   </Link>
                 </div>
@@ -171,17 +166,11 @@ export default async function WissenPage() {
       </Section>
 
       {/* Resources Section */}
-      <Section
-        id="ressourcen"
-        density="default"
-        tone="tinted"
-        contained={false}
-        className="px-4 sm:px-6 lg:px-8"
-      >
-        <div className="mx-auto max-w-6xl">
+      <Section id="ressourcen" density="default" tone="tinted" contained={false}>
+        <div className="ui-public-column">
           <Heading
             level={2}
-            className="text-2xl sm:text-3xl tracking-tight text-text-primary mb-8 sm:mb-12 md:mb-16 text-center"
+            className="text-2xl sm:text-3xl tracking-tight text-text-primary mb-8 sm:mb-12 md:mb-16"
           >
             {t('curatedResources')}
           </Heading>
@@ -267,8 +256,8 @@ export default async function WissenPage() {
       </Section>
 
       {/* CTA Section */}
-      <Section density="default" contained={false} className="px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
+      <Section density="default" contained={false}>
+        <div className="ui-public-column">
           <Heading
             level={2}
             className="text-2xl sm:text-3xl tracking-tight text-text-primary mb-4 sm:mb-6"

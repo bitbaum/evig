@@ -5,7 +5,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Metadata } from 'next';
 import Heading from '@/components/ui/Heading';
 import { Card } from '@/components/ui/card';
-import { buttonClass } from '@/components/ui/button-class';
 import {
   Terminal,
   Shield,
@@ -86,19 +85,14 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
 
   return (
     <main>
-      <PageHero
-        theme="services"
-        icon={Terminal}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      >
-        <p className="text-lg text-text-secondary max-w-2xl mx-auto mt-6">{t('hero.intro')}</p>
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')}>
+        <p className="text-lg text-text-secondary max-w-2xl mt-6">{t('hero.intro')}</p>
       </PageHero>
 
       {/* Services & Pricing Section */}
       <Section density="default" tone="surface" contained={false}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="ui-public-column">
+          <div className="max-w-3xl mb-16">
             <Heading level={2} className="mb-6">
               {t('servicesSection.heading')}
             </Heading>
@@ -133,7 +127,7 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
 
           {/* Value Proposition Section */}
           <div className="mt-20">
-            <div className="max-w-3xl mx-auto text-center mb-16">
+            <div className="max-w-3xl mb-16">
               <Heading level={2} className="mb-6">
                 {t('advantages.heading')}
               </Heading>
@@ -159,20 +153,20 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
           </div>
 
           {/* Quick Contact CTA */}
-          <div className="mt-12 bg-surface-raised/50 rounded-xl p-8 text-center">
+          <div className="mt-12 rounded-2xl bg-surface-raised p-8">
             <Heading level={3} className="mb-4">
               {t('quickCta.heading')}
             </Heading>
-            <p className="text-text-secondary mb-6 max-w-2xl mx-auto">{t('quickCta.body')}</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className={buttonClass({ variant: 'primary', size: 'lg' })}>
+            <p className="text-text-secondary mb-6 max-w-2xl">{t('quickCta.body')}</p>
+            <div className="ui-public-cta-row">
+              <Link href="/contact" className="ui-public-cta">
                 {t('quickCta.consult')}
-                <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
-              <Link href={CONTACT.phoneTel} className="ui-public-cta-ghost">
-                {t('quickCta.call')}
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
+              {CONTACT.phoneTel && (
+                <Link href={CONTACT.phoneTel} className="ui-public-cta-ghost">
+                  {t('quickCta.call')}
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -180,8 +174,8 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
 
       {/* Benefits Section */}
       <Section density="default" tone="tinted" contained={false}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="ui-public-column">
+          <div className="max-w-3xl mb-16">
             <Heading level={2} className="mb-6">
               {t('benefitsSection.heading')}
             </Heading>
@@ -194,9 +188,7 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
                 <Card key={index} className="p-8 hover:border-strong transition-all duration-300">
                   <div className="flex items-center mb-4">
                     <Icon className="w-6 h-6 text-action mr-3" />
-                    <Heading level={3} className="">
-                      {benefit.title}
-                    </Heading>
+                    <Heading level={3}>{benefit.title}</Heading>
                   </div>
                   <p className="text-text-secondary">{benefit.description}</p>
                 </Card>
@@ -208,8 +200,8 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
 
       {/* Distributions Section */}
       <Section density="default" tone="surface" contained={false}>
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="ui-public-column">
+          <div className="max-w-3xl mb-12">
             <Heading level={2} className="mb-6">
               {t('distrosSection.heading')}
             </Heading>
@@ -218,12 +210,12 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
 
           {/* Quick chooser — pick a need, get a recommended starting point.
               Each card jumps to that distro's detail card below. */}
-          <div className="max-w-5xl mx-auto mb-16">
-            <div className="text-center mb-8">
+          <div className="mb-16">
+            <div className="mb-8">
               <Heading level={3} className="ui-public-display-md">
                 {chooser.heading}
               </Heading>
-              <p className="ui-public-section-lede mx-auto mt-3">{chooser.subtitle}</p>
+              <p className="ui-public-section-lede mt-3">{chooser.subtitle}</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {chooser.items.map((item, i) => (
@@ -329,11 +321,11 @@ export default async function LinuxPage({ params }: LinuxPageProps) {
       </Section>
 
       {/* Final CTA */}
-      <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{tEye('ready')}</Eyebrow>
           <h2 className="ui-public-display-lg mt-4">{t('finalCta.heading')}</h2>
-          <p className="ui-public-section-lede mt-6 mx-auto">{t('finalCta.body')}</p>
+          <p className="ui-public-section-lede mt-6">{t('finalCta.body')}</p>
           <div className="ui-public-cta-row mt-10">
             <Link href="/contact" className="ui-public-cta">
               {t('finalCta.start')}

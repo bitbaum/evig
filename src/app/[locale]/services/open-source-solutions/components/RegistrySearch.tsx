@@ -50,7 +50,7 @@ export function RegistrySearch({ alternatives, categories }: RegistrySearchProps
   return (
     <div>
       {/* Search bar */}
-      <div className="max-w-2xl mx-auto mb-8">
+      <div className="max-w-2xl mb-8">
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
           <Input

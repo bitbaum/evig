@@ -1,7 +1,7 @@
 'use client';
 
 import { Link } from '@/i18n/navigation';
-import { ArrowLeft, Send, Lightbulb, FileText, Edit, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Send, Lightbulb, FileText, CheckCircle } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { AIFormAssist } from '@/components/ai/AIFormAssist';
 import Heading from '@/components/ui/Heading';
@@ -33,7 +33,7 @@ export default function SubmitPostPage() {
 
   const hero = (
     <div className="relative">
-      <PageHero theme="about" icon={Edit} title={t('pageTitle')} subtitle={t('pageSubtitle')} />
+      <PageHero title={t('pageTitle')} subtitle={t('pageSubtitle')} />
       <div className="absolute top-4 left-4 sm:left-8">
         <Link
           href={ROUTES.public.blog}
@@ -50,7 +50,7 @@ export default function SubmitPostPage() {
     return (
       <div>
         {hero}
-        <div className="container mx-auto px-4 py-16 max-w-2xl text-center">
+        <div className="ui-public-column ui-public-measure py-16">
           <div className="card-shell rounded-lg p-12">
             <CheckCircle className="w-16 h-16 text-action mx-auto mb-6" />
             <Heading level={2} className="text-2xl text-text-primary mb-3">
@@ -58,7 +58,7 @@ export default function SubmitPostPage() {
             </Heading>
             <p className="text-text-secondary text-lg mb-2">{t('successMessage')}</p>
             <p className="text-text-tertiary text-sm mb-8">{t('successEmailNote')}</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Button variant="outline" onClick={handleReset}>
                 {t('submitAnotherButton')}
               </Button>
@@ -76,7 +76,7 @@ export default function SubmitPostPage() {
     <div>
       {hero}
 
-      <div className="container mx-auto px-4 py-12 max-w-4xl">
+      <div className="ui-public-column ui-public-measure py-12">
         {/* Submission Type Selection */}
         <div className="card-shell rounded-lg p-8 mb-8">
           <Heading level={2} className="text-2xl text-text-primary mb-6">

@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/ui/Logo';
 import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { HirnButton } from '@/components/hirn/HirnPublicPanel';
 import { cn } from '@/lib/utils';
 
 // Loaded client-side only (ssr: false), after the first paint.
@@ -40,17 +41,29 @@ const CommandPaletteTrigger = dynamic(
     })),
   { ssr: false },
 );
-const MobileMenu = dynamic(() => import('../MobileMenu').then((m) => ({ default: m.MobileMenu })), {
-  ssr: false,
-});
 import { mainNavigation } from '@/config/navigation';
 import { NavItem } from './NavItem';
 import { navItemLabel, type NavTranslator } from './nav-i18n';
 
-export function Header() {
+interface HeaderProps {
+  menuOpen: boolean;
+  onOpenMenu: () => void;
+  /** The hamburger, for shells whose bottom nav does not open the menu. */
+  showMenuButton: boolean;
+  assistantOpen: boolean;
+  /** Omit to leave the assistant out. */
+  onOpenAssistant?: () => void;
+}
+
+export function Header({
+  menuOpen,
+  onOpenMenu,
+  showMenuButton,
+  assistantOpen,
+  onOpenAssistant,
+}: HeaderProps) {
   const tAccessibility = useTranslations('accessibility');
   const tNav = useTranslations('nav');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [anyDropdownOpen, setAnyDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   // "headroom" pattern: header hides on scroll DOWN past a threshold,
@@ -58,7 +71,6 @@ export function Header() {
   // the brand isn't missing on first paint.
   const [isHidden, setIsHidden] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
   const lastScrollY = useRef(0);
 
   // Filter navigation - separate main nav from action items
@@ -94,7 +106,7 @@ export function Header() {
 
   // Never hide the header while a dropdown is open — folding nav out from
   // under the user mid-interaction is disorienting.
-  const effectivelyHidden = isHidden && !anyDropdownOpen && !mobileMenuOpen;
+  const effectivelyHidden = isHidden && !anyDropdownOpen && !menuOpen;
 
   // Publish the current header offset as a CSS custom property on the
   // document root so any sub-nav (sticky strip below the header) can
@@ -119,17 +131,6 @@ export function Header() {
     };
   }, [effectivelyHidden]);
 
-  // Escape key to close mobile menu
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
-    };
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
-  }, []);
-
   return (
     <>
       <header
@@ -144,15 +145,12 @@ export function Header() {
           'fixed top-0 left-0 right-0 z-50',
           'transition-[transform,background-color,backdrop-filter,border-color] duration-300 ease-out',
           effectivelyHidden ? '-translate-y-full' : 'translate-y-0',
-          // Scrolled state: border-only (no shadow). Double-cueing scroll
-          // with both shadow + border was a calmer-than-x.com signal.
-          isScrolled || anyDropdownOpen
-            ? 'bg-surface-base/95 backdrop-blur-xl border-b border dark:border-white/6'
-            : 'bg-surface-base/80 backdrop-blur-md',
+          // Part of the page at the top; a plain ground once content passes under.
+          isScrolled || anyDropdownOpen ? 'bg-surface-page' : 'bg-transparent',
         )}
       >
-        <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center justify-between gap-3 sm:gap-6 h-14 sm:h-16 px-3 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
+          <nav className="flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-6">
             {/* Logo — fixed-size brand mark, never collapses (Logo is
                 inline-flex shrink-0). On the smallest phones the responsive
                 image height keeps it clear of the action cluster. */}
@@ -164,7 +162,7 @@ export function Header() {
                 is used). lg (not xl) so laptops and windowed/OS-scaled desktops
                 — the common real-world widths — get the nav instead of only the
                 hamburger. Content-width + gap keeps clean space from the logo/actions. */}
-            <div className="hidden lg:flex items-center">
+            <div className="ml-auto hidden items-center lg:flex">
               <div className="flex items-center gap-1">
                 {primaryNavItems.map((item) => (
                   <NavItem
@@ -179,33 +177,30 @@ export function Header() {
 
             {/* Right Side Actions — desktop (lg+). shrink-0 so the account actions
                 (bell, avatar / login) can never be clipped by the nav. */}
-            <div className="hidden lg:flex shrink-0 items-center gap-2 ml-auto">
+            <div className="hidden shrink-0 items-center gap-1 lg:flex">
               {/* Secondary controls (command · locale · theme · Kontakt) appear
                   from xl. At lg the full nav + auth already fill the bar — adding
                   these pushes the auth button off-screen (measured: right cluster
                   needs ≤159px at 1024, the auth button alone is ~120px). Below lg
                   they live in the compact cluster / mobile menu, so nothing is lost;
                   the lg–xl band trades them for a visible nav. */}
-              <div className="hidden xl:flex items-center gap-2">
+              <div className="hidden items-center xl:flex">
                 <CommandPaletteTrigger />
                 <LocaleSwitcher />
                 <ThemeToggle />
-                {/* Highlighted CTA(s) — e.g. Kontakt */}
+                {/* Highlighted item(s), e.g. Kontakt */}
                 {actionNavItems.map((item) => (
-                  <Button
+                  <Link
                     key={item.name}
                     href={item.href}
-                    variant="outline"
-                    size="sm"
-                    className="min-h-touch"
+                    className="inline-flex min-h-touch items-center px-3 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
                   >
                     {item.nameKey ? navItemLabel(tNav as NavTranslator, item.nameKey) : item.name}
-                  </Button>
+                  </Link>
                 ))}
-                {/* Divider */}
-                <div className="w-px h-5 bg-surface-overlay dark:bg-surface-base/10" />
               </div>
 
+              {onOpenAssistant && <HirnButton isOpen={assistantOpen} onOpen={onOpenAssistant} />}
               {/* User Menu / Auth — always in the desktop bar from lg up */}
               <UserMenu />
             </div>
@@ -218,26 +213,22 @@ export function Header() {
                   menu footer instead (next to the language switcher). */}
               <ThemeToggle className="hidden sm:inline-flex" />
               <CommandPaletteTrigger />
+              {onOpenAssistant && <HirnButton isOpen={assistantOpen} onOpen={onOpenAssistant} />}
               <UserMenu />
               {/* Mobile Menu Button */}
-              <Button
-                ref={mobileMenuTriggerRef}
-                type="button"
-                variant="ghost"
-                size="icon"
-                className={cn(
-                  // Boxed like the theme toggle — the bare ghost icon was easy
-                  // to miss on phones (thin faint lines at the screen edge).
-                  // h-11 w-11 (44px touch floor) matches every other icon control in the bar.
-                  'relative h-11 w-11 rounded-lg border border-subtle bg-surface-raised',
-                  'text-text-primary hover:border-strong hover:bg-surface-raised',
-                )}
-                onClick={() => setMobileMenuOpen(true)}
-                aria-label={tAccessibility('openMenu')}
-                aria-expanded={mobileMenuOpen}
-              >
-                <Menu className="h-5 w-5" />
-              </Button>
+              {showMenuButton && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="h-11 w-11 text-text-primary"
+                  onClick={onOpenMenu}
+                  aria-label={tAccessibility('openMenu')}
+                  aria-expanded={menuOpen}
+                >
+                  <Menu className="h-5 w-5" />
+                </Button>
+              )}
             </div>
 
             {/* Single command-palette dialog (always rendered, not in an lg-gated
@@ -250,12 +241,6 @@ export function Header() {
 
       {/* Spacer for fixed header — must mirror the nav's responsive height */}
       <div className="h-14 sm:h-16" />
-
-      <MobileMenu
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-        navigationItems={mainNavigation}
-      />
     </>
   );
 }

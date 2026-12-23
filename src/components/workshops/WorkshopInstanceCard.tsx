@@ -41,7 +41,7 @@ export function WorkshopInstanceCard({
       </div>
 
       {/* Price */}
-      <div className="text-center mb-4">
+      <div className="mb-4">
         <div className="text-2xl font-bold text-action">
           {priceCents === 0 ? t('free') : formatCentsToChf(priceCents)}
         </div>

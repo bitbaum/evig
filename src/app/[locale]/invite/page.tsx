@@ -83,7 +83,7 @@ export default function InvitePage() {
   return (
     <PageShell maxWidth="2xl" py="py-12 sm:py-16">
       {/* Header */}
-      <div className="text-center mb-10">
+      <div className="mb-10">
         <IconBadge icon={Users} shape="rounded" size="lg" className="mb-4" />
         <Heading level={1} className="text-3xl sm:text-4xl mb-3">
           {t('title')}
@@ -166,7 +166,7 @@ export default function InvitePage() {
 
       {/* Stats */}
       {data && (
-        <div className="flex gap-6 text-center">
+        <div className="flex gap-6">
           <Card className="flex-1 p-4">
             <p className="text-2xl font-bold text-text-primary">{data.totalInvites}</p>
             <p className="text-sm text-text-tertiary">{t('invitesSent')}</p>

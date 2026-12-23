@@ -57,7 +57,7 @@ export default function ContactForm() {
 
   return (
     <Card className="p-8">
-      <Heading level={2} className="text-3xl font-bold mb-6 text-center">
+      <Heading level={2} className="mb-6">
         {t('title')}
       </Heading>
       {status === 'success' && (
@@ -150,7 +150,7 @@ export default function ContactForm() {
             />
           </div>
         </div>
-        <div className="flex justify-center">
+        <div>
           <Button type="submit" variant="primary" disabled={status === 'submitting'}>
             <Send className="w-5 h-5 mr-2" />
             {status === 'submitting' ? t('submitting') : t('submit')}

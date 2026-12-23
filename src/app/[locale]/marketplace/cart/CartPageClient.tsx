@@ -127,7 +127,7 @@ export function CartPageClient() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="ui-public-column py-8">
       <nav
         aria-label={tCheckout('title')}
         className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-text-tertiary"

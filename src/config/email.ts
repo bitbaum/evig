@@ -48,7 +48,7 @@ export const RESEND_CONFIG = {
 export const LISTMONK_CONFIG = {
   URL: process.env.LISTMONK_URL || 'http://localhost:9090',
   USERNAME: process.env.LISTMONK_USERNAME || 'admin',
-  PASSWORD: process.env.LISTMONK_PASSWORD || 'revampit2024',
+  PASSWORD: process.env.LISTMONK_PASSWORD || '',
   FROM_EMAIL: process.env.LISTMONK_FROM_EMAIL || `noreply@${ORG.emailDomain}`,
   FROM_NAME: process.env.LISTMONK_FROM_NAME || ORG.name,
   ENABLED: process.env.LISTMONK_ENABLED === 'true',

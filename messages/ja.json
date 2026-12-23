@@ -193,7 +193,10 @@
     "badge": {
       "new": "新着"
     },
-    "projectsDesc": "evig がつくるもの — 自社開発のオープンソースプロジェクト"
+    "projectsDesc": "evig がつくるもの — 自社開発のオープンソースプロジェクト",
+    "tabsLabel": "主なエリア",
+    "more": "もっと見る",
+    "moreLabel": "すべてのエリアを開く"
   },
   "common": {
     "loading": "読み込み中...",
@@ -321,7 +324,9 @@
       "warehouse": "倉庫",
       "byAppointmentOnly": "（要予約）",
       "country": "スイス"
-    }
+    },
+    "feedback": "フィードバックを送る",
+    "feedbackFailed": "読み込めませんでした。もう一度試しますか？"
   },
   "auth": {
     "login": {
@@ -1823,6 +1828,10 @@
       "submitting": "登録中...",
       "successMessage": "ありがとうございます！メールを確認してニュースレターを有効にしてください。",
       "networkError": "ネットワークエラーが発生しました。後でもう一度お試しください。"
+    },
+    "fresh": {
+      "heading": "マーケットプレイスの最新機器",
+      "cta": "すべての機器を見る"
     }
   },
   "itHelp": {

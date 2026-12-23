@@ -203,7 +203,7 @@ export function NavItem({ item, onAnyOpen, onAnyClose }: NavItemProps) {
 
           {/* Mega Menu Container - Positioned from header edge */}
           <div className="fixed left-0 right-0 top-16 z-50" style={{ pointerEvents: 'auto' }}>
-            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className="ui-public-column">
               <MegaMenuContent
                 groups={groups}
                 subItems={item.subItems!}

@@ -22,11 +22,11 @@ const FilterBarComponent: React.FC<FilterBarProps> = ({
   className = '',
 }) => {
   return (
-    <div className={cn('max-w-3xl mx-auto text-center', className)}>
+    <div className={cn('max-w-3xl', className)}>
       {filters.map((filter, index) => (
         <div
           key={filter.key}
-          className={cn('flex flex-wrap justify-center gap-3', index === 0 ? 'mb-8' : 'mb-12')}
+          className={cn('flex flex-wrap gap-3', index === 0 ? 'mb-8' : 'mb-12')}
         >
           <div className="flex items-center text-text-secondary mr-4 mb-2">
             <Filter className="w-4 h-4 mr-2" />

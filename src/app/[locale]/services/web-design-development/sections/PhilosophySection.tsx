@@ -24,9 +24,9 @@ export async function PhilosophySection() {
 
   return (
     <Section density="default" tone="surface" contained={false}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
+      <div className="ui-public-column">
+        <div className="max-w-4xl">
+          <div className="mb-12">
             <Heading level={2} className="mb-6">
               {t('title')}
             </Heading>

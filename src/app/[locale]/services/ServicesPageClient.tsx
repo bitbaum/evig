@@ -1,11 +1,10 @@
 'use client';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Wrench, ArrowRight, CheckCircle2, Zap } from 'lucide-react';
+import { CheckCircle2, Zap } from 'lucide-react';
 import { ORG } from '@/config/org';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { Link } from '@/i18n/navigation';
 import { FilterableSection } from '@/components/ui/FilterableSection';
-import { Card } from '@/components/ui/card';
 import Heading from '@/components/ui/Heading';
 import { PageHero } from '@/components/layout/PageHero';
 import {
@@ -23,8 +22,8 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
   const t = useTranslations('services.page');
 
   return (
-    <Card className="group hover:border-strong transition-colors duration-300 overflow-hidden flex flex-col h-full">
-      <div className="p-6 sm:p-8 flex flex-col h-full">
+    <article className="ui-public-card h-full">
+      <div className="flex h-full flex-col">
         <div className="mb-6">
           <div className="flex items-center justify-between gap-3 mb-3">
             <Eyebrow as="span">{service.category}</Eyebrow>
@@ -34,9 +33,7 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
               </Eyebrow>
             )}
           </div>
-          <Heading level={3} className="text-xl sm:text-2xl font-semibold text-text-primary">
-            {service.title}
-          </Heading>
+          <Heading level={3}>{service.title}</Heading>
           <div
             className={`mt-3 flex items-center text-sm font-semibold ${
               service.available ? 'text-action' : 'text-text-muted'
@@ -59,7 +56,7 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
             </div>
           ))}
         </div>
-        <div className="mt-auto pt-6 border-t border">
+        <div className="mt-auto pt-4">
           <div className="flex items-center justify-between gap-4">
             {service.pricing ? (
               <span
@@ -72,21 +69,13 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
             ) : (
               <span className="text-text-tertiary text-sm">{t('pricingTbd')}</span>
             )}
-            <Link
-              href={service.href}
-              className={`inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                service.available
-                  ? 'border-strong text-text-primary hover:bg-surface-raised'
-                  : 'border-default text-text-tertiary hover:text-text-secondary'
-              }`}
-            >
-              <span>{service.available ? t('learnMore') : t('details')}</span>
-              <ArrowRight className="w-3 h-3 ml-1" />
+            <Link href={service.href} className="ui-public-link">
+              {service.available ? t('learnMore') : t('details')}
             </Link>
           </div>
         </div>
       </div>
-    </Card>
+    </article>
   );
 };
 
@@ -151,7 +140,7 @@ export default function ServicesPage() {
         }}
       />
       <main>
-        <PageHero theme="services" icon={Wrench} title={t('title')} subtitle={t('subtitle')} />
+        <PageHero title={t('title')} subtitle={t('subtitle')} />
 
         <FilterableSection
           title={t('servicesTitle')}
@@ -164,15 +153,11 @@ export default function ServicesPage() {
           showResultsCount={true}
         />
 
-        <Section
-          density="spacious"
-          contained={false}
-          className="border-t border-subtle text-center"
-        >
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <Section density="spacious" contained={false}>
+          <div className="ui-public-column ui-public-measure">
             <Eyebrow as="div">{t('ctaEyebrow')}</Eyebrow>
             <h2 className="ui-public-display-lg mt-4">{t('ctaTitle')}</h2>
-            <p className="ui-public-section-lede mt-6 mx-auto">{t('ctaSubtitle')}</p>
+            <p className="ui-public-section-lede mt-6">{t('ctaSubtitle')}</p>
             <div className="ui-public-cta-row mt-10">
               <Link href="/contact" className="ui-public-cta">
                 {t('ctaContact')}

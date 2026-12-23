@@ -46,21 +46,21 @@ export default function ITHilfeHubClient() {
 
   return (
     <div className="min-h-screen bg-canvas">
-      <section className="border-b border-subtle py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="pb-4 pt-16 sm:pt-28">
+        <div className="ui-public-column">
           <div className="max-w-3xl">
             <Eyebrow as="div">{t('eyebrow')}</Eyebrow>
-            <h1 className="ui-public-display-lg mt-4">{t('title')}</h1>
+            <h1 className="ui-public-hero-title mt-4">{t('title')}</h1>
             <p className="ui-public-section-lede mt-4">{t('subtitle')}</p>
           </div>
         </div>
       </section>
 
       <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <Link
             href={primaryPath.href}
-            className="group grid gap-6 rounded-xl border border-action/30 bg-surface-base p-6 transition-colors hover:border-action sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center"
+            className="group grid gap-6 rounded-2xl bg-surface-base p-6 transition-colors hover:bg-surface-raised sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center"
           >
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-action-muted">
@@ -115,7 +115,7 @@ export default function ITHilfeHubClient() {
             </div>
           )}
 
-          <div className="mt-12 rounded-2xl border border-subtle bg-surface-base p-6 sm:p-8">
+          <div className="mt-12 border-t border-default pt-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export default function ITHilfeHubClient() {
                     ? JOURNEY_ENTRYPOINTS.becomeTechnician
                     : `/auth/login?callbackUrl=${encodeURIComponent(JOURNEY_ENTRYPOINTS.becomeTechnician)}`
                 }
-                className="ui-public-cta shrink-0 whitespace-nowrap"
+                className="ui-public-cta-ghost shrink-0"
               >
                 {t('offerHelp.cta')}
               </Link>

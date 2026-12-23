@@ -3,13 +3,7 @@ export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import {
-  ScrollText,
-  AlertTriangle,
-  Languages,
-  GitCommitHorizontal,
-  ExternalLink,
-} from 'lucide-react';
+import { AlertTriangle, Languages, GitCommitHorizontal, ExternalLink } from 'lucide-react';
 
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
@@ -59,15 +53,10 @@ export default async function StatutenPage({ params }: PageProps) {
 
   return (
     <div className="bg-surface-base">
-      <PageHero
-        theme="about"
-        icon={ScrollText}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle', { orgName: ORG.name })}
-      />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle', { orgName: ORG.name })} />
 
       <Section density="compact" tone="canvas">
-        <div className="mx-auto max-w-3xl space-y-6">
+        <div className="max-w-3xl space-y-6">
           {/* Adoption state. The association is not founded yet — never let the
               document read as though it already governs an existing one. */}
           <Card
@@ -115,7 +104,7 @@ export default async function StatutenPage({ params }: PageProps) {
 
       {/* Table of contents */}
       <Section density="compact" tone="tinted">
-        <div className="mx-auto max-w-3xl">
+        <div className="max-w-3xl">
           <Heading level={2} className="mb-6 tracking-tight text-text-primary">
             {t('toc.title')}
           </Heading>
@@ -148,7 +137,7 @@ export default async function StatutenPage({ params }: PageProps) {
 
       {/* The statutes themselves */}
       <Section density="default" tone="canvas">
-        <div className="mx-auto max-w-3xl space-y-14">
+        <div className="max-w-3xl space-y-14">
           {STATUTEN_SECTIONS.map((section) => (
             <section key={section.id} aria-labelledby={`section-${section.id}`}>
               <Heading
@@ -189,7 +178,7 @@ export default async function StatutenPage({ params }: PageProps) {
 
       {/* Provenance — Art. 14 promises changes stay traceable; this is how. */}
       <Section density="compact" tone="tinted">
-        <div className="mx-auto max-w-3xl">
+        <div className="max-w-3xl">
           <Card className="p-6">
             <div className="flex items-start gap-4">
               <IconBadge icon={GitCommitHorizontal} theme="about" size="md" />

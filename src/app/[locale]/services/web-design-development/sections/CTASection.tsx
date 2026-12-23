@@ -8,11 +8,11 @@ export async function CTASection() {
   const tEye = await getTranslations('common.eyebrows');
 
   return (
-    <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <Section density="spacious" contained={false}>
+      <div className="ui-public-column ui-public-measure">
         <Eyebrow as="div">{tEye('ready')}</Eyebrow>
         <h2 className="ui-public-display-lg mt-4">{t('title')}</h2>
-        <p className="ui-public-section-lede mt-6 mx-auto">{t('subtitle')}</p>
+        <p className="ui-public-section-lede mt-6">{t('subtitle')}</p>
         <div className="ui-public-cta-row mt-10">
           <Link href="/contact" className="ui-public-cta">
             {t('startProject')}

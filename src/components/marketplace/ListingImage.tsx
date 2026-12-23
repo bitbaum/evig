@@ -13,7 +13,8 @@ interface ListingImageProps {
 }
 
 /**
- * Image component with graceful fallback for marketplace listings.
+ * Image component with graceful fallback for marketplace listings. The whole
+ * device is shown, on one light tile, so photos from anywhere sit together.
  * Shows a Package icon placeholder when:
  * - src is null/undefined/empty (no image provided)
  * - image fails to load (broken URL, 404, network error)
@@ -21,7 +22,7 @@ interface ListingImageProps {
 export function ListingImage({
   src,
   alt,
-  className = 'w-full h-full object-cover',
+  className = 'object-contain p-[8%] mix-blend-multiply',
   fallbackIconSize = 'w-12 h-12',
 }: ListingImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -29,15 +30,17 @@ export function ListingImage({
   if (!src || hasError) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-surface-raised">
-        <div className="flex items-center justify-center rounded-full border border-subtle bg-surface-base p-3 shadow-xs">
-          <ImageIcon className={cn('text-text-tertiary', fallbackIconSize)} aria-hidden="true" />
-        </div>
+        <ImageIcon
+          className={cn('text-text-muted', fallbackIconSize)}
+          strokeWidth={1}
+          aria-hidden="true"
+        />
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative h-full w-full bg-surface-product">
       <Image
         src={src}
         alt={alt}

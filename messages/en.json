@@ -193,7 +193,10 @@
     "badge": {
       "new": "New"
     },
-    "projectsDesc": "What evig builds — our own, open-source projects"
+    "projectsDesc": "What evig builds — our own, open-source projects",
+    "tabsLabel": "Main areas",
+    "more": "More",
+    "moreLabel": "Open all areas"
   },
   "common": {
     "loading": "Loading...",
@@ -322,7 +325,9 @@
       "byAppointmentOnly": "(by appointment only)",
       "country": "Switzerland"
     },
-    "vision": "Vision"
+    "vision": "Vision",
+    "feedback": "Give feedback",
+    "feedbackFailed": "Feedback did not load. Try again?"
   },
   "home": {
     "meta": {
@@ -390,6 +395,10 @@
       "submitting": "Subscribing...",
       "successMessage": "Thank you! Please confirm your email to activate the newsletter.",
       "networkError": "Network error. Please try again later."
+    },
+    "fresh": {
+      "heading": "In the marketplace now",
+      "cta": "See all devices"
     }
   },
   "shop": {

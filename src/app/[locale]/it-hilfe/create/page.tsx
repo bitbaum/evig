@@ -80,7 +80,7 @@ export default function CreatePeerRepairPage() {
 
   if (success && anonymousAccountCreated) {
     return (
-      <PageShell maxWidth="2xl" py="py-24" className="text-center">
+      <PageShell maxWidth="2xl" py="py-24">
         <CheckCircle className="w-16 h-16 text-action mx-auto mb-4" />
         <Heading level={2} className="text-2xl text-text-primary mb-2">
           Anfrage gespeichert!
@@ -106,7 +106,7 @@ export default function CreatePeerRepairPage() {
       ? `/auth/login?callbackUrl=${encodeURIComponent(`/it-hilfe/${submittedRequestId}`)}`
       : '/auth/login';
     return (
-      <PageShell maxWidth="2xl" py="py-24" className="text-center">
+      <PageShell maxWidth="2xl" py="py-24">
         <CheckCircle className="w-16 h-16 text-action mx-auto mb-4" />
         <Heading level={2} className="text-2xl text-text-primary mb-2">
           Anfrage gespeichert!
@@ -129,7 +129,7 @@ export default function CreatePeerRepairPage() {
   if (success) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="text-center">
+        <div>
           <CheckCircle className="w-16 h-16 text-action mx-auto mb-4" />
           <Heading level={2} className="text-2xl text-text-primary mb-2">
             {t('createdTitle')}
@@ -143,7 +143,7 @@ export default function CreatePeerRepairPage() {
   return (
     <div className="bg-canvas min-h-screen">
       <section className="border-b border-subtle py-10 sm:py-14">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <Link
             href={ROUTES.public.itHilfe}
             className="inline-flex items-center gap-2 text-text-secondary hover:text-text-primary mb-6 px-2 py-1 min-h-touch rounded-sm focus:outline-hidden focus:ring-2 focus:ring-action focus:ring-offset-2"
@@ -217,7 +217,6 @@ export default function CreatePeerRepairPage() {
             currentData={formData as unknown as Record<string, unknown>}
             variant="section"
             defaultExpanded={false}
-            className=""
           />
 
           {status === 'unauthenticated' && (

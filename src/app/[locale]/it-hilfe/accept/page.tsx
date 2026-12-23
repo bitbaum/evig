@@ -186,11 +186,11 @@ function StateCard({
 }) {
   return (
     <div className="bg-canvas min-h-screen">
-      <PageShell maxWidth="2xl" py="py-12" className="text-center">
+      <PageShell maxWidth="2xl" py="py-12">
         <div className="ui-public-card p-12">
-          <div className="flex justify-center mb-4">{icon}</div>
+          <div className="flex mb-4">{icon}</div>
           <h1 className="ui-public-display-md mb-2">{title}</h1>
-          <p className="ui-public-section-lede mx-auto mb-6">{message}</p>
+          <p className="ui-public-section-lede mb-6">{message}</p>
           {cta && (
             <Link href={cta.href} className="ui-public-cta inline-flex items-center gap-2">
               {cta.label}

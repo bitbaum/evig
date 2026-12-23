@@ -74,18 +74,18 @@ export default async function MitgliedWerdenPage({ params }: MitgliedWerdenPageP
 
   return (
     <div className="bg-canvas">
-      <Section density="default" contained={false} className="border-b border-subtle">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+      <Section density="default" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{t('hero.title').toUpperCase()}</Eyebrow>
           <Award className="w-10 h-10 text-action mx-auto mt-6 mb-4" aria-hidden="true" />
           <h1 className="ui-public-display-lg">{t('hero.title')}</h1>
-          <p className="ui-public-section-lede mt-6 mx-auto">{t('hero.body')}</p>
+          <p className="ui-public-section-lede mt-6">{t('hero.body')}</p>
         </div>
       </Section>
 
       {/* What you get */}
       <Section density="default" contained={false}>
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <div className="grid gap-4 sm:grid-cols-3">
             {whatYouGet.map((item, index) => {
               const Icon = WHAT_YOU_GET_ICONS[index];
@@ -102,11 +102,11 @@ export default async function MitgliedWerdenPage({ params }: MitgliedWerdenPageP
       </Section>
 
       {/* Form or status */}
-      <Section density="default" tone="tinted" contained={false} className="border-y border-subtle">
-        <div className="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
+      <Section density="default" tone="tinted" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Card className="p-6 sm:p-8">
             {status.isMember ? (
-              <div className="text-center">
+              <div>
                 <CheckCircle className="w-12 h-12 text-action mx-auto mb-4" aria-hidden="true" />
                 <Heading level={2} className="ui-public-display-md mb-2">
                   {t('member.title')}
@@ -126,7 +126,7 @@ export default async function MitgliedWerdenPage({ params }: MitgliedWerdenPageP
               </div>
             ) : (
               <>
-                <div className="text-center mb-6">
+                <div className="mb-6">
                   <Heading level={2} className="ui-public-display-md">
                     {t('form.heading')}
                   </Heading>
@@ -141,8 +141,8 @@ export default async function MitgliedWerdenPage({ params }: MitgliedWerdenPageP
 
       {/* FAQ */}
       <Section density="default" contained={false}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
+        <div className="ui-public-column ui-public-measure">
+          <div className="mb-8">
             <Eyebrow as="div">{t('faq.heading').toUpperCase()}</Eyebrow>
             <Heading level={2} className="ui-public-display-md mt-3">
               {t('faq.heading')}

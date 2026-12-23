@@ -78,7 +78,7 @@ export async function DivisionPage({
 
       {/* ── Thesis — why this division exists at all ─────────────────── */}
       <Section density="spacious" contained={false}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{k('thesis.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-md mt-3">
             {k('thesis.title')}
@@ -88,13 +88,8 @@ export async function DivisionPage({
       </Section>
 
       {/* ── Strands — the actual work, numbered ──────────────────────── */}
-      <Section
-        density="spacious"
-        tone="tinted"
-        contained={false}
-        className="border-y border-subtle"
-      >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" tone="tinted" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{k('strands.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-lg mt-4">
             {k('strands.heading')}
@@ -130,7 +125,7 @@ export async function DivisionPage({
 
       {/* ── Honesty boundary — what this is NOT ──────────────────────── */}
       <Section density="spacious" contained={false}>
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <Eyebrow as="div">{k('boundary.eyebrow')}</Eyebrow>
           <Heading level={2} className="ui-public-display-md mt-3">
             {k('boundary.heading')}
@@ -150,12 +145,12 @@ export async function DivisionPage({
       </Section>
 
       {/* ── Closing CTA ──────────────────────────────────────────────── */}
-      <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Heading level={2} className="ui-public-display-lg">
             {k('cta.heading')}
           </Heading>
-          <p className="ui-public-section-lede mx-auto mt-6">{k('cta.body')}</p>
+          <p className="ui-public-section-lede mt-6">{k('cta.body')}</p>
           <div className="mt-10">
             <Link href={ctaHref} className="ui-public-cta-lg">
               {k('cta.button')}

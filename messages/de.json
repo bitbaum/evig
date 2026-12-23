@@ -193,7 +193,10 @@
     "badge": {
       "new": "Neu"
     },
-    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte"
+    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte",
+    "tabsLabel": "Hauptbereiche",
+    "more": "Mehr",
+    "moreLabel": "Alle Bereiche öffnen"
   },
   "common": {
     "loading": "Laden...",
@@ -322,7 +325,9 @@
       "byAppointmentOnly": "(nur nach Terminvereinbarung)",
       "country": "Schweiz"
     },
-    "vision": "Vision"
+    "vision": "Vision",
+    "feedback": "Feedback geben",
+    "feedbackFailed": "Feedback lädt nicht. Nochmals versuchen?"
   },
   "home": {
     "meta": {
@@ -390,6 +395,10 @@
       "submitting": "Wird angemeldet...",
       "successMessage": "Danke! Bestätige deine E-Mail, um den Newsletter zu aktivieren.",
       "networkError": "Netzwerkfehler. Bitte versuche es später."
+    },
+    "fresh": {
+      "heading": "Gerade im Marktplatz",
+      "cta": "Alle Geräte ansehen"
     }
   },
   "shop": {

@@ -35,10 +35,10 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
   const category = getCategoryById(alternative.categoryId);
 
   return (
-    <main className="bg-surface-raised min-h-screen">
+    <main className="min-h-screen">
       {/* Back nav */}
       <div className="bg-surface-base border-b border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
+        <div className="ui-public-column py-4">
           <Link
             href="/services/open-source-solutions"
             className="inline-flex items-center gap-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
@@ -51,7 +51,7 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
 
       {/* Header */}
       <div className="bg-surface-base border-b border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="ui-public-column py-8 sm:py-12">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
             <div>
               {category && (
@@ -73,7 +73,7 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
       </div>
 
       {/* Content grid */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="ui-public-column py-8 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main content (2/3) */}
           <div className="lg:col-span-2 space-y-8">

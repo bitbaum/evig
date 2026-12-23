@@ -34,7 +34,7 @@ export const NAV_STATE: Record<NavShape, { base: string; active: string; inactiv
   },
   /** Mobile bottom-tab item (icon stacked over label). 56px thumb target. */
   bottomTab: {
-    base: 'flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs transition-colors',
+    base: 'flex min-h-[56px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs transition-colors',
     active: 'text-action',
     inactive: 'text-text-tertiary hover:text-text-secondary',
   },

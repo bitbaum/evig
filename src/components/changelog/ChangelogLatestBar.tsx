@@ -17,7 +17,7 @@ export function ChangelogLatestBar({
 }: ChangelogLatestBarProps) {
   return (
     <div className="ui-sticky-subnav border-b border-subtle bg-surface-base/95 backdrop-blur supports-[backdrop-filter]:bg-surface-base/75">
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div className="ui-public-column py-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-text-secondary">
             <span className="text-text-tertiary">{latestLabel}</span>{' '}

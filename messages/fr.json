@@ -193,7 +193,10 @@
     "badge": {
       "new": "Nouveau"
     },
-    "projectsDesc": "Ce que construit evig — nos propres projets open source"
+    "projectsDesc": "Ce que construit evig — nos propres projets open source",
+    "tabsLabel": "Rubriques principales",
+    "more": "Plus",
+    "moreLabel": "Ouvrir toutes les rubriques"
   },
   "common": {
     "loading": "Chargement...",
@@ -321,7 +324,9 @@
       "warehouse": "Entrepôt",
       "byAppointmentOnly": "(uniquement sur rendez-vous)",
       "country": "Suisse"
-    }
+    },
+    "feedback": "Donner un avis",
+    "feedbackFailed": "Le chargement a échoué. Réessayer ?"
   },
   "home": {
     "meta": {
@@ -389,6 +394,10 @@
       "submitting": "Inscription en cours...",
       "successMessage": "Merci! Confirmez votre e-mail pour activer la newsletter.",
       "networkError": "Erreur réseau. Veuillez réessayer plus tard."
+    },
+    "fresh": {
+      "heading": "En ce moment sur la place de marché",
+      "cta": "Voir tous les appareils"
     }
   },
   "shop": {

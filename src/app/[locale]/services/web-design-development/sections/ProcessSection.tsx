@@ -16,8 +16,8 @@ export async function ProcessSection() {
 
   return (
     <Section density="default" tone="surface" contained={false}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+      <div className="ui-public-column">
+        <div className="max-w-3xl mb-16">
           <Heading level={2} className="mb-6">
             {t('title')}
           </Heading>
@@ -25,7 +25,7 @@ export async function ProcessSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {processSteps.map((phase, index) => (
-            <div key={index} className="text-center">
+            <div key={index}>
               <div className="w-16 h-16 bg-action text-action-text rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                 {phase.step}
               </div>

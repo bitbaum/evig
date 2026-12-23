@@ -32,7 +32,7 @@ export function WorkshopHeader({
 }) {
   return (
     <div className="bg-surface-base border-b border-subtle">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="ui-public-column ui-public-measure py-8">
         <Link
           href="/workshops"
           className="inline-flex items-center text-text-secondary hover:text-text-primary mb-6 font-mono text-xs uppercase tracking-[0.18em]"

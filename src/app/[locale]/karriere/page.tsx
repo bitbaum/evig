@@ -1,7 +1,6 @@
 export const dynamic = 'force-dynamic';
 
 import { Metadata } from 'next';
-import { Briefcase } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
 import { PageHero } from '@/components/layout/PageHero';
@@ -37,10 +36,10 @@ export default async function CareersPage({ params, searchParams }: PageProps) {
 
   return (
     <main className="min-h-screen">
-      <PageHero theme="getInvolved" icon={Briefcase} title={t('title')} subtitle={t('subtitle')} />
+      <PageHero title={t('title')} subtitle={t('subtitle')} />
 
       <Section density="default" contained={false}>
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column ui-public-measure">
           <CareersListClient postings={postings} activeTrack={track ?? null} />
         </div>
       </Section>

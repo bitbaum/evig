@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { Suspense } from 'react';
-import { BookOpen, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { getAllCategories, type BlogCategory } from '@/lib/blog-db';
 import { isListedPost } from '@/lib/blog';
 import { filterViewable, type BlogViewer } from '@/lib/blog-access';
@@ -220,18 +220,13 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHero
-        theme="blog"
-        icon={BookOpen}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
       {/* Navigation */}
       <Suspense
         fallback={
           <nav className="border-b border bg-surface-base sticky top-0 z-40">
-            <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="ui-public-column">
               <div className="flex items-center justify-between h-14 sm:h-16">
                 <span className="text-xl sm:text-2xl font-bold text-text-primary">
                   {t('hero.title')}
@@ -249,7 +244,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       </Suspense>
 
       {/* Content */}
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ui-public-column">
         {/* Active search / tag filter feedback */}
         {flatMode && (
           <div className="flex flex-wrap items-center gap-3 pt-6 sm:pt-8">
@@ -335,7 +330,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
       {/* Footer CTA */}
       <div className="ui-public-band mt-12 sm:mt-16">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
             <div>
               <h3 className="ui-public-display-md">{t('footerCta.title')}</h3>

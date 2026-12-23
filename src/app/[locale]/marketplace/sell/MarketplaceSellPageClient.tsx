@@ -70,7 +70,7 @@ function SellPageContent() {
           {t('loginRequired')}
         </Heading>
         <p className="text-text-secondary mb-6">{t('loginRequiredDesc')}</p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="flex flex-col sm:flex-row gap-3">
           <Button
             as={Link}
             href={`${ROUTES.public.register}?callbackUrl=${callback}`}
@@ -105,7 +105,7 @@ function SellPageContent() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl">
       <Link
         href={ROUTES.public.marketplace}
         className="inline-flex items-center gap-2 text-text-secondary hover:text-action mb-6"

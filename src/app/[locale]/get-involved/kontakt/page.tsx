@@ -36,8 +36,8 @@ export default async function KontaktPage({ params, searchParams }: KontaktPageP
   const topicLabel = topics[thema] ?? t('defaultTopic');
 
   return (
-    <div className="bg-surface-base min-h-screen">
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div className="min-h-screen">
+      <div className="ui-public-column ui-public-measure py-12 sm:py-16">
         {/* Back link */}
         <Link
           href="/get-involved"

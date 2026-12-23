@@ -301,7 +301,7 @@ export function WorkshopProposalForm() {
       )}
 
       {!submitResult?.success && (
-        <div className="text-center">
+        <div>
           <Button
             type="submit"
             variant="primary"

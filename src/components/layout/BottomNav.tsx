@@ -39,7 +39,7 @@ export function BottomNav({ items, ariaLabel, more }: BottomNavProps) {
   return (
     <nav
       aria-label={ariaLabel}
-      className="fixed bottom-0 left-0 right-0 z-50 flex border-t border bg-surface-base safe-area-inset-bottom lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 flex border-t border bg-surface-base safe-area-inset-bottom lg:hidden"
     >
       {items.map((item) => {
         const Icon = item.icon;
@@ -62,7 +62,7 @@ export function BottomNav({ items, ariaLabel, more }: BottomNavProps) {
           onClick={more.onClick}
           aria-label={more.ariaLabel}
           aria-expanded={more.expanded}
-          className={navLinkClass('bottomTab', false, 'h-auto rounded-none')}
+          className={navLinkClass('bottomTab', false, 'h-auto rounded-none px-0')}
         >
           <Menu className="h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{more.label}</span>

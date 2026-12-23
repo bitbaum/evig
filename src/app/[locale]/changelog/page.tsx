@@ -57,7 +57,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
 
       <ChangelogMobileNav label={t('nav.label')} items={navItems} />
 
-      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+      <div className="ui-public-column pb-20">
         <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10">
           <ChangelogVersionRail label={t('nav.label')} items={navItems} />
           <main className="min-w-0 max-w-3xl">

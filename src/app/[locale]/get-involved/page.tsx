@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { Button } from '@/components/ui/button';
 import { Recycle, Users, Zap, Globe } from 'lucide-react';
 import { ContactLink } from '@/components/ui/contact-link';
 import { PageHero } from '@/components/layout/PageHero';
@@ -53,12 +52,7 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
 
   return (
     <main className="min-h-screen">
-      <PageHero
-        theme="getInvolved"
-        icon={Users}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      >
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')}>
         <div className="ui-public-cta-row mt-8">
           <a href="#get-started" className="ui-public-cta">
             {t('hero.startBtn')}
@@ -70,15 +64,9 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
       </PageHero>
 
       {/* Core Values Section */}
-      <Section
-        id="learn-more"
-        density="spacious"
-        tone="tinted"
-        contained={false}
-        className="border-y border-subtle"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+      <Section id="learn-more" density="spacious" tone="tinted" contained={false}>
+        <div className="ui-public-column">
+          <div className="mb-14">
             <Eyebrow as="div">{t('coreValues.heading').toUpperCase()}</Eyebrow>
             <h2 className="ui-public-display-lg mt-4">{t('coreValues.heading')}</h2>
           </div>
@@ -99,8 +87,8 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
 
       {/* Involvement Options */}
       <Section id="get-started" density="spacious" contained={false}>
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+        <div className="ui-public-column">
+          <div className="mb-14">
             <Eyebrow as="div">{t('options.heading').toUpperCase()}</Eyebrow>
             <h2 className="ui-public-display-lg mt-4">{t('options.heading')}</h2>
           </div>
@@ -130,14 +118,9 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
                     </li>
                   ))}
                 </ul>
-                <Button
-                  as="a"
-                  href={INVOLVEMENT_HREFS[index]}
-                  variant="primary"
-                  className="w-full mt-6"
-                >
+                <Link href={INVOLVEMENT_HREFS[index]} className="ui-public-link mt-6 self-start">
                   {option.cta}
-                </Button>
+                </Link>
               </article>
             ))}
           </div>
@@ -145,11 +128,11 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
       </Section>
 
       {/* CTA Section */}
-      <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{tEye('ready')}</Eyebrow>
           <h2 className="ui-public-display-lg mt-4">{t('cta.heading')}</h2>
-          <p className="ui-public-section-lede mt-6 mx-auto">{t('cta.body')}</p>
+          <p className="ui-public-section-lede mt-6">{t('cta.body')}</p>
           <div className="ui-public-cta-row mt-10">
             <ContactLink className="ui-public-cta">{t('cta.contactBtn')}</ContactLink>
             <Link href="/workshops" className="ui-public-cta-ghost">

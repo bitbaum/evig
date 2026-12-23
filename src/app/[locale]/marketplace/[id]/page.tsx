@@ -83,7 +83,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<Pa
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="ui-public-column py-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
 
       {/* Breadcrumb trail — mirrors the BreadcrumbList JSON-LD above. */}
