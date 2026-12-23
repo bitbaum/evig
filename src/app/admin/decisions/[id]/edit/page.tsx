@@ -7,6 +7,7 @@ import { auth } from '@/auth';
 import { Vote } from 'lucide-react';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import DecisionEditFormClient from './DecisionEditFormClient';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Entscheidung bearbeiten',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function EditDecisionPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireSection('decisions');
   const session = await auth();
   if (!session?.user?.email) {
     return null;

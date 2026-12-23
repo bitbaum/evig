@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { HelpCircle } from 'lucide-react';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import ITHilfeAdminClient from './ITHilfeAdminClient';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'IT-Hilfe',
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ITHilfePage() {
+  await requireSection('it-hilfe-admin');
   const t = await getTranslations('admin.it-hilfe');
   return (
     <AdminPageWrapper

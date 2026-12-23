@@ -7,7 +7,7 @@
  * Why a dedicated `me` route instead of `/[id]`: it is own-only BY CONSTRUCTION.
  * The target row is ALWAYS `WHERE user_id = session.user.id`, so there is no id
  * to authorize — a staff member can never reach another person's profile.
- * `withAuth` gates on `isStaff`; sensitive fields (compensation / AHV / hr_notes)
+ * `withAdmin` gates on `isStaff`; sensitive fields (compensation / AHV / hr_notes)
  * are stripped for non-super-admins by the SHARED `mapTeamProfileUpdate` guard,
  * so self-service can never write payroll data. New staff have no profile row yet
  * (the onboarding case), so the first save UPSERTS one.
@@ -16,7 +16,7 @@
  * `/profiles/me` lands here and `/profiles/<uuid>` still lands on the admin route.
  */
 
-import { withAuth, ValidSession } from '@/lib/api/middleware';
+import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { teamProfiles } from '@/db/schema';
@@ -28,7 +28,7 @@ import { ERROR_MESSAGES } from '@/config/error-messages';
 import { validateUpdateTeamProfile } from '@/lib/schemas/team';
 import { mapTeamProfileUpdate } from '@/lib/services/team-profiles';
 
-export const PUT = withAuth(async (request: NextRequest, session: ValidSession) => {
+export const PUT = withAdmin(async (request: NextRequest, session: ValidSession) => {
   try {
     const body = await request.json();
 

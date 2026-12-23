@@ -7,6 +7,7 @@ import { auth } from '@/auth';
 import { Vote } from 'lucide-react';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import DecisionFormClient from './DecisionFormClient';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Neuer Vorschlag',
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function NewDecisionPage() {
+  await requireSection('decisions');
   const session = await auth();
   if (!session?.user?.email) {
     return null;

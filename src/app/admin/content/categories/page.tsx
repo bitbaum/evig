@@ -7,8 +7,6 @@
 
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import { Button } from '@/components/ui/button';
@@ -19,6 +17,7 @@ import { AdminStatsStrip, type StatItem } from '@/components/admin/AdminStatsStr
 import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable';
 import { AdminButton } from '@/components/admin/AdminButton';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Kategorien',
@@ -94,11 +93,7 @@ async function getCategories(): Promise<BlogCategory[]> {
 }
 
 export default async function AdminCategoriesPage() {
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/content/categories');
-  }
+  await requireSection('content');
 
   const [stats, categories] = await Promise.all([getCategoryStats(), getCategories()]);
 

@@ -17,6 +17,7 @@ import type { StatItem } from '@/components/admin/AdminStatsStrip';
 import { Lightbulb, Rocket, Handshake, AlertCircle, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { designPrimitive } from '@/lib/design-system';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Öffentliche Projekte',
@@ -48,6 +49,7 @@ async function getProjectsOverview() {
 }
 
 export default async function AdminProjectsPage() {
+  await requireSection('projects');
   const t = await getTranslations('admin.projects');
   const list = await getProjectsOverview();
 

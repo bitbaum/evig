@@ -22,6 +22,7 @@ import { Pagination } from '@/components/ui/Pagination';
 import { ROUTES } from '@/config/routes';
 import { TASKS_PAGE_SIZE, getTaskStats, getTasks, buildTasksHrefBase } from './data';
 import { TaskTable } from './TaskTable';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Aufgaben',
@@ -39,6 +40,7 @@ export default async function TasksAdminPage({
     page?: string;
   }>;
 }) {
+  await requireSection('tasks');
   const t = await getTranslations('admin.tasks');
   const params = await searchParams;
   const currentPage = Math.max(1, parseInt(params.page ?? '1', 10) || 1);

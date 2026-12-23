@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { designPrimitive } from '@/lib/design-system';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Projekte',
@@ -75,6 +76,7 @@ async function getProjects() {
 }
 
 export default async function TaskProjectsPage() {
+  await requireSection('tasks');
   const projects = await getProjects();
 
   const total = projects.length;

@@ -8,8 +8,6 @@ import { Metadata } from 'next';
 import { adminInteractive } from '@/lib/admin-ui';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { auth } from '@/auth';
-import { redirect } from 'next/navigation';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import { SERVICE_CATEGORY_LABELS } from '@/config/service-categories';
@@ -21,6 +19,7 @@ import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable
 import { AdminButton } from '@/components/admin/AdminButton';
 import { ADMIN_CONTENT } from '@/config/admin-content';
 import { ROUTES } from '@/config/routes';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Dienstleistungen verwalten',
@@ -120,12 +119,8 @@ function formatDuration(minutes: number | null): string {
 }
 
 export default async function AdminServicesPage() {
+  await requireSection('services');
   const t = await getTranslations('admin.services');
-  const session = await auth();
-
-  if (!session?.user) {
-    redirect('/auth/login?callbackUrl=/admin/services');
-  }
 
   const [stats, services] = await Promise.all([getServiceStats(), getServices()]);
 

@@ -16,21 +16,19 @@ import { getBookingStatusBadge, getUrgencyBadge } from '@/config/booking-status'
 import { formatDateTime, formatDateShort } from '@/lib/date-formats';
 import { getAppointmentById, listActiveRepairers } from '@/lib/services/appointments';
 import { AssignRepairerSelect } from '../AssignRepairerSelect';
+import { requireSection } from '@/lib/admin/guards';
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { id } = await params;
-  const appointment = await getAppointmentById(id);
-  return {
-    title: appointment?.service_name ? `Termin — ${appointment.service_name}` : 'Termin',
-    description: 'Service-Termin prüfen und Techniker zuweisen.',
-  };
-}
+export const metadata: Metadata = {
+  title: 'Termin',
+  description: 'Service-Termin prüfen und Techniker zuweisen.',
+};
 
 export default async function AdminAppointmentDetailPage({ params }: PageProps) {
+  await requireSection('appointments-admin');
   const { id } = await params;
   const [appointment, repairers] = await Promise.all([
     getAppointmentById(id),

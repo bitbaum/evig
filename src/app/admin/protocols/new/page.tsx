@@ -13,6 +13,7 @@ import Heading from '@/components/admin/AdminHeading';
 import ProtocolFormClient from './ProtocolFormClient';
 import { ROUTES } from '@/config/routes';
 import { adminIconBox, adminIconColor } from '@/lib/admin-ui';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Neues Protokoll',
@@ -24,6 +25,7 @@ export default async function NewProtocolPage({
 }: {
   searchParams: Promise<{ team?: string }>;
 }) {
+  await requireSection('protocols');
   const [teamMembers, teams, { team }] = await Promise.all([
     getTeamMembers(),
     listTeams(),

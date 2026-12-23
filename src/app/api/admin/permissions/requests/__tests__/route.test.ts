@@ -163,6 +163,11 @@ describe('GET /api/admin/permissions/requests — authorization', () => {
     const response = await GET(makeRequest());
     expect(response.status).toBe(403);
   });
+
+  it('asks with the database flag too, so a super admin outside the bootstrap list gets in', async () => {
+    await GET(makeRequest());
+    expect(mockIsSuperAdmin).toHaveBeenCalledWith(MOCK_SESSION.user.email, true);
+  });
 });
 
 describe('GET /api/admin/permissions/requests — authenticated', () => {

@@ -29,6 +29,7 @@ import {
   listActiveRepairers,
 } from '@/lib/services/appointments';
 import { AssignRepairerSelect } from './AssignRepairerSelect';
+import { requireSection } from '@/lib/admin/guards';
 
 export const metadata: Metadata = {
   title: 'Termine',
@@ -48,6 +49,7 @@ interface PageProps {
 }
 
 export default async function AdminAppointmentsPage({ searchParams }: PageProps) {
+  await requireSection('appointments-admin');
   const t = await getTranslations('admin.appointments');
   const params = await searchParams;
   const status = params.status || undefined;
