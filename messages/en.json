@@ -77,7 +77,7 @@
     "sectionAbos": "Subscription Exchange",
     "aboPools": "Subscription Pools",
     "items": {
-      "aboutDesc": "Mission, impact and projects",
+      "aboutDesc": "Association in formation, Zürich",
       "missionHistoryDesc": "Who we are and what drives us",
       "impactDesc": "Measurable results and transparency",
       "projectsDesc": "Our initiatives",
@@ -97,7 +97,7 @@
       "becomeTechnicianDesc": "Share IT knowledge and help others",
       "aboPools": "Share subscriptions",
       "aboPoolsDesc": "One AI subscription split four ways — everyone pays their share",
-      "learnDesc": "Workshops, guides and resources",
+      "learnDesc": "From first boot to a first made thing",
       "workshopsDesc": "Courses on Linux, repair and sustainable IT",
       "blogDesc": "Tips and stories",
       "getInvolvedDesc": "Become part of the movement",
@@ -105,12 +105,12 @@
       "internshipDesc": "Gain experience",
       "reintegrationDesc": "Return to working life",
       "itHelpTechnicianDesc": "Share IT knowledge and help others",
-      "donateDesc": "Support our mission",
+      "donateDesc": "Support the association",
       "donateDevicesDesc": "Give hardware a second life",
       "partnershipDesc": "Partner with us as a business",
       "becomeMemberDesc": "Become part of the association and have your say",
       "contactDesc": "We look forward to hearing from you",
-      "about": "About us",
+      "about": "About",
       "missionHistory": "Mission & history",
       "impact": "Our impact",
       "projects": "Projects",
@@ -189,7 +189,9 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "AI & robotics",
       "aiAdoptionDesc": "Put it to work",
-      "organisations": "For organisations"
+      "organisations": "For organisations",
+      "machines": "Machines",
+      "machinesDesc": "Checked laptops for building"
     },
     "experimentalBanner": "Experimental Site",
     "experimentalBannerLink": "go to current site",
@@ -200,7 +202,8 @@
     "badge": {
       "new": "New"
     },
-    "projectsDesc": "What evig builds — our own, open-source projects"
+    "projectsDesc": "What evig builds — our own, open-source projects",
+    "machines": "Machines"
   },
   "common": {
     "loading": "Loading...",
@@ -303,8 +306,8 @@
     "irreversible": "This action cannot be undone."
   },
   "footer": {
-    "tagline": "Intelligence, affordable for everyone.",
-    "mission": "evig makes access to intelligence affordable — curated tech, AI and robotics, fair repair, and a circular marketplace.",
+    "tagline": "Intelligence, for everyone.",
+    "mission": "Access to intelligence, so anyone can build, create, code, make art and music, and solve problems.",
     "navigation": "Navigation",
     "services": "Services",
     "community": "Community",
@@ -333,18 +336,15 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligence everyone can afford — devices, repair, Linux",
-      "description": "Used laptops and hardware good enough for real work. Repair and IT help nearby, Linux and open software, workshops and support for adopting AI and robotics.",
-      "keywords": "used laptops, laptop for AI, second-hand GPU, computer repair Switzerland, find a technician, Linux installation, open source, AI training, AI and robotics adoption, Zurich, Basel, Lucerne"
+      "title": "Intelligence, for everyone",
+      "description": "Access to hardware, Linux, knowledge and skill, so anyone can build, create and solve problems.",
+      "keywords": "laptop, Linux, Fedora, Tlonix, learn, build, Zürich, intelligence, workshop, donate"
     },
     "hero": {
-      "title": "Access to intelligence. Affordable for everyone.",
-      "titlePrimary": "Access to intelligence.",
-      "ctaDiscover": "Find repair",
-      "positioning": "AI for everyone · Devices, help, training · Zurich",
-      "titleSecondary": "Affordable for everyone.",
-      "lede": "Curated tech, AI and robotics at fair prices — plus repair that's truly within reach.",
-      "ctaDonate": "Explore tech"
+      "positioning": "evig · Zürich",
+      "title": "Intelligence, for everyone.",
+      "lede": "Hardware, software, knowledge. So you can build.",
+      "cta": "See machines"
     },
     "community": {
       "heading": "Join the Community",
@@ -397,6 +397,37 @@
       "submitting": "Subscribing...",
       "successMessage": "Thank you! Please confirm your email to activate the newsletter.",
       "networkError": "Network error. Please try again later."
+    },
+    "slot": {
+      "alt": "Image forthcoming",
+      "label": "Machine"
+    },
+    "access": {
+      "eyebrow": "Access",
+      "heading": "Four things that make intelligence reachable.",
+      "items": {
+        "hardware": {
+          "title": "Hardware",
+          "body": "A computer you can work on from day one."
+        },
+        "software": {
+          "title": "Software",
+          "body": "Linux. Fedora first. Tlonix as an optional early preview."
+        },
+        "information": {
+          "title": "Information",
+          "body": "Open guides, honest about what works."
+        },
+        "skills": {
+          "title": "Skills",
+          "body": "Courses from a fresh machine to a first made thing."
+        }
+      }
+    },
+    "close": {
+      "heading": "Begin.",
+      "learn": "Learn",
+      "donate": "Donate"
     }
   },
   "shop": {
@@ -2043,26 +2074,23 @@
   },
   "about": {
     "meta": {
-      "title": "About us",
-      "description": "Why evig exists, what we stand for, and how we make access to intelligence affordable for everyone."
+      "title": "About",
+      "description": "evig is an association in formation in Zürich."
     },
     "title": "About",
     "mission": {
-      "badge": "Our mission",
-      "title": "Intelligence belongs to everyone",
-      "yearsExperience": "years of experience",
-      "quote": "Access to AI and robotics decides who gets to take part — it must not depend on your wallet.",
-      "paragraph1": "evig makes access to intelligence affordable: <strong>curated tech, AI and robotics</strong> at fair prices. A non-profit association in formation, run on a market-and-quality model — good and affordable because tech stays in circulation instead of ending up as waste.",
-      "paragraph2": "On top of that comes repair you can request through IT help — and a circular marketplace for tested second-hand tech. What works should stay in circulation.",
-      "imageAlt": "Curated tech at evig"
+      "title": "What evig is for",
+      "body": "Hardware, software, information, skills. Together they are access to intelligence."
     },
     "team": "The team",
     "history": "History",
     "values": "Our values",
     "join": "Get involved",
     "hero": {
-      "title": "Why evig exists",
-      "subtitle": "evig is a spin-off from Swiss circular IT — with one clear conviction: access to intelligence belongs to everyone."
+      "title": "Access to intelligence.",
+      "subtitle": "So anyone can build.",
+      "eyebrow": "About",
+      "cta": "See machines"
     },
     "impactAreas": {
       "title": "What we focus on",
@@ -2084,6 +2112,16 @@
       "title": "Join evig",
       "description": "Whether you're looking for tech, want a device repaired, or want to support the idea — you're welcome at evig. Together we make intelligence and good tech accessible to everyone.",
       "button": "Get involved"
+    },
+    "org": {
+      "title": "The association",
+      "body": "{name} is an association {form}, {year}, {place}. Not yet registered, not yet tax-exempt.",
+      "person": "In public, evig names the person behind it as Cato."
+    },
+    "membership": {
+      "title": "Membership",
+      "body": "Membership begins at the founding assembly. Until then we take no membership payment.",
+      "cta": "More on membership"
     }
   },
   "contact": {
@@ -4495,18 +4533,13 @@
   "donate": {
     "meta": {
       "title": "Donate",
-      "description": "Help directly. Every donation rescues devices from e-waste and makes technology accessible to everyone."
+      "description": "Support evig. No association bank account yet."
     },
     "hero": {
-      "title": "Help directly.",
-      "body": "Every donation rescues devices from e-waste, extends lifecycles and enables technology for people who couldn't otherwise afford it.",
-      "cta": "Transfer now",
-      "positioning": "Support · Circular economy · Zürich",
-      "titleSecondary": "Immediately effective.",
-      "lede": "Every donation rescues devices from e-waste and gives technology to people who otherwise could not afford it.",
-      "sublede": "Money to our account or a device that can live on — both help directly.",
-      "ctaMoney": "Donate money",
-      "ctaDevice": "Donate a device"
+      "title": "Donate",
+      "lede": "Help make intelligence accessible.",
+      "ledeBank": "Transfer to the association account.",
+      "cta": "Donate"
     },
     "transparency": {
       "label": "Transparency",
@@ -4548,18 +4581,8 @@
       "eyebrow": "BANK TRANSFER"
     },
     "devices": {
-      "heading": "Donate devices",
-      "intro": "Hardware you no longer need can give another person a real chance. We accept working or repairable devices, refurbish them and pass them on.",
-      "items": ["Laptops", "Desktop PCs", "Monitors", "Peripherals"],
-      "acceptLabel": "What we accept:",
-      "acceptText": "Laptops, desktop PCs, GPUs, monitors, keyboards, mice — working or repairable.",
-      "notAcceptLabel": "What we don't accept:",
-      "notAcceptText": "Devices with physical damage, broken screens without frames.",
-      "prepLabel": "Preparation:",
-      "prepText": "Please delete your personal data before drop-off (we can help if needed).",
-      "addressLabel": "Drop-off address",
-      "questionsLink": "Questions? Write to us →",
-      "eyebrow": "DONATE A DEVICE"
+      "heading": "Give a device",
+      "intro": "A laptop that can still work can keep building in someone else’s hands."
     },
     "dropoff": {
       "heading": "Schedule a drop-off",
@@ -4635,7 +4658,8 @@
           "purpose": "Donation: Ersa i-CON Pico"
         }
       }
-    }
+    },
+    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help. We do not show empty account details."
   },
   "mitgliedWerden": {
     "meta": {
@@ -4699,7 +4723,7 @@
   "abos": {
     "tagline": "Shared subscriptions",
     "title": "Share access instead of paying alone",
-    "subtitle": "An AI subscription costs CHF 22 a month on your own. Split four ways it is CHF 5.50. Share one with the evig community — everyone pays only their share.",
+    "subtitle": "Share a subscription with the evig community. Each person pays only their share.",
     "createPool": "Create pool",
     "filterAll": "All",
     "perMonthPerson": "per month/person",
@@ -6112,8 +6136,8 @@
   },
   "meta": {
     "meta": {},
-    "tagline": "Intelligence, affordable for everyone.",
-    "description": "{orgName} makes access to intelligence affordable: curated tech, AI and robotics, fair repair, and a circular marketplace for tested pre-owned tech."
+    "tagline": "Intelligence, for everyone.",
+    "description": "{orgName} makes intelligence accessible: hardware, Linux, knowledge and skill, so anyone can build."
   },
   "projectsMeta": {
     "title": "Our Projects",
@@ -8537,7 +8561,7 @@
           },
           "sharing": {
             "title": "Shared access",
-            "body": "A good AI subscription costs around CHF 22 a month on your own — precisely the threshold where the gap opens. Split four ways it is CHF 5.50. On this platform you can share one subscription with others and pay only your share.",
+            "body": "On this platform you can share a subscription with others and pay only your share.",
             "link": "See subscription pools"
           },
           "hardware": {
@@ -8683,6 +8707,69 @@
       "body": "Describe it in a request, or write to us about what is holding you back.",
       "primary": "Make a request",
       "secondary": "Get in touch"
+    }
+  },
+  "machines": {
+    "meta": {
+      "title": "Machines",
+      "description": "Checked used business laptops. Empty while there is no stock."
+    },
+    "hero": {
+      "title": "Machines",
+      "lede": "Business laptops from 2016, 16 GB RAM, SSD. {os} is preinstalled.",
+      "cta": "Request a machine"
+    },
+    "empty": {
+      "title": "No machine in stock yet.",
+      "line": "When a checked machine is ready, it will stand here.",
+      "cta": "Request a machine"
+    },
+    "later": "New hardware comes later.",
+    "trust": {
+      "checked": "Checked by evig",
+      "unchecked": "Not yet checked by evig",
+      "community": "Private listing"
+    },
+    "product": {
+      "os": "{os} is preinstalled.",
+      "canDo": "For writing, code, making, and small local models on the processor. Set up for cloud AI once you have an account.",
+      "tlonixTested": "Tlonix 0.2 as an early preview, optional. Tested on this model.",
+      "tlonixNext": "Tlonix is planned next on this model, and is not offered yet.",
+      "cta": "Request this machine"
+    },
+    "request": {
+      "metaTitle": "Request a machine",
+      "metaDescription": "Tell us which machine you need.",
+      "title": "Request a machine",
+      "lede": "Say what you need the computer for. We reply when we can.",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sent": "Thank you. We have the request.",
+      "error": "The request could not be sent. Write to us directly.",
+      "prefill": "I am interested in: {title}",
+      "prefillEmpty": "I am looking for a machine to build, write or make with."
+    }
+  },
+  "learn": {
+    "meta": {
+      "title": "Learn",
+      "description": "From a fresh machine to a first made thing with AI."
+    },
+    "hero": {
+      "title": "Learn",
+      "lede": "From first boot to the thing you make.",
+      "cta": "Start"
+    },
+    "courses": {
+      "heading": "Courses",
+      "empty": "No course is listed right now. Write to us if you need one."
+    },
+    "guides": {
+      "heading": "The path",
+      "body": "Set up the machine. Understand Linux. Make a first piece of code, text, image or music."
     }
   }
 }

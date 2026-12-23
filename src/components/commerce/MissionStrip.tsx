@@ -49,12 +49,12 @@ export async function MissionStrip({ className }: MissionStripProps) {
           </div>
 
           {/* Live stats — devices + CO₂ (only when there's real data) */}
-          {stats.totalDevices > 0 && (
+          {stats.soldDevices > 0 && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-9 text-xs sm:shrink-0 sm:pl-0 sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <Heart className="h-4 w-4 text-action" aria-hidden="true" />
                 <span className="font-semibold text-text-primary tabular-nums">
-                  {stats.soldDevices || stats.totalDevices}+
+                  {stats.soldDevices}
                 </span>
                 <span className="text-text-muted">{t('devicesRehomed')}</span>
               </span>

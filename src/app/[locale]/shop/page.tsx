@@ -4,5 +4,5 @@ import { getLocale } from 'next-intl/server';
 /** Legacy URL — the online shop is the marketplace. */
 export default async function LegacyShopRedirect() {
   const locale = await getLocale();
-  redirect({ href: '/marketplace', locale });
+  redirect({ href: '/machines', locale });
 }

@@ -1,7 +1,7 @@
 ---
 created_date: 2026-01-07
-last_modified_date: 2026-07-04
-last_modified_summary: IT-Hilfe journey E2E (edit + withdraw); local run notes
+last_modified_date: 2026-12-23
+last_modified_summary: Deploy row now points at CI-chained production deploy and the merge-to-live path.
 ---
 
 # evig Commands Reference (SSOT)
@@ -94,7 +94,7 @@ Public legacy domain `revamp-it.ch` is still the old Joomla/Apache site and is n
 | Trigger | What happens |
 |---------|----------------|
 | `git push origin main` (local) | No local deploy — the pre-push hook's background deploy is disabled (see `.husky/pre-push`). Manual fallback: `pnpm run deploy:selfhost` |
-| `git push origin main` (GitHub) | Actions workflow `.github/workflows/deploy-selfhost.yml` runs lint + typecheck, then deploys if secrets are set |
+| Merge to `main` (GitHub) | CI Pipeline gates `main` (fast gate after a squash `(#N)`), then `.github/workflows/deploy-selfhost.yml` ships if secrets are set. Path: `docs/guides/deployment.md` |
 
 Requires `.env.selfhost.local` locally (gitignored). Copy from a teammate or recreate from the prod `/opt/evig/app/.env`.
 
@@ -184,6 +184,6 @@ pnpm run prod:down      # Stop production containers
 
 ---
 
-**Last Updated**: 2026-09-04  
-**Last Modified Summary**: Post-deploy dual-persona inventory in GitHub Actions; E2E secret docs.  
+**Last Updated**: 2026-12-23  
+**Last Modified Summary**: Deploy row now points at CI-chained production deploy and the merge-to-live path.  
 **Source**: `package.json`

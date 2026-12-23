@@ -16,6 +16,7 @@ import { hirnProviderSettings } from '@/db/schema/hirn';
 import { logger } from '@/lib/logger';
 import { OLLAMA_URL } from '@/config/urls';
 import { apiSuccess, apiError } from '@/lib/api/helpers';
+import { HIRN_OPENROUTER_FREE_DESCRIPTION, HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
 
 export const POST = withAdmin('hirn', async (request: NextRequest, session) => {
   try {
@@ -60,8 +61,8 @@ export const POST = withAdmin('hirn', async (request: NextRequest, session) => {
         isEnabled: true,
         isDefault: false,
         settings: {
-          model: 'meta-llama/llama-3.3-70b-instruct',
-          description: 'Pay-per-token, many models available',
+          model: HIRN_OPENROUTER_FREE_MODEL,
+          description: HIRN_OPENROUTER_FREE_DESCRIPTION,
         },
       })
       .onConflictDoNothing();

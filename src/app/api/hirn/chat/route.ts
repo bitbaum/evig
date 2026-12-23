@@ -46,9 +46,12 @@ export const POST = withAuth(async (request: NextRequest, session) => {
       { role: 'user', content: message },
     ];
 
-    // Same provider layer as the admin route (system default — public users
-    // have no per-user provider settings).
-    const response = await getChatResponse({ messages, temperature: 0.7, maxTokens: 1024 });
+    // Same provider layer as the admin route. userId lets a paying member
+    // reach a paid model and lets a stored own key count as BYOK.
+    const response = await getChatResponse(
+      { messages, temperature: 0.7, maxTokens: 1024 },
+      session.user.id,
+    );
 
     logger.info('Public Hirn chat response generated', {
       userId: session.user.id,

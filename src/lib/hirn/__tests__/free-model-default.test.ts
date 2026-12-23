@@ -17,6 +17,7 @@
  * never by dropping the suffix, which is how it broke the first time.
  */
 import { OpenRouterProvider } from '../providers/openrouter';
+import { HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
 
 describe('OpenRouter default model', () => {
   const originalEnv = process.env.OPENROUTER_MODEL;
@@ -29,6 +30,8 @@ describe('OpenRouter default model', () => {
   it('is a :free id, so the default never bills', () => {
     const provider = new OpenRouterProvider({ apiKey: 'test-key' });
     expect(provider.getDefaultModel()).toMatch(/:free$/);
+    expect(HIRN_OPENROUTER_FREE_MODEL).toMatch(/:free$/);
+    expect(provider.getDefaultModel()).toBe(HIRN_OPENROUTER_FREE_MODEL);
   });
 
   it('is never an Anthropic model', () => {

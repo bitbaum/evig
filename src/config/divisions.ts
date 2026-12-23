@@ -65,7 +65,7 @@ export const EVIG_DIVISIONS: readonly Division[] = [
   {
     id: 'computers',
     wordmark: wordmark('computers'),
-    href: ROUTES.public.marketplace,
+    href: ROUTES.public.machines,
     icon: Laptop,
     theme: 'marketplace',
     status: 'live',

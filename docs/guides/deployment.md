@@ -1,26 +1,68 @@
 # evig Deployment Guide
 
 **Created:** 2024-12-29
-**Last Updated:** 2026-09-04
-**Summary:** Production deploys run via GitHub Actions → Hetzner self-host. Vercel is retired.
+**Last Updated:** 2026-12-23
+**Summary:** Document the merge-to-live path: PR full CI, squash main fast gate, deploy chained off green main CI.
 
 Production runs on a **self-hosted Next.js standalone build on a Hetzner box**
 (`ubuntu@167.233.22.31`), served at **`https://evig.orangecat.ch`** behind
 `systemd` (`evig-app`). **Vercel is no longer used for production.**
 
-There is exactly **one** production deploy method: **push to `main`**. GitHub
-Actions does the rest.
+There is exactly **one** production deploy method: a green **CI Pipeline** run
+on `main`. GitHub Actions does the rest. The pull request is the full proof;
+a squash merge does not re-run that proof.
+
+---
+
+## Merge → live
+
+```
+Pull request
+   │  CI Pipeline — full suite (verify, unit, E2E, smokes, migrations, audit)
+   ▼
+Squash merge to main   subject contains (#N)
+   │  CI Pipeline — fast gate
+   │    verify:main (format, lint, repo checks, typecheck)
+   │    migration drift, dependency audit
+   │    skips unit pack, E2E journeys, auth smoke, inventory smoke
+   ▼
+Deploy production app  (workflow_run on a successful main CI, never on a PR)
+   │  require CI green on this commit
+   │  skip if main has already moved past it
+   │  build standalone → migrate prod → rsync → restart → health gate
+   ▼
+https://evig.orangecat.ch
+```
+
+A main push whose subject does **not** contain `(#N)` runs the full CI suite,
+same as a pull request. Dispatched CI on main also runs the full suite.
+
+Measured 2026-12-23 from recent successful runs (`gh run list`):
+
+| Path | Median wall clock |
+|------|-------------------|
+| Pull request CI (full suite) | 13.6 min |
+| Main CI after a squash merge | 3.5 min |
+| Deploy production app | 7.3 min |
+
+Main CI on a squash merge is the quality job (`verify:main`), migration drift,
+and the dependency audit. The unit job, local E2E journeys, auth smoke and
+inventory smoke stay on the pull request.
+
+CI concurrency on `main` is per commit and never cancels, so a newer merge
+cannot kill the previous commit's CI. Deploy queues on `main` and never
+cancels; a superseded commit exits without shipping, and the newest commit
+deploys. One successful main CI starts one deploy.
 
 ---
 
 ## The deploy flow
 
 ```
-Developer
-   │  git push origin main
+Green CI Pipeline on main
    ▼
 GitHub Actions  (.github/workflows/deploy-selfhost.yml)
-   │  pnpm install --frozen-lockfile → pnpm run verify
+   │  require CI green on this commit
    │  write .env.selfhost.local (from SELFHOST_ENV secret)
    │  set up SSH (from HETZNER_SSH_PRIVATE_KEY secret)
    │  bash scripts/selfhost-deploy-evig.sh
@@ -41,9 +83,9 @@ Health gate: GET /api/health  AND  real page render on http://localhost:4004/
    └─ fail → auto-rollback to /opt/evig/app.previous
 ```
 
-`concurrency: cancel-in-progress` is set on the workflow, so two pushes in quick
-succession won't clobber each other — the older run is cancelled and the latest
-push wins.
+Deploy `concurrency.cancel-in-progress` is **false**. Two merges queue; the
+older deploy is not cancelled. If `main` has moved past the commit, that run
+skips and the newer commit ships both changes.
 
 ---
 
@@ -51,17 +93,18 @@ push wins.
 
 ### Trigger
 
-Any push to `main` starts the **"Deploy production app"** workflow
-(`.github/workflows/deploy-selfhost.yml`). Nothing else deploys to production.
+**"Deploy production app"** (`.github/workflows/deploy-selfhost.yml`) starts
+when **CI Pipeline** completes on `main`, or on `workflow_dispatch`. A pull
+request CI run never deploys. Nothing else deploys to production.
 
 ### What GitHub Actions runs
 
-1. **Checkout** the pushed commit.
-2. **Setup Node 24** (with pnpm cache).
-3. **`pnpm install --frozen-lockfile`** — clean install.
-4. **`pnpm run lint`** — ESLint. A failure here fails the workflow and **nothing
-   is deployed**.
-5. **`pnpm run typecheck`** — TypeScript. Same: failure aborts the deploy.
+1. **Refuse** a CI conclusion that is not success, or a CI event that is a
+   pull request.
+2. **Skip** if `main` already points at a newer commit.
+3. **Checkout** the commit CI proved.
+4. **Setup Node 24** (with pnpm cache).
+5. **`pnpm install --frozen-lockfile`** — clean install.
 6. **Write `.env.selfhost.local`** from the `SELFHOST_ENV` repo secret
    (`chmod 600`).
 7. **Setup SSH** from the `HETZNER_SSH_PRIVATE_KEY` repo secret, and add the
@@ -120,8 +163,8 @@ gh secret set SELFHOST_ENV < /path/to/.env.selfhost.local
 
 ## Monitoring a deploy
 
-- **GitHub Actions tab** → "Deploy production app" run. Each step (lint,
-  typecheck, deploy) shows live logs.
+- **GitHub Actions tab** → "CI Pipeline" on `main`, then "Deploy production app".
+  Each deploy step shows live logs.
 - Or from the CLI:
   ```bash
   gh run list --workflow=deploy-selfhost.yml
@@ -145,20 +188,19 @@ pnpm run deploy:selfhost
 
 This runs the same `scripts/selfhost-deploy-evig.sh` locally: build →
 migrate → rsync → restart → health gate → rollback on failure. Prefer pushing to
-`main` whenever possible so lint/typecheck and concurrency control still apply.
+`main` whenever possible so the main CI gate and deploy concurrency still apply.
 
 ---
 
 ## Troubleshooting
 
-### Workflow fails at the Lint or Type check step
+### Main CI is red
 
-The deploy never started — nothing changed in production. Fix locally and push
-again:
+The deploy never started — nothing changed in production. Fix on a pull
+request and merge again:
 
 ```bash
-pnpm run lint
-pnpm run typecheck
+pnpm run verify
 ```
 
 ### Workflow skips with a "secrets not set" notice
@@ -203,6 +245,7 @@ code didn't expect.
 
 ## Related
 
+- CI: `.github/workflows/ci.yml` (`verify` on pull requests, `verify:main` on a squash push to `main`)
 - Workflow: `.github/workflows/deploy-selfhost.yml`
 - Deploy script: `scripts/selfhost-deploy-evig.sh`
 - DB / prod environment notes: project `CLAUDE.md` → "Database Configuration"

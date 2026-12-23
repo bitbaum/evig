@@ -5,8 +5,10 @@
  * Uses OpenAI-compatible API format.
  */
 
-import { completeProvider, defaultSharedModel } from './shared-chat';
+import { completeProvider } from './shared-chat';
 import { APP_URL } from '@/config/urls';
+import { HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
+import { isFreeRoutedModel } from '../model-cost';
 import type {
   AIProvider,
   ChatCompletionOptions,
@@ -17,7 +19,10 @@ import type {
 } from './types';
 
 const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1';
-const DEFAULT_MODEL = process.env.OPENROUTER_MODEL?.trim() || defaultSharedModel('openrouter');
+const configuredDefault = process.env.OPENROUTER_MODEL?.trim() || HIRN_OPENROUTER_FREE_MODEL;
+const DEFAULT_MODEL = isFreeRoutedModel(configuredDefault)
+  ? configuredDefault
+  : HIRN_OPENROUTER_FREE_MODEL;
 const AVAILABILITY_TIMEOUT_MS = 5_000;
 
 export class OpenRouterProvider implements AIProvider {
@@ -29,7 +34,10 @@ export class OpenRouterProvider implements AIProvider {
   constructor(config: ProviderConfig = {}) {
     this.ownKey = Boolean(config.apiKey);
     this.apiKey = config.apiKey || process.env.OPENROUTER_API_KEY || '';
-    this.model = config.model || DEFAULT_MODEL;
+    const requested = config.model || DEFAULT_MODEL;
+    // Our key never runs a paid OpenRouter id. An own key may.
+    this.model =
+      this.ownKey || isFreeRoutedModel(requested) ? requested : HIRN_OPENROUTER_FREE_MODEL;
   }
 
   async chat(options: ChatCompletionOptions): Promise<ChatCompletionResponse> {

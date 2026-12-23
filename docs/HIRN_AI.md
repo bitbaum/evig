@@ -1,6 +1,12 @@
+---
+created_date: 2026-01-07
+last_modified_date: 2026-12-23
+last_modified_summary: Money rule — non-payers and share viewers stay on free models; OpenRouter seed is a :free id; prod reset is migration 144
+---
+
 # Hirn AI - RAG Knowledge System
 
-Hirn AI ist ein modulares RAG (Retrieval Augmented Generation) System für RevampIT Administratoren. Es ermöglicht kontextbasierte Fragen zu Dokumentation, Code und internen Prozessen.
+Hirn AI ist ein modulares RAG (Retrieval Augmented Generation) System für evig. Es ermöglicht kontextbasierte Fragen zu Dokumentation, Code und internen Prozessen.
 
 ## Architektur
 
@@ -34,11 +40,15 @@ Abstraktionsschicht für verschiedene AI-Anbieter:
 | **Groq** | ✓ | ✗ | Gratis (mit Limits) |
 | **Ollama** | ✓ | ✓ | Gratis (self-hosted) |
 | **OpenAI** | ✓ | ✓ | Pay-per-use |
-| **OpenRouter** | ✓ | ✗ | Pay-per-use |
+| **OpenRouter** | ✓ | ✗ | `:free` ids are free; ids without `:free` bill |
 
 **Standard-Konfiguration:**
-- Chat: Groq (llama-3.3-70b-versatile)
+- Chat: Groq (freier Tier). OpenRouter-Seed: `HIRN_OPENROUTER_FREE_MODEL` in `src/config/hirn/models.ts` (ein `:free`-Id).
 - Embeddings: Ollama (nomic-embed-text, 768 Dimensionen)
+
+**Geldregel (2026-12-23):** Wer nicht zahlt, kostet uns CHF 0. Nichtzahlende und Freigabe-Betrachter ohne Login erreichen nur freie Modelle auf unseren Keys, oder ein Modell auf dem eigenen Key. Bezahlte Modelle auf unseren Keys laufen nur für zahlende Vereinsmitglieder (`users.is_member` und `member_paid_until` in der Zukunft), und nur innerhalb der ai-kit Paid-Caps, wenn `AI_PAID_DISABLED` aus ist. Ein OpenRouter-Id ohne `:free` wird als `paid: true` markiert.
+
+Produktion setzt ein gespeichertes bezahltes OpenRouter-Modell über Migration `scripts/db/migrations/144_hirn_openrouter_free_default.sql` zurück. Der Deploy (`scripts/selfhost-deploy-evig.sh`) spielt jede noch nicht in `schema_migrations` stehende Datei vor dem Aktivieren des neuen Releases ein. Zusätzlich fällt `getChatResponse` zur Laufzeit auf das freie Default zurück, wenn das gespeicherte Modell bezahlt ist und der Aufrufer kein Zahler ist.
 
 ### 2. Document Ingestion (`src/lib/hirn/ingestion.ts`)
 
@@ -123,7 +133,7 @@ In `.env.local`:
 # Chat Provider (wähle einen)
 GROQ_API_KEY=gsk_xxx           # Groq (gratis, empfohlen)
 # OPENAI_API_KEY=sk-xxx        # OpenAI (kostenpflichtig)
-# OPENROUTER_API_KEY=sk-or-xxx # OpenRouter (kostenpflichtig)
+# OPENROUTER_API_KEY=sk-or-xxx # OpenRouter (nur :free Ids auf unserem Key für Nichtzahlende)
 
 # Embeddings (Ollama)
 OLLAMA_BASE_URL=http://localhost:11434

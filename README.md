@@ -1,13 +1,13 @@
 # evig
 
-> Intelligenz, für alle bezahlbar — gute, langlebige Technik, kuratiert statt Ramsch.
+> Intelligenz, für alle. Zugang zu Hardware, Linux, Wissen und Fähigkeiten, damit alle bauen können.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6.svg)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000.svg)](https://nextjs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Self--hosted-336791.svg)](https://www.postgresql.org/)
 
-evig makes genuinely good computing affordable to everyone — curated, decent hardware people actually want to use, not junk refurb. Founded 2026. This repository is the platform that runs it: a storefront, a community marketplace, repair & IT-help, workshops, an AI-assisted intake pipeline, and an in-house AI assistant.
+evig makes intelligence accessible to everyone so they can build, create, code, make art and music, and solve problems. Founded 2026. This repository is the platform that runs it: a Machines shop, Learn courses, Donate, About, plus the staff intake, admin and account surfaces behind them.
 
 ## What this platform does
 
@@ -163,15 +163,13 @@ pnpm run test:e2e      # run Playwright E2E suite
 
 Defined in `.github/workflows/ci.yml`:
 
-1. **Code Quality** -- `pnpm run verify` (lint, umlauts, typecheck, tests, build) on every pull request; on a squash merge to `main` (subject ends in `(#N)`) only `pnpm run verify:main` (the same checks without tests and build, about 3 minutes)
-2. **Auth Smoke Test** and **Dual-Persona Inventory Smoke** -- Playwright against production, when the test secrets are set
+1. **Code Quality** -- `pnpm run verify` (lint, umlauts, typecheck, tests, build) on every pull request; on a squash merge to `main` (subject contains `(#N)`) only `pnpm run verify:main` (the same checks without tests and build)
+2. **Auth Smoke Test** and **Dual-Persona Inventory Smoke** -- Playwright against production, when the test secrets are set; skipped on a squash push to `main`
 3. **Migration Drift Check** -- replays every migration from zero
-4. **Unit Tests** -- Vitest, PR only
+4. **Unit Tests** -- Vitest on pull requests and on a main push without `(#N)`
 5. **Dependency Security Audit**
 
-**Merge → live.** One full proof per change, on the pull request. On main, a PR merge runs the fast gate and skips the E2E journeys and the production smokes the PR already ran; a main push without `(#N)` runs everything. Re-running the full bundle on main for a PR merge is a regression. Main runs are grouped per commit, so merges never queue behind each other.
-
-On merge to `main`, the `.github/workflows/deploy-selfhost.yml` workflow lints, type-checks, builds the Next standalone bundle, rsyncs it to the Hetzner box, and restarts the systemd `evig-app` service (with a page-render rollback gate). Vercel is not used for production.
+**Merge → live.** The pull request is the full proof. Details live in `docs/guides/deployment.md`.
 
 ## Project Structure
 

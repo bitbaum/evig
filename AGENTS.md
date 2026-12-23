@@ -64,9 +64,14 @@ into this file.
 
 <!-- fleet:rules:end -->
 
-Affordable intelligence. Curated, durable hardware, repair, and digital access
-at a fair price. Founded 2026 in Zürich, in formation. This repository is evig.
+Make intelligence accessible to everyone so they can build. Access means
+hardware, Linux (Tlonix as an optional early preview), information, skills
+and knowledge. Founded 2026 in Zürich, in formation. This repository is evig.
 It is not Revamp-IT.
+
+Public sections: Machines (`/machines`), Learn (`/learn`), Donate (`/donate`),
+About (`/about`). Legacy `/marketplace`, `/workshops` and `/get-involved/donate`
+redirect there. Admin, auth, APIs and listing data stay.
 
 Revamp-IT (https://www.revamp-it.ch) is the Zürich non-profit evig grew out of.
 Its history, its shop, and its mail domain are its own. Do not brief them as
@@ -206,7 +211,9 @@ container first.
 ## Storefront
 
 One store: `listings` (+ `listing_images`, `listing_specs`), served by
-`/api/listings` and rendered at `/marketplace`. Two ingestion paths converge on
+`/api/listings`. The public catalogue is `/machines` and shows only evig
+stock that meets `src/config/machines.ts`. `/marketplace` redirects there.
+Cart and checkout stay under `/marketplace/cart` and `/marketplace/checkout`. Two ingestion paths converge on
 it: staff intake (`/admin/erfassung` → `ai_extracted_products` +
 `inventory_items` → `publishRevampitListing()`, `is_revampit = true`) and
 community P2P (`/marketplace/sell` → `POST /api/listings`,

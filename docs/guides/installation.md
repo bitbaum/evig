@@ -66,7 +66,7 @@ pnpm run d     # services:up + transcription worker + dev
 
 ```bash
 curl http://localhost:3000/api/health
-pnpm run verify   # format, lint, umlauts, typecheck, tests, build — what CI runs
+pnpm run verify   # format, lint, umlauts, typecheck, tests, build — what pull-request CI runs
 ```
 
 ## Troubleshooting

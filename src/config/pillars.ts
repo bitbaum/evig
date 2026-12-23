@@ -54,7 +54,7 @@ export interface Pillar {
 export const EVIG_PILLARS: readonly Pillar[] = [
   {
     id: 'hardware',
-    href: ROUTES.public.marketplace,
+    href: ROUTES.public.machines,
     icon: Cpu,
   },
   {
@@ -69,7 +69,7 @@ export const EVIG_PILLARS: readonly Pillar[] = [
   },
   {
     id: 'training',
-    href: ROUTES.public.workshops,
+    href: ROUTES.public.learn,
     icon: GraduationCap,
   },
   {

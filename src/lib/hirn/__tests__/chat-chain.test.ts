@@ -73,8 +73,15 @@ vi.mock('@/lib/logger', () => ({
   logger: { warn: vi.fn(), error: vi.fn(), info: vi.fn(), debug: vi.fn() },
 }));
 
+const mockPaying = vi.fn();
+vi.mock('../paid-access', () => ({
+  callerMayUsePaidHirn: (...args: unknown[]) => mockPaying(...args),
+}));
+
 import { getChatResponse } from '../providers';
 import { resetLLMHealth, getLLMHealth } from '../health';
+import { setSpendLedger, memorySpendLedger } from '@bitbaum/ai-kit';
+import { HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
 
 /** Both cloud providers enabled, groq the default — the shipped configuration. */
 function bothCloudProviders() {
@@ -97,8 +104,10 @@ let fetchMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
   resetLLMHealth();
+  setSpendLedger(memorySpendLedger());
   process.env.GROQ_API_KEY = 'groq-key';
   process.env.OPENROUTER_API_KEY = 'or-key';
+  mockPaying.mockResolvedValue(false);
   mockDbSelect.mockImplementation(() => makeChain(bothCloudProviders()));
   fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
@@ -240,5 +249,115 @@ describe('getChatResponse walks the chain on REAL failures', () => {
 
     await expect(getChatResponse(ASK)).rejects.toThrow(/Kein KI-Anbieter verf/);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+function modelsCalled() {
+  return fetchMock.mock.calls
+    .filter(([url]) => String(url).includes('/chat/completions'))
+    .map(([, init]) => JSON.parse(String((init as RequestInit).body)).model as string);
+}
+
+function paidOpenRouterOnly() {
+  return [
+    {
+      provider: 'openrouter',
+      is_enabled: true,
+      is_default: true,
+      settings: { model: 'meta-llama/llama-3.3-70b-instruct' },
+    },
+  ];
+}
+
+describe('getChatResponse money rule', () => {
+  const originalPaidDisabled = process.env.AI_PAID_DISABLED;
+  const originalPaidOk = process.env.EVIG_AI_PAID_OK;
+
+  afterEach(() => {
+    if (originalPaidDisabled === undefined) delete process.env.AI_PAID_DISABLED;
+    else process.env.AI_PAID_DISABLED = originalPaidDisabled;
+    if (originalPaidOk === undefined) delete process.env.EVIG_AI_PAID_OK;
+    else process.env.EVIG_AI_PAID_OK = originalPaidOk;
+  });
+
+  it('a signed-in non-payer never sends a paid OpenRouter id on our key', async () => {
+    mockPaying.mockResolvedValue(false);
+    mockDbSelect.mockImplementation(() => makeChain(paidOpenRouterOnly()));
+    fetchMock.mockResolvedValue(completion('Gratisantwort.'));
+
+    const res = await getChatResponse(ASK, 'user-free');
+
+    expect(res.content).toBe('Gratisantwort.');
+    expect(modelsCalled()).not.toContain('meta-llama/llama-3.3-70b-instruct');
+    expect(
+      modelsCalled().every((model) => model.endsWith(':free') || model === 'openrouter/free'),
+    ).toBe(true);
+    expect(mockPaying).toHaveBeenCalledWith('user-free');
+  });
+
+  it('a signed-out share viewer never sends a paid OpenRouter id on our key', async () => {
+    mockDbSelect.mockImplementation(() => makeChain(paidOpenRouterOnly()));
+    fetchMock.mockResolvedValue(completion('Freigabeantwort.'));
+
+    const res = await getChatResponse(ASK);
+
+    expect(res.content).toBe('Freigabeantwort.');
+    expect(modelsCalled()).not.toContain('meta-llama/llama-3.3-70b-instruct');
+    expect(modelsCalled()[0]).toBe(HIRN_OPENROUTER_FREE_MODEL);
+    expect(mockPaying).toHaveBeenCalledWith(undefined);
+  });
+
+  it('a paying subscriber may send the stored paid model when paid AI is opted in', async () => {
+    process.env.AI_PAID_DISABLED = '0';
+    process.env.EVIG_AI_PAID_OK = '1';
+    mockPaying.mockResolvedValue(true);
+    mockDbSelect.mockImplementation(() => makeChain(paidOpenRouterOnly()));
+    fetchMock.mockResolvedValue(completion('Bezahlte Antwort.'));
+
+    const res = await getChatResponse(ASK, 'member-paid');
+
+    expect(res.content).toBe('Bezahlte Antwort.');
+    expect(modelsCalled()[0]).toBe('meta-llama/llama-3.3-70b-instruct');
+  });
+
+  it('a paying subscriber still cannot spend paid models while AI_PAID_DISABLED is on', async () => {
+    delete process.env.AI_PAID_DISABLED;
+    mockPaying.mockResolvedValue(true);
+    mockDbSelect.mockImplementation(() => makeChain(paidOpenRouterOnly()));
+    fetchMock.mockResolvedValue(completion('Freier Fallback.'));
+
+    const res = await getChatResponse(ASK, 'member-paid');
+
+    expect(res.content).toBe('Freier Fallback.');
+    expect(modelsCalled()).not.toContain('meta-llama/llama-3.3-70b-instruct');
+    expect(modelsCalled()[0]?.endsWith(':free') || modelsCalled()[0] === 'openrouter/free').toBe(
+      true,
+    );
+  });
+
+  it('a non-payer may still send a paid model on their own key', async () => {
+    mockPaying.mockResolvedValue(false);
+    mockDbSelect.mockImplementation((..._args: unknown[]) =>
+      makeChain([
+        {
+          provider: 'openrouter',
+          is_enabled: true,
+          is_default: true,
+          settings: {
+            model: 'meta-llama/llama-3.3-70b-instruct',
+            api_key: 'reader-own-key',
+          },
+        },
+      ]),
+    );
+    fetchMock.mockResolvedValue(completion('Eigener Key.'));
+
+    // userId loads user-scoped settings first; the mock returns the own-key row.
+    const res = await getChatResponse(ASK, 'user-byok');
+
+    expect(res.content).toBe('Eigener Key.');
+    expect(modelsCalled()[0]).toBe('meta-llama/llama-3.3-70b-instruct');
+    const [, init] = fetchMock.mock.calls[0];
+    expect((init.headers as Record<string, string>).authorization).toBe('Bearer reader-own-key');
   });
 });

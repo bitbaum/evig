@@ -49,6 +49,9 @@ describe('answerDeliverableQuestion', () => {
     expect(messages[0].content).toContain('```quick_replies');
     expect(result.text).toBe('Die Funktion heisst init.');
     expect(result.replies).toEqual(['Zeig mir den Aufruf', 'Was macht sie genau?']);
+    // Share viewers are signed out: no userId, so the money rule treats them
+    // as non-payers.
+    expect(mockGetChatResponse.mock.calls[0][1]).toBeUndefined();
   });
 
   it('applies the ss rule to the replies', async () => {
