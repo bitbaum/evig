@@ -18,7 +18,7 @@ interface ServiceFeaturesProps {
 export default function ServiceFeatures({ features }: ServiceFeaturesProps) {
   return (
     <Section density="default" contained={false}>
-      <div className="container mx-auto px-4 sm:px-6">
+      <div className="ui-public-column">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
           {features.map((feature, index) => (
             <Card key={index} className="p-6 sm:p-8">

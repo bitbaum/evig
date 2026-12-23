@@ -103,13 +103,13 @@ export default function MarketplacePage() {
   return (
     <div className="bg-canvas min-h-screen">
       {/* ── Header — monochrome, loki discipline ──────────────── */}
-      <section className="border-b border-subtle py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="pb-4 pt-12 sm:pt-20">
+        <div className="ui-public-column">
           <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
             <div>
               <Eyebrow as="div">{t('eyebrows.marketplace')}</Eyebrow>
-              <h1 className="ui-public-display-md mt-3">{t('subtitle')}</h1>
-              <p className="ui-public-meta mt-3 font-mono tabular-nums">
+              <h1 className="ui-public-display-lg mt-3">{t('subtitle')}</h1>
+              <p className="mt-3 tabular-nums text-text-tertiary">
                 {t('listingsAvailable', { count: pagination.total })}
               </p>
             </div>
@@ -147,7 +147,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* ── Main layout ───────────────────────────────────────────── */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="ui-public-column py-8">
         {/* Mobile: filter bar */}
         <div className="flex items-center justify-between gap-3 mb-4 lg:hidden">
           <Button
@@ -215,7 +215,7 @@ export default function MarketplacePage() {
             />
             {/* Results header */}
             <div className="hidden lg:flex items-center justify-between mb-6 pb-4 border-b border-subtle">
-              <p className="ui-public-meta font-mono tabular-nums">
+              <p className="ui-public-meta tabular-nums">
                 {t('listingsAvailable', { count: pagination.total })}
               </p>
               <Select
@@ -287,7 +287,7 @@ export default function MarketplacePage() {
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </Button>
-                <span className="ui-public-meta font-mono tabular-nums px-4" aria-current="page">
+                <span className="ui-public-meta tabular-nums px-4" aria-current="page">
                   {t('pagination.pageOf', { current: currentPage, total: totalPages })}
                 </span>
                 <Button
@@ -305,8 +305,8 @@ export default function MarketplacePage() {
         </div>
 
         {status === 'unauthenticated' && (
-          <section className="mt-16 border-t border-subtle pt-16 text-center">
-            <div className="mx-auto max-w-2xl">
+          <section className="mt-16 border-t border-subtle pt-16">
+            <div className="max-w-2xl">
               <Eyebrow as="div">{t('eyebrows.getInvolved')}</Eyebrow>
               <h2 className="ui-public-display-md mt-3">{t('signInCta.title')}</h2>
               <p className="ui-public-section-lede mt-4">{t('signInCta.description')}</p>

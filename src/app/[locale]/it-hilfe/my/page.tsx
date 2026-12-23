@@ -83,7 +83,7 @@ export default function MyRequestsPage() {
   return (
     <div className="bg-canvas min-h-screen">
       <section className="border-b border-subtle py-10 sm:py-14">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
               <Eyebrow as="div">IT-HILFE</Eyebrow>

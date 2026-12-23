@@ -23,7 +23,7 @@ interface LogoProps {
  *
  * Collapse-proof: `inline-flex shrink-0` sizes it to content and never lets a
  * `min-w-0`/`justify-between` flex sibling squeeze it to 0px. The mark carries
- * an intrinsic responsive height (`h-9 sm:h-11`); do NOT add `max-w-full`
+ * an intrinsic responsive height (`h-9 sm:h-10`); do NOT add `max-w-full`
  * (creates a circular width constraint that collapses the logo — regression
  * babd39aec, fixed 2026-07-17).
  */
@@ -38,7 +38,7 @@ export function Logo({ className, href = '/', showText = true }: LogoProps) {
         viewBox={EVIG_MARK.viewBox}
         role="img"
         aria-hidden="true"
-        className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11"
+        className="h-9 w-9 shrink-0 sm:h-10 sm:w-10"
         fill="none"
       >
         {/* Infinity loop (stroked) + AI spark (filled) — both in the brand
@@ -55,7 +55,7 @@ export function Logo({ className, href = '/', showText = true }: LogoProps) {
         <path d={EVIG_MARK.sparkPath} fill="var(--color-action)" />
       </svg>
       {showText && (
-        <span className="font-sans text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
+        <span className="font-display text-2xl font-semibold tracking-tight text-text-primary">
           {ORG.name}
         </span>
       )}

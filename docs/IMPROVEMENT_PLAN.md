@@ -83,7 +83,7 @@ One assistant, one brand: **Hirn**, on both surfaces. What changed:
   context description + suggestion chips + quick actions, for public AND admin
   (admin labels derive from the sections SSOT). `resolveHirnContext()` is the
   single resolver.
-- **Public tier**: `HirnPublicFab` (+ shared `HirnChatPanel`) on all public
+- **Public tier**: `HirnPublicPanel`, opened from the header (+ shared `HirnChatPanel`) on all public
   pages; logged-in users chat via `POST /api/hirn/chat` (Zod, 20 msg/h rate
   limit); anonymous visitors get a login prompt + context quick links.
   Proactive nudges are RULE-BASED from the context SSOT (one dismissible chip

@@ -65,7 +65,7 @@ export function MobileMenuFooter({
               onClick={onClose}
               className={cn(
                 'flex items-center justify-center gap-2 w-full py-3',
-                'text-sm font-medium text-white',
+                'text-sm font-medium text-action-text',
                 'bg-action hover:bg-action rounded-xl',
                 'transition-colors duration-200',
               )}
@@ -82,7 +82,7 @@ export function MobileMenuFooter({
               className={cn(
                 'flex-1 py-3 text-center',
                 'text-sm font-medium text-text-secondary',
-                'border dark:border-white/10 rounded-xl',
+                'border dark:border-white/10 rounded-full',
                 'hover:bg-surface-raised dark:hover:bg-surface-base/6 hover:text-text-primary transition-colors duration-200',
               )}
             >
@@ -93,9 +93,9 @@ export function MobileMenuFooter({
               onClick={onClose}
               className={cn(
                 'flex-1 py-3 text-center',
-                'text-sm font-medium text-white',
-                'bg-action rounded-xl',
-                'hover:bg-action transition-colors duration-200',
+                'text-sm font-medium text-action-text',
+                'bg-action rounded-full',
+                'hover:bg-action-hover transition-colors duration-200',
               )}
             >
               {t('register')}

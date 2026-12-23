@@ -2,7 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Leaf, ExternalLink, Calculator, FileText } from 'lucide-react';
+import { ExternalLink, Calculator, FileText } from 'lucide-react';
 import { ORG, CONTACT, EXTERNAL_LINKS } from '@/config/org';
 import { ORG_NUMBERS_DEFAULTS } from '@/lib/org-numbers.defaults';
 import {
@@ -69,10 +69,10 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen">
-      <PageHero theme="about" icon={Leaf} title={t('hero.title')} subtitle={t('hero.subtitle')} />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
       <Section tone="tinted" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <div className="flex items-center gap-2 mb-4">
             <Calculator className="h-5 w-5 text-action" />
             <h2 className="text-2xl font-bold tracking-tight text-text-primary">
@@ -93,7 +93,7 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
       </Section>
 
       <Section tone="surface" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-text-primary mb-6">
             {t('inputs.heading')}
           </h2>
@@ -138,7 +138,7 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
       </Section>
 
       <Section tone="tinted" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-text-primary mb-4">
             {t('weights.heading')}
           </h2>
@@ -184,7 +184,7 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
       </Section>
 
       <Section tone="surface" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-text-primary mb-4">
             {t('sources.heading')}
           </h2>
@@ -217,7 +217,7 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
       </Section>
 
       <Section tone="tinted" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-text-primary mb-4">
             {t('limits.heading')}
           </h2>
@@ -233,7 +233,7 @@ export default async function Co2MethodologyPage({ params }: PageProps) {
       </Section>
 
       <Section tone="tinted" density="compact">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl">
           <h2 className="text-2xl font-bold tracking-tight text-text-primary mb-4">
             {t('contribute.heading')}
           </h2>

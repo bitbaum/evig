@@ -18,13 +18,13 @@ interface ServiceCTAProps {
 
 export default function ServiceCTA({ serviceTitle, serviceSlug, pricing }: ServiceCTAProps) {
   return (
-    <Section density="default" tone="surface" contained={false} className="border-t border-subtle">
-      <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <Section density="default" tone="surface" contained={false}>
+      <div className="ui-public-column ui-public-measure">
         <Eyebrow as="div">Termin</Eyebrow>
         <h2 className="mt-3 text-2xl font-semibold text-text-primary sm:text-3xl">
           Bereit loszulegen?
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
           Buchen Sie jetzt Ihren Termin für unsere {serviceTitle} Dienstleistungen.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -26,7 +26,6 @@ export default function OpenSourceSolutionsPage() {
     <main>
       {/* Hero Section */}
       <PageHero
-        theme="services"
         title="Open-Source-Lösungen"
         subtitle="Professionelle Implementierung von Open-Source-Software, die proprietären Alternativen entspricht oder diese übertrifft."
       />

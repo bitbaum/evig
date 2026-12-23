@@ -71,7 +71,7 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
     <>
       {/* Compact hero — workshops visible without scrolling */}
       <div className="bg-surface-base border-b border-subtle dark:border-white/6 py-6 sm:py-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <Heading level={1} className="text-2xl sm:text-3xl font-bold text-text-primary">
@@ -343,14 +343,14 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
           </div>
         ) : (
           <div className="py-12">
-            <div className="text-center">
+            <div>
               <BookOpen className="w-16 h-16 text-text-muted dark:text-text-secondary mx-auto mb-4" />
               <Heading level={3} className="text-xl font-semibold text-text-primary mb-2">
                 {categoryFilter !== 'all' || levelFilter !== 'all'
                   ? t('emptyFiltered.title')
                   : t('emptyAll.title')}
               </Heading>
-              <p className="text-text-secondary mb-4 mx-auto max-w-2xl">
+              <p className="text-text-secondary mb-4 max-w-2xl">
                 {categoryFilter !== 'all' || levelFilter !== 'all'
                   ? t('emptyFiltered.subtitle')
                   : t('emptyAll.subtitle')}
@@ -393,12 +393,12 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
                 exist, the workshops are the answer. */}
             {categoryFilter === 'all' && levelFilter === 'all' && (
               <div className="mt-14 border-t border-subtle pt-14">
-                <div className="mx-auto max-w-2xl text-center">
+                <div className="max-w-2xl">
                   <Eyebrow as="div">{t('meanwhile.eyebrow')}</Eyebrow>
                   <Heading level={3} className="ui-public-display-md mt-3">
                     {t('meanwhile.title')}
                   </Heading>
-                  <p className="ui-public-section-lede mt-4 mx-auto">{t('meanwhile.subtitle')}</p>
+                  <p className="ui-public-section-lede mt-4">{t('meanwhile.subtitle')}</p>
                 </div>
 
                 <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -422,10 +422,10 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
         )}
 
         {/* Call to Action */}
-        <div className="mt-16 border-t border-subtle pt-16 text-center">
+        <div className="mt-16 border-t border-subtle pt-16">
           <Eyebrow as="div">{tEye('propose')}</Eyebrow>
           <h2 className="ui-public-display-md mt-3">{t('cta.title')}</h2>
-          <p className="ui-public-section-lede mt-4 mx-auto max-w-2xl">{t('cta.subtitle')}</p>
+          <p className="ui-public-section-lede mt-4 max-w-2xl">{t('cta.subtitle')}</p>
           <div className="mt-8">
             <Link
               href="/workshops/propose"

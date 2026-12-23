@@ -63,7 +63,7 @@ export default function EditRequestPage() {
   if (success) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="text-center">
+        <div>
           <CheckCircle className="w-16 h-16 text-action mx-auto mb-4" />
           <Heading level={2} className="text-2xl text-text-primary mb-2">
             {t('savedTitle')}

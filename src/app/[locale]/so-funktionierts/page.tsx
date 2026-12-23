@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { Recycle, ShoppingBag, HandHeart, Code2 } from 'lucide-react';
+import { ShoppingBag, HandHeart, Code2 } from 'lucide-react';
 import { EXTERNAL_LINKS, ORG } from '@/config/org';
 import { REVAMPIT_GUARANTEE } from '@/config/marketplace';
 import { PageHero } from '@/components/layout/PageHero';
@@ -32,8 +32,6 @@ export default async function SoFunktioniertPage({ params }: PageProps) {
   return (
     <>
       <PageHero
-        theme="getInvolved"
-        icon={Recycle}
         size="display"
         title={t('hero.title')}
         subtitle={t('hero.subtitle', { org: ORG.name })}
@@ -99,13 +97,13 @@ export default async function SoFunktioniertPage({ params }: PageProps) {
 
       {/* CTA */}
       <Section density="compact" tone="inverse">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-2xl">
           <Heading level={2} className="text-2xl font-semibold sm:text-3xl">
             {t('cta.heading')}
           </Heading>
           <p className="mt-3 text-white/80">{t('cta.body')}</p>
           <p className="mt-3 text-sm text-white/70">{t('cta.openNote')}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/marketplace" variant="secondary" size="lg" className="gap-2">
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               {t('cta.buy')}

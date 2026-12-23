@@ -23,9 +23,9 @@ export default function GeschichteSection() {
 
   return (
     <Section density="spacious" tone="tinted" contained={false}>
-      <div className="max-w-3xl mx-auto px-4">
+      <div className="ui-public-column ui-public-measure">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="mb-12">
           <div className="inline-flex items-center gap-2 bg-action-muted/15 text-action px-4 py-2 rounded-full text-sm font-medium mb-6">
             <Compass className="h-4 w-4" />
             {t('badge')}

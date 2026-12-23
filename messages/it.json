@@ -193,7 +193,10 @@
     "badge": {
       "new": "Nuovo"
     },
-    "projectsDesc": "Ciò che costruisce evig — progetti nostri, open source"
+    "projectsDesc": "Ciò che costruisce evig — progetti nostri, open source",
+    "tabsLabel": "Aree principali",
+    "more": "Altro",
+    "moreLabel": "Apri tutte le aree"
   },
   "common": {
     "loading": "Caricamento...",
@@ -321,7 +324,9 @@
       "warehouse": "Magazzino",
       "byAppointmentOnly": "(solo su appuntamento)",
       "country": "Svizzera"
-    }
+    },
+    "feedback": "Lascia un feedback",
+    "feedbackFailed": "Caricamento non riuscito. Riprovare?"
   },
   "auth": {
     "login": {
@@ -1823,6 +1828,10 @@
       "submitting": "Iscrizione in corso...",
       "successMessage": "Grazie! Conferma la tua email per attivare la newsletter.",
       "networkError": "Errore di rete. Riprova più tardi."
+    },
+    "fresh": {
+      "heading": "Ora nel marketplace",
+      "cta": "Vedi tutti i dispositivi"
     }
   },
   "itHelp": {

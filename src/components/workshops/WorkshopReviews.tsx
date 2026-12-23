@@ -99,7 +99,7 @@ export default function WorkshopReviews({ workshopSlug }: WorkshopReviewsProps) 
     <div id="feedback">
       {/* Rating Summary */}
       <div className="flex items-center gap-4 mb-6 pb-4 border-b border">
-        <div className="text-center">
+        <div>
           <div className="text-3xl font-bold text-text-primary">
             {stats.averageRating.toFixed(1)}
           </div>
@@ -136,7 +136,7 @@ export default function WorkshopReviews({ workshopSlug }: WorkshopReviewsProps) 
       </div>
 
       {reviews.length > 5 && (
-        <div className="mt-4 text-center">
+        <div className="mt-4">
           <Button
             variant="ghost"
             className="text-action hover:text-action text-sm font-medium h-auto px-0 bg-transparent hover:bg-transparent"

@@ -1,12 +1,8 @@
 // SSR only — lucide-react in server component scope causes React-null in certain Turbopack SSG bundles
 export const dynamic = 'force-dynamic';
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
-import { Mail, MessageCircle } from 'lucide-react';
 import { ORG, CONTACT } from '@/config/org';
-import Heading from '@/components/ui/Heading';
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
 import { getTranslations } from 'next-intl/server';
@@ -36,7 +32,6 @@ export default async function ContactPage() {
     {
       title: t('info.email'),
       value: CONTACT.email,
-      icon: Mail,
       link: `mailto:${CONTACT.email}`,
     },
   ];
@@ -44,67 +39,27 @@ export default async function ContactPage() {
   return (
     <main>
       {/* Hero Section */}
-      <PageHero
-        theme="contact"
-        icon={MessageCircle}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
-      {/* Contact Information Section */}
-      <Section density="default" tone="surface" contained={false}>
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <Eyebrow as="div">{t('hero.title').toUpperCase()}</Eyebrow>
-            <Heading level={2} className="ui-public-display-md mt-3 sr-only">
-              {t('hero.title')}
-            </Heading>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:gap-8 max-w-md mx-auto">
-            {contactInfo.map((info, index) => (
-              <article
-                key={index}
-                className="ui-public-card text-center bg-action-muted/30 border-action/20"
-              >
-                <div className="flex justify-center mb-3 sm:mb-4">
-                  <info.icon className="w-6 h-6 sm:w-8 sm:h-8 text-action" aria-hidden="true" />
-                </div>
-                <h3 className="ui-public-card-title text-action">{info.title}</h3>
-                {info.link ? (
-                  <a
-                    href={info.link}
-                    className="text-text-secondary hover:text-action transition-colors duration-200"
-                  >
-                    {info.value}
-                  </a>
-                ) : (
-                  <p className="ui-public-card-body whitespace-pre-line">{info.value}</p>
-                )}
-              </article>
+      <Section density="default" contained={false} className="pt-0 sm:pt-0 lg:pt-0">
+        <div className="ui-public-column grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <dl className="space-y-8">
+            {contactInfo.map((info) => (
+              <div key={info.title}>
+                <dt className="text-sm text-text-tertiary">{info.title}</dt>
+                <dd className="mt-1 text-lg">
+                  {info.link ? (
+                    <a href={info.link} className="ui-public-link">
+                      {info.value}
+                    </a>
+                  ) : (
+                    <span className="whitespace-pre-line text-text-primary">{info.value}</span>
+                  )}
+                </dd>
+              </div>
             ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* Contact Form Section */}
-      <Section
-        density="spacious"
-        tone="tinted"
-        contained={false}
-        className="border-y border-subtle"
-      >
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-8">
-              <Eyebrow as="div" className="mb-3">
-                {t('form.title').toUpperCase()}
-              </Eyebrow>
-              <Heading level={2} className="ui-public-display-md mb-6 text-center">
-                {t('form.title')}
-              </Heading>
-            </div>
-            <ContactForm />
-          </div>
+          </dl>
+          <ContactForm />
         </div>
       </Section>
     </main>

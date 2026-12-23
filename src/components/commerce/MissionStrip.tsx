@@ -1,5 +1,5 @@
 /**
- * MissionStrip — compact above-the-fold banner for commerce pages.
+ * MissionStrip — one line for commerce pages.
  *
  * Frames the shop/marketplace not as "second-hand vendor" but as the
  * circular-economy platform it is. Shows live cumulative
@@ -17,7 +17,6 @@ import { Link } from '@/i18n/navigation';
 import { Recycle, Leaf, Heart } from 'lucide-react';
 import { fetchImpactStats } from '@/lib/impact-stats';
 import { co2DisplayValue } from '@/config/co2-impact';
-import { cn } from '@/lib/utils';
 
 interface MissionStripProps {
   /** Optional className passthrough — defaults to standard section spacing. */
@@ -31,11 +30,8 @@ export async function MissionStrip({ className }: MissionStripProps) {
   ]);
 
   return (
-    <section
-      className={cn('border-y border-subtle', 'bg-surface-raised/80', className)}
-      aria-label={t('ariaLabel')}
-    >
-      <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 sm:py-4 lg:px-8">
+    <section className={className} aria-label={t('ariaLabel')}>
+      <div className="ui-public-column py-2.5 sm:py-4">
         <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-center">
           {/* Mission anchor */}
           <div className="flex min-w-0 items-center gap-2.5">

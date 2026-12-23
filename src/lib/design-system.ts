@@ -362,7 +362,7 @@ export const designPrimitive = {
   // ── Buttons ───────────────────────────────────────────────────────────────
   // Fix: button.primary was `info-600` (blue) — corrected to `primary-600` (green)
   buttonBase:
-    'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
+    'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap',
 
   button: {
     default: 'bg-action text-action-text hover:bg-action-hover',
@@ -381,8 +381,8 @@ export const designPrimitive = {
   },
 
   buttonSize: {
-    default: 'min-h-touch px-4 py-2 text-sm',
-    sm: 'min-h-[36px] px-3 py-1.5 text-sm',
+    default: 'min-h-touch px-5 py-2 text-sm',
+    sm: 'min-h-[36px] px-4 py-1.5 text-sm',
     lg: 'min-h-touch px-6 py-2.5 text-sm',
     icon: 'min-h-touch min-w-touch p-2',
   },

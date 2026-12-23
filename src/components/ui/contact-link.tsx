@@ -15,7 +15,7 @@ export function ContactLink({
   ...props
 }: ContactLinkProps) {
   const baseStyles =
-    'inline-flex items-center justify-center rounded-lg font-semibold transition-colors duration-300';
+    'inline-flex items-center justify-center rounded-full font-semibold transition-colors duration-300';
 
   // Brand accent comes from the design-token SSOT (--color-action), not the
   // raw primary-* scale — so this follows the single per-mode brand green.

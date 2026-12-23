@@ -19,8 +19,8 @@ export async function BenefitsSection() {
 
   return (
     <Section density="default" tone="tinted" contained={false}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+      <div className="ui-public-column">
+        <div className="max-w-3xl mb-16">
           <Heading level={2} className="mb-6">
             {t('title')}
           </Heading>

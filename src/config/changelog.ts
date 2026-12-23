@@ -28,6 +28,37 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-7-0',
+    version: '0.7.0',
+    date: '2026-12-23',
+    title: {
+      de: 'evig sieht neu aus',
+      en: 'evig has a new look',
+    },
+    changes: [
+      {
+        de: 'Neue Gestaltung für die ganze öffentliche Site, hell und dunkel: eine Bildschirmseite, ein Gedanke, ein Bild, das sich langsam bewegt.',
+        en: 'A new design for the whole public site, light and dark: one thought per screen and one picture that moves slowly.',
+      },
+      {
+        de: 'Die Startseite zeigt echte Geräte, die gerade im Marktplatz stehen.',
+        en: 'The homepage shows real devices that are in the marketplace right now.',
+      },
+      {
+        de: 'Auf dem Telefon liegen Start, Marktplatz, Hilfe, Lernen und Mehr unten in einer Leiste.',
+        en: 'On a phone, Home, Marketplace, Help, Learn and More sit in a bar at the bottom.',
+      },
+      {
+        de: 'Nichts schwebt mehr über dem Inhalt: Der Assistent öffnet sich oben, Feedback und der Cookie-Hinweis stehen in der Fusszeile.',
+        en: 'Nothing floats over the content any more: the assistant opens from the top, and feedback and the cookie note are in the footer.',
+      },
+      {
+        de: 'Der Shop erscheint in jedem Inserat als evig.',
+        en: 'The shop appears as evig in every listing.',
+      },
+    ],
+  },
+  {
     id: 'v0-6-1',
     version: '0.6.1',
     date: '2026-12-23',

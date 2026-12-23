@@ -6,14 +6,11 @@ import MarketplacePageClient from './MarketplacePageClient';
 import { MissionStrip } from '@/components/commerce/MissionStrip';
 
 export default function MarketplacePage() {
-  // Server-rendered mission strip above the client-rendered marketplace.
-  // Anchors the page as nonprofit-circular-economy rather than just
-  // "second-hand listings" — shown above the fold so the framing lands
-  // before the listings grid.
+  // The devices come first; why buying one matters closes the page.
   return (
     <>
-      <MissionStrip />
       <MarketplacePageClient />
+      <MissionStrip />
     </>
   );
 }

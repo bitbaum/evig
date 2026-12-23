@@ -19,17 +19,17 @@ interface ServicePricingProps {
 export default function ServicePricingSection({ pricing }: ServicePricingProps) {
   return (
     <Section density="default" contained={false}>
-      <div className="container mx-auto px-4 sm:px-6">
-        <Card className="max-w-2xl mx-auto p-6 sm:p-8">
+      <div className="ui-public-column">
+        <Card className="max-w-2xl p-6 sm:p-8">
           <h2
             className={cn(
-              'text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center',
+              'text-2xl sm:text-3xl font-bold mb-6 sm:mb-8',
               getTextColor('white', 'primary'),
             )}
           >
             Preise
           </h2>
-          <div className="text-center mb-6 sm:mb-8">
+          <div className="mb-6 sm:mb-8">
             <p className="text-xl sm:text-2xl font-bold text-action">{pricing.base}</p>
           </div>
           <div className="space-y-3 sm:space-y-4">
@@ -47,7 +47,7 @@ export default function ServicePricingSection({ pricing }: ServicePricingProps) 
             <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t-2 border">
               <h3
                 className={cn(
-                  'text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-center',
+                  'text-lg sm:text-xl font-bold mb-3 sm:mb-4',
                   getTextColor('white', 'primary'),
                 )}
               >

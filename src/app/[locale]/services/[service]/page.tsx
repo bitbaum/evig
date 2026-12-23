@@ -139,7 +139,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         {/* Coming Soon Banner */}
         {isComingSoon && (
           <div className="bg-warning-100 dark:bg-warning-900/30 border-b border-warning-200">
-            <div className="container mx-auto px-4 py-3">
+            <div className="ui-public-column py-3">
               <div className="flex items-center justify-center">
                 <Clock className="w-5 h-5 text-warning-600 mr-2" />
                 <span className="text-warning-800 dark:text-warning-300 font-semibold">

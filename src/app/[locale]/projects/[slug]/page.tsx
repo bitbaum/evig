@@ -45,15 +45,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
 
   return (
     <main className="min-h-screen">
-      <PageHero
-        theme="about"
-        icon={project.icon}
-        title={project.name}
-        subtitle={t(`items.${slug}.tagline` as never)}
-      />
+      <PageHero title={project.name} subtitle={t(`items.${slug}.tagline` as never)} />
 
       <Section density="default" contained={false}>
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="ui-public-column ui-public-measure">
           <Link
             href={ROUTES.public.projects}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:text-action mb-10"

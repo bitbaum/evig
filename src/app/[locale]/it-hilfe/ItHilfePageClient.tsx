@@ -59,7 +59,7 @@ export default function ITHilfeBrowseRequestsPage() {
     <div className="bg-canvas min-h-screen">
       {/* ── Header ─────────────────────────────────────────────────── */}
       <section className="border-b border-subtle py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="ui-public-column">
           <Link
             href={ROUTES.public.itHilfe}
             className="mb-6 inline-flex items-center gap-2 text-sm text-text-secondary transition-colors hover:text-action"
@@ -114,7 +114,7 @@ export default function ITHilfeBrowseRequestsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="ui-public-column py-8 sm:py-12">
         {/* Secondary actions for logged-in users */}
         {session?.user && (
           <div className="mb-6 flex flex-wrap gap-3">
@@ -219,9 +219,9 @@ export default function ITHilfeBrowseRequestsPage() {
 
         {/* CTA — become technician */}
         {!session?.user && (
-          <section className="mt-16 border-t border-subtle pt-16 text-center">
+          <section className="mt-16 border-t border-subtle pt-16">
             <h2 className="ui-public-display-md">{tHub('offerHelp.title')}</h2>
-            <p className="ui-public-section-lede mt-4 mx-auto">{tHub('offerHelp.description')}</p>
+            <p className="ui-public-section-lede mt-4">{tHub('offerHelp.description')}</p>
             <div className="ui-public-cta-row mt-8">
               <Link
                 href={`/auth/login?callbackUrl=${IT_HILFE.routes.register}`}

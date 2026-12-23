@@ -3,7 +3,6 @@ export const dynamic = 'force-dynamic';
 
 import { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { Code } from 'lucide-react';
 import { ORG } from '@/config/org';
 import { PageHero } from '@/components/layout/PageHero';
 import { ValuesSection } from './sections/ValuesSection';
@@ -40,7 +39,7 @@ export default async function WebDesignDevelopmentPage() {
 
   return (
     <main>
-      <PageHero theme="services" icon={Code} title={t('title')} subtitle={t('subtitle')}>
+      <PageHero title={t('title')} subtitle={t('subtitle')}>
         <div className="ui-public-cta-row mt-8">
           <Link href="/contact" className="ui-public-cta">
             {t('ctaStart')}

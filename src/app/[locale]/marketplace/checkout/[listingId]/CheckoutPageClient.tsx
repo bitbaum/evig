@@ -63,7 +63,7 @@ export function CheckoutPageClient({ initialListing, sessionUserId }: CheckoutPa
   }
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl">
       <PaymentReturnBanner
         namespace="marketplace.checkout"
         cleanPath={ROUTES.public.marketplaceCheckout(listing.id)}

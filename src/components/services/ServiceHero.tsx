@@ -16,7 +16,7 @@ interface ServiceHeroProps {
 
 export default function ServiceHero({ hero }: ServiceHeroProps) {
   return (
-    <Section density="default" tone="surface" className="border-b border-subtle">
+    <Section density="default" tone="surface">
       <div className="max-w-3xl">
         <Eyebrow as="div">Service</Eyebrow>
         <Heading

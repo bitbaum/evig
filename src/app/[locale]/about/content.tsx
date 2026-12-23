@@ -1,9 +1,9 @@
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import Image from 'next/image';
+import { InfinityField } from '@/components/home/InfinityField';
 import { Link } from '@/i18n/navigation';
 import { PageHero } from '@/components/layout/PageHero';
 import { GeschichteSection } from '@/components/about';
-import { Cpu, Wrench, Recycle, Quote, Leaf } from 'lucide-react';
+import { Cpu, Wrench, Recycle, Quote } from 'lucide-react';
 import Heading from '@/components/ui/Heading';
 import { getTranslations } from 'next-intl/server';
 import { Section } from '@/components/layout/Section';
@@ -14,13 +14,13 @@ export default async function AboutContent() {
 
   return (
     <main className="min-h-screen">
-      <PageHero theme="about" icon={Leaf} title={t('hero.title')} subtitle={t('hero.subtitle')} />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
       {/* Mission Section - Redesigned */}
       <Section density="default" contained={false}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="ui-public-column">
           {/* Section Header */}
-          <div className="text-center mb-12">
+          <div className="mb-12">
             <Eyebrow as="div">{t('mission.badge').toUpperCase()}</Eyebrow>
             <Heading level={2} className="ui-public-display-lg mt-4">
               {t('mission.title')}
@@ -31,15 +31,8 @@ export default async function AboutContent() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Image Column */}
             <div className="relative">
-              <div className="relative h-[400px] lg:h-[500px] rounded-2xl overflow-hidden border">
-                <Image
-                  src="/images/logo/evig-brand-panel.webp"
-                  alt={t('mission.imageAlt')}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
-                />
+              <div className="relative h-[320px] sm:h-[400px] lg:h-[500px]">
+                <InfinityField centered />
               </div>
             </div>
 
@@ -69,13 +62,13 @@ export default async function AboutContent() {
 
       {/* Impact Areas - Redesigned */}
       <Section density="default" contained={false}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="ui-public-column">
           {/* Section Header */}
-          <div className="text-center mb-12">
+          <div className="mb-12">
             <Heading level={2} className="ui-public-display-lg mb-4">
               {t('impactAreas.title')}
             </Heading>
-            <p className="ui-public-section-lede mx-auto">{t('impactAreas.subtitle')}</p>
+            <p className="ui-public-section-lede">{t('impactAreas.subtitle')}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-4">
@@ -114,11 +107,11 @@ export default async function AboutContent() {
       <GeschichteSection />
 
       {/* Call to Action */}
-      <Section density="spacious" contained={false} className="border-t border-subtle text-center">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <Section density="spacious" contained={false}>
+        <div className="ui-public-column ui-public-measure">
           <Eyebrow as="div">{tEye('ready')}</Eyebrow>
           <h2 className="ui-public-display-lg mt-4">{t('cta.title')}</h2>
-          <p className="ui-public-section-lede mt-6 mx-auto">{t('cta.description')}</p>
+          <p className="ui-public-section-lede mt-6">{t('cta.description')}</p>
           <div className="mt-10">
             <Link href="/get-involved" className="ui-public-cta-lg">
               {t('cta.button')}

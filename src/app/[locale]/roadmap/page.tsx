@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Map as MapIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
@@ -39,14 +38,9 @@ export default async function RoadmapPage({ params }: RoadmapPageProps) {
 
   return (
     <div className="min-h-screen">
-      <PageHero
-        theme="about"
-        icon={MapIcon}
-        title={t('hero.title')}
-        subtitle={t('hero.subtitle')}
-      />
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
       <Section density="compact">
-        <div className="mx-auto max-w-4xl">
+        <div className="max-w-4xl">
           <RoadmapRecord profile={profile} locale={locale} />
         </div>
       </Section>

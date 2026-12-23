@@ -64,7 +64,7 @@ export default function ITHilfeDetailPage() {
 
   if (detail.error || !detail.request) {
     return (
-      <PageShell maxWidth="3xl" py="py-12" className="text-center">
+      <PageShell maxWidth="3xl" py="py-12">
         <AlertCircle className="w-16 h-16 text-error-500 mx-auto mb-4" aria-hidden="true" />
         <Heading level={1} className="text-2xl text-text-primary mb-2">
           {t('error')}

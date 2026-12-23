@@ -24,16 +24,16 @@ const adminScale = {
 } as const;
 
 const siteScale = {
-  1: 'text-3xl sm:text-4xl md:text-4xl font-semibold',
-  2: 'text-2xl sm:text-3xl font-semibold',
-  3: 'text-xl sm:text-2xl font-semibold',
+  1: 'font-display text-4xl sm:text-5xl font-medium leading-[1.05] tracking-[-0.035em] text-balance',
+  2: 'font-display text-3xl sm:text-4xl font-medium leading-[1.1] tracking-[-0.03em] text-balance',
+  3: 'font-display text-xl sm:text-2xl font-medium leading-tight tracking-[-0.015em]',
   4: 'text-lg sm:text-xl font-semibold',
 } as const;
 
 // True display: huge, tight, confident. Reserved for one headline per page.
 const displayScale = {
-  1: 'text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.05]',
-  2: 'text-3xl sm:text-4xl md:text-5xl font-semibold leading-[1.1]',
+  1: 'font-display text-[2.5rem] sm:text-6xl lg:text-7xl font-medium leading-none tracking-[-0.045em] text-balance',
+  2: 'font-display text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.05] tracking-[-0.035em] text-balance',
   3: 'text-2xl sm:text-3xl font-semibold',
   4: 'text-xl sm:text-2xl font-semibold',
 } as const;

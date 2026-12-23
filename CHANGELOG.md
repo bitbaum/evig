@@ -2,6 +2,15 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.7.0] - 2026-12-23
+
+- **evig has a new look.**
+- A new design for the whole public site, light and dark: one thought per screen and one picture that moves slowly.
+- The homepage shows real devices that are in the marketplace right now.
+- On a phone, Home, Marketplace, Help, Learn and More sit in a bar at the bottom.
+- Nothing floats over the content any more: the assistant opens from the top, and feedback and the cookie note are in the footer.
+- The shop appears as evig in every listing.
+
 ## [0.6.1] - 2026-12-23
 
 - **The full site is back.**

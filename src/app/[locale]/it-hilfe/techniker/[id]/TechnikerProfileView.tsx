@@ -58,7 +58,7 @@ export function TechnikerProfileView({ technician, copy, meta }: TechnikerProfil
 
   return (
     <article className="bg-canvas min-h-screen">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="ui-public-column ui-public-measure py-8 sm:py-10">
         <Link
           href={ROUTES.public.techniker}
           className="inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors"

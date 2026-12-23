@@ -70,15 +70,15 @@ export function TechnologiesClient({
 
   return (
     <Section density="default" tone="surface" contained={false}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-12">
+      <div className="ui-public-column">
+        <div className="max-w-3xl mb-12">
           <Heading level={2} className="mb-6">
             {labels.title}
           </Heading>
           <p className="text-lg text-text-secondary mb-8">{labels.subtitle}</p>
 
           {/* Technology Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          <div className="flex flex-wrap gap-3 mb-12">
             <div className="flex items-center text-text-tertiary mr-4 mb-2">
               <Filter className="w-4 h-4 mr-2" />
               <span className="text-sm font-medium">{labels.filterLabel}</span>
@@ -149,7 +149,7 @@ export function TechnologiesClient({
         </div>
 
         {/* Results count */}
-        <div className="text-center mt-8">
+        <div className="mt-8">
           <p className="text-text-tertiary text-sm">{showingText}</p>
         </div>
       </div>

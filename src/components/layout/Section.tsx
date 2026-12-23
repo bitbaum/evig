@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
  * Densities (x.ai-inspired — generous by default):
  *   compact = py-12 sm:py-16          (admin, dense content)
  *   default = py-16 sm:py-20 lg:py-24 (most public sections)
- *   spacious = py-24 sm:py-32 lg:py-40 (hero-adjacent, feature reveals)
+ *   spacious = py-20 sm:py-28 lg:py-36 (hero-adjacent, feature reveals)
  *
  * Tones (driven by CSS vars — auto-dark):
  *   canvas   = transparent; shows the page canvas (--surface-page). DEFAULT —
@@ -32,13 +32,13 @@ interface SectionProps extends React.HTMLAttributes<HTMLElement> {
 const densityClass: Record<Density, string> = {
   compact: 'py-12 sm:py-16',
   default: 'py-16 sm:py-20 lg:py-24',
-  spacious: 'py-24 sm:py-32 lg:py-40',
+  spacious: 'py-20 sm:py-28 lg:py-36',
 };
 
 const toneClass: Record<Tone, string> = {
   canvas: '', // transparent — keeps the page canvas (--surface-page)
-  surface: 'bg-surface-base',
-  tinted: 'bg-surface-raised',
+  surface: 'bg-surface-inset',
+  tinted: 'bg-surface-inset',
   inverse: 'bg-action text-action-text',
 };
 
@@ -52,11 +52,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section className={cn(densityClass[density], toneClass[tone], className)} {...rest}>
-      {contained ? (
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
-      ) : (
-        children
-      )}
+      {contained ? <div className="ui-public-column">{children}</div> : children}
     </section>
   );
 }

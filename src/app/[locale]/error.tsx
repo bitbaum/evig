@@ -31,7 +31,7 @@ export default function Error({
           {t('title')}
         </Heading>
         <p className="text-text-secondary mb-8">{t('description')}</p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="flex flex-col sm:flex-row gap-3">
           <Button onClick={reset} variant="primary">
             <RefreshCw className="w-4 h-4" />
             {t('retry')}

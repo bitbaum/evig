@@ -193,7 +193,10 @@
     "badge": {
       "new": "Nuevo"
     },
-    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto"
+    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto",
+    "tabsLabel": "Áreas principales",
+    "more": "Más",
+    "moreLabel": "Abrir todas las áreas"
   },
   "common": {
     "loading": "Cargando...",
@@ -321,7 +324,9 @@
       "warehouse": "Almacén",
       "byAppointmentOnly": "(solo con cita previa)",
       "country": "Suiza"
-    }
+    },
+    "feedback": "Enviar comentarios",
+    "feedbackFailed": "No se pudo cargar. ¿Intentar de nuevo?"
   },
   "auth": {
     "login": {
@@ -1827,6 +1832,10 @@
       "submitting": "Suscribiendo...",
       "successMessage": "¡Gracias! Confirma tu correo para activar el newsletter.",
       "networkError": "Error de red. Por favor, inténtalo más tarde."
+    },
+    "fresh": {
+      "heading": "Ahora en el mercado",
+      "cta": "Ver todos los dispositivos"
     }
   },
   "itHelp": {

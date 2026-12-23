@@ -38,7 +38,8 @@ export function useChatLabels(): ChatLabels {
       failed: t('failed'),
       loading: t('loading'),
       replies: t('replies'),
-      thoughtFor: t('thoughtFor'),
+      // chatkit fills in the time itself, so its placeholder stays in place.
+      thoughtFor: t('thoughtFor', { time: '{time}' }),
       thought: t('thought'),
       thinking: t('thinking'),
     },

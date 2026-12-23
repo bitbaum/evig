@@ -19,15 +19,15 @@ export async function ValuesSection() {
   const tEye = await getTranslations('common.eyebrows');
 
   return (
-    <Section density="spacious" tone="tinted" contained={false} className="border-y border-subtle">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center mb-14">
+    <Section density="spacious" tone="tinted" contained={false}>
+      <div className="ui-public-column">
+        <div className="max-w-2xl mb-14">
           <Eyebrow as="div">{tEye('principles')}</Eyebrow>
           <Heading level={2} className="ui-public-display-lg mt-4">
             {t('title')}
           </Heading>
           <p
-            className="ui-public-section-lede mt-6 mx-auto"
+            className="ui-public-section-lede mt-6"
             dangerouslySetInnerHTML={{ __html: t.raw('subtitle') as string }}
           />
         </div>

@@ -47,7 +47,7 @@ export default function WorkshopProposalPage() {
           {t('backToDashboard')}
         </Link>
 
-        <div className="text-center">
+        <div>
           <IconBadge icon={GraduationCap} shape="circle" size="lg" className="mb-6" />
           <Heading level={1} className={`${responsiveTypography.section} text-text-primary mb-2`}>
             {t('title')}

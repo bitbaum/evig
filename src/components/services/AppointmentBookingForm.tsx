@@ -155,7 +155,7 @@ export default function AppointmentBookingForm({
             <p className="text-text-secondary mb-6 text-sm sm:text-base">
               Bitte melden Sie sich an, um einen Termin zu buchen.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3">
               <Button as={Link} href={ROUTES.public.login} variant="primary">
                 Anmelden
               </Button>

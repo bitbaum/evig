@@ -76,14 +76,14 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
   return (
     // Container is the positioning context for the stretched link, so a real
     // add-to-cart button can sit above it (valid HTML — no <button> in <a>).
-    <div
-      className={`group card-shell relative overflow-hidden hover:border-strong transition-colors ${className}`}
-    >
+    <div className={`group relative flex flex-col ${className}`}>
       <Link
         href={`/marketplace/${listing.id}`}
         className="block after:absolute after:inset-0 after:content-['']"
       >
-        <div className={`relative ${isCompact ? 'aspect-square' : 'aspect-4/3'}`}>
+        <div
+          className={`relative overflow-hidden rounded-2xl ${isCompact ? 'aspect-square' : 'aspect-4/5'}`}
+        >
           <ListingImage
             src={listing.thumbnail}
             alt={listing.title}
@@ -91,7 +91,7 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
           />
         </div>
 
-        <div className={isCompact ? 'p-3' : 'p-4'}>
+        <div className={isCompact ? 'pt-3' : 'pt-4'}>
           {eyebrowParts.length > 0 && (
             <Eyebrow as="div" className="mb-2 truncate">
               {eyebrowParts.join(' · ')}
@@ -99,13 +99,13 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
           )}
 
           <h3
-            className={`font-semibold text-text-primary line-clamp-2 ${isCompact ? 'text-sm' : 'text-base'}`}
+            className={`font-medium text-text-primary line-clamp-2 ${isCompact ? 'text-sm' : 'text-base'}`}
           >
             {listing.title}
           </h3>
 
           <div
-            className={`mt-3 font-mono tabular-nums ${isCompact ? 'text-base' : 'text-lg'} font-semibold text-text-primary`}
+            className={`mt-1 tabular-nums ${isCompact ? 'text-sm' : 'text-base'} text-text-primary`}
           >
             {isGratis ? t('listing.free').toUpperCase() : formatCHF(Number(listing.price_chf))}
           </div>
@@ -114,7 +114,7 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
               category has no defensible estimate (config SSOT). */}
           <CO2Badge category={listing.category} compact className="mt-2" />
 
-          <div className="mt-3 pt-3 border-t border-subtle font-mono text-[11px] uppercase tracking-[0.14em] text-text-tertiary flex items-center gap-1 min-w-0">
+          <div className="mt-1 flex min-w-0 items-center gap-1 text-sm text-text-tertiary">
             <span className="truncate">
               {sellerName}
               {location && <> · {location}</>}
@@ -130,7 +130,7 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
       </Link>
 
       {showQuickAdd && (
-        <div className="relative z-[1] px-4 pb-4">
+        <div className="relative z-[1] mt-auto pt-4">
           <CardQuickAdd listing={listing} />
         </div>
       )}
@@ -163,14 +163,14 @@ function CardQuickAdd({ listing }: { listing: ListingCardData }) {
   return (
     <Button
       onClick={handleClick}
-      variant={inCart ? 'outline' : 'primary'}
+      variant={inCart ? 'outline' : 'secondary'}
       size="sm"
       className="w-full gap-2"
     >
       {inCart ? (
         <Check className="h-4 w-4" aria-hidden="true" />
       ) : (
-        <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+        <ShoppingCart className="hidden h-4 w-4 sm:block" aria-hidden="true" />
       )}
       {inCart ? t('inCart') : t('addToCart')}
     </Button>
@@ -194,7 +194,11 @@ export function ListingCardGrid({
   const gridClass =
     variant === 'compact'
       ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
-      : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+      : 'grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 
-  return <div className={`${gridClass} gap-4 md:gap-6 ${className}`}>{children}</div>;
+  return (
+    <div className={`${gridClass} gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-12 ${className}`}>
+      {children}
+    </div>
+  );
 }
