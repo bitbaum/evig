@@ -53,13 +53,13 @@ importers:
         version: 0.37.0(59a3a0707ff5658043643635ea050186)
       '@bitbaum/adminkit':
         specifier: ^0.8.0
-        version: 0.8.0(@bitbaum/chartkit@0.10.0(react@19.3.1))(react@19.3.1)
+        version: 0.8.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)
       '@bitbaum/ai-kit':
         specifier: ^1.39.0
         version: 1.39.0(react@19.3.1)
       '@bitbaum/chartkit':
-        specifier: ^0.10.0
-        version: 0.10.0(react@19.3.1)
+        specifier: ^0.10.2
+        version: 0.10.2(react@19.3.1)
       '@bitbaum/chatkit':
         specifier: ^0.53.0
         version: 0.53.0(react@19.3.1)
@@ -644,8 +644,8 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/chartkit@0.10.0':
-    resolution: {integrity: sha512-hwGVVD3c//k2ZaLDl6J+R6CmGi5Y+RewOsMLL0mjuJVvIHqMiQkXVf0/n4RxxKM6/emcr+rH/LeazmHn3KpM+A==}
+  '@bitbaum/chartkit@0.10.2':
+    resolution: {integrity: sha512-7ud9pe9ACtnHrOzTuSjvdpwDSIt/zfiP4PAN9I/7D2BSC2xY7o3MZdluMKoYYHVz6XnBBrnp5HgJ9KEnfAazow==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
@@ -7069,11 +7069,11 @@ snapshots:
       drizzle-orm: 0.45.4(@opentelemetry/api@1.9.1)(@types/pg@8.23.1)(kysely@0.29.7)(pg@8.23.1)
       next: 16.4.5(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.63.0)(@types/node@26.4.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
-  '@bitbaum/adminkit@0.8.0(@bitbaum/chartkit@0.10.0(react@19.3.1))(react@19.3.1)':
+  '@bitbaum/adminkit@0.8.0(@bitbaum/chartkit@0.10.2(react@19.3.1))(react@19.3.1)':
     dependencies:
       react: 19.3.1
     optionalDependencies:
-      '@bitbaum/chartkit': 0.10.0(react@19.3.1)
+      '@bitbaum/chartkit': 0.10.2(react@19.3.1)
 
   '@bitbaum/ai-kit@1.39.0(react@19.3.1)':
     dependencies:
@@ -7085,7 +7085,7 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@bitbaum/chartkit@0.10.0(react@19.3.1)':
+  '@bitbaum/chartkit@0.10.2(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
