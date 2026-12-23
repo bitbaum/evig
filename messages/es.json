@@ -202,7 +202,8 @@
     "badge": {
       "new": "Nuevo"
     },
-    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto"
+    "projectsDesc": "Lo que construye evig: proyectos propios de código abierto",
+    "machines": "Máquinas"
   },
   "common": {
     "loading": "Cargando...",

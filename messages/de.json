@@ -202,7 +202,8 @@
     "badge": {
       "new": "Neu"
     },
-    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte"
+    "projectsDesc": "Was evig baut — eigene, quelloffene Projekte",
+    "machines": "Maschinen"
   },
   "common": {
     "loading": "Laden...",

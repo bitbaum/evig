@@ -9,6 +9,7 @@ import { ROUTES } from '@/config/routes';
 import { NewsletterSignup } from '@/components/community/NewsletterSignup';
 import Heading from '@/components/ui/Heading';
 import { useTranslations } from 'next-intl';
+import { navItemLabel, type NavTranslator } from '@/components/layout/header/nav-i18n';
 
 // Every footer link is a 44px target (fleet nav contract rule 3) — the hit
 // area grows, the text does not. The lists drop their space-y-2 to pay for it.
@@ -56,11 +57,11 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.nameKey ? tNav(item.nameKey as never) : item.name}
+                      {item.nameKey ? navItemLabel(tNav as NavTranslator, item.nameKey) : item.name}
                     </a>
                   ) : (
                     <Link href={item.href} className={FOOTER_LINK}>
-                      {item.nameKey ? tNav(item.nameKey as never) : item.name}
+                      {item.nameKey ? navItemLabel(tNav as NavTranslator, item.nameKey) : item.name}
                     </Link>
                   )}
                 </li>

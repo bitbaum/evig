@@ -202,7 +202,8 @@
     "badge": {
       "new": "신규"
     },
-    "projectsDesc": "evig가 만드는 것 — 자체 오픈소스 프로젝트"
+    "projectsDesc": "evig가 만드는 것 — 자체 오픈소스 프로젝트",
+    "machines": "머신"
   },
   "common": {
     "loading": "로딩 중...",
