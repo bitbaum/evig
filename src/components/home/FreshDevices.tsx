@@ -24,7 +24,7 @@ export function FreshDevices() {
   if (!isLoading && devices.length === 0) return null;
 
   return (
-    <section className="pb-20 sm:pb-28 lg:pb-36" aria-labelledby="fresh-heading">
+    <section className="py-20 sm:py-28 lg:py-36" aria-labelledby="fresh-heading">
       <div className="ui-public-column">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
           <h2 id="fresh-heading" className="ui-public-display-lg">

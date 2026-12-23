@@ -58,14 +58,14 @@ export const EVIG_PILLARS: readonly Pillar[] = [
     icon: Cpu,
   },
   {
-    id: 'technicians',
-    href: ROUTES.public.itHilfe,
-    icon: Wrench,
-  },
-  {
     id: 'software',
     href: ROUTES.public.linuxOpenSource,
     icon: Terminal,
+  },
+  {
+    id: 'technicians',
+    href: ROUTES.public.itHilfe,
+    icon: Wrench,
   },
   {
     id: 'training',

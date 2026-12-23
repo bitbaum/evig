@@ -1768,17 +1768,17 @@
   },
   "home": {
     "meta": {
-      "title": "Inteligencia al alcance de todos: dispositivos, reparación, Linux",
-      "description": "Portátiles y hardware de segunda mano que sirven para trabajar de verdad. Reparación y ayuda informática cerca, Linux y software abierto, talleres y acompañamiento con IA y robótica.",
+      "title": "Potencia de cálculo asequible para todos",
+      "description": "Portátiles, estaciones de trabajo y tarjetas gráficas de segunda mano a precios justos. Además, Linux, reparación cerca de ti y talleres, para que los ordenadores y la IA sean asequibles para todos.",
       "keywords": "portátiles de segunda mano, portátil para IA, GPU de segunda mano, reparación de ordenadores Suiza, encontrar técnico, instalación de Linux, código abierto, formación en IA, adopción de IA y robótica, Zúrich, Basilea, Lucerna"
     },
     "hero": {
-      "title": "Acceso a la inteligencia. Asequible para todos.",
-      "titlePrimary": "Acceso a la inteligencia.",
+      "title": "Potencia de cálculo. Asequible para todos.",
+      "titlePrimary": "Potencia de cálculo.",
       "ctaDiscover": "Encontrar reparación",
       "positioning": "IA para todos · Dispositivos, ayuda, formación · Zúrich",
       "titleSecondary": "Asequible para todos.",
-      "lede": "Tecnología seleccionada, IA y robótica a precios justos, más una reparación realmente accesible.",
+      "lede": "El ordenador más barato suele ser uno que ya existe. evig lo pone a tu alcance, lo mantiene en marcha y te muestra lo que puede hacer hoy.",
       "ctaDonate": "Descubrir tecnología"
     },
     "community": {
@@ -1836,6 +1836,17 @@
     "fresh": {
       "heading": "Ahora en el mercado",
       "cta": "Ver todos los dispositivos"
+    },
+    "get": {
+      "title": "Usado. Y listo para más.",
+      "body": "Portátiles, estaciones de trabajo y tarjetas gráficas por una fracción del precio de nuevo. Cada dispositivo de evig indica si lo hemos probado.",
+      "cta": "Ver dispositivos"
+    },
+    "keep": {
+      "title": "O quédate con el que tienes.",
+      "body": "Un SSD más rápido, más memoria, un sistema más ligero: a menudo falta muy poco. Encuentra a alguien cerca que lo instale, o pásate a Linux.",
+      "cta": "Encontrar un técnico",
+      "ctaLinux": "Descubrir Linux"
     }
   },
   "itHelp": {

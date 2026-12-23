@@ -1764,17 +1764,17 @@
   },
   "home": {
     "meta": {
-      "title": "Intelligenza alla portata di tutti: dispositivi, riparazione, Linux",
-      "description": "Portatili e hardware usati che bastano per lavorare sul serio. Riparazione e aiuto informatico vicino a te, Linux e software aperto, laboratori e accompagnamento su IA e robotica.",
+      "title": "Potenza di calcolo alla portata di tutti",
+      "description": "Portatili, workstation e schede grafiche usati a prezzi equi. E poi Linux, riparazione vicino a te e laboratori, perché computer e IA siano alla portata di tutti.",
       "keywords": "portatili usati, portatile per IA, GPU usata, riparazione computer Svizzera, trovare un tecnico, installazione Linux, open source, formazione IA, adozione di IA e robotica, Zurigo, Basilea, Lucerna"
     },
     "hero": {
-      "title": "Accesso all'intelligenza. Alla portata di tutti.",
-      "titlePrimary": "Accesso all'intelligenza.",
+      "title": "Potenza di calcolo. Alla portata di tutti.",
+      "titlePrimary": "Potenza di calcolo.",
       "ctaDiscover": "Trova una riparazione",
       "positioning": "IA per tutti · Dispositivi, aiuto, formazione · Zurigo",
       "titleSecondary": "Alla portata di tutti.",
-      "lede": "Tecnologia selezionata, IA e robotica a prezzi equi — e una riparazione davvero accessibile.",
+      "lede": "Il computer più economico è spesso uno che esiste già. evig lo rende accessibile, lo tiene in funzione e ti mostra cosa sa fare oggi.",
       "ctaDonate": "Scopri la tecnologia"
     },
     "community": {
@@ -1832,6 +1832,17 @@
     "fresh": {
       "heading": "Ora nel marketplace",
       "cta": "Vedi tutti i dispositivi"
+    },
+    "get": {
+      "title": "Usato. E pronto a fare di più.",
+      "body": "Portatili, workstation e schede grafiche a una frazione del prezzo da nuovi. Ogni dispositivo di evig indica se lo abbiamo testato.",
+      "cta": "Vedi i dispositivi"
+    },
+    "keep": {
+      "title": "Oppure tieni quello che hai.",
+      "body": "Un SSD più veloce, più memoria, un sistema più leggero: spesso manca poco. Trova qualcuno vicino a te che lo installi, o passa a Linux.",
+      "cta": "Trova un tecnico",
+      "ctaLinux": "Scopri Linux"
     }
   },
   "itHelp": {

@@ -2,6 +2,14 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.8.0] - 2026-12-24
+
+- **Computing power, affordable for everyone.**
+- The opening shows a world of silicon at sunrise. It turns slowly; slow computers and reduced motion get a still picture.
+- Two new pictures tell the two ways to affordable computing power: get a used device, or keep your own.
+- “Tested by evig” now appears only on devices that really were tested.
+- Blog, FAQ, workshops and membership are tidied up, and the blog covers show evig.
+
 ## [0.7.0] - 2026-12-23
 
 - **evig has a new look.**

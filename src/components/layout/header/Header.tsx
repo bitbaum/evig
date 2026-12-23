@@ -12,7 +12,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Menu } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
@@ -66,6 +66,7 @@ export function Header({
   const tNav = useTranslations('nav');
   const [anyDropdownOpen, setAnyDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
   // "headroom" pattern: header hides on scroll DOWN past a threshold,
   // re-appears on scroll UP. Always visible near the top of the page so
   // the brand isn't missing on first paint.
@@ -106,6 +107,7 @@ export function Header({
 
   // Never hide the header while a dropdown is open — folding nav out from
   // under the user mid-interaction is disorienting.
+  const onPicture = pathname === '/' && !isScrolled && !anyDropdownOpen;
   const effectivelyHidden = isHidden && !anyDropdownOpen && !menuOpen;
 
   // Publish the current header offset as a CSS custom property on the
@@ -147,6 +149,8 @@ export function Header({
           effectivelyHidden ? '-translate-y-full' : 'translate-y-0',
           // Part of the page at the top; a plain ground once content passes under.
           isScrolled || anyDropdownOpen ? 'bg-surface-page' : 'bg-transparent',
+          // Light words while it stands on the homepage's dark opening picture.
+          onPicture && 'dark',
         )}
       >
         <div className="ui-public-column">
