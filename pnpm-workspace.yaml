@@ -62,3 +62,14 @@ overrides:
   # and es-toolkit template injection (GHSA-mc5p-3gj7-h877, via mermaid).
   domutils: ^4.1.0
   es-toolkit: ^1.53.1
+  # 2026-12-23: open Dependabot alerts with a fix inside the same major.
+  # cross-spawn is the critical one (dev only). Left open on purpose, both
+  # medium: minimatch 10 and css-what 6, whose fixes are only in a new major.
+  'cross-spawn@6': ^6.0.8
+  'cross-spawn@7': ^7.1.1
+  'css-what@8': ^8.1.0
+  'glob@13': ^13.0.7
+  parse5: ^8.1.1
+  'semver@6': ^6.3.2
+  'semver@7': ^7.8.6
+  terser: ^5.51.3
