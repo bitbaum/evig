@@ -12,7 +12,6 @@ import { db } from '@/db';
 import { sql, getTableName } from 'drizzle-orm';
 import { decisions } from '@/db/schema/misc';
 import { DECISION_STATUS, PARTICIPANT_SCOPE_DEFAULT } from '@/config/decisions';
-import { type DecisionOption } from '@/lib/schemas/decisions';
 import { type DbDecisionRow } from './decisions-crud';
 import { generateOutcomeNarrative } from '@/lib/ai/decisions-narrative';
 
