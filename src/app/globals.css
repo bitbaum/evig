@@ -1569,6 +1569,9 @@
   margin-bottom: 0.7rem;
   opacity: 0.75;
 }
+.theme-vision .v-door.primary .v-h3 {
+  color: inherit;
+}
 .theme-vision .v-door .v-h3 {
   font-size: 1.28rem;
   letter-spacing: -0.02em;

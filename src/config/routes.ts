@@ -109,6 +109,8 @@ export const ROUTES = {
     reparaturbonus: '/reparaturbonus',
     /** Computers for builders: configurations, upgrades, bring your own. */
     builders: '/builders',
+    /** Support for people who cannot afford the start, and for those who give it. */
+    access: '/access',
     marketplace: '/marketplace',
     marketplaceSell: '/marketplace/sell',
     marketplaceListing: (id: string) => `/marketplace/${id}`,

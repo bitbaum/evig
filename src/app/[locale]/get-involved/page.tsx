@@ -1,25 +1,20 @@
-// SSR only — lucide-react in server component scope causes React-null in certain Turbopack SSG bundles
-export const dynamic = 'force-dynamic';
-
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
-import { Recycle, Users, Zap, Globe } from 'lucide-react';
-import { ContactLink } from '@/components/ui/contact-link';
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+import { PictureSection } from '@/components/home/PictureSection';
+import { LineList } from '@/components/layout/LineList';
 import { PageHero } from '@/components/layout/PageHero';
 import { Section } from '@/components/layout/Section';
+import { ContactLink } from '@/components/ui/contact-link';
 import { ORG } from '@/config/org';
-import { getTranslations } from 'next-intl/server';
+import { ROUTES } from '@/config/routes';
+import { Link } from '@/i18n/navigation';
 
-// Structural data — icons and hrefs only (text comes from translations)
-const CORE_VALUE_ICONS = [Recycle, Users, Zap, Globe];
-
-const INVOLVEMENT_HREFS = [
-  '/get-involved/technical-experts',
-  '/get-involved/partnerships',
-  '/get-involved/donate',
-  '/mitglied-werden',
-];
+const WAYS = [
+  { id: 'experts', href: '/get-involved/technical-experts' },
+  { id: 'partners', href: ROUTES.public.partnerships },
+  { id: 'donate', href: ROUTES.public.donate },
+  { id: 'member', href: ROUTES.public.mitgliedWerden },
+] as const;
 
 interface GetInvolvedPageProps {
   params: Promise<{ locale: string }>;
@@ -40,107 +35,45 @@ export async function generateMetadata({ params }: GetInvolvedPageProps): Promis
 export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'getInvolved' });
-  const tEye = await getTranslations({ locale, namespace: 'common.eyebrows' });
-
-  const coreValueItems = t.raw('coreValues.items') as Array<{ title: string; description: string }>;
-  const optionItems = t.raw('options.items') as Array<{
-    title: string;
-    description: string;
-    features: string[];
-    cta: string;
-  }>;
+  const tHome = await getTranslations({ locale, namespace: 'home.access' });
+  const tServices = await getTranslations({ locale, namespace: 'services.page' });
 
   return (
-    <main className="min-h-screen">
-      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')}>
-        <div className="ui-public-cta-row mt-8">
-          <a href="#get-started" className="ui-public-cta">
-            {t('hero.startBtn')}
-          </a>
-          <a href="#learn-more" className="ui-public-cta-ghost">
-            {t('hero.learnBtn')}
-          </a>
-        </div>
-      </PageHero>
+    <div className="bg-canvas">
+      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} size="display" />
 
-      {/* Core Values Section */}
-      <Section id="learn-more" density="spacious" tone="tinted" contained={false}>
-        <div className="ui-public-column">
-          <div className="mb-14">
-            <Eyebrow as="div">{t('coreValues.heading').toUpperCase()}</Eyebrow>
-            <h2 className="ui-public-display-lg mt-4">{t('coreValues.heading')}</h2>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {coreValueItems.map((value, index) => {
-              const Icon = CORE_VALUE_ICONS[index];
-              return (
-                <article key={index} className="ui-public-card">
-                  <Icon className="w-8 h-8 text-action" aria-hidden="true" />
-                  <h3 className="ui-public-card-title mt-4">{value.title}</h3>
-                  <p className="ui-public-card-body">{value.description}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
+      <section className="ui-public-column pb-20 sm:pb-28">
+        <LineList
+          items={WAYS.map(({ id, href }) => ({
+            id,
+            title: t(`ways.${id}.title`),
+            body: t(`ways.${id}.body`),
+            link: { href, label: tServices('learnMore') },
+          }))}
+        />
+      </section>
 
-      {/* Involvement Options */}
-      <Section id="get-started" density="spacious" contained={false}>
-        <div className="ui-public-column">
-          <div className="mb-14">
-            <Eyebrow as="div">{t('options.heading').toUpperCase()}</Eyebrow>
-            <h2 className="ui-public-display-lg mt-4">{t('options.heading')}</h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {optionItems.map((option, index) => (
-              <article key={index} className="ui-public-card flex flex-col h-full">
-                <Users className="w-8 h-8 text-action" aria-hidden="true" />
-                <h3 className="ui-public-card-title mt-4">{option.title}</h3>
-                <p className="ui-public-card-body grow">{option.description}</p>
-                <ul className="mt-4 space-y-2">
-                  {option.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-start text-sm text-text-secondary">
-                      <svg
-                        className="w-4 h-4 mr-2 text-action shrink-0 mt-0.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={INVOLVEMENT_HREFS[index]} className="ui-public-link mt-6 self-start">
-                  {option.cta}
-                </Link>
-              </article>
-            ))}
-          </div>
+      <PictureSection src="/home/everyone.webp" side="right" title={tHome('title')}>
+        <p className="ui-public-section-lede mt-6">{tHome('body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href={`${ROUTES.public.access}#request-give`} className="ui-public-cta">
+            {tHome('ctaGive')}
+          </Link>
+          <Link href={`${ROUTES.public.access}#request-need`} className="ui-public-cta-ghost">
+            {tHome('ctaAsk')}
+          </Link>
         </div>
-      </Section>
+      </PictureSection>
 
-      {/* CTA Section */}
       <Section density="spacious" contained={false}>
-        <div className="ui-public-column ui-public-measure">
-          <Eyebrow as="div">{tEye('ready')}</Eyebrow>
-          <h2 className="ui-public-display-lg mt-4">{t('cta.heading')}</h2>
+        <div className="ui-public-column">
+          <h2 className="ui-public-display-lg">{t('cta.heading')}</h2>
           <p className="ui-public-section-lede mt-6">{t('cta.body')}</p>
-          <div className="ui-public-cta-row mt-10">
+          <div className="ui-public-cta-row">
             <ContactLink className="ui-public-cta">{t('cta.contactBtn')}</ContactLink>
-            <Link href="/workshops" className="ui-public-cta-ghost">
-              {t('cta.workshopsBtn')}
-            </Link>
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -191,6 +191,42 @@ export default async function Home() {
         </div>
       </PictureSection>
 
+      {/* ── Software that belongs to you ────────────────────────────── */}
+      <PictureSection src="/home/open.webp" side="right" title={t('software.title')}>
+        <p className="ui-public-section-lede mt-6">{t('software.body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href="/services" className="ui-public-cta">
+            {t('software.cta')}
+          </Link>
+          <Link href={ROUTES.public.openSourceSolutions} className="ui-public-cta-ghost">
+            {t('software.ctaAlternatives')}
+          </Link>
+        </div>
+      </PictureSection>
+
+      {/* ── Knowledge ───────────────────────────────────────────────── */}
+      <PictureSection src="/home/knowledge.webp" side="left" title={t('learn.title')}>
+        <p className="ui-public-section-lede mt-6">{t('learn.body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href={ROUTES.public.workshops} className="ui-public-cta">
+            {t('learn.cta')}
+          </Link>
+        </div>
+      </PictureSection>
+
+      {/* ── Access, when the money is missing ───────────────────────── */}
+      <PictureSection src="/home/everyone.webp" side="right" title={t('access.title')}>
+        <p className="ui-public-section-lede mt-6">{t('access.body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href={`${ROUTES.public.access}#request-need`} className="ui-public-cta">
+            {t('access.ctaAsk')}
+          </Link>
+          <Link href={`${ROUTES.public.access}#request-give`} className="ui-public-cta-ghost">
+            {t('access.ctaGive')}
+          </Link>
+        </div>
+      </PictureSection>
+
       {/* ── What it solves (SSOT: config/problems-we-solve.ts) ──────── */}
       <ProblemsSection />
 

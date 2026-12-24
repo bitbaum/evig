@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { PictureSection } from '@/components/home/PictureSection';
+import { LineList } from '@/components/layout/LineList';
 import { Section } from '@/components/layout/Section';
-import { BUILD_ANCHORS, BUILD_CONFIGS, BUILD_PARTS, BUILD_STEPS } from '@/config/builds';
+import { StepList } from '@/components/layout/StepList';
+import { RequestForm } from '@/components/request/RequestForm';
+import {
+  BUILD_ANCHORS,
+  BUILD_CONFIGS,
+  BUILD_PARTS,
+  BUILD_STEPS,
+  LINUX_CHOICES,
+} from '@/config/builds';
 import { EXTERNAL_LINKS } from '@/config/org';
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
-import { BuildRequest } from './BuildRequest';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -49,21 +57,14 @@ export default async function BuildPage({ params }: Props) {
         <div className="ui-public-column">
           <h2 className="ui-public-display-lg">{t('parts.title')}</h2>
           <p className="ui-public-section-lede mt-6">{t('parts.lede')}</p>
-          <dl className="mt-12 border-t border-subtle sm:mt-16">
-            {BUILD_PARTS.map((part) => (
-              <div
-                key={part}
-                className="grid gap-2 border-b border-subtle py-6 md:grid-cols-[1fr_1.4fr] md:gap-10 md:py-8"
-              >
-                <dt className="font-display text-2xl tracking-tight text-text-primary">
-                  {t(`parts.${part}.title`)}
-                </dt>
-                <dd className="text-lg leading-relaxed text-text-secondary">
-                  {t(`parts.${part}.body`)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <LineList
+            className="mt-12 sm:mt-16"
+            items={BUILD_PARTS.map((part) => ({
+              id: part,
+              title: t(`parts.${part}.title`),
+              body: t(`parts.${part}.body`),
+            }))}
+          />
           <p className="mt-8 max-w-2xl text-text-tertiary">{t('parts.honest')}</p>
         </div>
       </Section>
@@ -143,15 +144,13 @@ export default async function BuildPage({ params }: Props) {
       {/* ── How it goes ─────────────────────────────────────────────── */}
       <section className="ui-public-column pb-20 sm:pb-28">
         <h2 className="ui-public-display-lg">{t('steps.title')}</h2>
-        <ol className="mt-12 grid gap-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
-          {BUILD_STEPS.map((step, index) => (
-            <li key={step} className="border-t border-strong pt-5">
-              <span className="text-sm tabular-nums text-text-tertiary">{index + 1}</span>
-              <h3 className="ui-public-card-title mt-3">{t(`steps.${step}.title`)}</h3>
-              <p className="ui-public-card-body">{t(`steps.${step}.body`)}</p>
-            </li>
-          ))}
-        </ol>
+        <StepList
+          items={BUILD_STEPS.map((step) => ({
+            id: step,
+            title: t(`steps.${step}.title`),
+            body: t(`steps.${step}.body`),
+          }))}
+        />
       </section>
 
       {/* ── Ask ─────────────────────────────────────────────────────── */}
@@ -161,7 +160,42 @@ export default async function BuildPage({ params }: Props) {
             <h2 className="ui-public-display-lg">{t('request.title')}</h2>
             <p className="ui-public-section-lede mt-6">{t('request.lede')}</p>
           </div>
-          <BuildRequest />
+          <RequestForm
+            anchor={BUILD_ANCHORS.request}
+            page={ROUTES.public.builders}
+            subject={t('meta.title')}
+            questions={[
+              {
+                id: 'source',
+                label: t('request.source'),
+                initial: 'used',
+                options: [
+                  { value: 'used', label: t('request.used') },
+                  { value: 'mine', label: t('request.mine') },
+                ],
+              },
+              {
+                id: 'config',
+                label: t('request.config'),
+                initial: 'unsure',
+                options: [
+                  ...BUILD_CONFIGS.map(({ id }) => ({
+                    value: id as string,
+                    label: t(`configs.${id}.title`),
+                  })),
+                  { value: 'unsure', label: t('request.unsure') },
+                ],
+              },
+              {
+                id: 'linux',
+                label: t('request.linux'),
+                initial: LINUX_CHOICES[0],
+                options: LINUX_CHOICES.map((name) => ({ value: name, label: name })),
+              },
+            ]}
+            noteLabel={t('request.note')}
+            notePlaceholder={t('request.notePlaceholder')}
+          />
         </div>
       </section>
 

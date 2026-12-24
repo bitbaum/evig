@@ -11,7 +11,6 @@
 
 'use client';
 
-import { Compass } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Heading from '@/components/ui/Heading';
 import { ORG, ORG_ORIGIN } from '@/config/org';
@@ -24,39 +23,28 @@ export default function GeschichteSection() {
   return (
     <Section density="spacious" tone="tinted" contained={false}>
       <div className="ui-public-column ui-public-measure">
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 bg-action-muted/15 text-action px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <Compass className="h-4 w-4" />
-            {t('badge')}
-          </div>
-          <Heading level={2} className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-            {t('founding.title', foundingParams)}
-          </Heading>
-          <p className="text-xl text-text-secondary">{t('founding.subtitle')}</p>
-        </div>
-
-        {/* Founding Story */}
-        <div className="card-shell rounded-2xl p-8">
-          <div className="prose prose-lg max-w-none">
-            <p className="text-text-secondary mb-4">
-              {t.rich('founding.p1', {
-                ...foundingParams,
-                a: (chunks) => (
-                  <a
-                    href={ORG_ORIGIN.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-action underline underline-offset-2"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
-            </p>
-            <p className="text-text-secondary mb-4">{t('founding.p2', foundingParams)}</p>
-            <p className="text-text-secondary mb-4 last:mb-0">{t('founding.p3', foundingParams)}</p>
-          </div>
+        <Heading level={2} className="ui-public-display-lg">
+          {t('founding.title', foundingParams)}
+        </Heading>
+        <p className="ui-public-section-lede mt-6">{t('founding.subtitle')}</p>
+        <div className="mt-10 max-w-3xl space-y-6 text-lg leading-relaxed text-text-secondary">
+          <p>
+            {t.rich('founding.p1', {
+              ...foundingParams,
+              a: (chunks) => (
+                <a
+                  href={ORG_ORIGIN.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-action underline underline-offset-2"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <p>{t('founding.p2', foundingParams)}</p>
+          <p>{t('founding.p3', foundingParams)}</p>
         </div>
       </div>
     </Section>

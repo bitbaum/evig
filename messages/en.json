@@ -184,7 +184,9 @@
       "aiAdoptionDesc": "Put it to work",
       "organisations": "For organisations",
       "builders": "Computers for builders",
-      "buildersDesc": "Made faster, with Linux, bought or brought along"
+      "buildersDesc": "Made faster, with Linux, bought or brought along",
+      "access": "Access for everyone",
+      "accessDesc": "A computer, AI or a workshop when money is short"
     },
     "experimentalBanner": "Experimental Site",
     "experimentalBannerLink": "go to current site",
@@ -199,7 +201,8 @@
     "tabsLabel": "Main areas",
     "more": "More",
     "moreLabel": "Open all areas",
-    "builders": "Computers for builders"
+    "builders": "Computers for builders",
+    "access": "Access for everyone"
   },
   "common": {
     "loading": "Loading...",
@@ -303,7 +306,7 @@
   },
   "footer": {
     "tagline": "Intelligence, affordable for everyone.",
-    "mission": "evig makes access to intelligence affordable — curated tech, AI and robotics, fair repair, and a circular marketplace.",
+    "mission": "evig gives people computers, open software and knowledge, so they can build what they imagine.",
     "navigation": "Navigation",
     "services": "Services",
     "community": "Community",
@@ -344,7 +347,7 @@
       "ctaDiscover": "Bring your own",
       "positioning": "AI for everyone · Devices, help, training · Zurich",
       "titleSecondary": "Affordable for everyone.",
-      "lede": "evig makes used computers faster and sets them up with Linux, so you can build what you have in mind with AI.",
+      "lede": "evig gives people computers, open software and knowledge, so they can build what they imagine.",
       "ctaDonate": "Put one together"
     },
     "community": {
@@ -413,6 +416,23 @@
       "body": "We look at what can be swapped, fit it and set up Linux. You know the price beforehand.",
       "cta": "Have it made faster",
       "ctaLinux": "Discover Linux"
+    },
+    "software": {
+      "title": "Software that belongs to you.",
+      "body": "Linux that is on your side. Open programs instead of expensive licences. And what does not exist yet, you build yourself with AI.",
+      "cta": "See software",
+      "ctaAlternatives": "Open alternatives"
+    },
+    "learn": {
+      "title": "Learn what counts now.",
+      "body": "AI is changing how we work. People who can use it get better at what they already do, and build things that used to take a team. We show you how.",
+      "cta": "See workshops"
+    },
+    "access": {
+      "title": "So that money is never the reason.",
+      "body": "Some people only lack the start: a computer, an AI subscription, a place in a workshop. We bring them together with people who make it possible.",
+      "ctaAsk": "Ask for support",
+      "ctaGive": "Give support"
     }
   },
   "shop": {
@@ -937,8 +957,8 @@
   "services": {
     "meta": {
       "title": "For organisations — AI, robotics and open software",
-      "description": "We put AI and robotics to work, build web surfaces with open technology, and set up Linux. For organisations that know something has to change.",
-      "layoutTitle": "For organisations",
+      "description": "evig sets up Linux, finds open alternatives to expensive software and builds websites, apps and AI for your work with you.",
+      "layoutTitle": "Software and projects",
       "serviceDetailTitle": "Service Details",
       "serviceDetailDesc": "Professional IT services from evig in Zurich."
     },
@@ -951,14 +971,14 @@
       "schemaName": "Computer Repair & IT Services",
       "schemaDescription": "Professional computer repair, web development, data recovery, Linux support and hardware recycling.",
       "schemaCity": "Zurich",
-      "title": "Expert IT Services",
-      "subtitle": "Sustainable solutions for your technology needs. We combine technical expertise with environmental responsibility to deliver comprehensive IT solutions that save you money and reduce e-waste.",
-      "servicesTitle": "Our Services",
+      "title": "Software that belongs to you.",
+      "subtitle": "We set up Linux, find the open alternative to expensive programs and build with you what does not exist yet.",
+      "servicesTitle": "What we do for you",
       "servicesDescription": "Repair time varies depending on parts availability and typically takes a few weeks.",
       "noResults": "No services found matching the selected filters.",
-      "ctaTitle": "Ready to renew your technology?",
-      "ctaSubtitle": "Contact us today for a free consultation and discover how we can help you get the most out of your devices.",
-      "ctaContact": "Contact us",
+      "ctaTitle": "What do you want to build?",
+      "ctaSubtitle": "Tell us about it. The first conversation is free.",
+      "ctaContact": "Talk about a project",
       "ctaInventory": "Browse inventory",
       "pricingTbd": "On request",
       "details": "Details",
@@ -977,7 +997,27 @@
         "soon": "Coming soon"
       },
       "filterByCategory": "Filter by category",
-      "ctaEyebrow": "READY?"
+      "ctaEyebrow": "READY?",
+      "ctaComputer": "Put a computer together",
+      "ctaAlternatives": "Open alternatives",
+      "items": {
+        "linuxOpenSource": {
+          "title": "Set up Linux",
+          "body": "On your computer or on many. We help with the move and stay reachable when something sticks."
+        },
+        "openSourceSolutions": {
+          "title": "Move to open alternatives",
+          "body": "Away from licences that cost more every year. We find the open program that fits and move with you."
+        },
+        "aiAdoption": {
+          "title": "AI for your work",
+          "body": "We take one task that eats time today and build it with you, until someone on your side can run it."
+        },
+        "webDesign": {
+          "title": "Websites, apps and hosting",
+          "body": "From the idea to online, on open technology. What we build belongs to you."
+        }
+      }
     },
     "servicePage": {
       "comingSoonBanner": "This service is coming soon. Contact us to express your interest and be notified when it becomes available."
@@ -2055,51 +2095,78 @@
     },
     "eyebrows": {
       "propose": "PROPOSE"
+    },
+    "learn": {
+      "title": "Learn what counts now.",
+      "body": "AI is changing how we work. People who can use it get better at what they already do, and build things that used to take a team. We show you how.",
+      "tracks": "What you can learn",
+      "suggest": "Say you want this",
+      "items": {
+        "build": {
+          "title": "Build with AI",
+          "body": "From the first idea to a running website or app, even with no experience."
+        },
+        "work": {
+          "title": "AI in your job",
+          "body": "Texts, spreadsheets, research, customers: you practise on your own tasks and get better at what you already do."
+        },
+        "restart": {
+          "title": "Start again",
+          "body": "Is your job changing? Find out what AI takes over, what stays and what you make of it."
+        },
+        "linux": {
+          "title": "Linux every day",
+          "body": "Set it up, move over, find your way around. After that, your computer is yours again."
+        },
+        "own": {
+          "title": "Your own software",
+          "body": "Adapt open programs or write your own instead of paying for licences."
+        }
+      }
     }
   },
   "about": {
     "meta": {
       "title": "About us",
-      "description": "Why evig exists, what we stand for, and how we make access to intelligence affordable for everyone."
+      "description": "Why evig exists: computers, open software, knowledge and access, so everyone can build, learn and work better with AI."
     },
     "title": "About",
-    "mission": {
-      "badge": "Our mission",
-      "title": "Intelligence belongs to everyone",
-      "yearsExperience": "years of experience",
-      "quote": "Access to AI and robotics decides who gets to take part — it must not depend on your wallet.",
-      "paragraph1": "evig makes access to intelligence affordable: <strong>curated tech, AI and robotics</strong> at fair prices. A non-profit association in formation, run on a market-and-quality model — good and affordable because tech stays in circulation instead of ending up as waste.",
-      "paragraph2": "On top of that comes repair you can request through IT help — and a circular marketplace for tested second-hand tech. What works should stay in circulation.",
-      "imageAlt": "Curated tech at evig"
-    },
     "team": "The team",
     "history": "History",
     "values": "Our values",
     "join": "Get involved",
     "hero": {
-      "title": "Why evig exists",
-      "subtitle": "evig is a spin-off from Swiss circular IT — with one clear conviction: access to intelligence belongs to everyone."
-    },
-    "impactAreas": {
-      "title": "What we focus on",
-      "subtitle": "Three focus areas, one goal: make intelligence and good tech accessible to everyone.",
-      "hardware": {
-        "title": "Access to intelligence",
-        "description": "Curated, high-performance hardware, AI and robotics — affordable. We pick what genuinely delivers instead of selling junk."
-      },
-      "openSource": {
-        "title": "Repair for everyone",
-        "description": "Repair should be simple and affordable, so devices stay alive — with Linux and open source where it makes sense."
-      },
-      "community": {
-        "title": "Circular marketplace",
-        "description": "A marketplace for tested second-hand tech: buy, sell, pass it on. What works stays in circulation instead of on the scrap heap."
-      }
+      "title": "A good future gets built.",
+      "subtitle": "By everyone who can take part. evig is here to make that more people."
     },
     "cta": {
-      "title": "Join evig",
-      "description": "Whether you're looking for tech, want a device repaired, or want to support the idea — you're welcome at evig. Together we make intelligence and good tech accessible to everyone.",
+      "title": "Build with us",
+      "description": "With your skills, a device, money or an idea.",
       "button": "Get involved"
+    },
+    "belief": {
+      "title": "What we believe",
+      "p1": "Technology has made people freer again and again. AI is the next great step: with it, one person can learn, create and found what used to take a whole team.",
+      "p2": "That takes a computer that keeps up. Software that belongs to you. The knowledge to use it. And someone who helps when the money is missing."
+    },
+    "four": {
+      "title": "Four things, one aim",
+      "computers": {
+        "title": "Computers",
+        "body": "Good used computers, made faster with new parts and Linux."
+      },
+      "software": {
+        "title": "Open software",
+        "body": "Programs you can look into, change and keep."
+      },
+      "knowledge": {
+        "title": "Knowledge",
+        "body": "Workshops where you work on real tasks with AI."
+      },
+      "access": {
+        "title": "Access",
+        "body": "Support for people who cannot afford the start. We are building this now."
+      }
     }
   },
   "contact": {
@@ -3181,94 +3248,11 @@
   "getInvolved": {
     "meta": {
       "title": "Get involved",
-      "description": "Join our mission to reduce e-waste and make technology accessible to everyone. Become a member or partner."
+      "description": "Help with your skills, as a partner, with a donation or as a member, so more people can build and learn with AI."
     },
     "hero": {
-      "title": "Join our mission",
-      "subtitle": "Become part of a community that makes technology sustainable and accessible to everyone.",
-      "startBtn": "Get started",
-      "learnBtn": "Learn more"
-    },
-    "coreValues": {
-      "heading": "Our core values",
-      "items": [
-        {
-          "title": "Sustainability",
-          "description": "We believe in creating a sustainable future through responsible technology use and waste reduction."
-        },
-        {
-          "title": "Community",
-          "description": "Building strong communities through technology education and inclusive participation."
-        },
-        {
-          "title": "Innovation",
-          "description": "Finding creative solutions to make technology accessible and environmentally friendly."
-        },
-        {
-          "title": "Global impact",
-          "description": "Making a difference in local and global communities through technology."
-        }
-      ],
-      "sustainability": {
-        "title": "Sustainability",
-        "description": "We believe in creating a sustainable future through responsible technology use and waste reduction."
-      },
-      "community": {
-        "title": "Community",
-        "description": "Building strong communities through technology education and inclusive participation."
-      },
-      "innovation": {
-        "title": "Innovation",
-        "description": "Finding creative solutions to make technology accessible and environmentally friendly."
-      },
-      "globalImpact": {
-        "title": "Global impact",
-        "description": "Making a difference in local and global communities through technology."
-      }
-    },
-    "options": {
-      "heading": "Ways to get involved",
-      "items": [
-        {
-          "title": "Technical experts",
-          "description": "If you have experience with open-source software, hardware or electronics, we'd love to have you on our team.",
-          "features": [
-            "Work on meaningful projects",
-            "Share your expertise",
-            "Collaborate with the community",
-            "Develop new solutions"
-          ],
-          "cta": "Share your expertise"
-        },
-        {
-          "title": "Partnerships",
-          "description": "We collaborate with educational institutions and organizations to create meaningful programs and opportunities.",
-          "features": ["Education programs", "Community initiatives", "Sustainable solutions"],
-          "cta": "Become a partner"
-        },
-        {
-          "title": "Donate",
-          "description": "Support our mission to make technology sustainable and accessible to everyone. Your contribution helps us continue our work.",
-          "features": [
-            "Support sustainable technology",
-            "Help reduce e-waste",
-            "Enable community programs",
-            "Make technology accessible"
-          ],
-          "cta": "Donate now"
-        },
-        {
-          "title": "Association membership",
-          "description": "Become an official member of the association and take on shared responsibility. Members vote on important decisions.",
-          "features": [
-            "Voting rights on association decisions",
-            "Part of the official membership list",
-            "Annual fee CHF 50 (reduced CHF 20)",
-            "Financial support of the mission"
-          ],
-          "cta": "Become a member"
-        }
-      ]
+      "title": "Help everyone take part in building.",
+      "subtitle": "Some give time, some knowledge, some a device or money. Each of these moves someone forward."
     },
     "testimonials": {
       "heading": "What our community says",
@@ -3281,8 +3265,8 @@
       ]
     },
     "cta": {
-      "heading": "Ready to make a difference?",
-      "body": "Join our community of changemakers and help us create a more sustainable future through technology.",
+      "heading": "Another idea?",
+      "body": "Write to us. The best things often start this way.",
       "contactBtn": "Contact us",
       "workshopsBtn": "Discover workshops",
       "readyHeading": "Ready to get started?",
@@ -3663,6 +3647,24 @@
     "careers": {
       "title": "Careers at evig",
       "subtitle": "Open positions at evig — employment and contract work."
+    },
+    "ways": {
+      "experts": {
+        "title": "Your skills",
+        "body": "Upgrade computers, set up Linux, build software, give workshops."
+      },
+      "partners": {
+        "title": "A partnership",
+        "body": "For schools, companies and organisations that want to help people work with AI."
+      },
+      "donate": {
+        "title": "A donation",
+        "body": "A device that is still good, or money for someone who wants to start."
+      },
+      "member": {
+        "title": "A membership",
+        "body": "You have a vote on where evig goes. CHF 50 a year, reduced CHF 20."
+      }
     }
   },
   "knowhow": {
@@ -4214,18 +4216,19 @@
   "donate": {
     "meta": {
       "title": "Donate",
-      "description": "Help directly. Every donation rescues devices from e-waste and makes technology accessible to everyone."
+      "description": "A computer, an AI subscription or a place in a workshop: with it, someone can learn, work better and build their own things."
     },
     "hero": {
-      "title": "Help directly.",
+      "title": "Give someone",
       "body": "Every donation rescues devices from e-waste, extends lifecycles and enables technology for people who couldn't otherwise afford it.",
       "cta": "Transfer now",
-      "positioning": "Support · Circular economy · Zürich",
-      "titleSecondary": "Immediately effective.",
-      "lede": "Every donation rescues devices from e-waste and gives technology to people who otherwise could not afford it.",
+      "positioning": "Give support",
+      "titleSecondary": "a start.",
+      "lede": "A computer, an AI subscription or a place in a workshop: with it, someone can learn, work better and build their own things.",
       "sublede": "Money to our account or a device that can live on — both help directly.",
       "ctaMoney": "Donate money",
-      "ctaDevice": "Donate a device"
+      "ctaDevice": "Donate a device",
+      "ctaAccess": "Where it goes"
     },
     "transparency": {
       "label": "Transparency",
@@ -8554,6 +8557,63 @@
         "body": "We do not repair screens and defects ourselves. In IT help you find someone who can.",
         "cta": "To IT help"
       }
+    }
+  },
+  "access": {
+    "meta": {
+      "title": "Access for everyone",
+      "description": "A computer, an AI subscription or a place in a workshop for people who cannot afford one right now. Ask, or give."
+    },
+    "hero": {
+      "title": "So that money is never the reason.",
+      "body": "A good computer, an AI subscription, a place in a workshop: that is how someone starts to learn, to work better, to build something of their own. evig brings people who need it together with people who make it possible.",
+      "ctaAsk": "Ask for support",
+      "ctaGive": "Give support"
+    },
+    "what": {
+      "title": "One start, three forms",
+      "computer": {
+        "title": "A computer",
+        "body": "Upgraded, set up with Linux and ready for real work."
+      },
+      "ai": {
+        "title": "An AI subscription",
+        "body": "In your name, for a few months, so you can learn and build."
+      },
+      "place": {
+        "title": "A place in a workshop",
+        "body": "Learning to work with AI, especially when everything in your job is changing."
+      }
+    },
+    "steps": {
+      "title": "How it goes",
+      "tell": {
+        "title": "You tell us what you plan",
+        "body": "A few sentences are enough."
+      },
+      "match": {
+        "title": "We look for someone who makes it possible",
+        "body": "A person, a company, a donated device."
+      },
+      "start": {
+        "title": "You start",
+        "body": "And one day, perhaps, you make it possible for the next person."
+      }
+    },
+    "honest": {
+      "title": "Where we stand",
+      "body": "We are building this now. evig is a non-profit association being founded and has no account of its own yet. We already collect requests and pledges, but cannot promise anything yet."
+    },
+    "form": {
+      "title": "Ask or give",
+      "lede": "Write us a few sentences. We reply by email.",
+      "role": "What is it about?",
+      "need": "I need support",
+      "give": "I want to give support",
+      "what": "With what?",
+      "other": "Something else",
+      "note": "Your message",
+      "notePlaceholder": "What do you plan, and what is missing? Or: what would you like to give?"
     }
   }
 }

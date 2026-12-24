@@ -6,8 +6,6 @@ import { Button } from '@/components/ui/button';
 import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { BUILD_ANCHORS, BUILD_CONFIGS, LINUX_CHOICES } from '@/config/builds';
-import { ROUTES } from '@/config/routes';
 import { apiFetch } from '@/lib/api/client';
 
 type Option = { value: string; label: string };
@@ -44,60 +42,74 @@ function Choice({
   );
 }
 
-/** Ask for a computer, or for one's own to be made faster. */
-export function BuildRequest() {
-  const t = useTranslations('build');
-  const [source, setSource] = useState('used');
-  const [config, setConfig] = useState('unsure');
-  const [linux, setLinux] = useState<string>(LINUX_CHOICES[0]);
+export interface RequestQuestion {
+  id: string;
+  label: string;
+  options: Option[];
+  initial: string;
+}
+
+/**
+ * A few choices, a few sentences and an email address. The answers arrive as
+ * one message at /api/suggestions.
+ *
+ * A link can bring a choice along as `#<anchor>-<option value>`.
+ */
+export function RequestForm({
+  anchor,
+  page,
+  subject,
+  questions,
+  noteLabel,
+  notePlaceholder,
+}: {
+  /** Id of the section this form stands in. */
+  anchor: string;
+  page: string;
+  subject: string;
+  questions: RequestQuestion[];
+  noteLabel: string;
+  notePlaceholder: string;
+}) {
+  const t = useTranslations('build.request');
+  const [answers, setAnswers] = useState(() =>
+    Object.fromEntries(questions.map(({ id, initial }) => [id, initial])),
+  );
   const [note, setNote] = useState('');
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
-  // A link elsewhere on the site can bring the choice along:
-  // `#request-mine`, `#request-builder`.
   useEffect(() => {
     const read = () => {
-      const choice = window.location.hash.replace(`#${BUILD_ANCHORS.request}-`, '');
-      if (choice === 'mine') setSource('mine');
-      else if (BUILD_CONFIGS.some(({ id }) => id === choice)) setConfig(choice);
-      else return;
-      document.getElementById(BUILD_ANCHORS.request)?.scrollIntoView();
+      const value = window.location.hash.replace(`#${anchor}-`, '');
+      const question = questions.find(({ options }) => options.some((o) => o.value === value));
+      if (!question) return;
+      setAnswers((current) => ({ ...current, [question.id]: value }));
+      document.getElementById(anchor)?.scrollIntoView();
     };
     read();
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
-  }, []);
-
-  const sources: Option[] = [
-    { value: 'used', label: t('request.used') },
-    { value: 'mine', label: t('request.mine') },
-  ];
-  const configs: Option[] = [
-    ...BUILD_CONFIGS.map(({ id }) => ({ value: id, label: t(`configs.${id}.title`) })),
-    { value: 'unsure', label: t('request.unsure') },
-  ];
+    // The questions are fixed for the life of the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anchor]);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setState('sending');
-    const picked = (options: Option[], value: string) =>
-      options.find((option) => option.value === value)?.label ?? value;
+    const lines = questions.map(({ id, label, options }) => {
+      const picked = options.find((option) => option.value === answers[id]);
+      return `${label}: ${picked?.label ?? ''}`;
+    });
     const { error } = await apiFetch('/api/suggestions', {
       method: 'POST',
       body: {
-        suggestion: [
-          `${t('request.source')}: ${picked(sources, source)}`,
-          `${t('request.config')}: ${picked(configs, config)}`,
-          `${t('request.linux')}: ${linux}`,
-          '',
-          note.trim(),
-        ].join('\n'),
+        suggestion: [...lines, '', note.trim()].join('\n'),
         contact: email.trim(),
-        page: ROUTES.public.builders,
+        page,
         url: `${window.location.origin}${window.location.pathname}`,
-        pageTitle: t('meta.title'),
-        pageSection: t('request.title'),
+        pageTitle: subject,
+        pageSection: anchor,
         feedbackScope: 'page',
         selectedElements: [],
         timestamp: new Date().toISOString(),
@@ -109,35 +121,36 @@ export function BuildRequest() {
   if (state === 'sent') {
     return (
       <p role="status" className="ui-public-display-md">
-        {t('request.sent')}
+        {t('sent')}
       </p>
     );
   }
 
   return (
     <form onSubmit={submit} className="space-y-8">
-      <Choice label={t('request.source')} options={sources} value={source} onChange={setSource} />
-      <Choice label={t('request.config')} options={configs} value={config} onChange={setConfig} />
-      <Choice
-        label={t('request.linux')}
-        options={LINUX_CHOICES.map((name) => ({ value: name, label: name }))}
-        value={linux}
-        onChange={setLinux}
-      />
-      <FormField label={t('request.note')} htmlFor="build-note" required>
+      {questions.map(({ id, label, options }) => (
+        <Choice
+          key={id}
+          label={label}
+          options={options}
+          value={answers[id]}
+          onChange={(value) => setAnswers((current) => ({ ...current, [id]: value }))}
+        />
+      ))}
+      <FormField label={noteLabel} htmlFor={`${anchor}-note`} required>
         <Textarea
-          id="build-note"
+          id={`${anchor}-note`}
           value={note}
           onChange={(event) => setNote(event.target.value)}
-          placeholder={t('request.notePlaceholder')}
+          placeholder={notePlaceholder}
           rows={4}
           maxLength={4000}
           required
         />
       </FormField>
-      <FormField label={t('request.email')} htmlFor="build-email" required>
+      <FormField label={t('email')} htmlFor={`${anchor}-email`} required>
         <Input
-          id="build-email"
+          id={`${anchor}-email`}
           type="email"
           autoComplete="email"
           value={email}
@@ -148,11 +161,11 @@ export function BuildRequest() {
       </FormField>
       {state === 'failed' && (
         <p role="alert" className="text-sm text-error-600">
-          {t('request.failed')}
+          {t('failed')}
         </p>
       )}
       <Button type="submit" variant="primary" size="lg" disabled={state === 'sending'}>
-        {state === 'sending' ? t('request.sending') : t('request.submit')}
+        {state === 'sending' ? t('sending') : t('submit')}
       </Button>
     </form>
   );
