@@ -32,18 +32,18 @@ export default function SubmitPostPage() {
   } = useBlogSubmitForm();
 
   const hero = (
-    <div className="relative">
-      <PageHero title={t('pageTitle')} subtitle={t('pageSubtitle')} />
-      <div className="absolute top-4 left-4 sm:left-8">
+    <>
+      <div className="ui-public-column pt-6">
         <Link
           href={ROUTES.public.blog}
-          className="inline-flex items-center text-text-secondary hover:text-text-primary transition-colors bg-surface-base px-4 py-2 rounded-lg"
+          className="inline-flex min-h-touch items-center gap-2 text-text-secondary transition-colors hover:text-text-primary"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" />
+          <ArrowLeft className="h-4 w-4" />
           {t('backToBlog')}
         </Link>
       </div>
-    </div>
+      <PageHero title={t('pageTitle')} subtitle={t('pageSubtitle')} />
+    </>
   );
 
   if (submitStatus === 'success') {
@@ -92,7 +92,7 @@ export default function SubmitPostPage() {
                   type="button"
                   variant="ghost"
                   onClick={() => setSubmissionType(type)}
-                  className={`flex-col items-start text-left h-auto p-6 rounded-lg border-2 transition-all ${isActive ? 'border-action bg-action-muted' : 'border hover:border-strong'}`}
+                  className={`flex-col items-start whitespace-normal text-left h-auto p-6 rounded-lg border-2 transition-all ${isActive ? 'border-action bg-action-muted' : 'border hover:border-strong'}`}
                 >
                   {isIdea ? (
                     <Lightbulb

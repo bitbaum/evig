@@ -180,6 +180,18 @@
   ::file-selector-button {
     border-color: var(--border-default);
   }
+
+  /* One long German word must not make a phone page scroll sideways. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+
+    @media (width < 40rem) {
+      hyphens: auto;
+      hyphenate-limit-chars: 16 6 6;
+    }
+  }
 }
 
 @utility animate-in {
