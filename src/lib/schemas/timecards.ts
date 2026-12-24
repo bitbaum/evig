@@ -159,19 +159,3 @@ export interface Timecard {
   updated_at: string;
   entries: TimecardEntry[];
 }
-
-export function validateTimecardDraft(data: unknown) {
-  return timecardDraftSchema.safeParse(data);
-}
-
-export function validateSubmitTimecard(data: unknown) {
-  return submitTimecardSchema.safeParse(data);
-}
-
-export function validateReviewTimecard(data: unknown) {
-  return reviewTimecardSchema.safeParse(data);
-}
-
-export function validateTimecardAssist(data: unknown) {
-  return timecardAssistSchema.safeParse(data);
-}

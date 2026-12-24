@@ -32,7 +32,6 @@ vi.mock('@/lib/api/middleware', async () => ({
 const mockSelect = vi.fn();
 const mockInsert = vi.fn();
 const mockValues = vi.fn();
-const mockReturning = vi.fn();
 
 vi.mock('@/db', () => ({
   db: {

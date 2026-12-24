@@ -86,7 +86,6 @@ vi.mock('@/config/appointment-status', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { getUserServiceAppointments, hasPendingAppointmentForService } from '../db-services';
 
 // ---------------------------------------------------------------------------

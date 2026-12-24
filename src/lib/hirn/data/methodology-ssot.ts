@@ -799,30 +799,3 @@ export function getReferencesByMethodology(methodologyId: MethodologyId): Scient
     .map((refId) => SCIENTIFIC_REFERENCES[refId])
     .filter((ref): ref is ScientificReference => ref !== undefined);
 }
-
-export function getPillarByMethodology(methodologyId: MethodologyId): Pillar | null {
-  const methodology = METHODOLOGIES[methodologyId];
-  if (!methodology.pillar) return null;
-
-  const pillarKeys: PillarId[] = ['environment', 'society', 'education'];
-  const pillarKey = pillarKeys.find((key) => THREE_PILLARS[key].name === methodology.pillar);
-
-  return pillarKey ? THREE_PILLARS[pillarKey] : null;
-}
-
-export function getMethodologiesByPillar(pillarId: PillarId): Methodology[] {
-  const pillar = THREE_PILLARS[pillarId];
-  return pillar.methodologies.map((id) => METHODOLOGIES[id]);
-}
-
-export function getCO2Savings(deviceType: string, count: number): number {
-  const ref = CO2_REFERENCE_VALUES[deviceType];
-  if (!ref) return 0;
-  return count * (ref.production_kg - ref.refurbishment_kg);
-}
-
-export function getEWasteAvoided(deviceType: string, count: number): number {
-  const weight = DEVICE_WEIGHTS[deviceType];
-  if (!weight) return 0;
-  return count * weight.weight_kg;
-}

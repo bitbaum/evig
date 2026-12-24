@@ -7,7 +7,7 @@ import { withAuth } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiNotFound, apiBadRequest } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { db } from '@/db';
-import { subscriptionPools, poolMemberships } from '@/db/schema';
+import { poolMemberships } from '@/db/schema';
 import { eq, and } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { POOL_MEMBERSHIP_STATUS } from '@/config/database';

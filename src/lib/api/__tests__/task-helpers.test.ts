@@ -54,7 +54,6 @@ vi.mock('@/lib/services/notifications', () => ({
 }));
 
 // Import AFTER mocks
-import type { Mock } from 'vitest';
 import { createInAppNotifications } from '@/lib/api/task-helpers';
 import { db } from '@/db';
 

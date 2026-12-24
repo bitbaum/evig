@@ -1,10 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import {
-  getAllAlternatives,
-  getAlternativeById,
-  getCategoryById,
-} from '@/config/open-source-registry';
+import { getAlternativeById, getCategoryById } from '@/config/open-source-registry';
 import { AlternativeDetail } from '../components/AlternativeDetail';
 import { ORG } from '@/config/org';
 import { getTranslations } from 'next-intl/server';
@@ -46,7 +42,7 @@ export default async function AlternativeDetailPage({
 }: {
   params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug, locale } = await params;
+  const { slug } = await params;
   const alternative = getAlternativeById(slug);
 
   if (!alternative) {

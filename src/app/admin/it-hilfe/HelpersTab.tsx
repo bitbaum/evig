@@ -10,11 +10,11 @@ import { adminInteractive } from '@/lib/admin-ui';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Select } from '@/components/ui/select';
-import { HelpCircle, UserCheck, ShieldCheck, Ban } from 'lucide-react';
+import { UserCheck, ShieldCheck, Ban } from 'lucide-react';
 import { SWISS_CANTONS } from '@/config/swiss-cantons';
 import { HELPER_STATUS, HELPER_STATUS_LABELS } from '@/config/helper-status';
-import type { HelperRow, PaginatedResponse, HelperFilter, Stats } from './types';
-import { StatsCard, SkillTag } from './shared';
+import type { HelperRow, PaginatedResponse, HelperFilter } from './types';
+import { SkillTag } from './shared';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable';
 
@@ -24,7 +24,6 @@ interface HelpersTabProps {
   setHelpFilter: React.Dispatch<React.SetStateAction<HelperFilter>>;
   helpOffset: number;
   setHelpOffset: React.Dispatch<React.SetStateAction<number>>;
-  stats: Stats | null;
   onAction: (helperId: string, action: string) => void;
 }
 
@@ -34,7 +33,6 @@ export function HelpersTab({
   setHelpFilter,
   helpOffset,
   setHelpOffset,
-  stats,
   onAction,
 }: HelpersTabProps) {
   const t = useTranslations('admin.itHilfe.helpers');

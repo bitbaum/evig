@@ -54,7 +54,7 @@ describe('getFollowUpStatusColor', () => {
 // open-source-registry.ts — category, alternative, and proprietary lookups
 // ============================================================================
 
-import { evaluate, typoCases, words } from '@bitbaum/searchkit';
+import { evaluate, typoCases } from '@bitbaum/searchkit';
 import {
   getCategoryById,
   getAlternativeById,

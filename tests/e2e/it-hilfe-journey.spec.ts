@@ -96,7 +96,7 @@ test.describe('IT-Hilfe dual-persona journey', () => {
 
     // 2. User (techniker) submits offer
     await loginWithCredentials(page, `/it-hilfe/${requestId}`, techniker.email, techniker.password);
-    const { offerId } = await submitItHilfeOffer(page.request, requestId);
+    await submitItHilfeOffer(page.request, requestId);
     await page.reload();
     await expect(
       page.getByRole('button', { name: /Angebot zurückziehen|Withdraw offer/i }),

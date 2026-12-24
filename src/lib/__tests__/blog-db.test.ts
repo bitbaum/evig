@@ -122,7 +122,6 @@ vi.mock('@/lib/blog', () => ({}));
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { getAllPosts, getPostBySlug, getAllCategories, getPostsByCategory } from '../blog-db';
 import { DEFAULT_BLOG_AUTHOR } from '@/config/org';
 

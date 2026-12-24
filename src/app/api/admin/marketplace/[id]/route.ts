@@ -9,7 +9,7 @@ import {
 } from '@/db/schema';
 import { MARKETPLACE_STATUS } from '@/config/marketplace-status';
 import { appendIntakeEvent } from '@/lib/intake/timeline';
-import { eq, ne, sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { withAdmin } from '@/lib/api/middleware';
 import { apiError, apiSuccess, apiNotFound, apiBadRequest } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';

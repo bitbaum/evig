@@ -3,7 +3,6 @@
  * GET/PATCH/DELETE /api/admin/hr/vacancies/[id]
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';
 import { updateVacancySchema } from '@/lib/schemas/hr-vacancies';
@@ -12,8 +11,6 @@ import { db } from '@/db';
 import { jobPostings } from '@/db/schema/hr-vacancies';
 import { eq } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
-
-type Params = { id: string };
 
 export const GET = withAdmin<{ id: string }>('team', async (_request, _session, context) => {
   try {

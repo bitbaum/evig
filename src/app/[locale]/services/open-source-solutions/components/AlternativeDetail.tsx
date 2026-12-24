@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   ArrowRight,
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import Heading from '@/components/ui/Heading';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

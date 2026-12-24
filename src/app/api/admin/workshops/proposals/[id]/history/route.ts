@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { workshopProposals } from '@/db/schema';
 import { eq } from 'drizzle-orm';

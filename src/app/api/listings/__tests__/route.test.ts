@@ -491,7 +491,6 @@ describe('GET /api/listings — with items', () => {
       .fn()
       .mockResolvedValue([{ listing_id: 'listing-1', key: 'RAM', value: '16GB', unit: null }]);
     const mockSpecsWhere = vi.fn().mockReturnValue({ orderBy: mockSpecsOrderBy });
-    const mockSpecsFrom = vi.fn().mockReturnValue({ where: mockSpecsWhere });
     // Second call to mockFrom returns the specs chain
     mockFrom.mockReturnValueOnce({
       innerJoin: mockInnerJoin,

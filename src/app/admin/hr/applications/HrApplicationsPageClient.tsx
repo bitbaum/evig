@@ -7,7 +7,6 @@ import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import { AdminListShell } from '@/components/admin/AdminListShell';
 import { AdminStatsStrip } from '@/components/admin/AdminStatsStrip';
 import { AdminFilterBar } from '@/components/admin/AdminFilterBar';
-import { Button } from '@/components/ui/button';
 import { ROUTES } from '@/config/routes';
 import {
   APPLICATION_STATUS,

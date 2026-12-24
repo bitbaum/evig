@@ -5,7 +5,6 @@
  * Super admins can approve or reject permission requests.
  */
 
-import { NextRequest } from 'next/server';
 import { sql } from 'drizzle-orm';
 import { withAdmin } from '@/lib/api/middleware';
 import { isSuperAdmin } from '@/lib/permissions';

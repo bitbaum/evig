@@ -34,7 +34,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
   const t = await getTranslations({ locale, namespace: 'changelog' });
   const releases = getChangelogReleases();
   const latest = getLatestRelease();
-  const navItems = buildChangelogNav(locale);
+  const navItems = buildChangelogNav();
   const latestDateShort = formatChangelogDateShort(latest.date, locale);
 
   return (

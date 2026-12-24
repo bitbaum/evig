@@ -10,14 +10,6 @@ import { eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { users } from '@/db/schema';
 
-export {
-  freeFallbackModel,
-  isFreeRoutedModel,
-  isPaidHirnLink,
-  paidFlagForModel,
-  restrictChainForCaller,
-} from './model-cost';
-
 export async function callerMayUsePaidHirn(userId?: string): Promise<boolean> {
   if (!userId) return false;
 

@@ -20,7 +20,6 @@ vi.mock('@/lib/auth/config', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import { hashPassword, verifyPassword, constantTimeCompare, generateToken } from '../password';
 
 // ============================================================================

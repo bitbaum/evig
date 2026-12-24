@@ -6,7 +6,7 @@
 
 import { db } from '@/db';
 import { hirnChatHistory } from '@/db/schema';
-import { eq, and, asc, desc, sql, or, isNull, count } from 'drizzle-orm';
+import { eq, and, asc, sql, or, isNull } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { getChatResponse, type Message } from './providers';
 import { SYSTEM_PROMPT } from './system-prompt';

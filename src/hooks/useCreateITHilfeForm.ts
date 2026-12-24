@@ -31,7 +31,7 @@ export function useCreateITHilfeForm(
   errorGeneric: string,
   preferredTechnicianId: string = '',
 ) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);

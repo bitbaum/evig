@@ -5,26 +5,6 @@
  * Replaces inconsistent loading patterns across pages.
  */
 
-import { Loader2 } from 'lucide-react';
-import { TYPOGRAPHY, SPACING } from '@/config/ui';
-
-interface LoadingSpinnerProps {
-  message?: string;
-  className?: string;
-}
-
-export function LoadingSpinner({
-  message = 'Wird geladen...',
-  className = '',
-}: LoadingSpinnerProps) {
-  return (
-    <div className={`flex flex-col items-center justify-center ${SPACING.cardLarge} ${className}`}>
-      <Loader2 className="w-8 h-8 animate-spin text-action mb-3" />
-      <p className={`${TYPOGRAPHY.body} text-text-secondary`}>{message}</p>
-    </div>
-  );
-}
-
 interface LoadingSkeletonProps {
   count?: number;
   className?: string;

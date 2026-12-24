@@ -107,9 +107,7 @@ export function ProductDimensionFields({
               className="flex items-center gap-2 text-sm text-text-secondary mb-1"
             >
               <span>{t('price')}</span>
-              {aiMetadata.verkaufspreis && (
-                <AIFieldIndicator source={aiMetadata.verkaufspreis} fieldName="verkaufspreis" />
-              )}
+              {aiMetadata.verkaufspreis && <AIFieldIndicator source={aiMetadata.verkaufspreis} />}
             </label>
             <Input
               id="dimension-price"

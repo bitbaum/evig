@@ -13,7 +13,6 @@ import {
   listingImages,
   marketplaceOrders,
   marketplaceOrderItems,
-  sellerProfiles,
   users,
 } from '@/db/schema';
 import { eq, and, sql, inArray } from 'drizzle-orm';

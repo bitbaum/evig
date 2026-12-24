@@ -82,7 +82,6 @@ export function SingleCaptureForm({ form, reviewRef }: SingleCaptureFormProps) {
           formData={form.formData}
           aiMetadata={form.aiMetadata}
           showAdvanced={form.showAdvanced}
-          isEditMode={form.isEditMode}
           onFieldChange={form.handleChange}
           onSpecChange={form.handleSpecChange}
           onCategoryChange={form.handleKategorieChange}

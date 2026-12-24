@@ -18,53 +18,6 @@ export interface BuildRecommendation {
   note: string;
 }
 
-export const USE_CASE_OPTIONS = [
-  {
-    id: 'office',
-    name: 'Büro & Business',
-    description: 'E-Mail, Dokumente, Web-Browsing, Videoanrufe',
-  },
-  {
-    id: 'creative',
-    name: 'Kreativarbeit',
-    description: 'Foto-/Videobearbeitung, Design, Content-Erstellung',
-  },
-  {
-    id: 'gaming',
-    name: 'Gaming',
-    description: 'Moderne Spiele, Streaming, Hochleistungs-Computing',
-  },
-  {
-    id: 'development',
-    name: 'Softwareentwicklung',
-    description: 'Programmierung, Tests, mehrere VMs, Kompilierung',
-  },
-  {
-    id: 'server',
-    name: 'Server/NAS',
-    description: 'Dateiserver, Medienserver, Heimautomatisierung',
-  },
-  {
-    id: 'ai',
-    name: 'KI/Maschinelles Lernen',
-    description: 'Modelltraining, Datenverarbeitung, CUDA-Workloads',
-  },
-] as const;
-
-export const PERFORMANCE_OPTIONS = [
-  { id: 'basic', name: 'Grundlegend', description: 'Leichte Aufgaben, ausreichende Leistung' },
-  { id: 'moderate', name: 'Moderat', description: 'Ausgewogene Leistung für die meisten Aufgaben' },
-  { id: 'high', name: 'Hoch', description: 'Starke Leistung für anspruchsvolle Aufgaben' },
-  { id: 'extreme', name: 'Extrem', description: 'Spitzenleistung, keine Kompromisse' },
-] as const;
-
-export const BUDGET_OPTIONS = [
-  { value: '300-500', label: 'CHF 300-500' },
-  { value: '500-800', label: 'CHF 500-800' },
-  { value: '800-1200', label: 'CHF 800-1200' },
-  { value: '1200+', label: 'CHF 1200+' },
-] as const;
-
 /**
  * Honest component-tier recommendation per use case. No prices/stock/locations —
  * we don't fabricate a catalogue; the UI links to the real marketplace.

@@ -81,11 +81,13 @@ vi.mock('@/lib/schemas/protocols', () => ({
   },
 }));
 
+const mockGetProtocolById = vi.fn();
 const mockGetActionLinks = vi.fn();
 const mockLinkActionItemToTask = vi.fn();
 const mockLinkActionItemToDecision = vi.fn();
 
 vi.mock('@/lib/services/protocols', () => ({
+  getProtocolById: (...args: unknown[]) => mockGetProtocolById(...args),
   getActionLinks: (...args: unknown[]) => mockGetActionLinks(...args),
   linkActionItemToTask: (...args: unknown[]) => mockLinkActionItemToTask(...args),
   linkActionItemToDecision: (...args: unknown[]) => mockLinkActionItemToDecision(...args),
@@ -139,6 +141,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   mockAuth.mockResolvedValue(MOCK_SESSION);
   mockGetDbUserId.mockResolvedValue({ dbUserId: 'db-user-1' });
+  mockGetProtocolById.mockResolvedValue({ id: 'proto-1', status: 'review' });
   mockGetActionLinks.mockResolvedValue(MOCK_LINKS);
   mockLinkActionItemToTask.mockResolvedValue({ taskId: 'task-new', linkId: 'link-new' });
   mockLinkActionItemToDecision.mockResolvedValue({ decisionId: 'dec-new', linkId: 'link-new' });
@@ -296,5 +299,24 @@ describe('POST /api/protocols/[id]/actions — decision link success', () => {
       decisionData,
       'db-user-1',
     );
+  });
+});
+
+describe('/api/protocols/[id]/actions — a private protocol of someone else', () => {
+  beforeEach(() => mockGetProtocolById.mockResolvedValue(null));
+
+  it('shows no links', async () => {
+    const response = await GET(makeGetRequest(), makeContext());
+    expect(response.status).toBe(404);
+    expect(mockGetActionLinks).not.toHaveBeenCalled();
+  });
+
+  it('creates no task', async () => {
+    const response = await POST(
+      makePostRequest({ action_item_id: 'item-1', link_type: 'task', task_data: { title: 'X' } }),
+      makeContext(),
+    );
+    expect(response.status).toBe(404);
+    expect(mockLinkActionItemToTask).not.toHaveBeenCalled();
   });
 });

@@ -257,67 +257,6 @@ export function getButtonVariant(variant: keyof typeof buttonVariants) {
 }
 
 /**
- * Card/Container variants
- */
-export const containerVariants = {
-  default: {
-    bg: 'bg-surface-base',
-    text: 'text-text-primary',
-    border: 'border-subtle',
-  },
-  elevated: {
-    bg: 'bg-surface-base',
-    text: 'text-text-primary',
-    border: 'border-subtle',
-    shadow: 'shadow-xs',
-  },
-  subtle: {
-    bg: 'bg-surface-raised',
-    text: 'text-text-primary',
-    border: 'border-subtle',
-  },
-  primary: {
-    bg: 'bg-action-muted',
-    text: 'text-text-primary',
-    border: 'border-action/20',
-  },
-} as const;
-
-/**
- * Mobile-first responsive utilities
- */
-export const responsive = {
-  text: {
-    xs: 'text-xs sm:text-sm',
-    sm: 'text-sm sm:text-base',
-    base: 'text-base sm:text-lg',
-    lg: 'text-lg sm:text-xl',
-    xl: 'text-xl sm:text-2xl',
-    '2xl': 'text-2xl sm:text-3xl',
-    '3xl': 'text-3xl sm:text-4xl',
-  },
-  padding: {
-    sm: 'p-2 sm:p-4',
-    base: 'p-4 sm:p-6',
-    lg: 'p-6 sm:p-8',
-  },
-  gap: {
-    sm: 'gap-2 sm:gap-4',
-    base: 'gap-4 sm:gap-6',
-    lg: 'gap-6 sm:gap-8',
-  },
-} as const;
-
-/**
- * Touch target utilities (minimum 44x44px for accessibility)
- */
-export const touchTarget = {
-  base: 'min-h-touch min-w-touch',
-  sm: 'min-h-[36px] min-w-[36px]',
-  lg: 'min-h-[48px] min-w-[48px]',
-} as const;
-
-/**
  * Semantic component primitives.
  *
  * These are the design adapter layer: public and admin components should

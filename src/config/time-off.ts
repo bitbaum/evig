@@ -39,13 +39,6 @@ export type TimeOffStatus = (typeof TIME_OFF_STATUSES)[keyof typeof TIME_OFF_STA
 
 export const TIME_OFF_STATUS_OPTIONS = Object.values(TIME_OFF_STATUSES);
 
-export const TIME_OFF_STATUS_LABELS: Record<TimeOffStatus, string> = {
-  pending: 'Ausstehend',
-  approved: 'Genehmigt',
-  rejected: 'Abgelehnt',
-  cancelled: 'Zurückgezogen',
-};
-
 export const TIME_OFF_LIMITS = {
   MAX_NOTE_LENGTH: 1000,
   MAX_REVIEW_NOTE_LENGTH: 1000,
@@ -55,10 +48,6 @@ export const TIME_OFF_LIMITS = {
 
 export function getTimeOffKindLabel(kind: string): string {
   return TIME_OFF_KIND_LABELS[kind as TimeOffKind] ?? kind;
-}
-
-export function getTimeOffStatusLabel(status: string): string {
-  return TIME_OFF_STATUS_LABELS[status as TimeOffStatus] ?? status;
 }
 
 /** Map a request kind to the timecard entry category used when materialising. */

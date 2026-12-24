@@ -16,4 +16,4 @@ export { useLocationForm } from './useLocationForm';
 
 // Types & Constants
 export type { LocationFormData, AccessibilityInfo, LocationType, SubmitResult } from './types';
-export { LOCATION_TYPES, FACILITIES, SWISS_CANTONS, INITIAL_LOCATION_FORM_DATA } from './types';
+export { LOCATION_TYPES } from './types';

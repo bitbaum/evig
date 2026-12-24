@@ -27,12 +27,10 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { withAdmin, ValidSession } from '@/lib/api/middleware';
-import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';
-import { getDbUserId } from '@/lib/api/task-helpers';
-import { isSuperAdmin } from '@/lib/permissions';
-import { getProtocolById, processTranscript } from '@/lib/services/protocols';
+import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
+import { processTranscript } from '@/lib/services/protocols';
 import { ERROR_MESSAGES } from '@/config/error-messages';
-import { PROTOCOL_STATUSES } from '@/config/protocols';
+import { openProtocol } from '@/lib/protocols/access';
 import { logger } from '@/lib/logger';
 import { validateAudioUpload } from '@/lib/protocols/audio-validation';
 import { validateTextUpload } from '@/lib/protocols/upload';
@@ -52,19 +50,9 @@ export const POST = withAdmin<RouteParams>(
       const protocolId = context?.params?.id;
       if (!protocolId) return apiBadRequest(ERROR_MESSAGES.PROTOCOL_ID_REQUIRED);
 
-      const userLookup = await getDbUserId(session);
-      if ('error' in userLookup) return userLookup.error;
-      const { dbUserId } = userLookup;
-      const isAdmin = isSuperAdmin(session.user.email);
-
-      const protocol = await getProtocolById(protocolId, dbUserId, isAdmin);
-      if (!protocol) return apiNotFound('Protokoll');
-      if (
-        protocol.status !== PROTOCOL_STATUSES.DRAFT &&
-        protocol.status !== PROTOCOL_STATUSES.REVIEW
-      ) {
-        return apiBadRequest(ERROR_MESSAGES.PROTOCOL_NOT_EDITABLE);
-      }
+      const opened = await openProtocol(session, protocolId, { toEdit: true });
+      if ('error' in opened) return opened.error;
+      const { dbUserId } = opened;
 
       // ─── Parse multipart body ─────────────────────────────────────────
       // Streamed via busboy — request.formData() fails for bodies above

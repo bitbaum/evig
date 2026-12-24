@@ -4,8 +4,7 @@
 
 import { db } from '@/db';
 import { jobPostings, jobApplications } from '@/db/schema/hr-vacancies';
-import { users } from '@/db/schema/auth';
-import { eq, and, desc, ilike, or, sql, inArray, count } from 'drizzle-orm';
+import { eq, and, desc, ilike, or, inArray, count } from 'drizzle-orm';
 import { generateSlug } from '@/lib/utils/slug';
 import {
   VACANCY_STATUS,
@@ -13,7 +12,6 @@ import {
   type VacancyStatus,
   type RoleTrack,
 } from '@/config/hr-vacancies';
-import { APPLICATION_STATUS } from '@/config/hr-application-status';
 import { canTransitionVacancy } from '@/lib/domain/hr/vacancy-transitions';
 import type { CreateVacancyInput, UpdateVacancyInput } from '@/lib/schemas/hr-vacancies';
 
@@ -270,31 +268,4 @@ export async function duplicateVacancy(id: string, createdBy: string): Promise<V
     },
     createdBy,
   );
-}
-
-export async function countPendingApplications(): Promise<number> {
-  const [row] = await db
-    .select({ cnt: count() })
-    .from(jobApplications)
-    .where(eq(jobApplications.status, APPLICATION_STATUS.NEW));
-  return Number(row?.cnt ?? 0);
-}
-
-export async function getAboutLeaders(): Promise<
-  Array<{ id: string; name: string | null; position: string | null; department: string | null }>
-> {
-  const { teamProfiles } = await import('@/db/schema/team');
-  const rows = await db
-    .select({
-      id: teamProfiles.id,
-      name: users.name,
-      position: teamProfiles.position,
-      department: teamProfiles.department,
-    })
-    .from(teamProfiles)
-    .innerJoin(users, eq(teamProfiles.userId, users.id))
-    .where(eq(teamProfiles.showOnAbout, true))
-    .limit(12);
-
-  return rows;
 }

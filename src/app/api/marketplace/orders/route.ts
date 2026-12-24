@@ -298,10 +298,6 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
 // GET — List my orders
 // ============================================================================
 
-// Aliased user tables for buyer/seller joins
-const buyerUser = users;
-const sellerUser = users;
-
 export const GET = withAuth(async (request: NextRequest, session: ValidSession) => {
   try {
     const { searchParams } = new URL(request.url);

@@ -109,7 +109,6 @@ vi.mock('@/config/workshop-registration-status', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import {
   getWorkshopBySlug,
   getWorkshopsForUser,

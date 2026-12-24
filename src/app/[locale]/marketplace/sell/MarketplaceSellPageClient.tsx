@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react';
 import { Link } from '@/i18n/navigation';
-import NextLink from 'next/link';
 import { ArrowLeft, Eye, Package, Loader2, Camera, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ImageUploadGrid } from '@/components/marketplace-sell/ImageUploadGrid';
@@ -146,12 +145,12 @@ function SellPageContent() {
             {session.user.isStaff && (
               <p className="text-text-secondary mt-1">
                 Ist das evig-Lagerbestand? Dann über{' '}
-                <NextLink
+                <Link
                   href="/admin/intake/capture"
                   className="font-medium text-action underline underline-offset-2 hover:text-action"
                 >
                   Produkt aufnehmen → Erfassung
-                </NextLink>{' '}
+                </Link>{' '}
                 erfassen — wird als evig-Produkt mit Inventar gelistet. Nicht zwingend: persönliche
                 Verkäufe gehören hierher.
               </p>

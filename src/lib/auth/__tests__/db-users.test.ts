@@ -119,7 +119,6 @@ vi.mock('drizzle-orm', async () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import {
   getUserByEmail,
   getUserById,

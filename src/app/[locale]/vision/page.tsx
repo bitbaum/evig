@@ -30,20 +30,20 @@ const PROSE =
 /** A chapter of the manifesto: its question on the left, the answer beside it. */
 function Chapter({
   eyebrow,
-  title,
+  heading,
   children,
 }: {
   eyebrow: string;
-  title?: string;
+  heading?: string;
   children: ReactNode;
 }) {
   return (
     <section className="ui-public-column grid gap-x-16 gap-y-6 py-20 sm:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)]">
       <p className="text-text-tertiary lg:pt-3">{eyebrow}</p>
       <div>
-        {title && (
+        {heading && (
           <Heading level={2} className="ui-public-display-lg max-w-[20ch]">
-            {title}
+            {heading}
           </Heading>
         )}
         {children}
@@ -82,7 +82,7 @@ export default async function VisionPage({ params }: VisionPageProps) {
         </p>
       </PictureSection>
 
-      <Chapter eyebrow={t('thesis.eyebrow')} title={t('thesis.title')}>
+      <Chapter eyebrow={t('thesis.eyebrow')} heading={t('thesis.title')}>
         <p className={PROSE}>{t.rich('thesis.p1', tags)}</p>
         <p className={PROSE}>{t.rich('thesis.ai', tags)}</p>
         <p className={PROSE}>{t.rich('thesis.robot', tags)}</p>
@@ -96,7 +96,7 @@ export default async function VisionPage({ params }: VisionPageProps) {
         <p className="mt-4 text-text-secondary">{t.rich('origin.p2', tags)}</p>
       </PictureSection>
 
-      <Chapter eyebrow={t('diff.eyebrow')} title={t('diff.title')}>
+      <Chapter eyebrow={t('diff.eyebrow')} heading={t('diff.title')}>
         <p className={PROSE}>{t('diff.intro')}</p>
         <ol className="mt-14 divide-y divide-subtle border-y border-subtle">
           {(['p1', 'p2', 'p3'] as const).map((id) => (
@@ -114,7 +114,7 @@ export default async function VisionPage({ params }: VisionPageProps) {
         <p className="mt-4 text-text-secondary">{t.rich('research.p2', tags)}</p>
       </PictureSection>
 
-      <Chapter eyebrow={t('afford.eyebrow')} title={t('afford.title')}>
+      <Chapter eyebrow={t('afford.eyebrow')} heading={t('afford.title')}>
         <p className={PROSE}>{t.rich('afford.intro', tags)}</p>
         <ul className="mt-14 divide-y divide-subtle border-y border-subtle">
           {(['w1', 'w2', 'w3'] as const).map((id) => (
@@ -132,7 +132,7 @@ export default async function VisionPage({ params }: VisionPageProps) {
         <p className={PROSE}>{t.rich('afford.close', tags)}</p>
       </Chapter>
 
-      <Chapter eyebrow={t('future.eyebrow')} title={t('future.title')}>
+      <Chapter eyebrow={t('future.eyebrow')} heading={t('future.title')}>
         <p className={PROSE}>{t('future.p1')}</p>
         <Pull>{t('future.pull')}</Pull>
         <p className={PROSE}>{t.rich('future.p2', tags)}</p>

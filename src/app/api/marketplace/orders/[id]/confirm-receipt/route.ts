@@ -13,15 +13,9 @@ import { withAuth, ValidSession } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest, apiForbidden, apiNotFound } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { db } from '@/db';
-import {
-  listings,
-  marketplaceOrders,
-  marketplaceOrderItems,
-  sellerProfiles,
-  users,
-} from '@/db/schema';
-import { eq, sql, inArray } from 'drizzle-orm';
-import { ORDER_STATUS, LISTING_STATUS } from '@/config/marketplace';
+import { listings, marketplaceOrders, marketplaceOrderItems, users } from '@/db/schema';
+import { eq, sql } from 'drizzle-orm';
+import { ORDER_STATUS } from '@/config/marketplace';
 import { TABLE_NAMES } from '@/config/database';
 import { guardedTransition } from '@/lib/lifecycle';
 import { logger } from '@/lib/logger';

@@ -142,7 +142,6 @@ export function BulkDetailPanel({ product, onUpdate, onClose }: BulkDetailPanelP
             formData={localData}
             aiMetadata={localData._aiMetadata || {}}
             showAdvanced={showAdvanced}
-            isEditMode={false}
             onFieldChange={handleFieldChange}
             onSpecChange={handleSpecChange}
             onCategoryChange={handleCategoryChange}

@@ -7,10 +7,9 @@
  * Access: Staff with 'team' permission
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { teamProfiles, users } from '@/db/schema';
-import { eq, and, or, ilike, asc, sql } from 'drizzle-orm';
+import { eq, and, or, ilike, asc } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import { withAdmin } from '@/lib/api/middleware';
 import { isSuperAdmin } from '@/lib/permissions';

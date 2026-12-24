@@ -133,7 +133,6 @@ export default function ITHilfeAdminClient() {
               setHelpFilter={setHelpFilter}
               helpOffset={helpOffset}
               setHelpOffset={setHelpOffset}
-              stats={stats}
               onAction={openHelperAction}
             />
           )}

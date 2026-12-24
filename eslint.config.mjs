@@ -162,6 +162,23 @@ const eslintConfig = [
     },
   },
   {
+    // An unused name is either dead code or a forgotten step. Driven to zero on
+    // 2026-12-24 (275 of them); a name kept on purpose starts with _.
+    files: ['**/*.{ts,tsx}'],
+    plugins: nextConfig.find((entry) => entry.plugins?.['@typescript-eslint']).plugins,
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrors: 'none',
+          ignoreRestSiblings: true,
+        },
+      ],
+    },
+  },
+  {
     // next/link knows nothing of languages: a French visitor who follows one
     // lands on the German page. 45 files had it on 2026-12-24.
     files: ['src/**/*.{ts,tsx}'],

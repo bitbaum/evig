@@ -21,7 +21,7 @@ import { logger } from '@/lib/logger';
 // Re-export everything from client-safe defaults for backward compatibility
 // in server components that already import from this file
 export type { OrgNumber, OrgNumberCategory, OrgNumberConfidence } from './org-numbers.defaults';
-export { ORG_NUMBERS_DEFAULTS, getDefaultNumeric, getDefaultValue } from './org-numbers.defaults';
+export { ORG_NUMBERS_DEFAULTS } from './org-numbers.defaults';
 
 // ============================================================================
 // Server-side DB queries

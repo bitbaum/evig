@@ -16,11 +16,10 @@ export {
   updateDecision,
   deleteDecision,
   transitionDecision,
-  computeTallies,
 } from './decisions-core';
 
 // Voting submission, retrieval, participation
-export { validateVoteData, submitVote, getVotes, getParticipationStatus } from './decisions-voting';
+export { submitVote, getVotes, getParticipationStatus } from './decisions-voting';
 
 // Comments CRUD
 export { getComments, createComment, updateComment, deleteComment } from './decisions-comments';

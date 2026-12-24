@@ -7,7 +7,7 @@ import {
   workshopRegistrations,
   workshopInstances,
 } from '@/db/schema';
-import { eq, and, sql, asc, desc, inArray } from 'drizzle-orm';
+import { eq, and, asc, desc, inArray } from 'drizzle-orm';
 import { apiError, apiSuccess, apiNotFound } from '@/lib/api/helpers';
 import { logger } from '@/lib/logger';
 import {

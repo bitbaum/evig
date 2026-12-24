@@ -116,15 +116,6 @@ const MONTH_NAMES = [
   'Dez',
 ];
 
-const SUBCATEGORY_MAP = {
-  total: 'total',
-  products: 'warenverkauf',
-  services: 'dienstleistungen',
-  integration: 'integration',
-  donations: 'spenden',
-  price_adjustment: 'aufstockung',
-} as const;
-
 // ============================================================================
 // Helper Functions
 // ============================================================================

@@ -26,7 +26,6 @@ vi.mock('@/lib/api/middleware', async () => ({
 }));
 
 const mockSelect = vi.fn();
-const mockFrom = vi.fn();
 const mockLeftJoin = vi.fn();
 const mockWhere = vi.fn();
 const mockLimit = vi.fn();

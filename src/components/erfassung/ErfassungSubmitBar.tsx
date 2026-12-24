@@ -12,7 +12,7 @@ interface Props {
   isLoading: boolean;
   destination: CaptureDestination;
   canSubmit: boolean;
-  onSubmit: (event: React.SyntheticEvent, action: 'draft' | 'erfassen' | 'publish') => void;
+  onSubmit: (event: React.SyntheticEvent) => void;
 }
 
 const DESTINATION_ICONS = {
@@ -33,9 +33,6 @@ export function ErfassungSubmitBar({
 }: Props) {
   const t = useTranslations('components.erfassung.submitBar');
   const DestinationIcon = DESTINATION_ICONS[destination];
-
-  const submit = (event: React.SyntheticEvent) =>
-    onSubmit(event, destination === CAPTURE_DESTINATIONS.SHOP_UNTESTED ? 'publish' : 'erfassen');
 
   const content = isLoading ? (
     <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
@@ -62,7 +59,7 @@ export function ErfassungSubmitBar({
         </Link>
         <Button
           type={isEditMode ? 'submit' : 'button'}
-          onClick={isEditMode ? undefined : submit}
+          onClick={isEditMode ? undefined : onSubmit}
           disabled={isLoading || !canSubmit}
           variant="primary"
           className="min-h-11 gap-2 px-6"
@@ -81,7 +78,7 @@ export function ErfassungSubmitBar({
               document.querySelector<HTMLFormElement>('form[data-product-form]')?.requestSubmit();
               return;
             }
-            submit(event);
+            onSubmit(event);
           }}
           disabled={isLoading || !canSubmit}
           variant="primary"

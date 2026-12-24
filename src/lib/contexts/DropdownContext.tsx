@@ -47,13 +47,11 @@ export function DropdownProvider({ children }: DropdownProviderProps) {
     (triggerElement: HTMLElement, dropdownWidth: number): DropdownPosition => {
       const rect = triggerElement.getBoundingClientRect();
       const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
       const scrollY = window.scrollY;
 
       // Calculate available space
       const spaceLeft = rect.left;
       const spaceRight = viewportWidth - rect.right;
-      const spaceBelow = viewportHeight - rect.bottom;
 
       // Determine horizontal alignment
       let alignment: 'left' | 'right' | 'center' = 'left';
@@ -115,7 +113,6 @@ export function DropdownProvider({ children }: DropdownProviderProps) {
       if (id && dropdownElements.current.has(id)) {
         const element = dropdownElements.current.get(id)!;
         // Calculate dropdown width based on content type
-        const isMultiColumn = element.dataset.multiColumn === 'true';
 
         // Determine appropriate width based on dropdown type
         let estimatedWidth = 320; // Default for simple dropdowns
@@ -184,10 +181,8 @@ export function DropdownProvider({ children }: DropdownProviderProps) {
 
       const element = dropdownElements.current.get(openDropdown)!;
       const rect = element.getBoundingClientRect();
-      const isMultiColumn = element.dataset.multiColumn === 'true';
 
       // Expanded detection area for better UX
-      const margin = isMultiColumn ? 60 : 30;
       const isOverTrigger =
         e.clientX >= rect.left - 16 &&
         e.clientX <= rect.right + 16 &&

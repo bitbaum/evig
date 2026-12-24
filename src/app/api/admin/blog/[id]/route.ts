@@ -6,7 +6,6 @@
  * DELETE /api/admin/blog/[id] - Delete post
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { blogPosts, blogCategories } from '@/db/schema';
 import { eq, and, ne, sql } from 'drizzle-orm';

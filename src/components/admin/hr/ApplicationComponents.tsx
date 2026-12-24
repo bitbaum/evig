@@ -12,8 +12,6 @@ import {
 import { getApplicationSourceLabel } from '@/config/hr-vacancies';
 import { getRoleTrackLabel } from '@/config/hr-vacancies';
 import { ROUTES } from '@/config/routes';
-import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -30,44 +28,6 @@ function formatRelativeDate(iso: string): string {
   if (days === 1) return 'gestern';
   if (days < 30) return `vor ${days} Tagen`;
   return date.toLocaleDateString('de-CH');
-}
-
-interface FilterProps {
-  statusFilter: ApplicationStatus | 'all';
-  searchQuery: string;
-  onStatusChange: (value: ApplicationStatus | 'all') => void;
-  onSearchChange: (value: string) => void;
-}
-
-export function ApplicationFilters({
-  statusFilter,
-  searchQuery,
-  onStatusChange,
-  onSearchChange,
-}: FilterProps) {
-  return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <Select
-        value={statusFilter}
-        onChange={(e) => onStatusChange(e.target.value as ApplicationStatus | 'all')}
-        className="sm:w-48"
-      >
-        <option value="all">Alle Status</option>
-        {Object.entries(APPLICATION_STATUS_LABELS).map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </Select>
-      <Input
-        type="search"
-        placeholder="Name oder E-Mail…"
-        value={searchQuery}
-        onChange={(e) => onSearchChange(e.target.value)}
-        className="flex-1"
-      />
-    </div>
-  );
 }
 
 interface CardProps {

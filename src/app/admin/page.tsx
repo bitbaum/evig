@@ -142,7 +142,7 @@ export default async function AdminDashboard() {
   if (!session?.user) return null;
 
   const isSuper = isSuperAdmin(session.user.email);
-  const statsPromise = getDashboardStats(isSuper);
+  const statsPromise = getDashboardStats();
   // Approval-type counts come from the SSOT engine (same as the /admin/approvals
   // hub) — fetched once, shared by the queue and the permission-requests block.
   const approvalCountsPromise = getApprovalCounts();

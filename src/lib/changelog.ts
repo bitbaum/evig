@@ -22,7 +22,7 @@ export interface ChangelogNavItem {
   label: string;
 }
 
-export function buildChangelogNav(locale: string): ChangelogNavItem[] {
+export function buildChangelogNav(): ChangelogNavItem[] {
   return CHANGELOG_RELEASES.map((release) => ({
     id: release.id,
     label: `v${release.version}`,

@@ -40,7 +40,7 @@ const PAGE_SIZE = MARKETPLACE_LIMITS.DEFAULT_PAGE_SIZE;
 
 export default function DashboardOrdersPage() {
   const t = useTranslations('dashboard.orders');
-  const { data: session, status: sessionStatus } = useSession();
+  const { status: sessionStatus } = useSession();
   const router = useRouter();
   const TABS = [
     { key: '', label: t('tabAll') },

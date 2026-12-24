@@ -22,9 +22,6 @@ vi.mock('@/lib/api/middleware', async () => ({
 // ── DB mocks ───────────────────────────────────────────────────────────────
 
 const mockSelect = vi.fn();
-const mockFrom = vi.fn();
-const mockInnerJoin = vi.fn();
-const mockWhere = vi.fn();
 const mockUpdate = vi.fn();
 const mockSet = vi.fn();
 const mockUpdateWhere = vi.fn();

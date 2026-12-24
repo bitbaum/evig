@@ -18,11 +18,6 @@ const OPT_B: DecisionOption = { id: 'opt-b', label: 'Option B', imageUrl: undefi
 const OPT_C: DecisionOption = { id: 'opt-c', label: 'Option C', imageUrl: undefined };
 const THREE_OPTIONS = [OPT_A, OPT_B, OPT_C];
 
-const decision3opts = {
-  options: THREE_OPTIONS,
-  dot_count: 5,
-};
-
 // ─── validateVoteData ─────────────────────────────────────────────────────────
 
 describe('validateVoteData', () => {

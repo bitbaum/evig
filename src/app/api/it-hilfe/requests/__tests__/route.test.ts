@@ -177,7 +177,6 @@ vi.mock('@/lib/logger', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { NextRequest, NextResponse } from 'next/server';
 import { GET, POST } from '../route';
 

@@ -11,7 +11,7 @@ import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiNotFound, apiBadRequest } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { db } from '@/db';
-import { taskRequests, tasks, users } from '@/db/schema';
+import { taskRequests, tasks } from '@/db/schema';
 import { eq, and, ne, sql } from 'drizzle-orm';
 import { TASK_STATUSES, REQUEST_STATUSES } from '@/config/tasks';
 import { NOTIFICATION_TYPES } from '@/config/notifications';

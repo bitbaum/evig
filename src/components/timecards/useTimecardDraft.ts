@@ -241,13 +241,14 @@ export function useTimecardDraft({ workingHours }: { workingHours: string | null
   const totalMinutes = sumTimecardMinutes(periodEntries);
   const selectedEntry = getEntryForDate(periodEntries, draft.selectedDate);
   const visibleDates = monthDates;
-  const currentSavePayload: TimecardSaveInput = {
-    period_type: currentPeriodRange.period_type,
-    period_start: currentPeriodRange.period_start,
-    period_end: currentPeriodRange.period_end,
-    notes: draft.notes || null,
-    entries: periodEntries.map((entry) => normalizeEntry(entry)),
-  };
+  const currentSavePayload = useMemo<TimecardSaveInput>(
+    () => ({
+      ...currentPeriodRange,
+      notes: draft.notes || null,
+      entries: periodEntries.map((entry) => normalizeEntry(entry)),
+    }),
+    [currentPeriodRange, draft.notes, periodEntries],
+  );
   const isDirty = useMemo(
     () =>
       savedSnapshot === null ? true : draftSignature(periodEntries, draft.notes) !== savedSnapshot,

@@ -8,12 +8,7 @@
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
 import { canAccessSection } from '@/lib/permissions';
-import {
-  getMetricsByCategory,
-  CATEGORY_LABELS,
-  CATEGORY_COLORS,
-  type MetricDefinition,
-} from '@/config/analyse/metrics';
+import { getMetricsByCategory, type MetricDefinition } from '@/config/analyse/metrics';
 import Link from 'next/link';
 import { ArrowLeft, Target, Leaf, Users, Recycle, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';

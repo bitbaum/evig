@@ -37,13 +37,6 @@ export const TEAM_ROLE_COLORS: Record<TeamRole, string> = {
   member: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-700 dark:text-neutral-300',
 };
 
-/** Sort order for grouping members on a team page (leads first). */
-export const TEAM_ROLE_SORT: Record<TeamRole, number> = {
-  lead: 0,
-  deputy: 1,
-  member: 2,
-};
-
 /** The two roles that must be unique per team (≤1 each) — enforced in the service. */
 export const UNIQUE_TEAM_ROLES: TeamRole[] = [TEAM_ROLES.LEAD, TEAM_ROLES.DEPUTY];
 
@@ -72,11 +65,6 @@ export const GOAL_STATUS_COLORS: Record<GoalStatus, string> = {
   in_progress: 'bg-info-100 text-info-800 dark:bg-info-900/30 dark:text-info-300',
   done: 'bg-success-100 text-success-800 dark:bg-success-900/30 dark:text-success-300',
 };
-
-export function getGoalStatusLabel(status: string | null | undefined): string {
-  if (!status) return GOAL_STATUS_LABELS.open;
-  return GOAL_STATUS_LABELS[status as GoalStatus] ?? status;
-}
 
 export function getGoalStatusColor(status: string | null | undefined): string {
   if (!status) return GOAL_STATUS_COLORS.open;

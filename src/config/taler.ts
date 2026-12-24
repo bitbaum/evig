@@ -25,12 +25,6 @@ export const TALER_ENV = {
 /** Taler amounts are `CURRENCY:decimal` strings; we settle in CHF. */
 export const TALER_SETTLEMENT_CURRENCY = 'CHF';
 
-export const TALER_WEBHOOK_PATH = '/api/payments/webhook/taler';
-
-/** Shown when Taler is offered but not yet provisioned. */
-export const TALER_SETUP_MESSAGE =
-  'Bezahlung mit Taler wird gerade eingerichtet und ist noch nicht aktiv.';
-
 /** Requires a reachable backend + an API token to create and settle orders. */
 export function isTalerConfigured(): boolean {
   return !!(process.env[TALER_ENV.BACKEND_URL] && process.env[TALER_ENV.API_TOKEN]);

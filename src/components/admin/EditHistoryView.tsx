@@ -90,7 +90,6 @@ function EditHistoryEntryView({
               {entry.fields_changed.map((field) => (
                 <FieldChange
                   key={field}
-                  field={field}
                   label={fieldLabels[field] || field}
                   previousValue={entry.snapshot[field]}
                   t={t}
@@ -108,12 +107,10 @@ function EditHistoryEntryView({
  * Display a single field change (before value)
  */
 function FieldChange({
-  field,
   label,
   previousValue,
   t,
 }: {
-  field: string;
   label: string;
   previousValue: unknown;
   t: EditHistoryTranslator;

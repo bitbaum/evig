@@ -201,15 +201,6 @@ function selectChainReturning(rows: unknown[]) {
   };
 }
 
-/** Build a select chain that resolves with `rows` at the where() step */
-function selectChainWhere(rows: unknown[]) {
-  return {
-    from: vi.fn().mockReturnValue({
-      where: vi.fn().mockResolvedValue(rows),
-    }),
-  };
-}
-
 beforeEach(async () => {
   vi.resetAllMocks();
   mockAuth.mockResolvedValue(MOCK_SESSION);

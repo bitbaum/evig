@@ -17,7 +17,6 @@ import { REVAMPIT_NOTIFICATION_EMAIL, URGENCY_DEFAULT } from '@/config/it-hilfe'
 import { BOOKING_STATUS } from '@/config/booking-status';
 import { ROLES } from '@/lib/constants';
 import { APP_URL } from '@/config/urls';
-import { ROUTES } from '@/config/routes';
 import { SERVICE_APPOINTMENT_ROUTES } from '@/config/service-appointments';
 import { TABLE_NAMES } from '@/config/database';
 import { listAppointments, notifyRepairerOfAssignment } from '@/lib/services/appointments';

@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { workshopInstances, workshops, workshopRegistrations, users } from '@/db/schema';
 import { eq, sql, desc } from 'drizzle-orm';

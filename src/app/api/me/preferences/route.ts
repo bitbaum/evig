@@ -5,7 +5,7 @@ import { users } from '@/db/schema/auth';
 import { eq } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { z } from 'zod';
-import { apiSuccess, apiBadRequest, apiError } from '@/lib/api/helpers';
+import { apiSuccess, apiError } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { validateBody } from '@/lib/schemas';
 

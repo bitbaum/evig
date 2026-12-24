@@ -32,10 +32,6 @@ export function sectionLabel(t: SectionsT, section: SectionConfig): string {
   return sectionText(t, section.id, 'label', section.ui.label);
 }
 
-export function sectionDescription(t: SectionsT, section: SectionConfig): string {
-  return sectionText(t, section.id, 'description', section.ui.description);
-}
-
 /** Short label for the mobile bottom nav; falls back to the full label. */
 export function sectionShortLabel(t: SectionsT, section: SectionConfig): string {
   const key = `items.${section.id}.shortLabel` as SectionsKey;

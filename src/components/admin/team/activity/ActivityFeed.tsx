@@ -8,7 +8,7 @@
 
 import { useState } from 'react';
 import { adminInteractive } from '@/lib/admin-ui';
-import { Plus, Filter, RefreshCw, Loader2 } from 'lucide-react';
+import { Plus, Filter, RefreshCw } from 'lucide-react';
 import { Select } from '@/components/ui/select';
 import { FormField } from '@/components/ui/form-field';
 import { Button } from '@/components/ui/button';
@@ -19,7 +19,6 @@ import {
   ACTIVITY_CATEGORY_OPTIONS,
   ACTIVITY_CATEGORY_LABELS,
   type ActivityCategory,
-  type ActivitySourceType,
 } from '@/config/activity';
 import { useActivityStream } from './useActivityStream';
 import { ActivityCard } from './ActivityCard';

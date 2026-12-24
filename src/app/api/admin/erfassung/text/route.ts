@@ -9,7 +9,6 @@
  *   Returns: { success: true, data: { hersteller: "Dell", produktname: "Latitude E7470", ... } }
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { logger } from '@/lib/logger';
 import { apiSuccess, apiError } from '@/lib/api/helpers';

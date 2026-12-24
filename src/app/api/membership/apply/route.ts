@@ -7,7 +7,7 @@ import { checkRateLimit, getClientIdentifier } from '@/lib/security/rate-limit';
 import { z } from 'zod';
 import { db } from '@/db';
 import { users, membershipApplications } from '@/db/schema';
-import { eq, and } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { sendCustomEmail } from '@/lib/email';
 import { BANK, COLLECTS_MEMBERSHIP_FEES, MEMBERSHIP, ORG } from '@/config/org';
 import { MEMBERSHIP_APPLICATION_STATUS } from '@/config/membership-status';

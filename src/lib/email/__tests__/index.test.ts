@@ -26,8 +26,6 @@
 // vi.mock factories due to hoisting before variable declarations)
 // ---------------------------------------------------------------------------
 
-const DEFAULT_EMAIL = () => ({ subject: 'Test Email', html: '<p>Test</p>', text: 'Test' });
-
 vi.mock('../templates/auth', () => ({
   verificationCode: vi.fn((..._args: unknown[]) => ({
     subject: 'Test Email',

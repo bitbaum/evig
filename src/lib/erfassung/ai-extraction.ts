@@ -22,7 +22,7 @@ import { ERFASSUNG_PROMPTS, fillPromptTemplate } from '@/lib/ai/config/prompts';
 import { callWithFallback, callVisionWithFallback } from '@/lib/ai/providers';
 
 // Re-export from split modules so existing imports don't break
-export { generateVerificationSources, calculateFieldConfidence } from './ai-field-mapping';
+export { calculateFieldConfidence } from './ai-field-mapping';
 export { fastParseProductText } from './ai-classification';
 
 // Import for internal use

@@ -8,7 +8,7 @@
  * Only super admins can access these endpoints.
  */
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { users, sessions, accounts, userProfiles } from '@/db/schema';
 import { eq, and, ne, sql } from 'drizzle-orm';

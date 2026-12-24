@@ -143,7 +143,6 @@ vi.mock('@/lib/marketplace/publish-revampit-listing', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import {
   publishProduct,
   unpublishProduct,

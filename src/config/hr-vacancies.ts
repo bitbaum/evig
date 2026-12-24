@@ -3,8 +3,6 @@
  * Swiss German labels (ss not ß).
  */
 
-import { DEPARTMENTS } from '@/config/team';
-
 // ─── Role tracks (posting + application form driver) ───────────────────────
 
 export const ROLE_TRACKS = {
@@ -128,16 +126,10 @@ export const HR_TRACK_DISCLAIMERS: Partial<Record<RoleTrack, string>> = {
 export const HR_APPLY_FOOTER =
   'Mit dem Absenden erklärst du dich einverstanden, dass wir deine Angaben zur Bearbeitung der Bewerbung speichern. Details: Datenschutzerklärung.';
 
-export const HR_APPLICATION_RETENTION_DAYS = 365;
-
 // ─── Share templates ─────────────────────────────────────────────────────────
 
 export function buildVacancyShareText(title: string, publicUrl: string): string {
   return `Offene Stelle bei evig: ${title}\n${publicUrl}`;
-}
-
-export function buildVacancyShareLinkedIn(title: string, publicUrl: string): string {
-  return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(publicUrl)}`;
 }
 
 // ─── Onboarding task templates (phase 4) ───────────────────────────────────
@@ -205,8 +197,6 @@ export const ONBOARDING_TASK_TEMPLATES: Record<RoleTrack, OnboardingTaskTemplate
     },
   ],
 };
-
-export { DEPARTMENT_OPTIONS } from '@/config/team';
 
 export function getRoleTrackLabel(track: string): string {
   return ROLE_TRACK_LABELS[track as RoleTrack] ?? track;

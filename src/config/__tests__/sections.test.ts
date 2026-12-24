@@ -57,7 +57,6 @@ import {
   getSensitivityReason,
   getSectionsByCategory,
   getSidebarGroupsWithSections,
-  getMobileBottomNavSections,
   getHirnSection,
   SECTIONS,
   SENSITIVE_SECTION_IDS,

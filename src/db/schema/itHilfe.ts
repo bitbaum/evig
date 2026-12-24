@@ -5,7 +5,6 @@ import {
   boolean,
   timestamp,
   integer,
-  decimal,
   varchar,
   index,
 } from 'drizzle-orm/pg-core';

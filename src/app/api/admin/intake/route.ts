@@ -8,7 +8,7 @@
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { sql, getTableName, SQL } from 'drizzle-orm';
-import { aiExtractedProducts, inventoryItems, productImages } from '@/db/schema/inventory';
+import { aiExtractedProducts, inventoryItems } from '@/db/schema/inventory';
 import { donations } from '@/db/schema/misc';
 import { users } from '@/db/schema/auth';
 import { listings } from '@/db/schema/marketplace';
@@ -17,7 +17,7 @@ import { ERROR_MESSAGES } from '@/config/error-messages';
 import { validateBody, validateQuery } from '@/lib/schemas';
 import { IntakeCreateSchema, IntakeQuerySchema } from '@/lib/schemas/intake';
 import { INTAKE_STATUS } from '@/config/intake-status';
-import { MARKETPLACE_STATUS, PRODUCT_STATUS } from '@/config/marketplace-status';
+import { MARKETPLACE_STATUS } from '@/config/marketplace-status';
 import {
   isChecklistComplete,
   hasChecklistFailure,

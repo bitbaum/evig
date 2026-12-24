@@ -24,7 +24,6 @@ interface ProductFormProps {
   formData: ErfassungFormData;
   aiMetadata: AIFieldMetadata;
   showAdvanced: boolean;
-  isEditMode: boolean;
   onFieldChange: (field: keyof ErfassungFormData, value: string | string[]) => void;
   onSpecChange: (index: number, field: 'key' | 'value', value: string) => void;
   onCategoryChange: (kategorie: string) => void;
@@ -39,7 +38,6 @@ export function ProductForm({
   formData,
   aiMetadata,
   showAdvanced,
-  isEditMode,
   onFieldChange,
   onSpecChange,
   onCategoryChange,

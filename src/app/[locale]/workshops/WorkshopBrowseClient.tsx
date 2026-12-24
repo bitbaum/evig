@@ -18,7 +18,6 @@ import {
 import Heading from '@/components/ui/Heading';
 import { formatDateShort } from '@/lib/date-formats';
 import type { WorkshopWithInstances } from '@/components/workshops/types';
-import { ORG } from '@/config/org';
 import { useTranslations } from 'next-intl';
 import { formatCentsToChf } from '@/lib/pricing';
 import { PageShell } from '@/components/layout/PageShell';

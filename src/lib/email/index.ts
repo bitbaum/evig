@@ -24,14 +24,9 @@
 import { logger } from '@/lib/logger';
 import { getEmailProvider } from '@/config/email';
 import { deliverableAddress } from '@/config/shop-seller';
-import {
-  sendViaListmonk,
-  testListmonkConnection,
-  isListmonkEnabled,
-  subscribeToList,
-} from './listmonk';
+import { sendViaListmonk } from './listmonk';
 import { sendViaResend } from './resend';
-import type { EmailContent, SendEmailResult, TestEmailResult } from './types';
+import type { EmailContent, SendEmailResult } from './types';
 
 // Re-export types
 export type { EmailContent, SendEmailResult, TestEmailResult } from './types';

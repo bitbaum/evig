@@ -103,7 +103,3 @@ export const APPROVAL_SOURCES: readonly ApprovalSourceConfig[] = [
     superAdminOnly: true,
   },
 ] as const;
-
-export function getApprovalSource(key: string): ApprovalSourceConfig | undefined {
-  return APPROVAL_SOURCES.find((s) => s.key === key);
-}

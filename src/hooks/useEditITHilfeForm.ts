@@ -41,7 +41,7 @@ interface UseEditITHilfeFormErrors {
 }
 
 export function useEditITHilfeForm(id: string, errors: UseEditITHilfeFormErrors) {
-  const { data: session, status: authStatus } = useSession();
+  const { status: authStatus } = useSession();
   const router = useRouter();
 
   const [loading, setLoading] = useState(true);

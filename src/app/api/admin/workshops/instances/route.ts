@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { workshopInstances, workshops, workshopRegistrations } from '@/db/schema';
@@ -10,7 +9,7 @@ import { WORKSHOP_INSTANCE_STATUS } from '@/config/workshops';
 import { ORG, BASE_REGION } from '@/config/org';
 
 // GET /api/admin/workshops/instances - List all workshop instances
-export const GET = withAdmin('workshops-admin', async (request, session) => {
+export const GET = withAdmin('workshops-admin', async (request) => {
   try {
     const searchParams = request.nextUrl.searchParams;
     const workshopId = searchParams.get('workshopId');

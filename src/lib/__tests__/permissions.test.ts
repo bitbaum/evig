@@ -23,7 +23,6 @@ vi.mock('@/config/sections', () => ({
   isSensitiveSection: (id: string) => ['users', 'hirn', 'finanzen'].includes(id),
 }));
 
-import type { Mock } from 'vitest';
 import {
   isStaffEmail,
   isSuperAdmin,

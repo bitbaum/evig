@@ -29,12 +29,6 @@ export const BTCPAY_ENV = {
 /** Invoices are denominated in CHF; BTCPay converts to BTC at pay time. */
 export const BTCPAY_INVOICE_CURRENCY = 'CHF';
 
-export const BTCPAY_WEBHOOK_PATH = '/api/payments/webhook/btcpay';
-
-/** Shown when Bitcoin payment is offered but not yet provisioned. */
-export const BTCPAY_SETUP_MESSAGE =
-  'Bezahlung mit Bitcoin wird gerade eingerichtet und ist noch nicht aktiv.';
-
 /** Requires a server URL, an API key, and a store id to create invoices. */
 export function isBtcpayConfigured(): boolean {
   return !!(

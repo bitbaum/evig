@@ -52,7 +52,7 @@ export function ImageCapture({
   className = '',
 }: ImageCaptureProps) {
   const t = useTranslations('components.erfassung.imageCapture');
-  const { isAnalyzing, error: analysisError, analyzeProduct } = useProductAnalysis();
+  const { error: analysisError, analyzeProduct } = useProductAnalysis();
   const [state, setState] = useState<CaptureState>('idle');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);

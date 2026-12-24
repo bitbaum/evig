@@ -14,7 +14,7 @@ export { TeamEmergencySection } from './TeamEmergencySection';
 export { TeamHRNotesSection } from './TeamHRNotesSection';
 
 // Hooks
-export { useTeamProfiles, useTeamProfile, useTeamProfileMutations } from './useTeamProfiles';
+export { useTeamProfiles } from './useTeamProfiles';
 export { useTeamProfileForm } from './useTeamProfileForm';
 
 // Types

@@ -84,10 +84,8 @@ vi.mock('@/config/service-icons', () => ({
 
 import {
   getService,
-  getServiceById,
   getAllServices,
   getFeaturedServices,
-  getBookableServices,
   getAllServiceSlugs,
   serviceExists,
   isServiceBookable,

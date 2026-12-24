@@ -14,10 +14,8 @@ import { logger } from '@/lib/logger';
 import {
   structuredNotesSchema,
   parsedTaskListSchema,
-  proposedTaskListSchema,
   type StructuredNotes,
   type ParsedTaskItem,
-  type ProposedTask,
 } from '@/lib/schemas/protocols';
 import { PROTOCOL_PROMPTS } from '@/lib/ai/config/prompts';
 import { callWithFallback, extractJson, buildFailureMessage } from '@/lib/ai/providers';
@@ -201,50 +199,6 @@ export async function processTaskList(prompt: string): Promise<TaskProcessingRes
   });
 
   return { tasks: validated.data, model: result.model, provider: result.provider };
-}
-
-// =============================================================================
-// DECISION PROPOSAL PROCESSING
-// =============================================================================
-
-interface ProposalProcessingResult {
-  proposals: ProposedTask[];
-  model: string;
-  provider: string;
-}
-
-/**
- * Process an AI prompt to generate task proposals from an approved decision.
- * Returns null if all providers fail or output is invalid.
- */
-export async function processDecisionProposal(
-  prompt: string,
-): Promise<ProposalProcessingResult | null> {
-  const result = await callWithFallback({
-    systemPrompt: PROTOCOL_PROMPTS.proposalSystem,
-    userPrompt: prompt,
-  });
-
-  if (!result) return null;
-
-  const raw = extractJson(result.text, /\[[\s\S]*\]/);
-  if (!raw) return null;
-
-  const validated = proposedTaskListSchema.safeParse(raw);
-  if (!validated.success) {
-    logger.warn('AI output failed proposal validation', {
-      errors: validated.error.flatten().fieldErrors,
-    });
-    return null;
-  }
-
-  logger.info('Decision proposals generated', {
-    model: result.model,
-    provider: result.provider,
-    proposalCount: validated.data.length,
-  });
-
-  return { proposals: validated.data, model: result.model, provider: result.provider };
 }
 
 // =============================================================================

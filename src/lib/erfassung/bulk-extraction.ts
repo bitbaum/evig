@@ -9,15 +9,11 @@ import { logger } from '@/lib/logger';
 import { ERFASSUNG_PROMPTS, fillPromptTemplate } from '@/lib/ai/config/prompts';
 import { formDataToBulkProduct } from '@/types/erfassung';
 import type { BulkProduct, ErfassungFormData } from '@/types/erfassung';
-import type { VoiceProductData, AIFieldMetadata } from '@/types/erfassung';
+import type { VoiceProductData } from '@/types/erfassung';
 import { BULK_LIMITS } from '@/config/erfassung';
 import { detectCategory } from './ai-classification';
 import { CONDITION_ALIASES } from '@/config/erfassung/conditions';
 import { callWithFallback } from '@/lib/ai/providers';
-
-// Re-export client-safe heuristic (lives in its own file to avoid pulling
-// server-only imports into 'use client' components)
-export { detectMultipleProducts } from './detect-multi';
 
 /**
  * Extract multiple products from text using AI.

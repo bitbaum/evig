@@ -13,7 +13,7 @@ import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { apiSuccess, apiError } from '@/lib/api/helpers';
 import { db } from '@/db';
 import { taskRequests, tasks, users } from '@/db/schema';
-import { eq, and, ne, isNull, or, desc, sql, SQL } from 'drizzle-orm';
+import { eq, and, ne, isNull, or, desc, SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { logger } from '@/lib/logger';
 import { REQUEST_STATUSES } from '@/config/tasks';

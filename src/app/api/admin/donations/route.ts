@@ -15,7 +15,7 @@ import { DONATION_TYPES, getEstimatedValue, DONATION_STATUSES } from '@/config/d
  * GET /api/admin/donations
  * List all donations with filtering and pagination
  */
-export const GET = withAdmin('donations', async (request: NextRequest, session) => {
+export const GET = withAdmin('donations', async (request: NextRequest) => {
   try {
     // Parse query params
     const { searchParams } = new URL(request.url);

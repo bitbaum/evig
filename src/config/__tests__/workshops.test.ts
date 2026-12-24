@@ -40,7 +40,6 @@ import {
   getLevelBadgeClass,
   getCategoryNames,
   WORKSHOP_CATEGORIES,
-  WORKSHOP_LEVELS,
 } from '../workshops';
 
 // ============================================================================

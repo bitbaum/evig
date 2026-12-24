@@ -71,13 +71,3 @@ export async function getHrFunnelStats(): Promise<HrFunnelStats> {
     filledVacancies: Number(filledVacanciesRow[0]?.cnt ?? 0),
   };
 }
-
-export async function countSubmittedTimecardsPendingReview(): Promise<number> {
-  const { timecards } = await import('@/db/schema/timecards');
-  const { TIMECARD_STATUSES } = await import('@/config/timecards');
-  const [row] = await db
-    .select({ cnt: count() })
-    .from(timecards)
-    .where(eq(timecards.status, TIMECARD_STATUSES.SUBMITTED));
-  return Number(row?.cnt ?? 0);
-}

@@ -31,7 +31,6 @@ vi.mock('@/lib/logger', () => ({
   logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-import type { Mock } from 'vitest';
 import { extractJson, buildFailureMessage } from '../providers';
 
 // Re-derive the ProviderError type from buildFailureMessage's parameter

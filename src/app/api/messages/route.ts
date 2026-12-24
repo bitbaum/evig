@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { db } from '@/db';
-import { conversations, messages, users } from '@/db/schema';
+import { conversations, users } from '@/db/schema';
 import { eq, and, or, sql, desc } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest, parsePagination } from '@/lib/api/helpers';
 import { withAuth, ValidSession } from '@/lib/api/middleware';

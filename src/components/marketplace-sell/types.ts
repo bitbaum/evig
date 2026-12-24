@@ -8,4 +8,3 @@ export type {
   ListingFormData,
   ListingFormUpdater,
 } from '@/types/listing-form';
-export { INITIAL_LISTING_FORM } from '@/types/listing-form';

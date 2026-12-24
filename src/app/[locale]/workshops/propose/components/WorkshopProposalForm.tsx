@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { apiFetch } from '@/lib/api/client';
 import { logger } from '@/lib/logger';
-import { useRouter } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { Loader2 } from 'lucide-react';
 import { responsiveButtons } from '@/lib/responsive';
@@ -58,7 +57,6 @@ interface SubmitResult {
 }
 
 export function WorkshopProposalForm() {
-  const router = useRouter();
   const t = useTranslations('workshops.propose');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<SubmitResult | null>(null);

@@ -6,7 +6,6 @@
  * Access: Staff with 'team' permission
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { helpRequests, users } from '@/db/schema';
 import { eq, sql } from 'drizzle-orm';

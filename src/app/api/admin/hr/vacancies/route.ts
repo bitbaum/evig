@@ -10,7 +10,7 @@ import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { getDbUserId } from '@/lib/api/task-helpers';
 import { createVacancySchema, vacancyFilterSchema } from '@/lib/schemas/hr-vacancies';
 import { createVacancy, listVacanciesAdmin } from '@/lib/services/hr-vacancies';
-import { VACANCY_STATUS_OPTIONS, type VacancyStatus, type RoleTrack } from '@/config/hr-vacancies';
+import { type VacancyStatus, type RoleTrack } from '@/config/hr-vacancies';
 import { logger } from '@/lib/logger';
 
 export const GET = withAdmin('team', async (request: NextRequest) => {

@@ -15,7 +15,6 @@ import type {
 } from './types';
 import { initialFormData } from './types';
 import {
-  WORKSHOP_INSTANCE_STATUS,
   WORKSHOP_INSTANCE_STATUS_LABELS,
   WORKSHOP_INSTANCE_STATUS_COLORS,
 } from '@/config/workshops';

@@ -88,10 +88,6 @@ export function isHireableApplicationStatus(status: ApplicationStatus): boolean 
   return HIREABLE_APPLICATION_STATUSES.includes(status);
 }
 
-export function isOpenApplicationStatus(status: ApplicationStatus): boolean {
-  return OPEN_APPLICATION_STATUSES.includes(status);
-}
-
 /** Forward pipeline (admin advance) */
 export const APPLICATION_FORWARD_TRANSITIONS: Record<ApplicationStatus, ApplicationStatus[]> = {
   new: ['screening', 'interview', 'offer', 'rejected'],
@@ -108,10 +104,6 @@ export const TERMINAL_APPLICATION_STATUSES: ApplicationStatus[] = [
   APPLICATION_STATUS.REJECTED,
   APPLICATION_STATUS.WITHDRAWN,
 ];
-
-export function getApplicationStatusLabel(status: string): string {
-  return APPLICATION_STATUS_LABELS[status as ApplicationStatus] ?? status;
-}
 
 export function getApplicationStatusBadge(status: string) {
   return APPLICATION_STATUS_BADGES[status as ApplicationStatus] ?? APPLICATION_STATUS_BADGES.new;

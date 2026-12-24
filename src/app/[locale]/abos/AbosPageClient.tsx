@@ -13,7 +13,6 @@ export default function AbosPageClient() {
   const t = useTranslations('abos');
   const {
     session,
-    pools,
     myPoolIds,
     addPool,
     loading,

@@ -10,7 +10,7 @@ import { db } from '@/db';
 import { teams, teamMemberships } from '@/db/schema/teams';
 import { users, userProfiles } from '@/db/schema/auth';
 import { teamProfiles } from '@/db/schema/team';
-import { and, asc, desc, eq, isNull, sql, type SQL } from 'drizzle-orm';
+import { and, asc, eq, isNull, sql, type SQL } from 'drizzle-orm';
 import { TABLE_NAMES } from '@/config/database';
 import { TEAM_ROLES, UNIQUE_TEAM_ROLES, slugifyTeamName, type TeamRole } from '@/config/teams';
 import type {

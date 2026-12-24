@@ -38,9 +38,15 @@ vi.mock('@/lib/api/middleware', async () => ({
       }),
 }));
 
+const mockGetProtocolById = vi.fn();
 const mockFinalizeProtocol = vi.fn();
 
+vi.mock('@/lib/api/task-helpers', () => ({
+  getDbUserId: async () => ({ dbUserId: 'db-user-1' }),
+}));
+
 vi.mock('@/lib/services/protocols', () => ({
+  getProtocolById: (...args: unknown[]) => mockGetProtocolById(...args),
   finalizeProtocol: (...args: unknown[]) => mockFinalizeProtocol(...args),
 }));
 
@@ -109,6 +115,7 @@ function makeContext(id = 'proto-1') {
 beforeEach(() => {
   vi.resetAllMocks();
   mockAuth.mockResolvedValue(makeSession());
+  mockGetProtocolById.mockResolvedValue({ id: 'proto-1', status: 'review' });
   mockFinalizeProtocol.mockResolvedValue(true);
   mockNotifyAllStaff.mockResolvedValue(undefined);
 });
@@ -164,5 +171,14 @@ describe('POST /api/protocols/[id]/finalize — success', () => {
     mockFinalizeProtocol.mockResolvedValueOnce(false);
     await POST(makeRequest(), makeContext());
     expect(mockNotifyAllStaff).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/protocols/[id]/finalize — a private protocol of someone else', () => {
+  it('returns 404 and leaves it open', async () => {
+    mockGetProtocolById.mockResolvedValueOnce(null);
+    const response = await POST(makeRequest(), makeContext());
+    expect(response.status).toBe(404);
+    expect(mockFinalizeProtocol).not.toHaveBeenCalled();
   });
 });

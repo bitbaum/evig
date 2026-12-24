@@ -664,15 +664,3 @@ export const SPEC_QUERY_PARAM_KEYS: Readonly<Record<string, string[]>> = {
   spec_storage_min: ['Speicher'],
   spec_display_min: ['Display', 'Grösse'],
 };
-
-/**
- * Priority order for spec tags displayed on listing cards (most important first).
- */
-export const SPEC_DISPLAY_PRIORITY = [
-  'RAM',
-  'Speicher',
-  'Display',
-  'Grösse',
-  'CPU',
-  'Prozessor',
-] as const;

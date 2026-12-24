@@ -11,13 +11,13 @@ import { NextRequest } from 'next/server';
 import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
-import { getDbUserId } from '@/lib/api/task-helpers';
 import { linkActionSchema } from '@/lib/schemas/protocols';
 import {
   getActionLinks,
   linkActionItemToTask,
   linkActionItemToDecision,
 } from '@/lib/services/protocols';
+import { openProtocol } from '@/lib/protocols/access';
 import { logger } from '@/lib/logger';
 
 type RouteParams = { id: string };
@@ -30,6 +30,9 @@ export const GET = withAdmin<RouteParams>(
     try {
       const protocolId = context?.params?.id;
       if (!protocolId) return apiBadRequest(ERROR_MESSAGES.PROTOCOL_ID_REQUIRED);
+
+      const opened = await openProtocol(session, protocolId);
+      if ('error' in opened) return opened.error;
 
       const links = await getActionLinks(protocolId);
 
@@ -60,9 +63,9 @@ export const POST = withAdmin<RouteParams>(
 
       const { action_item_id, link_type, task_data, decision_data } = result.data;
 
-      const userLookup = await getDbUserId(session);
-      if ('error' in userLookup) return userLookup.error;
-      const { dbUserId } = userLookup;
+      const opened = await openProtocol(session, protocolId);
+      if ('error' in opened) return opened.error;
+      const { dbUserId } = opened;
 
       if (link_type === 'task') {
         if (!task_data) {

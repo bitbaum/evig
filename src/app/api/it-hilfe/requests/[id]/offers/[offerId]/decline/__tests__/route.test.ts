@@ -16,7 +16,6 @@ vi.mock('@/auth', () => ({
 
 const mockSelect = vi.fn();
 const mockFrom = vi.fn();
-const mockInnerJoin = vi.fn();
 const mockWhere = vi.fn();
 const mockUpdate = vi.fn();
 const mockSet = vi.fn();

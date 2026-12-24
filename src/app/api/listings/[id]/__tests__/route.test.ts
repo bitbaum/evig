@@ -210,8 +210,6 @@ const mockSelect = vi.fn();
 const mockFrom = vi.fn();
 const mockInnerJoin = vi.fn();
 const mockLeftJoin = vi.fn();
-const mockWhere = vi.fn();
-const mockOrderBy = vi.fn();
 const mockUpdate = vi.fn();
 const mockSet = vi.fn();
 const mockUpdateWhere = vi.fn();
@@ -481,7 +479,6 @@ describe('GET /api/listings/[id] — success (with session)', () => {
     const mockSpecsWhere = vi.fn().mockReturnValue({ orderBy: mockSpecsOrderBy });
     // 4th select: favorites — terminal: where → returns a row (favorited)
     const mockFavWhere = vi.fn().mockResolvedValue([{ id: 'fav-1' }]);
-    const mockFavFrom = vi.fn().mockReturnValue({ where: mockFavWhere });
 
     mockFrom
       .mockReturnValueOnce({ innerJoin: mockListingInnerJoin, where: mockListingWhere })

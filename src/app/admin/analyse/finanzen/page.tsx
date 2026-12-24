@@ -50,7 +50,7 @@ export default async function FinanzenPage() {
   // Load financial data
   let data: Map<
     number,
-    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<infer K, infer V> ? V : never
+    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<number, infer V> ? V : never
   > = new Map();
   let availableYears: number[] = [];
 

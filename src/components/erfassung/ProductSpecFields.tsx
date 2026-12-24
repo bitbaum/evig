@@ -41,7 +41,7 @@ export function ProductSpecFields({
         >
           <FileText className="w-5 h-5" />
           <span>{t('title')}</span>
-          {aiMetadata.specs && <AIFieldIndicator source={aiMetadata.specs} fieldName="specs" />}
+          {aiMetadata.specs && <AIFieldIndicator source={aiMetadata.specs} />}
         </Heading>
         <Button
           type="button"

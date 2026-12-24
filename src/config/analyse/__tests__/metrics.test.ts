@@ -28,7 +28,6 @@ import {
   getMetricsByStatus,
   getMissingDataMetrics,
   getMetricsByResponsibleTeam,
-  METRICS,
   CATEGORY_LABELS,
 } from '../metrics';
 

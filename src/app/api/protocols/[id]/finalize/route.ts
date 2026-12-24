@@ -11,6 +11,7 @@ import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { finalizeProtocol } from '@/lib/services/protocols';
+import { openProtocol } from '@/lib/protocols/access';
 import { logger } from '@/lib/logger';
 
 type RouteParams = { id: string };
@@ -23,6 +24,9 @@ export const POST = withAdmin<RouteParams>(
     try {
       const protocolId = context?.params?.id;
       if (!protocolId) return apiBadRequest(ERROR_MESSAGES.PROTOCOL_ID_REQUIRED);
+
+      const opened = await openProtocol(session, protocolId);
+      if ('error' in opened) return opened.error;
 
       const success = await finalizeProtocol(protocolId);
 

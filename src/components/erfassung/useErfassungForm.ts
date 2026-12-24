@@ -7,7 +7,6 @@ import { sanitizeReturnTo } from '@/lib/utils/safe-redirect';
 import type { ErfassungFormData, AIFieldMetadata } from '@/types/erfassung';
 import { DEFAULT_FORM_DATA, formDataToPayload } from '@/types/erfassung';
 import { SPEC_TEMPLATES, templateToSpecFields } from '@/config/erfassung';
-import { ROUTES } from '@/config/routes';
 import { CAPTURE_DESTINATIONS, type CaptureDestination } from '@/config/intake-workflow';
 
 /**
@@ -283,10 +282,7 @@ export function useErfassungForm() {
   }, []);
 
   // SyntheticEvent — accepts both <form onSubmit> (FormEvent) and inline button clicks (MouseEvent)
-  const handleSubmit = async (
-    e: React.SyntheticEvent,
-    action: 'draft' | 'erfassen' | 'publish' = 'draft',
-  ) => {
+  const handleSubmit = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setSaveError('');

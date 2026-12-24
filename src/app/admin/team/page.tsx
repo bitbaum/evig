@@ -25,7 +25,6 @@ import { TeamListClient } from './TeamListClient';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import { AdminStatsStrip } from '@/components/admin/AdminStatsStrip';
 import type { StatItem } from '@/components/admin/AdminStatsStrip';
-import Heading from '@/components/admin/AdminHeading';
 import { PeopleTeamsTabs } from '@/components/admin/team/PeopleTeamsTabs';
 
 export const metadata: Metadata = {

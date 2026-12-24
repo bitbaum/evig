@@ -1,4 +1,4 @@
-import { isRiskyAction, validateExecuteActionInput } from '../action-executor-contracts';
+import { validateExecuteActionInput } from '../action-executor-contracts';
 
 describe('hirn action executor contracts', () => {
   it('validates supported action payload envelope', () => {
@@ -6,7 +6,6 @@ describe('hirn action executor contracts', () => {
       actionId: 'a1',
       actionType: 'create_task',
       payload: { title: 'Inbox leeren' },
-      dryRun: false,
     });
 
     expect(parsed.success).toBe(true);
@@ -17,14 +16,8 @@ describe('hirn action executor contracts', () => {
       actionId: 'a1',
       actionType: 'do_magic',
       payload: {},
-      dryRun: false,
     });
 
     expect(parsed.success).toBe(false);
-  });
-
-  it('no current actions are risky', () => {
-    expect(isRiskyAction('create_task')).toBe(false);
-    expect(isRiskyAction('navigate')).toBe(false);
   });
 });

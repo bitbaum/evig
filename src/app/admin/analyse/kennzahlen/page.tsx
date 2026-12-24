@@ -10,7 +10,6 @@ import { redirect } from 'next/navigation';
 import { canAccessSection } from '@/lib/permissions';
 import { loadAllYearsData } from '@/lib/hirn/data/financial-loader';
 import {
-  METRICS,
   getMetricsByCategory,
   getMissingDataMetrics,
   CATEGORY_LABELS,
@@ -65,7 +64,7 @@ export default async function KennzahlenPage() {
   // Load financial data for available metrics
   let financialData: Map<
     number,
-    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<infer K, infer V> ? V : never
+    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<number, infer V> ? V : never
   > = new Map();
   try {
     financialData = await loadAllYearsData();

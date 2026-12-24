@@ -1,6 +1,6 @@
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
-import { listings, listingReports, users } from '@/db/schema';
+import { listings, users } from '@/db/schema';
 import { eq, and, ilike, isNotNull, isNull, sql, or } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { apiError, apiSuccess, hasMoreItems } from '@/lib/api/helpers';

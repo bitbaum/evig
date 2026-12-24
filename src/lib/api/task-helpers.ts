@@ -115,6 +115,3 @@ export async function createInAppNotifications({
     });
   }
 }
-
-// Re-export client-safe utility for convenience in server code
-export { getErrorMessage } from '@/lib/utils/error';

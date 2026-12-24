@@ -138,7 +138,6 @@ describe('staffVerificationCode', () => {
 
   it('subject is distinct from regular verificationCode subject', () => {
     const staffSubject = staffVerificationCode('Admin', '999999').subject;
-    const regularSubject = verificationCode('User', '999999').subject;
     // Both may contain "Bestätigungscode" but staff should add something extra
     expect(typeof staffSubject).toBe('string');
     expect(staffSubject.length).toBeGreaterThan(0);

@@ -13,15 +13,8 @@ import {
   apiRateLimited,
 } from '@/lib/api/helpers';
 import { db } from '@/db';
-import {
-  listings,
-  listingImages,
-  listingSpecs,
-  users,
-  sellerProfiles,
-  userProfiles,
-} from '@/db/schema';
-import { eq, and, sql, gte, lte, desc, asc, inArray, type SQL } from 'drizzle-orm';
+import { listings, listingImages, listingSpecs, sellerProfiles } from '@/db/schema';
+import { eq } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import {
   validateBody,
@@ -30,13 +23,9 @@ import {
   CreateListingSchema,
 } from '@/lib/schemas';
 import { normalizeSpecValue } from '@/config/marketplace';
-import { indexListingInSearch, listingThumbnailSubquery } from '@/lib/marketplace/listing-helpers';
+import { indexListingInSearch } from '@/lib/marketplace/listing-helpers';
 import { browseListings } from '@/lib/marketplace/browse-listings';
-import {
-  LISTING_STATUS,
-  MARKETPLACE_SELLER_TYPE,
-  SPEC_QUERY_PARAM_KEYS,
-} from '@/config/marketplace';
+import { LISTING_STATUS } from '@/config/marketplace';
 import { sendCustomEmail } from '@/lib/email';
 import { listingPublishedConfirmation } from '@/lib/email/templates/marketplace';
 import { rateLimiters, getClientIdentifier } from '@/lib/security/rate-limit';

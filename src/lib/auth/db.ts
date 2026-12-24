@@ -9,51 +9,22 @@
  */
 
 // Connection layer
-export {
-  getPool,
-  query,
-  paginatedQuery,
-  getClient,
-  getUserColumns,
-  transaction,
-} from './db-connection';
+export { getPool, query } from './db-connection';
 
 // User & profile queries
 export type { DbUser, DbUserProfile, DbDonation } from './db-users';
-export {
-  getUserByEmail,
-  getUserById,
-  createUser,
-  updateUser,
-  getOrCreateProfile,
-  getUserByOrangeCatActorId,
-  setUserOrangeCatActorId,
-  updateProfile,
-} from './db-users';
+export { getUserByEmail, getUserById, createUser, getOrCreateProfile } from './db-users';
 
 // Workshop queries
 export type { DbWorkshop, DbWorkshopRegistration } from './db-workshops';
-export {
-  getWorkshopBySlug,
-  getWorkshopsForUser,
-  getUserWorkshopRegistrations,
-  isUserRegisteredForWorkshop,
-} from './db-workshops';
-
 // Service queries
 export type { DbServiceAppointment } from './db-services';
-export { getUserServiceAppointments, hasPendingAppointmentForService } from './db-services';
-
 // Verification & password reset
 export type { DbVerificationToken, DbPasswordResetToken } from './db-verification';
 export {
-  createVerificationToken,
-  verifyEmailWithToken,
-  getVerificationToken,
   createVerificationCode,
   verifyEmailCode,
   createPasswordResetToken,
-  getPasswordResetToken,
 } from './db-verification';
 
 // Roles, permissions, preferences, segments
@@ -64,17 +35,4 @@ export type {
   DbCustomerPreference,
   DbCustomerSegment,
   DbUserSegment,
-} from './db-roles';
-export {
-  getUserRoleById,
-  getUserRoleBySlug,
-  getActiveUserRoles,
-  getRolePermissions,
-  userHasPermission,
-  getUserPreferences,
-  setUserPreference,
-  getUserSegments,
-  addUserToSegment,
-  updateUserLastActivity,
-  getUserWithProfile,
 } from './db-roles';

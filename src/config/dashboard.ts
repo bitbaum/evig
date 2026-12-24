@@ -13,7 +13,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Shield } from 'lucide-react';
 import {
-  SECTIONS,
   getDashboardSections,
   CATEGORIES,
   type SectionConfig,
@@ -148,25 +147,6 @@ export const URGENCY_TONES: Record<UrgencyTone, { dot: string; label: string; te
   },
   success: { dot: 'bg-action', label: 'Information', text: 'text-action' },
 };
-
-// =============================================================================
-// DASHBOARD ROUTES - Derived from SSOT
-// =============================================================================
-
-export const DASHBOARD_ROUTES = {
-  HOME: '/dashboard',
-  PROFILE: SECTIONS.profile?.path ?? '/dashboard/profile',
-  WORKSHOPS: SECTIONS.workshops?.path ?? '/dashboard/workshops',
-  APPOINTMENTS: SECTIONS.appointments?.path ?? '/dashboard/appointments',
-  SELLER: SECTIONS['my-listings']?.path ?? '/dashboard/listings',
-  REPAIRER: SECTIONS['repairer-dashboard']?.path ?? '/profil/techniker',
-  TECHNICIAN_HUB: '/dashboard/techniker',
-  REPAIRER_BOOKINGS: '/dashboard/appointments',
-  REPAIRER_SERVICES: '/profil/techniker',
-  REPAIRER_ONBOARDING: SECTIONS['repairer-onboarding']?.path ?? '/profil/techniker',
-  ADMIN: '/admin',
-  BLOG_SUBMIT: SECTIONS['blog-submit']?.path ?? '/blog/submit',
-} as const;
 
 // =============================================================================
 // DASHBOARD CARDS - Derived from SSOT sections

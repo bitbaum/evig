@@ -8,7 +8,6 @@
 
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { teamProfiles } from '@/db/schema';
 import { withAdmin, type ValidSession } from '@/lib/api/middleware';

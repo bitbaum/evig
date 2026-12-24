@@ -176,16 +176,6 @@ export const DONATION_JOURNEY_STAGE_ORDER: Record<DonationJourneyStage, number> 
   [DONATION_JOURNEY_STAGES.REHOMED]: 4,
 };
 
-export const DONATION_JOURNEY_STAGE_LABELS: Record<DonationJourneyStage, string> = {
-  [DONATION_JOURNEY_STAGES.AWAITING]: 'Erwartet',
-  [DONATION_JOURNEY_STAGES.RECEIVED]: 'Eingegangen',
-  [DONATION_JOURNEY_STAGES.REFURBISHED]: 'Aufbereitet',
-  [DONATION_JOURNEY_STAGES.LISTED]: 'Im Shop',
-  [DONATION_JOURNEY_STAGES.REHOMED]: 'Weitergegeben',
-  [DONATION_JOURNEY_STAGES.PARTS]: 'Ersatzteile',
-  [DONATION_JOURNEY_STAGES.RECYCLED]: 'Recycelt',
-};
-
 // =============================================================================
 // DEVICE VALUE ESTIMATES (in CHF cents)
 // =============================================================================
@@ -312,11 +302,4 @@ export function getDonationStatusOptions(): Array<{ value: DonationStatus; label
     value,
     label: DONATION_STATUS_LABELS[value],
   }));
-}
-
-/**
- * Get journey-stage label
- */
-export function getDonationJourneyStageLabel(stage: string): string {
-  return DONATION_JOURNEY_STAGE_LABELS[stage as DonationJourneyStage] || stage;
 }

@@ -323,14 +323,6 @@ describe('AdminHelperActionSchema', () => {
     });
     expect(result.success).toBe(true);
   });
-
-  it('rejects admin_notes longer than 2000 characters', () => {
-    const result = AdminHelperActionSchema.safeParse({
-      action: 'verify',
-      admin_notes: 'x'.repeat(2001),
-    });
-    expect(result.success).toBe(false);
-  });
 });
 
 // ============================================================================

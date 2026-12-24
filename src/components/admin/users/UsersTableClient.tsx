@@ -106,7 +106,6 @@ export function UsersTableClient({ users, currentUserIsSuperAdmin }: UsersTableC
       {/* Edit Profile Modal */}
       {editingProfile && (
         <EditProfileModal
-          user={editingProfile}
           editName={editName}
           editEmail={editEmail}
           isSaving={isSaving}

@@ -104,7 +104,6 @@ vi.mock('@/lib/logger', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import {
   asArray,
   asObject,
@@ -388,11 +387,6 @@ describe('createDecision', () => {
       CREATOR,
     );
 
-    // The sql template was called with options that now have IDs
-    const sqlCalls = ((await import('drizzle-orm')).sql as unknown as Mock).mock.calls;
-    const optionsArg = sqlCalls.find(
-      (call: unknown[]) => typeof call[1] === 'string' && call[1].includes('"id"'),
-    );
     // We can't inspect Drizzle internals here; just verify the call succeeded
     expect(mockDbExecute).toHaveBeenCalledTimes(1);
   });

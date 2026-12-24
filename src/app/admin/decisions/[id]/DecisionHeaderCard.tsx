@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { DECISION_STATUS, VALID_TRANSITIONS, type DecisionStatus } from '@/config/decisions';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -35,6 +36,7 @@ export default function DecisionHeaderCard({
   onDeleteSuccess,
   onError,
 }: Props) {
+  const router = useRouter();
   const [creatingFollowUpTask, setCreatingFollowUpTask] = useState(false);
 
   const {
@@ -76,7 +78,7 @@ export default function DecisionHeaderCard({
       if (!result.success || !result.data?.taskId) {
         throw new Error(result.error || 'Aufgabe konnte nicht erstellt werden');
       }
-      window.location.href = `/admin/tasks/${result.data.taskId}`;
+      router.push(`/admin/tasks/${result.data.taskId}`);
     } catch (err) {
       onError(getErrorMessage(err));
       setCreatingFollowUpTask(false);

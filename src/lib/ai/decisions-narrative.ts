@@ -7,13 +7,11 @@
 
 import { callWithFallback } from '@/lib/ai/providers';
 import { BRAND_CONTEXT } from '@/lib/ai/config/prompts';
-import type { DecisionOption } from '@/lib/schemas/decisions';
 
 interface NarrativeParams {
   title: string;
   description: string;
   votingMethod: string;
-  options: DecisionOption[];
   outcome: Record<string, unknown>;
   outcomeSummary?: string | null;
   participantScope: string;
@@ -23,11 +21,7 @@ interface NarrativeParams {
 /**
  * Convert raw tally data into a readable summary string for the AI prompt.
  */
-function buildTallySummary(
-  method: string,
-  outcome: Record<string, unknown>,
-  options: DecisionOption[],
-): string {
+function buildTallySummary(method: string, outcome: Record<string, unknown>): string {
   const totalVotes = (outcome.totalVotes as number) ?? 0;
 
   switch (method) {
@@ -94,8 +88,8 @@ const CATEGORY_LABELS: Record<string, string> = {
  */
 export async function generateOutcomeNarrative(params: NarrativeParams): Promise<string | null> {
   try {
-    const { title, votingMethod, options, outcome, outcomeSummary, category } = params;
-    const tallySummary = buildTallySummary(votingMethod, outcome, options);
+    const { title, votingMethod, outcome, outcomeSummary, category } = params;
+    const tallySummary = buildTallySummary(votingMethod, outcome);
     const categoryLabel = CATEGORY_LABELS[category] ?? category;
 
     const systemPrompt = `${BRAND_CONTEXT}

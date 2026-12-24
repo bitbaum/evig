@@ -17,7 +17,7 @@ import { sendCustomEmail, locationSubmissionConfirmation } from '@/lib/email';
 import { logger } from '@/lib/logger';
 
 // GET /api/locations - List locations with filtering
-export const GET = withAuth(async (request: NextRequest, session) => {
+export const GET = withAuth(async (request: NextRequest) => {
   try {
     const { searchParams } = new URL(request.url);
     const type = searchParams.get('type');

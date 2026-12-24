@@ -252,26 +252,6 @@ export async function getUserByEmail(email: string): Promise<DbUser | null> {
 }
 
 /**
- * Get user by OrangeCat actor id — the cross-product identity key.
- */
-export async function getUserByOrangeCatActorId(actorId: string): Promise<DbUser | null> {
-  const rows = await db.select().from(users).where(eq(users.orangecatActorId, actorId)).limit(1);
-  return rows[0] ? mapUserToDbUser(rows[0]) : null;
-}
-
-/**
- * Make an account an OrangeCat account. The column is unique, so linking an
- * actor that already belongs to another user throws — callers check first
- * and treat the throw as the same refusal.
- */
-export async function setUserOrangeCatActorId(id: string, actorId: string): Promise<void> {
-  await db
-    .update(users)
-    .set({ orangecatActorId: actorId, updatedAt: new Date().toISOString() })
-    .where(eq(users.id, id));
-}
-
-/**
  * Get user by ID
  */
 export async function getUserById(id: string): Promise<DbUser | null> {

@@ -20,7 +20,7 @@ export const PATCH = withAdmin<{ id: string }>(
       const validation = validateBody(AdminHelperActionSchema, body);
       if (!validation.success) return validation.error;
 
-      const { action, admin_notes } = validation.data;
+      const { action } = validation.data;
 
       // Check helper exists — also grab userId: verification is per-PERSON and
       // lives on user_profiles (Profiles SSOT), keyed by user_id.

@@ -14,8 +14,6 @@ import { logger } from '@/lib/logger';
 
 // Re-export types so existing server-side imports still work
 export type { IntakeEventType, IntakeEvent, StoredIntakeEvent } from './timeline-types';
-export { EVENT_TYPE_LABELS, EVENT_TYPE_ICONS } from './timeline-types';
-
 import type { IntakeEvent, StoredIntakeEvent } from './timeline-types';
 
 type TimelineExecutor = Pick<typeof db, 'update'>;

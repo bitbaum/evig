@@ -76,8 +76,6 @@ describe('chunkText', () => {
     const chunks = chunkText(text, { maxChunkSize: 25, chunkOverlap: 10 });
     if (chunks.length >= 2) {
       // The start of chunk N+1 should overlap with the end of chunk N
-      const end1 = chunks[0].content.slice(-5);
-      const start2 = chunks[1].content.slice(0, 20);
       // With overlap, some content from chunk 0's end should appear in chunk 1's start
       expect(chunks[1].content.length).toBeGreaterThan(0);
     }

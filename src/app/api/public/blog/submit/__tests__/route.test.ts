@@ -49,7 +49,6 @@ vi.mock('@/config/approval-status', () => ({
 
 const mockSelect = vi.fn();
 const mockFrom = vi.fn();
-const mockWhere = vi.fn();
 const mockInsert = vi.fn();
 const mockValues = vi.fn();
 const mockReturning = vi.fn();

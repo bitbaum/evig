@@ -82,7 +82,6 @@ vi.mock('@/config/marketplace', () => ({
   MARKETPLACE_LIMITS: { MAX_IMAGES: 8 },
 }));
 
-import type { Mock } from 'vitest';
 import { NextRequest, NextResponse } from 'next/server';
 import { POST } from '../route';
 

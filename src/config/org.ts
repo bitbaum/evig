@@ -172,17 +172,6 @@ export const BANK = {
  */
 export const COLLECTS_MEMBERSHIP_FEES = BANK.iban !== '';
 
-/**
- * evig payment identity (SSOT) — BTC-native + OrangeCat maker profile.
- * TODO: set evig's real BTC address and OrangeCat profile URL.
- */
-export const PAYMENT = {
-  /** evig BTC address for donations/payments. */
-  btcAddress: '',
-  /** evig's OrangeCat maker profile (how to help / participate). */
-  orangeCatUrl: '',
-} as const;
-
 export const MEMBERSHIP = {
   fees: {
     regular: 50,

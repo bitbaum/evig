@@ -29,13 +29,6 @@ export const ACTIVITY_UPDATE_TYPE_COLORS: Record<ActivityUpdateType, string> = {
   announcement: 'bg-success-100 dark:bg-success-900/30 text-success-800 dark:text-success-300',
 };
 
-export const ACTIVITY_UPDATE_TYPE_ICONS: Record<ActivityUpdateType, string> = {
-  accomplishment: 'CheckCircle',
-  milestone: 'Flag',
-  note: 'FileText',
-  announcement: 'Megaphone',
-};
-
 // Visibility levels
 export const VISIBILITY_LEVELS = {
   TEAM: 'team',

@@ -9,7 +9,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import MainLayout from '@/components/layout/MainLayout';
 import { CartDrawer } from '@/components/marketplace/cart/CartDrawer';
 import { ORG } from '@/config/org';
-import { routing, type Locale } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 

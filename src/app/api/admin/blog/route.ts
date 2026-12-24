@@ -5,7 +5,6 @@
  * POST /api/admin/blog - Create new post
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { blogPosts, blogCategories } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';
@@ -16,7 +15,7 @@ import { syncPostTranslations } from '@/lib/services/blog-translations';
 import { fillMissingTranslations } from '@/lib/services/blog-translate';
 import { parseBlogAudience } from '@/config/blog';
 
-export const GET = withAdmin('content', async (request, session) => {
+export const GET = withAdmin('content', async () => {
   try {
     const posts = await db
       .select({

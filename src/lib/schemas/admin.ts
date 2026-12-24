@@ -6,7 +6,6 @@
  */
 
 import { z } from 'zod';
-import { uuidSchema } from './common';
 import { WORKSHOP_REGISTRATION_STATUS_VALUES } from '@/config/workshop-registration-status';
 
 // =============================================================================

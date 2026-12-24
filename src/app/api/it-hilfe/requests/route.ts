@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { auth } from '@/auth';
 import { db } from '@/db';
-import { sql, getTableName, SQL, and, eq } from 'drizzle-orm';
+import { sql, getTableName, SQL, eq } from 'drizzle-orm';
 import { itHilfeRequests } from '@/db/schema/itHilfe';
 import { userSkills } from '@/db/schema/itHilfe';
 import { repairerProfiles } from '@/db/schema/services';

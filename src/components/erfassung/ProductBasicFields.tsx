@@ -51,9 +51,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('manufacturer')}</span>
-            {aiMetadata.hersteller && (
-              <AIFieldIndicator source={aiMetadata.hersteller} fieldName="hersteller" />
-            )}
+            {aiMetadata.hersteller && <AIFieldIndicator source={aiMetadata.hersteller} />}
           </label>
           <Input
             id="basic-manufacturer"
@@ -72,9 +70,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('condition')}</span>
-            {aiMetadata.zustand && (
-              <AIFieldIndicator source={aiMetadata.zustand} fieldName="zustand" />
-            )}
+            {aiMetadata.zustand && <AIFieldIndicator source={aiMetadata.zustand} />}
           </label>
           <Select
             id="basic-condition"
@@ -97,9 +93,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('productName')}</span>
-            {aiMetadata.produktname && (
-              <AIFieldIndicator source={aiMetadata.produktname} fieldName="produktname" />
-            )}
+            {aiMetadata.produktname && <AIFieldIndicator source={aiMetadata.produktname} />}
           </label>
           <Input
             id="basic-product-name"
@@ -119,9 +113,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('price')}</span>
-            {aiMetadata.verkaufspreis && (
-              <AIFieldIndicator source={aiMetadata.verkaufspreis} fieldName="verkaufspreis" />
-            )}
+            {aiMetadata.verkaufspreis && <AIFieldIndicator source={aiMetadata.verkaufspreis} />}
           </label>
           <Input
             id="basic-price"
@@ -142,7 +134,7 @@ export function ProductBasicFields({
           >
             <span>{t('description')}</span>
             {aiMetadata.kurzbeschreibung && (
-              <AIFieldIndicator source={aiMetadata.kurzbeschreibung} fieldName="kurzbeschreibung" />
+              <AIFieldIndicator source={aiMetadata.kurzbeschreibung} />
             )}
           </label>
           <Textarea
@@ -161,9 +153,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('category')}</span>
-            {aiMetadata.hauptkategorie && (
-              <AIFieldIndicator source={aiMetadata.hauptkategorie} fieldName="hauptkategorie" />
-            )}
+            {aiMetadata.hauptkategorie && <AIFieldIndicator source={aiMetadata.hauptkategorie} />}
           </label>
           <Select
             id="basic-category"
@@ -186,9 +176,7 @@ export function ProductBasicFields({
             className="flex items-center gap-2 text-sm font-medium text-text-secondary mb-1.5"
           >
             <span>{t('subcategory')}</span>
-            {aiMetadata.unterkategorie && (
-              <AIFieldIndicator source={aiMetadata.unterkategorie} fieldName="unterkategorie" />
-            )}
+            {aiMetadata.unterkategorie && <AIFieldIndicator source={aiMetadata.unterkategorie} />}
           </label>
           <Select
             id="basic-subcategory"

@@ -7,7 +7,6 @@
 
 import { db } from '@/db';
 import { reviews } from '@/db/schema/reviews';
-import { sellerProfiles } from '@/db/schema/marketplace';
 import { eq, and, sql } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { REVIEW_STATUS } from '@/config/review-status';

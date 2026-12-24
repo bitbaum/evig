@@ -7,7 +7,6 @@
  * Access: Staff with 'team' permission
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { helpRequests, users } from '@/db/schema';
 import { eq, desc, sql } from 'drizzle-orm';
@@ -27,7 +26,7 @@ const resolverUser = alias(users, 'resolver_user');
  * GET /api/admin/team/help-requests
  * List help requests with optional filters
  */
-export const GET = withAdmin('team', async (request, session) => {
+export const GET = withAdmin('team', async (request) => {
   try {
     // Parse filters from query params
     const { searchParams } = new URL(request.url);

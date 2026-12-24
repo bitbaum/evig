@@ -125,7 +125,6 @@ export const TAX_CONFIGURATIONS: Record<string, TaxConfig> = {
 export function getTaxConfig(
   countryCode: string,
   customerType: 'business' | 'consumer' = 'consumer',
-  serviceType: 'digital' | 'physical' | 'service' = 'service',
 ): TaxConfig {
   // Get base configuration
   const config = TAX_CONFIGURATIONS[countryCode] || TAX_CONFIGURATIONS.DEFAULT;
@@ -150,10 +149,9 @@ export function calculateTaxes(
   amount: number,
   countryCode: string,
   customerType: 'business' | 'consumer' = 'consumer',
-  serviceType: 'digital' | 'physical' | 'service' = 'service',
   currency: 'CHF' | 'EUR' = 'CHF',
 ): TaxCalculation {
-  const config = getTaxConfig(countryCode, customerType, serviceType);
+  const config = getTaxConfig(countryCode, customerType);
 
   const subtotal = amount;
   let vatAmount = 0;
@@ -200,7 +198,6 @@ export function generateTaxInvoiceData(
     transaction.amount_cents / 100,
     customerLocation.countryCode,
     businessType,
-    'digital', // Assuming digital services for RevampIT
     transaction.currency,
   );
 

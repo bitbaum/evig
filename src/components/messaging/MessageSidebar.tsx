@@ -2,16 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
-import {
-  MessageSquare,
-  Send,
-  Search,
-  MoreVertical,
-  User,
-  Clock,
-  Check,
-  CheckCheck,
-} from 'lucide-react';
+import { MessageSquare, Send, Search, MoreVertical, User, Check, CheckCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { apiFetch } from '@/lib/api/client';
 import { logger } from '@/lib/logger';

@@ -269,7 +269,6 @@ export async function createProtocol(
 export async function updateProtocol(
   id: string,
   data: UpdateProtocolInput,
-  userId: string,
 ): Promise<ProtocolDetail | null> {
   // Verify protocol exists and is editable
   const existing = await db.execute(sql`

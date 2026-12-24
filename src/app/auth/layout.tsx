@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
+import type { ReactNode } from 'react';
+import SiteShell from '@/components/layout/SiteShell';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -17,4 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export { default } from '@/components/layout/SiteShell';
+export default function Layout({ children }: { children: ReactNode }) {
+  return <SiteShell>{children}</SiteShell>;
+}

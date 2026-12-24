@@ -4,7 +4,7 @@
  * GET /api/services - List active services from unified service layer
  *
  * Query params:
- * - featured=true: Only return featured services (default)
+ * - no parameter: only featured services
  * - bookable=true: Only return bookable services
  * - all=true: Return all active services
  */
@@ -17,7 +17,6 @@ import { getFeaturedServices, getBookableServices, getAllServices } from '@/lib/
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const featured = searchParams.get('featured') !== 'false';
     const bookable = searchParams.get('bookable') === 'true';
     const all = searchParams.get('all') === 'true';
 
