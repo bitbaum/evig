@@ -24,7 +24,7 @@ export async function InvolvementPageLayout({
   const tEye = await getTranslations('common.eyebrows');
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <PageHero title={title} subtitle={description}>
         <div className="ui-public-cta-row mt-8">
           <a href={ctaHref} className="ui-public-cta">
@@ -52,6 +52,6 @@ export async function InvolvementPageLayout({
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

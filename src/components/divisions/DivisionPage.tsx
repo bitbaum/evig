@@ -58,8 +58,8 @@ export async function DivisionPage({
   const k = (suffix: string) => t(`pages.${division.id}.${suffix}` as never);
 
   return (
-    <main className="min-h-screen">
-      <PageHero size="display" title={k('hero.title')} subtitle={k('hero.lede')}>
+    <div className="min-h-screen">
+      <PageHero picture="/home/tower.webp" title={k('hero.title')} subtitle={k('hero.lede')}>
         <span className="inline-flex flex-wrap items-center gap-3">
           <Eyebrow as="span">{division.wordmark}</Eyebrow>
           <span
@@ -152,6 +152,6 @@ export async function DivisionPage({
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function OpenSourceSolutionsPage() {
   return (
-    <main>
+    <div>
       {/* Hero Section */}
       <PageHero
         title="Open-Source-Lösungen"
@@ -78,6 +78,6 @@ export default function OpenSourceSolutionsPage() {
           />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

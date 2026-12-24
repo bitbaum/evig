@@ -2,26 +2,16 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Mail, ArrowRight, ArrowLeft, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, RefreshCw, Loader2, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import Heading from '@/components/ui/Heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { IconBadge } from '@/components/ui/IconBadge';
 import { RESEND_CODE_COOLDOWN_SECONDS, VERIFICATION_CODE_LENGTH } from '@/config/auth-ui';
 
 export interface VerifyStepProps {
-  email: string;
   onVerify: (code: string) => Promise<boolean>;
   onResend: () => Promise<boolean>;
   onSkip: () => void;
-  /**
-   * Optional "wrong email?" affordance. When provided, VerifyStep shows
-   * a small "E-Mail ändern" button under the email line that returns
-   * to the account step. Wizard owns the back-navigation; this component
-   * just signals user intent.
-   */
-  onEditEmail?: () => void;
   isLoading?: boolean;
   error?: string;
   emailSendFailed?: boolean;
@@ -39,11 +29,9 @@ export interface VerifyStepProps {
  * (typed or pasted).
  */
 export function VerifyStep({
-  email,
   onVerify,
   onResend,
   onSkip,
-  onEditEmail,
   isLoading = false,
   error,
   emailSendFailed = false,
@@ -103,38 +91,15 @@ export function VerifyStep({
 
   if (verified) {
     return (
-      <div role="status" aria-live="polite" className="text-center py-8">
-        <IconBadge icon={CheckCircle2} shape="circle" size="lg" className="mx-auto mb-4" />
-        <Heading level={2} className="text-xl font-bold text-text-primary mb-2">
-          {t('successHeading')}
-        </Heading>
-        <p className="text-text-secondary mb-6">{t('successDesc')}</p>
-      </div>
+      <p role="status" className="flex items-center gap-3 text-text-primary">
+        <CheckCircle2 className="h-6 w-6 shrink-0 text-action" aria-hidden="true" />
+        {t('successDesc')}
+      </p>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="text-center">
-        <IconBadge icon={Mail} shape="circle" size="lg" className="mx-auto mb-4" />
-        <Heading level={2} className="text-xl font-bold text-text-primary mb-2">
-          {t('heading')}
-        </Heading>
-        <p className="text-text-secondary dark:text-text-muted">{t('description', { email })}</p>
-        {onEditEmail && (
-          <Button
-            type="button"
-            onClick={onEditEmail}
-            variant="ghost"
-            size="sm"
-            className="mt-1 inline-flex items-center gap-1 text-action hover:text-action"
-          >
-            <ArrowLeft className="w-3 h-3" />
-            {t('editEmail')}
-          </Button>
-        )}
-      </div>
-
       {emailSendFailed && (
         <div className="p-4 rounded-lg bg-warning-50 border border-warning-200" role="alert">
           <p className="text-sm text-warning-800 font-medium">{t('emailSendFailed')}</p>

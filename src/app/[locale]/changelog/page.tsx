@@ -60,7 +60,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
       <div className="ui-public-column pb-20">
         <div className="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10">
           <ChangelogVersionRail label={t('nav.label')} items={navItems} />
-          <main className="min-w-0 max-w-3xl">
+          <div className="min-w-0 max-w-3xl">
             {releases.map((release, i) => (
               <ChangelogRelease
                 key={release.id}
@@ -73,7 +73,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
                 }
               />
             ))}
-          </main>
+          </div>
         </div>
       </div>
     </article>

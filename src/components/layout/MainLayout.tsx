@@ -4,8 +4,8 @@ import { ReactNode, useState } from 'react';
 import { Header } from './header';
 import Footer from './Footer';
 import { MobileMenu } from './MobileMenu';
+import { PageTransition } from './PageTransition';
 import { PublicBottomNav } from './PublicBottomNav';
-import { mainNavigation } from '@/config/navigation';
 import { HirnPublicPanel } from '@/components/hirn/HirnPublicPanel';
 import { cn } from '@/lib/utils';
 
@@ -30,15 +30,13 @@ export default function MainLayout({ children, leanChrome = false }: MainLayoutP
         onOpenAssistant={leanChrome ? undefined : () => setAssistantOpen(true)}
       />
 
-      <main>{children}</main>
+      <main>
+        <PageTransition>{children}</PageTransition>
+      </main>
 
       <Footer />
 
-      <MobileMenu
-        isOpen={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        navigationItems={mainNavigation}
-      />
+      <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
       {!leanChrome && (
         <>
           <PublicBottomNav menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />

@@ -1,49 +1,35 @@
 'use client';
 
-/**
- * Header Component - Main navigation header
- *
- * Design principles:
- * - Clean, spacious layout
- * - Subtle hover states
- * - Single primary CTA
- * - Elegant mega menus
- */
-
-import { useState, useRef, useEffect } from 'react';
-import { Menu } from 'lucide-react';
-import { Link, usePathname } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/ui/Logo';
-import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Menu } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { HirnButton } from '@/components/hirn/HirnPublicPanel';
+import { Button } from '@/components/ui/button';
+import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
+import { Logo } from '@/components/ui/Logo';
+import { mainNavigation, OPENS_ON_PICTURE } from '@/config/navigation';
+import { useHeadroom } from '@/hooks/useHeadroom';
+import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
+import { MenuPanel } from './MenuPanel';
 
-// Loaded client-side only (ssr: false), after the first paint.
-const UserMenu = dynamic(
-  () => import('@/components/auth/UserMenu').then((m) => ({ default: m.UserMenu })),
-  { ssr: false },
-);
+// Loaded in the browser only, after the first paint.
+const UserMenu = dynamic(() => import('@/components/auth/UserMenu').then((m) => m.UserMenu), {
+  ssr: false,
+});
 const UserCommandPalette = dynamic(
-  () =>
-    import('@/components/search/UserCommandPalette').then((m) => ({
-      default: m.UserCommandPalette,
-    })),
+  () => import('@/components/search/UserCommandPalette').then((m) => m.UserCommandPalette),
   { ssr: false },
 );
 const CommandPaletteTrigger = dynamic(
-  () =>
-    import('@/components/search/CommandPaletteTrigger').then((m) => ({
-      default: m.CommandPaletteTrigger,
-    })),
+  () => import('@/components/search/CommandPaletteTrigger').then((m) => m.CommandPaletteTrigger),
   { ssr: false },
 );
-import { mainNavigation } from '@/config/navigation';
-import { NavItem } from './NavItem';
-import { navItemLabel, type NavTranslator } from './nav-i18n';
+
+/** Passing over a word is not asking for its menu. */
+const OPEN_AFTER_MS = 90;
+const CLOSE_AFTER_MS = 180;
 
 interface HeaderProps {
   menuOpen: boolean;
@@ -55,6 +41,11 @@ interface HeaderProps {
   onOpenAssistant?: () => void;
 }
 
+/**
+ * The bar at the top of every page. It stands on the opening picture, turns to
+ * glass once the page moves, steps aside while reading down and returns on the
+ * way up.
+ */
 export function Header({
   menuOpen,
   onOpenMenu,
@@ -62,188 +53,132 @@ export function Header({
   assistantOpen,
   onOpenAssistant,
 }: HeaderProps) {
+  const t = useTranslations('nav');
   const tAccessibility = useTranslations('accessibility');
-  const tNav = useTranslations('nav');
-  const [anyDropdownOpen, setAnyDropdownOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const pathname = usePathname();
-  // "headroom" pattern: header hides on scroll DOWN past a threshold,
-  // re-appears on scroll UP. Always visible near the top of the page so
-  // the brand isn't missing on first paint.
-  const [isHidden, setIsHidden] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
-  const lastScrollY = useRef(0);
+  const pathname = usePathname() ?? '/';
+  const ref = useRef<HTMLElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [open, setOpen] = useState<string | null>(null);
+  const { atTop, hidden } = useHeadroom(ref, open !== null || menuOpen);
 
-  // Filter navigation - separate main nav from action items
-  const primaryNavItems = mainNavigation.filter((item) => !item.highlight);
-  // Highlighted items (e.g. Kontakt) render as a CTA in the desktop action
-  // cluster — previously they were filtered out of the bar with no desktop
-  // render path, so the contact CTA was unreachable on desktop.
-  const actionNavItems = mainNavigation.filter((item) => item.highlight);
+  // The last group stays in the panel while it folds away.
+  const [last, setLast] = useState(mainNavigation[0].nameKey);
+  const group = mainNavigation.find(({ nameKey }) => nameKey === (open ?? last))!;
 
-  // Scroll detection for header styling + smart hide/show.
-  // Threshold of 5px on the delta filters out micro-jitter from trackpads
-  // and inertial scrolling; 120px floor below which we never hide so the
-  // header always appears near the top of any page.
-  useEffect(() => {
-    const REVEAL_FLOOR = 120;
-    const DELTA_THRESHOLD = 5;
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollY.current;
-      setIsScrolled(currentY > 10);
-      if (currentY < REVEAL_FLOOR) {
-        setIsHidden(false);
-      } else if (delta > DELTA_THRESHOLD) {
-        setIsHidden(true);
-      } else if (delta < -DELTA_THRESHOLD) {
-        setIsHidden(false);
-      }
-      lastScrollY.current = currentY;
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const show = (nameKey: string | null) => {
+    clearTimeout(timer.current);
+    if (nameKey) setLast(nameKey);
+    setOpen(nameKey);
+  };
+  const showSoon = (nameKey: string | null) => {
+    clearTimeout(timer.current);
+    const wait = nameKey === null ? CLOSE_AFTER_MS : open ? 0 : OPEN_AFTER_MS;
+    timer.current = setTimeout(() => show(nameKey), wait);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  // Never hide the header while a dropdown is open — folding nav out from
-  // under the user mid-interaction is disorienting.
-  const onPicture = pathname === '/' && !isScrolled && !anyDropdownOpen;
-  const effectivelyHidden = isHidden && !anyDropdownOpen && !menuOpen;
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !open) return;
+    show(null);
+    ref.current?.querySelector<HTMLElement>(`[data-menu="${open}"]`)?.focus();
+  };
+  const onWordKeyDown = (event: KeyboardEvent, nameKey: string) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    show(nameKey);
+    requestAnimationFrame(() =>
+      ref.current?.querySelector<HTMLElement>('#header-menu a[href]')?.focus(),
+    );
+  };
 
-  // Publish the current header offset as a CSS custom property on the
-  // document root so any sub-nav (sticky strip below the header) can
-  // follow the smart-hide state. When the header is visible the offset
-  // is its measured height (h-14 on phones, h-16 from sm up — measured,
-  // not hardcoded, so the two stay in sync). When hidden the offset is 0,
-  // which lets sticky sub-navs slide up into the freed space instead of
-  // leaving a gap above themselves. CSS transition on the consumer side
-  // animates the change smoothly.
-  useEffect(() => {
-    const root = document.documentElement;
-    const publish = () => {
-      const height = headerRef.current?.offsetHeight ?? 64;
-      root.style.setProperty('--header-offset', effectivelyHidden ? '0px' : `${height}px`);
-    };
-    publish();
-    window.addEventListener('resize', publish);
-    return () => {
-      window.removeEventListener('resize', publish);
-      // Reset on unmount so downstream consumers don't see a stale offset.
-      root.style.removeProperty('--header-offset');
-    };
-  }, [effectivelyHidden]);
+  const onPicture = OPENS_ON_PICTURE.includes(pathname) && atTop && !open;
 
   return (
     <>
       <header
-        ref={headerRef}
+        ref={ref}
+        onKeyDown={onKeyDown}
+        onMouseLeave={() => open && showSoon(null)}
+        onBlur={(event) => {
+          if (open && !event.currentTarget.contains(event.relatedTarget)) show(null);
+        }}
         className={cn(
-          // z-50 sits above sub-navs (z-40). Sub-navs follow the smart-hide
-          // state via --header-offset (set in the useEffect above), so we
-          // can keep the natural stacking order — header on top — without
-          // the two ever visually colliding: when the header is visible the
-          // sub-nav sits exactly below it; when it hides, the sub-nav
-          // smoothly slides up into the freed space.
-          'fixed top-0 left-0 right-0 z-50',
-          'transition-[transform,background-color,backdrop-filter,border-color] duration-300 ease-out',
-          effectivelyHidden ? '-translate-y-full' : 'translate-y-0',
-          // Part of the page at the top; a plain ground once content passes under.
-          isScrolled || anyDropdownOpen ? 'bg-surface-page' : 'bg-transparent',
-          // Light words while it stands on the homepage's dark opening picture.
+          'ui-header fixed inset-x-0 top-0 z-50',
+          hidden && '-translate-y-full',
+          open ? 'bg-surface-page' : !atTop && 'ui-header-glass',
           onPicture && 'dark',
         )}
       >
         <div className="ui-public-column">
-          <nav className="flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-6">
-            {/* Logo — fixed-size brand mark, never collapses (Logo is
-                inline-flex shrink-0). On the smallest phones the responsive
-                image height keeps it clear of the action cluster. */}
-            <div className="shrink-0">
-              <Logo />
-            </div>
+          <nav className="flex h-14 items-center justify-between gap-6 sm:h-16">
+            <Logo />
 
-            {/* Primary Navigation — inline from lg+ (below lg the hamburger menu
-                is used). lg (not xl) so laptops and windowed/OS-scaled desktops
-                — the common real-world widths — get the nav instead of only the
-                hamburger. Content-width + gap keeps clean space from the logo/actions. */}
-            <div className="ml-auto hidden items-center lg:flex">
-              <div className="flex items-center gap-1">
-                {primaryNavItems.map((item) => (
-                  <NavItem
-                    key={item.name}
-                    item={item}
-                    onAnyOpen={() => setAnyDropdownOpen(true)}
-                    onAnyClose={() => setAnyDropdownOpen(false)}
-                  />
-                ))}
-              </div>
-            </div>
+            <ul className="hidden items-center gap-1 lg:flex">
+              {mainNavigation.map(({ nameKey, href }) => {
+                const current = pathname === href || pathname.startsWith(`${href}/`);
+                return (
+                  <li key={nameKey}>
+                    <Link
+                      href={href}
+                      data-menu={nameKey}
+                      aria-expanded={open === nameKey}
+                      aria-controls="header-menu"
+                      aria-current={current ? 'page' : undefined}
+                      onMouseEnter={() => showSoon(nameKey)}
+                      onClick={() => show(null)}
+                      onKeyDown={(event) => onWordKeyDown(event, nameKey)}
+                      className={cn(
+                        'inline-flex min-h-touch items-center whitespace-nowrap rounded-full px-3.5 text-sm transition-colors duration-300 xl:px-4',
+                        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-action',
+                        open === nameKey || (current && !open)
+                          ? 'text-text-primary'
+                          : 'text-text-secondary hover:text-text-primary',
+                      )}
+                    >
+                      {t(`items.${nameKey}` as never)}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-            {/* Right Side Actions — desktop (lg+). shrink-0 so the account actions
-                (bell, avatar / login) can never be clipped by the nav. */}
-            <div className="hidden shrink-0 items-center gap-1 lg:flex">
-              {/* Secondary controls (command · locale · theme · Kontakt) appear
-                  from xl. At lg the full nav + auth already fill the bar — adding
-                  these pushes the auth button off-screen (measured: right cluster
-                  needs ≤159px at 1024, the auth button alone is ~120px). Below lg
-                  they live in the compact cluster / mobile menu, so nothing is lost;
-                  the lg–xl band trades them for a visible nav. */}
-              <div className="hidden items-center xl:flex">
-                <CommandPaletteTrigger />
-                <LocaleSwitcher />
-                <ThemeToggle />
-                {/* Highlighted item(s), e.g. Kontakt */}
-                {actionNavItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="inline-flex min-h-touch items-center px-3 text-sm font-medium text-text-secondary transition-colors hover:text-text-primary"
-                  >
-                    {item.nameKey ? navItemLabel(tNav as NavTranslator, item.nameKey) : item.name}
-                  </Link>
-                ))}
-              </div>
-
-              {onOpenAssistant && <HirnButton isOpen={assistantOpen} onOpen={onOpenAssistant} />}
-              {/* User Menu / Auth — always in the desktop bar from lg up */}
-              <UserMenu />
-            </div>
-
-            {/* Compact Right Side — phones and tablets below lg. Account
-                actions (bell + avatar / login) stay visible; full nav is in the menu. */}
-            <div className="lg:hidden flex shrink-0 items-center gap-1.5 ml-auto">
-              {/* One-tap theme toggle from sm up. On phones the top bar is the
-                  scarcest surface on the site — the toggle lives in the mobile
-                  menu footer instead (next to the language switcher). */}
-              <ThemeToggle className="hidden sm:inline-flex" />
+            <div className="flex shrink-0 items-center">
               <CommandPaletteTrigger />
+              <LocaleSwitcher className="hidden xl:block" />
               {onOpenAssistant && <HirnButton isOpen={assistantOpen} onOpen={onOpenAssistant} />}
               <UserMenu />
-              {/* Mobile Menu Button */}
               {showMenuButton && (
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="h-11 w-11 text-text-primary"
+                  className="h-11 w-11 text-text-primary lg:hidden"
                   onClick={onOpenMenu}
                   aria-label={tAccessibility('openMenu')}
                   aria-expanded={menuOpen}
                 >
-                  <Menu className="h-5 w-5" />
+                  <Menu className="h-5 w-5" aria-hidden="true" />
                 </Button>
               )}
             </div>
-
-            {/* Single command-palette dialog (always rendered, not in an lg-gated
-                container, so showModal works at every width). Triggers above open
-                it via a window event. */}
             <UserCommandPalette />
           </nav>
         </div>
+
+        <div
+          id="header-menu"
+          data-open={open !== null}
+          className="ui-menu-panel hidden lg:grid"
+          onMouseEnter={() => clearTimeout(timer.current)}
+        >
+          <div className="overflow-hidden">
+            <MenuPanel key={group.nameKey} group={group} onClose={() => show(null)} />
+          </div>
+        </div>
       </header>
 
-      {/* Spacer for fixed header — must mirror the nav's responsive height */}
+      {/* The page steps back while the menu is open. */}
+      <div data-open={open !== null} className="ui-menu-scrim" aria-hidden="true" />
       <div className="h-14 sm:h-16" />
     </>
   );

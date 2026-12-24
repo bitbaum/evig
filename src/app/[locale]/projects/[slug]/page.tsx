@@ -44,7 +44,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
   const t = await getTranslations('projects');
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <PageHero title={project.name} subtitle={t(`items.${slug}.tagline` as never)} />
 
       <Section density="default" contained={false}>
@@ -104,6 +104,6 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
           )}
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

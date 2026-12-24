@@ -38,8 +38,8 @@ export default async function WebDesignDevelopmentPage() {
   const t = await getTranslations('services.webDesign.hero');
 
   return (
-    <main>
-      <PageHero title={t('title')} subtitle={t('subtitle')}>
+    <div>
+      <PageHero picture="/home/open.webp" title={t('title')} subtitle={t('subtitle')}>
         <div className="ui-public-cta-row mt-8">
           <Link href="/contact" className="ui-public-cta">
             {t('ctaStart')}
@@ -58,6 +58,6 @@ export default async function WebDesignDevelopmentPage() {
       <BenefitsSection />
       <ProcessSection />
       <CTASection />
-    </main>
+    </div>
   );
 }

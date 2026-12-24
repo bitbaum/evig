@@ -75,6 +75,7 @@ export function ListingDetailClient({
     <>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         <ListingImageGallery
+          listingId={listing.id}
           images={images}
           category={listing.category}
           title={listing.title}

@@ -44,8 +44,8 @@ export default async function OpenSourceSolutionsPage({
   const proprietaryApps = getAllProprietaryApps();
 
   return (
-    <main>
-      <PageHero title={t('meta.title')} subtitle={t('meta.description')} />
+    <div>
+      <PageHero picture="/home/open.webp" title={t('meta.title')} subtitle={t('meta.description')} />
 
       <Section density="default" tone="tinted">
         {/* Quick stats */}
@@ -66,6 +66,6 @@ export default async function OpenSourceSolutionsPage({
 
         <RegistrySearch alternatives={alternatives} categories={categories} />
       </Section>
-    </main>
+    </div>
   );
 }

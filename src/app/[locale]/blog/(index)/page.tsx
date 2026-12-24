@@ -215,7 +215,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   };
 
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -342,6 +342,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

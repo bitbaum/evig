@@ -35,7 +35,7 @@ export default async function CareersPage({ params, searchParams }: PageProps) {
   });
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <PageHero title={t('title')} subtitle={t('subtitle')} />
 
       <Section density="default" contained={false}>
@@ -43,6 +43,6 @@ export default async function CareersPage({ params, searchParams }: PageProps) {
           <CareersListClient postings={postings} activeTrack={track ?? null} />
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

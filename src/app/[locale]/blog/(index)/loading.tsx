@@ -4,7 +4,7 @@
  */
 export default function BlogLoading() {
   return (
-    <main aria-busy="true">
+    <div aria-busy="true">
       {/* Hero band placeholder */}
       <div className="bg-surface-raised">
         <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-8">
@@ -52,6 +52,6 @@ export default function BlogLoading() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -50,8 +50,8 @@ export default async function AiRoboticsPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'services.aiAdoption' });
 
   return (
-    <main className="min-h-screen">
-      <PageHero size="display" title={t('hero.title')} subtitle={t('hero.lede')} />
+    <div className="min-h-screen">
+      <PageHero picture="/home/knowledge.webp" size="display" title={t('hero.title')} subtitle={t('hero.lede')} />
 
       {/* ── Why — the problem an organisation actually has ───────────── */}
       <Section density="spacious" contained={false}>
@@ -123,6 +123,6 @@ export default async function AiRoboticsPage({ params }: Props) {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

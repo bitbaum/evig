@@ -44,7 +44,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <main className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-canvas">
       <article className="mx-auto max-w-4xl space-y-10 px-4 py-12 sm:px-6 lg:px-8">
         {/* Header — flat, eyebrow + h1, settings link as ghost action */}
         <header className="flex flex-col gap-4 border-b border-subtle pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -162,6 +162,6 @@ export default function ProfilePage() {
           </div>
         </form>
       </article>
-    </main>
+    </div>
   );
 }

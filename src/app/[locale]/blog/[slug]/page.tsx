@@ -148,9 +148,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!canViewPost(post, viewer)) {
     if (!session?.user) {
       return (
-        <main>
+        <div>
           <BlogUnavailable loginHref={`/auth/login?callbackUrl=/blog/${slug}`} />
-        </main>
+        </div>
       );
     }
     notFound();
@@ -161,9 +161,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // page (never a bare 404) plus a sign-in link in case they're staff.
   if (isDraft && !isStaff) {
     return (
-      <main>
+      <div>
         <BlogUnavailable loginHref={`/auth/login?callbackUrl=/blog/${slug}`} />
-      </main>
+      </div>
     );
   }
 
@@ -172,9 +172,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   // content; staff and anyone who already unlocked skip it.
   if (post.visibility === 'unlisted' && !isStaff && !(await isUnlistedUnlocked())) {
     return (
-      <main>
+      <div>
         <BlogPasswordGate title={post.title} />
-      </main>
+      </div>
     );
   }
 
@@ -224,7 +224,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
-    <main>
+    <div>
       {post.visibility === 'public' && (
         <script
           type="application/ld+json"
@@ -265,6 +265,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <BlogPrevNext newer={newerPost} older={olderPost} />
       <BlogComments slug={post.slug} />
       {relatedPosts.length > 0 && <RelatedPosts posts={relatedPosts} />}
-    </main>
+    </div>
   );
 }

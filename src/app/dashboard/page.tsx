@@ -97,7 +97,7 @@ export default async function DashboardPage() {
   );
 
   return (
-    <main className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-canvas">
       <article className="mx-auto max-w-4xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="border-b border-subtle pb-8">
@@ -174,6 +174,6 @@ export default async function DashboardPage() {
           );
         })}
       </article>
-    </main>
+    </div>
   );
 }

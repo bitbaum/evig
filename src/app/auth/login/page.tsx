@@ -31,7 +31,7 @@ export default async function LoginPage({
   const resetting = typeof token === 'string' && token.length > 0;
   const expiredLink = !resetting && error === 'INVALID_TOKEN';
   return (
-    <AuthShell backHome={t('backHome')} title={t('title')} subtitle={t('subtitle')}>
+    <AuthShell title={t('title')} subtitle={t('subtitle')}>
       <Suspense fallback={null}>
         <AuthenticatedRedirect />
       </Suspense>

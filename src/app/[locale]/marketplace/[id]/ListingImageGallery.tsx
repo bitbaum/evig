@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { ListingImage } from '@/components/marketplace/ListingImage';
+import { ListingPhoto } from '@/components/marketplace/ListingPhoto';
 import { Button } from '@/components/ui/button';
 import { ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ListingImageData } from './types';
@@ -9,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface ListingImageGalleryProps {
+  listingId: string;
   images: ListingImageData[];
   category: string;
   title: string;
@@ -17,6 +19,7 @@ interface ListingImageGalleryProps {
 }
 
 export function ListingImageGallery({
+  listingId,
   images,
   category,
   title,
@@ -51,35 +54,37 @@ export function ListingImageGallery({
 
   return (
     <div className="space-y-3">
-      <div className="group relative overflow-hidden rounded-3xl">
-        {/* eslint-disable-next-line no-restricted-syntax -- full-bleed image zoom trigger, not a UI button; Button chrome (padding/height/inline-flex) would break the full-bleed image */}
-        <button
-          type="button"
-          onClick={() => hasImage && setZoomed(true)}
-          disabled={!hasImage}
-          aria-label={t('zoomOpen')}
-          className={`block w-full aspect-square ${hasImage ? 'cursor-zoom-in' : 'cursor-default'}`}
-        >
-          <ListingImage
-            src={current?.url}
-            alt={title}
-            className="object-contain p-[6%] mix-blend-multiply"
-            category={category}
-            fallbackIconSize="w-24 h-24"
-          />
-          {hasImage && (
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-              <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
-              {t('zoomOpen')}
+      <ListingPhoto id={listingId}>
+        <div className="group relative overflow-hidden rounded-3xl">
+          {/* eslint-disable-next-line no-restricted-syntax -- full-bleed image zoom trigger, not a UI button; Button chrome (padding/height/inline-flex) would break the full-bleed image */}
+          <button
+            type="button"
+            onClick={() => hasImage && setZoomed(true)}
+            disabled={!hasImage}
+            aria-label={t('zoomOpen')}
+            className={`block w-full aspect-square ${hasImage ? 'cursor-zoom-in' : 'cursor-default'}`}
+          >
+            <ListingImage
+              src={current?.url}
+              alt={title}
+              className="object-contain p-[6%] mix-blend-multiply"
+              category={category}
+              fallbackIconSize="w-24 h-24"
+            />
+            {hasImage && (
+              <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
+                <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+                {t('zoomOpen')}
+              </span>
+            )}
+          </button>
+          {images.length > 1 && (
+            <span className="absolute top-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-xs text-white">
+              {t('photoCount', { count: images.length })}
             </span>
           )}
-        </button>
-        {images.length > 1 && (
-          <span className="absolute top-2 right-2 rounded-md bg-black/60 px-2 py-0.5 text-xs text-white">
-            {t('photoCount', { count: images.length })}
-          </span>
-        )}
-      </div>
+        </div>
+      </ListingPhoto>
 
       {/* Thumbnails */}
       {images.length > 1 && (

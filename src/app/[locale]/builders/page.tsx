@@ -1,17 +1,19 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { PictureSection } from '@/components/home/PictureSection';
-import { LineList } from '@/components/layout/LineList';
 import { Section } from '@/components/layout/Section';
 import { StepList } from '@/components/layout/StepList';
+import { ConfigChooser } from '@/components/machine/ConfigChooser';
+import { MachineParts } from '@/components/machine/MachineParts';
 import { RequestForm } from '@/components/request/RequestForm';
 import {
   BUILD_ANCHORS,
   BUILD_CONFIGS,
   BUILD_PARTS,
   BUILD_STEPS,
-  LINUX_CHOICES,
+  BUILD_USES,
 } from '@/config/builds';
+import { DISTROS } from '@/config/linux';
 import { EXTERNAL_LINKS } from '@/config/org';
 import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
@@ -57,14 +59,16 @@ export default async function BuildPage({ params }: Props) {
         <div className="ui-public-column">
           <h2 className="ui-public-display-lg">{t('parts.title')}</h2>
           <p className="ui-public-section-lede mt-6">{t('parts.lede')}</p>
-          <LineList
-            className="mt-12 sm:mt-16"
-            items={BUILD_PARTS.map((part) => ({
-              id: part,
-              title: t(`parts.${part}.title`),
-              body: t(`parts.${part}.body`),
-            }))}
-          />
+          <div className="mt-12 sm:mt-16">
+            <MachineParts
+              parts={BUILD_PARTS.map((part) => ({
+                id: part,
+                title: t(`parts.${part}.title`),
+                body: t(`parts.${part}.body`),
+                picture: part === 'graphics' ? '/home/tower.webp' : undefined,
+              }))}
+            />
+          </div>
           <p className="mt-8 max-w-2xl text-text-tertiary">{t('parts.honest')}</p>
         </div>
       </Section>
@@ -74,42 +78,30 @@ export default async function BuildPage({ params }: Props) {
         <div className="ui-public-column py-20 sm:py-28">
           <h2 className="ui-public-display-lg">{t('configs.title')}</h2>
           <p className="ui-public-section-lede mt-6">{t('configs.lede')}</p>
-          <ul className="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-3 lg:gap-5">
-            {BUILD_CONFIGS.map(({ id, memoryGb, storage, graphicsGb }) => (
-              <li key={id} className="ui-public-card">
-                <h3 className="font-display text-3xl tracking-tight text-text-primary">
-                  {t(`configs.${id}.title`)}
-                </h3>
-                <p className="mt-3 leading-relaxed text-text-secondary lg:min-h-[6.5rem]">
-                  {t(`configs.${id}.body`)}
-                </p>
-                <dl className="mt-6 border-t border-subtle">
-                  {[
-                    [t('configs.memory'), `${memoryGb} GB`],
-                    [t('configs.storage'), storage],
-                    [
-                      t('configs.graphics'),
-                      graphicsGb ? t('configs.from', { gb: graphicsGb }) : t('configs.builtIn'),
-                    ],
-                  ].map(([name, value]) => (
-                    <div
-                      key={name}
-                      className="flex items-baseline justify-between gap-4 border-b border-subtle py-3"
-                    >
-                      <dt className="text-sm text-text-tertiary">{name}</dt>
-                      <dd className="text-lg tabular-nums text-text-primary">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a
-                  href={`#${BUILD_ANCHORS.request}-${id}`}
-                  className="ui-public-link mt-6 self-start"
-                >
-                  {t('configs.choose')}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <ConfigChooser
+            question={t('uses.question')}
+            choose={t('configs.choose')}
+            uses={BUILD_USES.map(({ id, config }) => ({
+              id,
+              config,
+              title: t(`uses.${id}.title`),
+              why: t(`uses.${id}.why`),
+            }))}
+            configs={BUILD_CONFIGS.map(({ id, memoryGb, storage, graphicsGb }) => ({
+              id,
+              title: t(`configs.${id}.title`),
+              body: t(`configs.${id}.body`),
+              specs: [
+                { name: t('configs.memory'), value: `${memoryGb} GB` },
+                { name: t('configs.storage'), value: storage },
+                {
+                  name: t('configs.graphics'),
+                  value: graphicsGb ? t('configs.from', { gb: graphicsGb }) : t('configs.builtIn'),
+                },
+              ],
+              href: `#${BUILD_ANCHORS.request}-${id}`,
+            }))}
+          />
           <p className="mt-8 max-w-2xl text-text-tertiary">{t('configs.price')}</p>
         </div>
       </section>
@@ -189,8 +181,8 @@ export default async function BuildPage({ params }: Props) {
               {
                 id: 'linux',
                 label: t('request.linux'),
-                initial: LINUX_CHOICES[0],
-                options: LINUX_CHOICES.map((name) => ({ value: name, label: name })),
+                initial: DISTROS[0].id,
+                options: DISTROS.map(({ id, name }) => ({ value: id, label: name })),
               },
             ]}
             noteLabel={t('request.note')}

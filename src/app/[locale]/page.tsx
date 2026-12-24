@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { BUILD_ANCHORS } from '@/config/builds';
+import { MACHINE_DONE_AT, MACHINE_PARTS } from '@/config/machine';
 import { ROUTES } from '@/config/routes';
 import { JOURNEY_ENTRYPOINTS } from '@/config/customer-journeys';
 import { EVIG_PILLARS } from '@/config/pillars';
@@ -13,6 +14,7 @@ import { PictureSection } from '@/components/home/PictureSection';
 import { PillarIndex } from '@/components/home/PillarIndex';
 import { ProblemsSection } from '@/components/home/ProblemsSection';
 import { SiliconPlanet } from '@/components/home/SiliconPlanet';
+import { MachineStory } from '@/components/machine/MachineStory';
 
 const OG_LOCALE_MAP: Record<string, string> = {
   de: 'de_CH',
@@ -66,6 +68,7 @@ export async function generateMetadata({
 
 export default async function Home() {
   const t = await getTranslations('home');
+  const tBuild = await getTranslations('build');
   const tPillars = await getTranslations('pillars');
 
   const bringOwn = `${ROUTES.public.builders}#${BUILD_ANCHORS.request}-mine`;
@@ -165,16 +168,34 @@ export default async function Home() {
         <p className="ui-public-display-md max-w-[34ch]">{t('hero.lede')}</p>
       </section>
 
-      {/* ── Get a computer: the thought, then what is for sale now ───── */}
+      {/* ── What evig does to a computer, while you scroll ──────────── */}
       <div className="pt-20 sm:pt-28 lg:pt-36">
-        <PictureSection src="/home/laptop.webp" side="right" title={t('get.title')}>
-          <p className="ui-public-section-lede mt-6">{t('get.body')}</p>
-          <div className="ui-public-cta-row">
-            <Link href={ROUTES.public.builders} className="ui-public-cta">
-              {t('get.cta')}
-            </Link>
-          </div>
-        </PictureSection>
+        <MachineStory
+          chapters={[
+            { id: 'get', from: 0, to: 0.24, title: t('get.title'), body: t('get.body') },
+            ...MACHINE_PARTS.map(({ id, from, to }) => ({
+              id,
+              from,
+              to,
+              title: tBuild(`parts.${id}.title`),
+              body: tBuild(`parts.${id}.body`),
+            })),
+            {
+              id: 'done',
+              from: MACHINE_DONE_AT,
+              to: 1.01,
+              title: tBuild('software.title'),
+              body: tBuild('software.tools.body'),
+              children: (
+                <div className="ui-public-cta-row">
+                  <Link href={ROUTES.public.builders} className="ui-public-cta">
+                    {t('get.cta')}
+                  </Link>
+                </div>
+              ),
+            },
+          ]}
+        />
       </div>
       <FreshDevices />
 

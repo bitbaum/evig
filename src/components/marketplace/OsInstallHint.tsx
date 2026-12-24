@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Monitor, ArrowRight } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
-import { LINUX_CHOICES } from '@/config/builds';
+import { DISTROS } from '@/config/linux';
 
 // listing.category holds the KATEGORIEN code (not a label). A Linux pre-install
 // is relevant for full computers only — 10 = Laptops, 20 = Desktop PCs
@@ -33,16 +33,16 @@ export function OsInstallHint({ category }: { category: string }) {
       <p className="mt-1.5 text-sm text-text-secondary">{t('body')}</p>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        {LINUX_CHOICES.map((d) => (
+        {DISTROS.map(({ id, name }) => (
           <Button
-            key={d}
+            key={id}
             type="button"
-            variant={selected === d ? 'primary' : 'outline'}
+            variant={selected === name ? 'primary' : 'outline'}
             size="sm"
-            onClick={() => setSelected(selected === d ? null : d)}
-            aria-pressed={selected === d}
+            onClick={() => setSelected(selected === name ? null : name)}
+            aria-pressed={selected === name}
           >
-            {d}
+            {name}
           </Button>
         ))}
       </div>

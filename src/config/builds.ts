@@ -17,15 +17,17 @@ export const BUILD_CONFIGS = [
 
 export type BuildConfigId = (typeof BUILD_CONFIGS)[number]['id'];
 
-/** The Linux systems evig installs. The first one is the default. */
-export const LINUX_CHOICES = [
-  'Tlonix',
-  'Linux Mint',
-  'Ubuntu',
-  'Fedora',
-  'Debian',
-  'MX Linux',
-] as const;
+/** What people want to do, and the configuration that is enough for it. */
+export const BUILD_USES = [
+  { id: 'office', config: 'start' },
+  { id: 'code', config: 'start' },
+  { id: 'cloud', config: 'start' },
+  { id: 'apps', config: 'builder' },
+  { id: 'photo', config: 'builder' },
+  { id: 'music', config: 'builder' },
+  { id: 'models', config: 'local' },
+  { id: 'threeD', config: 'local' },
+] as const satisfies readonly { id: string; config: BuildConfigId }[];
 
 export const BUILD_STEPS = ['tell', 'quote', 'fit', 'build'] as const;
 

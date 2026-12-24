@@ -128,7 +128,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           }}
         />
       )}
-      <main>
+      <div>
         {/* Coming Soon Banner */}
         {isComingSoon && (
           <div className="bg-warning-100 dark:bg-warning-900/30 border-b border-warning-200 dark:border-warning-800/30">
@@ -162,7 +162,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
           serviceSlug={service.isBookable ? slug : undefined}
           pricing={service.pricing.base}
         />
-      </main>
+      </div>
     </>
   );
 }

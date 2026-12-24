@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,14 +17,4 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AuthLayout({ children }: { children: React.ReactNode }) {
-  const messages = await getMessages();
-  const locale = await getLocale();
-  return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      {/* Providers come from the root layout (correctly seeded with the server
-          session) — no second <Providers> wrapper here. See dashboard/layout.tsx. */}
-      {children}
-    </NextIntlClientProvider>
-  );
-}
+export { default } from '@/components/layout/SiteShell';

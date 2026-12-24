@@ -6,6 +6,7 @@ import { ROUTES } from '@/config/routes';
 import { formatCHF } from '@/config/marketplace';
 import { useSwrFetch } from '@/lib/api/swr';
 import { ListingImage } from '@/components/marketplace/ListingImage';
+import { ListingPhoto, rememberListing } from '@/components/marketplace/ListingPhoto';
 import type { ListingCardData } from '@/components/marketplace/ListingCard';
 
 /** Laptops first: they are what most visitors come for. */
@@ -48,10 +49,22 @@ export function FreshDevices() {
               ))
             : devices.map((device) => (
                 <li key={device.id} className="w-[70%] shrink-0 snap-center md:w-auto">
-                  <Link href={`/marketplace/${device.id}`} className="group block">
-                    <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-surface-product">
-                      <ListingImage src={device.thumbnail} alt="" />
-                    </div>
+                  <Link
+                    href={ROUTES.public.marketplaceListing(device.id)}
+                    onClick={() =>
+                      rememberListing({
+                        id: device.id,
+                        title: device.title,
+                        photo: device.thumbnail,
+                      })
+                    }
+                    className="group block"
+                  >
+                    <ListingPhoto id={device.id}>
+                      <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-surface-product">
+                        <ListingImage src={device.thumbnail} alt="" />
+                      </div>
+                    </ListingPhoto>
                     <p className="mt-4 line-clamp-1 font-medium text-text-primary">
                       {device.title}
                     </p>

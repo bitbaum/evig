@@ -33,8 +33,8 @@ export default async function ProjectsPage() {
   const t = await getTranslations('projects');
 
   return (
-    <main className="min-h-screen">
-      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
+    <div className="min-h-screen">
+      <PageHero picture="/home/bench.webp" title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
       <Section density="default" contained={false}>
         <div className="ui-public-column">
@@ -67,6 +67,6 @@ export default async function ProjectsPage() {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

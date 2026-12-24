@@ -186,7 +186,16 @@
       "builders": "Computers for builders",
       "buildersDesc": "Made faster, with Linux, bought or brought along",
       "access": "Access for everyone",
-      "accessDesc": "A computer, AI or a workshop when money is short"
+      "accessDesc": "A computer, AI or a workshop when money is short",
+      "computers": "Computers",
+      "computersDesc": "Used computers, made faster and running Linux",
+      "ownFaster": "Make yours faster",
+      "ownFasterDesc": "Bring your computer: we fit more memory, an SSD or a battery",
+      "repair": "Repair",
+      "repairDesc": "Find someone who repairs your device",
+      "repairNearby": "Workshops near you",
+      "repairNearbyDesc": "Enter your postcode, see the map, go there",
+      "softwareDesc": "Linux, open programs, websites and AI"
     },
     "experimentalBanner": "Experimental Site",
     "experimentalBannerLink": "go to current site",
@@ -202,7 +211,8 @@
     "more": "More",
     "moreLabel": "Open all areas",
     "builders": "Computers for builders",
-    "access": "Access for everyone"
+    "access": "Access for everyone",
+    "back": "Back"
   },
   "common": {
     "loading": "Loading...",
@@ -1561,8 +1571,39 @@
         "bestFor": "Best for:",
         "pros": "Pros:",
         "cons": "Considerations:",
-        "items": [
-          {
+        "chooser": {
+          "heading": "Which distribution suits you?",
+          "subtitle": "Not sure? Choose what matters most to you — we'll suggest a good starting point.",
+          "recommendedLabel": "Recommendation",
+          "needs": {
+            "mint": {
+              "need": "Switching from Windows / beginners",
+              "why": "Familiar interface, works right away, hardly any learning curve."
+            },
+            "ubuntu": {
+              "need": "Most guides & help online",
+              "why": "The largest community — there's a guide for almost every problem."
+            },
+            "fedora": {
+              "need": "Latest software & tech",
+              "why": "The newest packages, close to development — for curious users."
+            },
+            "debian": {
+              "need": "Maximum stability & longevity",
+              "why": "Extremely stable — ideal for servers and machines that should just keep running."
+            },
+            "mx": {
+              "need": "Older or weaker hardware",
+              "why": "Light on resources — breathes new life into older devices too."
+            },
+            "tlonix": {
+              "need": "Say what you want instead of searching for it",
+              "why": "Our own Linux. It is still young, but every change can be undone."
+            }
+          }
+        },
+        "distros": {
+          "ubuntu": {
             "description": "User-friendly distribution, perfect for beginners and professionals alike. Offers a polished desktop environment and extensive software repository.",
             "useCases": ["Desktop computing", "Development", "Server deployment"],
             "pros": [
@@ -1571,9 +1612,11 @@
               "Regular updates",
               "Extensive documentation"
             ],
-            "cons": ["Some proprietary software", "Heavier than some alternatives"]
+            "cons": ["Some proprietary software", "Heavier than some alternatives"],
+            "feel": "A bar with your programs on the left, the clock at the top. And almost every question has an answer online.",
+            "example": "Your first computer for programming."
           },
-          {
+          "mint": {
             "description": "Based on Ubuntu but offers a more traditional desktop experience. Known for its stability and ease of use.",
             "useCases": ["Desktop computing", "Office work", "Multimedia"],
             "pros": [
@@ -1582,9 +1625,11 @@
               "Stable and reliable",
               "Great for beginners"
             ],
-            "cons": ["Less frequent updates", "Limited enterprise features"]
+            "cons": ["Less frequent updates", "Limited enterprise features"],
+            "feel": "Menu at the bottom left, programs in the bar, windows as you know them. If you come from Windows, you’ll feel at home at once.",
+            "example": "The family laptop for mail, photos and bills."
           },
-          {
+          "fedora": {
             "description": "Cutting-edge distribution showcasing the latest open-source technologies. Backed by Red Hat.",
             "useCases": ["Development", "Enterprise", "Innovation"],
             "pros": [
@@ -1593,9 +1638,11 @@
               "Enterprise-ready",
               "Excellent development tools"
             ],
-            "cons": ["Frequent updates", "Shorter support cycles"]
+            "cons": ["Frequent updates", "Shorter support cycles"],
+            "feel": "An almost empty screen, nothing distracts. One key shows all windows and programs. A new version comes about every six months.",
+            "example": "A newer machine on which you try the latest tools."
           },
-          {
+          "debian": {
             "description": "One of the most stable and reliable distributions, serving as the foundation for many other Linux systems.",
             "useCases": ["Servers", "Enterprise", "Stable systems"],
             "pros": [
@@ -1604,46 +1651,36 @@
               "Long support cycles",
               "Strong security"
             ],
-            "cons": ["Older software versions", "Less user-friendly"]
+            "cons": ["Older software versions", "Less user-friendly"],
+            "feel": "Changes rarely and runs for years. A new version comes about every two years, with only fixes in between.",
+            "example": "The small server in the cupboard that just runs."
           },
-          {
+          "mx": {
             "description": "Lightweight distribution based on Debian, known for its excellent performance and user-friendly interface.",
             "useCases": ["Older hardware", "Desktop computing", "Resource efficiency"],
             "pros": ["Lightweight", "Fast performance", "User-friendly", "Stable base"],
-            "cons": ["Smaller community", "Limited enterprise features"]
+            "cons": ["Smaller community", "Limited enterprise features"],
+            "feel": "A narrow bar at the edge, hardly any effects. Needs little memory and keeps old machines useful.",
+            "example": "The old laptop that only makes you wait under Windows."
+          },
+          "tlonix": {
+            "description": "Our own Linux, built for working with AI.",
+            "useCases": ["Building with AI", "Learning", "Your own programs"],
+            "pros": ["Set up in plain language", "Every change can be undone", "Open source code"],
+            "cons": ["Still young", "Small community"],
+            "feel": "You say or type what you want and the system does it. If it isn’t right, you take it back.",
+            "example": "“Set everything up so I can build a website.”"
           }
-        ],
-        "chooser": {
-          "heading": "Which distribution suits you?",
-          "subtitle": "Not sure? Choose what matters most to you — we'll suggest a good starting point.",
-          "recommendedLabel": "Recommendation",
-          "items": [
-            {
-              "need": "Switching from Windows / beginners",
-              "distro": "Linux Mint",
-              "why": "Familiar interface, works right away, hardly any learning curve."
-            },
-            {
-              "need": "Most guides & help online",
-              "distro": "Ubuntu",
-              "why": "The largest community — there's a guide for almost every problem."
-            },
-            {
-              "need": "Latest software & tech",
-              "distro": "Fedora",
-              "why": "The newest packages, close to development — for curious users."
-            },
-            {
-              "need": "Maximum stability & longevity",
-              "distro": "Debian",
-              "why": "Extremely stable — ideal for servers and machines that should just keep running."
-            },
-            {
-              "need": "Older or weaker hardware",
-              "distro": "MX Linux",
-              "why": "Light on resources — breathes new life into older devices too."
-            }
-          ]
+        },
+        "show": {
+          "menu": "Open programs",
+          "files": "Files",
+          "browser": "Browser",
+          "close": "Close",
+          "drawn": "Drawn in a simplified way, so you can see the differences.",
+          "ask": "Ask for {name}",
+          "prompt": "What would you like to do?",
+          "example": "For example"
         }
       },
       "finalCta": {
@@ -8602,6 +8639,41 @@
         "title": "Something broken?",
         "body": "We do not repair screens and defects ourselves. In IT help you find someone who can.",
         "cta": "To IT help"
+      }
+    },
+    "uses": {
+      "question": "What do you want to do with it?",
+      "office": {
+        "title": "Writing, browsing, office",
+        "why": "16 GB is plenty: dozens of open browser tabs, documents and spreadsheets side by side."
+      },
+      "code": {
+        "title": "Coding with AI",
+        "why": "The AI model runs online. Your computer only needs room for the editor, the browser and your code."
+      },
+      "cloud": {
+        "title": "Your own cloud at home",
+        "why": "Photos and files at your place instead of a corporation’s. That takes little power, but a good SSD."
+      },
+      "apps": {
+        "title": "Building apps with a database",
+        "why": "Database, server and test environment run at the same time. That is what 32 GB is for."
+      },
+      "photo": {
+        "title": "Editing photos and video",
+        "why": "Big files need memory and space: 32 GB and 1 TB."
+      },
+      "music": {
+        "title": "Making music",
+        "why": "Many tracks and sounds sit in memory at once. With 32 GB there is room to spare."
+      },
+      "models": {
+        "title": "AI on your own machine",
+        "why": "The model has to fit into graphics memory. In 16 GB you can run open models of roughly 8 to 20 billion parameters."
+      },
+      "threeD": {
+        "title": "3D and games",
+        "why": "Blender and games run on the graphics card. A desktop is the right choice for that."
       }
     }
   },

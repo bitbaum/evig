@@ -14,14 +14,10 @@ import { evigMethods } from '@/lib/auth/shared/methods';
  */
 export default async function ForgotPasswordPage() {
   await connection();
-  const [t, tLogin, locale] = await Promise.all([
-    getTranslations('auth.forgotPassword'),
-    getTranslations('auth.login'),
-    getLocale(),
-  ]);
+  const [t, locale] = await Promise.all([getTranslations('auth.forgotPassword'), getLocale()]);
   const methods = evigMethods();
   return (
-    <AuthShell backHome={tLogin('backHome')} title={t('heading')} subtitle={t('subheading')}>
+    <AuthShell title={t('heading')} subtitle={t('subheading')}>
       <div className="flex flex-col gap-4">
         {methods.passwordReset ? (
           <RecoveryForm labels={authLabelsFor(locale)} methods={methods} next="/dashboard" />

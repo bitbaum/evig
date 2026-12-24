@@ -14,6 +14,7 @@ export function PictureSection({
   title,
   level = 2,
   short = false,
+  underHeader = level === 1,
   children,
 }: {
   src: string;
@@ -24,10 +25,21 @@ export function PictureSection({
   level?: 1 | 2;
   /** Half a screen: where what comes next should already show. */
   short?: boolean;
+  /**
+   * Reaches up behind the header, which then stands on it in light words: add
+   * the page to OPENS_ON_PICTURE (config/navigation.ts; a test compares them).
+   */
+  underHeader?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className={cn('dark ui-picture-section', short && 'ui-picture-section-short')}>
+    <section
+      className={cn(
+        'dark ui-picture-section',
+        short && 'ui-picture-section-short',
+        underHeader && 'ui-picture-section-top',
+      )}
+    >
       <div className={cn('ui-picture', side === 'left' ? 'ui-picture-left' : 'ui-picture-right')}>
         <Image
           src={src}

@@ -37,11 +37,11 @@ export default async function ContactPage() {
   ];
 
   return (
-    <main>
+    <div>
       {/* Hero Section */}
-      <PageHero title={t('hero.title')} subtitle={t('hero.subtitle')} />
+      <PageHero picture="/home/laptop.webp" title={t('hero.title')} subtitle={t('hero.subtitle')} />
 
-      <Section density="default" contained={false} className="pt-0 sm:pt-0 lg:pt-0">
+      <Section density="default" contained={false} >
         <div className="ui-public-column grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
           <dl className="space-y-8">
             {contactInfo.map((info) => (
@@ -62,6 +62,6 @@ export default async function ContactPage() {
           <ContactForm />
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

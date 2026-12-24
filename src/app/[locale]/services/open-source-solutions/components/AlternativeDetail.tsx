@@ -35,7 +35,7 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
   const category = getCategoryById(alternative.categoryId);
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Back nav */}
       <div className="bg-surface-base border-b border-subtle">
         <div className="ui-public-column py-4">
@@ -260,6 +260,6 @@ export function AlternativeDetail({ alternative }: AlternativeDetailProps) {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
