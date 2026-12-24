@@ -201,6 +201,12 @@ export const mainNavigation: NavigationItem[] = [
         isSection: true,
       },
       {
+        name: 'access',
+        nameKey: 'access',
+        href: ROUTES.public.access,
+        descriptionKey: 'accessDesc',
+      },
+      {
         name: 'Spenden',
         nameKey: 'donate',
         href: '/get-involved/donate',

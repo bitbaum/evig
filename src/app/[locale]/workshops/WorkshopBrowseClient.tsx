@@ -5,17 +5,7 @@ import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
-import {
-  Calendar,
-  Clock,
-  Users,
-  MapPin,
-  ArrowRight,
-  CheckCircle,
-  Sparkles,
-  BookOpen,
-  Plus,
-} from 'lucide-react';
+import { Calendar, Clock, Users, MapPin, ArrowRight, CheckCircle, BookOpen } from 'lucide-react';
 import {
   WORKSHOP_CATEGORIES,
   WORKSHOP_LEVELS,
@@ -32,6 +22,8 @@ import { ORG } from '@/config/org';
 import { useTranslations } from 'next-intl';
 import { formatCentsToChf } from '@/lib/pricing';
 import { PageShell } from '@/components/layout/PageShell';
+import { LineList } from '@/components/layout/LineList';
+import { PictureSection } from '@/components/home/PictureSection';
 
 interface WorkshopBrowseClientProps {
   workshops: WorkshopWithInstances[];
@@ -50,11 +42,16 @@ const MEANWHILE_LINKS = [
   { id: 'linux', href: '/services/linux-open-source' },
 ] as const;
 
+/** What a workshop can be about. Wishes arrive through the proposal page. */
+const LEARNING_TRACKS = ['build', 'work', 'restart', 'linux', 'own'] as const;
+const PROPOSE = '/workshops/propose';
+
 export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClientProps) {
   const t = useTranslations('workshops.browse');
   const tCat = useTranslations('workshops.categories');
   const tLvl = useTranslations('workshops.levels');
   const tEye = useTranslations('workshops.eyebrows');
+  const tLearn = useTranslations('workshops.learn');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [levelFilter, setLevelFilter] = useState<string>('all');
 
@@ -69,95 +66,99 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
 
   return (
     <>
-      {/* Compact hero — workshops visible without scrolling */}
-      <div className="pb-2 pt-12 sm:pt-20">
-        <div className="ui-public-column">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-              <Heading level={1} variant="display" className="text-text-primary">
-                {t('title')}
-              </Heading>
-              <p className="mt-4 text-lg text-text-secondary">
-                {t('subtitle', { count: workshops.length, orgName: ORG.name })}
-              </p>
-            </div>
-            <Button as={Link} href="/workshops/propose" variant="primary">
-              <Plus className="w-4 h-4" />
-              {t('proposeButton')}
-            </Button>
-          </div>
+      <PictureSection src="/home/knowledge.webp" side="left" title={tLearn('title')} level={1}>
+        <p className="ui-public-section-lede mt-6">{tLearn('body')}</p>
+        <div className="ui-public-cta-row">
+          <Link href={PROPOSE} className="ui-public-cta">
+            {t('proposeButton')}
+          </Link>
         </div>
-      </div>
+      </PictureSection>
+
+      <section className="ui-public-column pt-20 sm:pt-28">
+        <h2 className="ui-public-display-lg">{tLearn('tracks')}</h2>
+        <LineList
+          className="mt-12 sm:mt-16"
+          items={LEARNING_TRACKS.map((id) => ({
+            id,
+            title: tLearn(`items.${id}.title`),
+            body: tLearn(`items.${id}.body`),
+            link: { href: PROPOSE, label: tLearn('suggest') },
+          }))}
+        />
+      </section>
 
       <PageShell py="pt-12 pb-16">
-        {/* Filter Bar */}
-        <div className="card-shell p-4 mb-8">
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Category Dropdown */}
-            <div>
-              <label
-                htmlFor="filter-category"
-                className="block text-xs font-medium text-text-secondary mb-1"
-              >
-                {t('filterCategory')}
-              </label>
-              <Select
-                id="filter-category"
-                value={categoryFilter}
-                onChange={(e) => setCategoryFilter(e.target.value)}
-              >
-                <option value="all">{t('allCategories')}</option>
-                {WORKSHOP_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {tCat(cat.id as never)}
-                  </option>
-                ))}
-              </Select>
-            </div>
+        {/* Filters: only when there is something to filter */}
+        {workshops.length > 0 && (
+          <div className="card-shell p-4 mb-8">
+            <div className="flex flex-wrap items-center gap-4">
+              {/* Category Dropdown */}
+              <div>
+                <label
+                  htmlFor="filter-category"
+                  className="block text-xs font-medium text-text-secondary mb-1"
+                >
+                  {t('filterCategory')}
+                </label>
+                <Select
+                  id="filter-category"
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                >
+                  <option value="all">{t('allCategories')}</option>
+                  {WORKSHOP_CATEGORIES.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {tCat(cat.id as never)}
+                    </option>
+                  ))}
+                </Select>
+              </div>
 
-            {/* Level Dropdown */}
-            <div>
-              <label
-                htmlFor="filter-level"
-                className="block text-xs font-medium text-text-secondary mb-1"
-              >
-                {t('filterLevel')}
-              </label>
-              <Select
-                id="filter-level"
-                value={levelFilter}
-                onChange={(e) => setLevelFilter(e.target.value)}
-              >
-                <option value="all">{t('allLevels')}</option>
-                {WORKSHOP_LEVELS.map((level) => (
-                  <option key={level.id} value={level.id}>
-                    {tLvl(level.id as never)}
-                  </option>
-                ))}
-              </Select>
-            </div>
+              {/* Level Dropdown */}
+              <div>
+                <label
+                  htmlFor="filter-level"
+                  className="block text-xs font-medium text-text-secondary mb-1"
+                >
+                  {t('filterLevel')}
+                </label>
+                <Select
+                  id="filter-level"
+                  value={levelFilter}
+                  onChange={(e) => setLevelFilter(e.target.value)}
+                >
+                  <option value="all">{t('allLevels')}</option>
+                  {WORKSHOP_LEVELS.map((level) => (
+                    <option key={level.id} value={level.id}>
+                      {tLvl(level.id as never)}
+                    </option>
+                  ))}
+                </Select>
+              </div>
 
-            {/* Clear filters */}
-            {(categoryFilter !== 'all' || levelFilter !== 'all') && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setCategoryFilter('all');
-                  setLevelFilter('all');
-                }}
-                className="self-end px-3 py-2 text-sm text-action hover:text-action font-medium"
-              >
-                {t('clearFilters')}
-              </Button>
-            )}
+              {/* Clear filters */}
+              {(categoryFilter !== 'all' || levelFilter !== 'all') && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    setCategoryFilter('all');
+                    setLevelFilter('all');
+                  }}
+                  className="self-end px-3 py-2 text-sm text-action hover:text-action font-medium"
+                >
+                  {t('clearFilters')}
+                </Button>
+              )}
 
-            {/* Results count */}
-            <div className="ml-auto self-end text-sm text-text-tertiary">
-              {t('resultCount', { count: filteredWorkshops.length })}
+              {/* Results count */}
+              <div className="ml-auto self-end text-sm text-text-tertiary">
+                {t('resultCount', { count: filteredWorkshops.length })}
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Workshops Grid */}
         {filteredWorkshops.length > 0 ? (
@@ -421,21 +422,23 @@ export default function WorkshopBrowseClient({ workshops }: WorkshopBrowseClient
           </div>
         )}
 
-        {/* Call to Action */}
-        <div className="mt-16 border-t border-subtle pt-16">
-          <Eyebrow as="div">{tEye('propose')}</Eyebrow>
-          <h2 className="ui-public-display-md mt-3">{t('cta.title')}</h2>
-          <p className="ui-public-section-lede mt-4 max-w-2xl">{t('cta.subtitle')}</p>
-          <div className="mt-8">
-            <Link
-              href="/workshops/propose"
-              className="ui-public-cta inline-flex items-center gap-2"
-            >
-              {t('cta.button')}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+        {/* With an empty calendar the page has already asked for proposals. */}
+        {workshops.length > 0 && (
+          <div className="mt-16 border-t border-subtle pt-16">
+            <Eyebrow as="div">{tEye('propose')}</Eyebrow>
+            <h2 className="ui-public-display-md mt-3">{t('cta.title')}</h2>
+            <p className="ui-public-section-lede mt-4 max-w-2xl">{t('cta.subtitle')}</p>
+            <div className="mt-8">
+              <Link
+                href="/workshops/propose"
+                className="ui-public-cta inline-flex items-center gap-2"
+              >
+                {t('cta.button')}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </PageShell>
     </>
   );

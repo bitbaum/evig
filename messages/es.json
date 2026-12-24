@@ -149,7 +149,11 @@
       "aiDivisionLink": "evig ai",
       "aiAdoption": "IA y robótica",
       "aiAdoptionDesc": "Llevarla al trabajo",
-      "organisations": "Para organizaciones"
+      "organisations": "Para organizaciones",
+      "builders": "Ordenadores para crear",
+      "buildersDesc": "Más rápidos, con Linux, comprados o traídos",
+      "access": "Acceso para todos",
+      "accessDesc": "Ordenador, IA o taller cuando falta dinero"
     },
     "language": "Idioma",
     "missionHistory": "Misión & Historia",
@@ -196,7 +200,9 @@
     "projectsDesc": "Lo que construye evig: proyectos propios de código abierto",
     "tabsLabel": "Áreas principales",
     "more": "Más",
-    "moreLabel": "Abrir todas las áreas"
+    "moreLabel": "Abrir todas las áreas",
+    "builders": "Ordenadores para crear",
+    "access": "Acceso para todos"
   },
   "common": {
     "loading": "Cargando...",
@@ -300,7 +306,7 @@
   },
   "footer": {
     "tagline": "Inteligencia, asequible para todos.",
-    "mission": "evig hace asequible el acceso a la inteligencia: tecnología curada, IA y robótica, reparación justa y un mercado circular.",
+    "mission": "evig da a las personas ordenadores, software abierto y conocimiento para que construyan lo que imaginan.",
     "navigation": "Navegación",
     "services": "Servicios",
     "community": "Comunidad",
@@ -885,47 +891,46 @@
   "about": {
     "meta": {
       "title": "Sobre nosotros",
-      "description": "Por qué existe evig, qué defendemos y cómo hacemos que el acceso a la inteligencia sea asequible para todos."
+      "description": "Por qué existe evig: ordenadores, software abierto, conocimiento y acceso, para que todos puedan crear, aprender y trabajar mejor con IA."
     },
     "hero": {
-      "title": "Por qué existe evig",
-      "subtitle": "evig es una escisión de la IT circular suiza, con una convicción clara: el acceso a la inteligencia es de todos."
-    },
-    "mission": {
-      "badge": "Nuestra misión",
-      "title": "La inteligencia es de todos",
-      "yearsExperience": "años de experiencia",
-      "quote": "El acceso a la IA y la robótica determina quién puede participar, y no debe depender del bolsillo.",
-      "paragraph1": "evig hace que el acceso a la inteligencia sea asequible: <strong>tecnología seleccionada, IA y robótica</strong> a precios justos. Una asociación sin ánimo de lucro en constitución, gestionada con un modelo de mercado y calidad: bueno y económico porque la tecnología permanece en circulación en lugar de terminar en la basura.",
-      "paragraph2": "A esto se suma la reparación que puedes solicitar a través de la ayuda informática, y un mercado circular de tecnología usada y verificada. Lo que funciona debe seguir en circulación.",
-      "imageAlt": "Tecnología seleccionada en evig"
-    },
-    "impactAreas": {
-      "title": "En qué nos enfocamos",
-      "subtitle": "Tres ejes, un objetivo: hacer que la inteligencia y la buena tecnología sean accesibles para todos.",
-      "hardware": {
-        "title": "Acceso a la inteligencia",
-        "description": "Hardware, IA y robótica seleccionados y de alto rendimiento, a precios asequibles. Elegimos lo que de verdad vale, en lugar de vender chatarra."
-      },
-      "openSource": {
-        "title": "Reparación para todos",
-        "description": "Reparar debería ser sencillo y asequible, para que los dispositivos sigan vivos, con Linux y código abierto donde tiene sentido."
-      },
-      "community": {
-        "title": "Mercado circular",
-        "description": "Un mercado de tecnología usada y verificada: comprar, vender, transmitir. Lo que funciona sigue en circulación en lugar de acabar en el vertedero."
-      }
+      "title": "Un buen futuro se construye.",
+      "subtitle": "Entre todos los que pueden participar. evig está para que sean más."
     },
     "cta": {
-      "title": "Únete a evig",
-      "description": "Ya sea que busques tecnología, quieras reparar un dispositivo o quieras apoyar la idea, en evig eres bienvenido. Juntos hacemos que la inteligencia y la buena tecnología sean accesibles para todos.",
+      "title": "Construye con nosotros",
+      "description": "Con tus habilidades, un equipo, dinero o una idea.",
       "button": "Participar"
     },
     "title": "Quiénes somos",
     "team": "El equipo",
     "history": "Historia",
     "values": "Nuestros valores",
-    "join": "Participar"
+    "join": "Participar",
+    "belief": {
+      "title": "En qué creemos",
+      "p1": "La técnica ha hecho a las personas más libres una y otra vez. La IA es el siguiente gran paso: con ella, una sola persona puede aprender, crear y fundar lo que antes exigía todo un equipo.",
+      "p2": "Hace falta un ordenador que siga el ritmo. Software que te pertenezca. El conocimiento para usarlo. Y alguien que ayude cuando falta el dinero."
+    },
+    "four": {
+      "title": "Cuatro cosas, un objetivo",
+      "computers": {
+        "title": "Ordenadores",
+        "body": "Buenos ordenadores usados, más rápidos gracias a piezas nuevas y Linux."
+      },
+      "software": {
+        "title": "Software abierto",
+        "body": "Programas que puedes examinar, cambiar y conservar."
+      },
+      "knowledge": {
+        "title": "Conocimiento",
+        "body": "Talleres donde trabajas con IA en tareas reales."
+      },
+      "access": {
+        "title": "Acceso",
+        "body": "Apoyo para quien no puede permitirse el comienzo. Lo estamos construyendo."
+      }
+    }
   },
   "blog": {
     "meta": {
@@ -1278,98 +1283,11 @@
   "getInvolved": {
     "meta": {
       "title": "Participa",
-      "description": "Únete a nuestra misión de reducir los residuos electrónicos y hacer la tecnología accesible para todos. Hazte miembro o socio colaborador."
+      "description": "Ayuda con tus habilidades, como socio, con una donación o como miembro, para que más personas creen y aprendan con IA."
     },
     "hero": {
-      "title": "Únete a nuestra misión",
-      "subtitle": "Sé parte de una comunidad que hace la tecnología sostenible y accesible para todos.",
-      "startBtn": "Empezar",
-      "learnBtn": "Saber más"
-    },
-    "coreValues": {
-      "heading": "Nuestros valores fundamentales",
-      "items": [
-        {
-          "title": "Sostenibilidad",
-          "description": "Creemos en la creación de un futuro sostenible a través del uso responsable de la tecnología."
-        },
-        {
-          "title": "Comunidad",
-          "description": "Construir comunidades fuertes a través de la educación tecnológica y la participación inclusiva."
-        },
-        {
-          "title": "Innovación",
-          "description": "Encontrar soluciones creativas para hacer la tecnología accesible y respetuosa con el medio ambiente."
-        },
-        {
-          "title": "Impacto global",
-          "description": "Marcar la diferencia en comunidades locales y globales a través de la tecnología."
-        }
-      ],
-      "sustainability": {
-        "title": "Sostenibilidad",
-        "description": "Creemos en crear un futuro sostenible mediante el uso responsable de la tecnología y la reducción de residuos."
-      },
-      "community": {
-        "title": "Comunidad",
-        "description": "Construir comunidades sólidas a través de la educación tecnológica y la participación inclusiva."
-      },
-      "innovation": {
-        "title": "Innovación",
-        "description": "Encontrar soluciones creativas para hacer la tecnología accesible y respetuosa con el medio ambiente."
-      },
-      "globalImpact": {
-        "title": "Impacto global",
-        "description": "Marcar la diferencia en comunidades locales y globales a través de la tecnología."
-      }
-    },
-    "options": {
-      "heading": "Formas de participar",
-      "items": [
-        {
-          "title": "Expertos técnicos",
-          "description": "Si tienes experiencia con software de código abierto, hardware o electrónica, nos encantaría tenerte en nuestro equipo.",
-          "features": [
-            "Trabajar en proyectos significativos",
-            "Compartir tu experiencia",
-            "Colaborar con la comunidad",
-            "Desarrollar nuevas soluciones"
-          ],
-          "cta": "Compartir tu experiencia"
-        },
-        {
-          "title": "Alianzas",
-          "description": "Colaboramos con instituciones educativas y organizaciones para crear programas significativos.",
-          "features": [
-            "Programas educativos",
-            "Iniciativas comunitarias",
-            "Soluciones sostenibles"
-          ],
-          "cta": "Convertirse en socio"
-        },
-        {
-          "title": "Donar",
-          "description": "Apoya nuestra misión para hacer la tecnología sostenible y accesible para todos.",
-          "features": [
-            "Apoyar la tecnología sostenible",
-            "Ayudar a reducir los residuos electrónicos",
-            "Habilitar programas comunitarios",
-            "Hacer la tecnología accesible"
-          ],
-          "cta": "Donar ahora"
-        },
-        {
-          "title": "Membresía asociativa",
-          "description": "Conviértete en miembro oficial de la asociación y asume una responsabilidad compartida.",
-          "features": [
-            "Derecho a voto en las decisiones de la asociación",
-            "Parte de la lista oficial de socios",
-            "Cuota anual CHF 50 (reducida CHF 20)",
-            "Apoyo financiero de la misión"
-          ],
-          "cta": "Hacerse socio"
-        }
-      ]
+      "title": "Ayuda a que todos puedan construir.",
+      "subtitle": "Unos dan tiempo, otros conocimiento, un equipo o dinero. Cada cosa hace avanzar a alguien."
     },
     "testimonials": {
       "heading": "Lo que dice nuestra comunidad",
@@ -1382,8 +1300,8 @@
       ]
     },
     "cta": {
-      "heading": "¿Listo para marcar la diferencia?",
-      "body": "Únete a nuestra comunidad de agentes de cambio y ayúdanos a crear un futuro más sostenible a través de la tecnología.",
+      "heading": "¿Otra idea?",
+      "body": "Escríbenos. Las mejores cosas suelen empezar así.",
       "contactBtn": "Contáctanos",
       "workshopsBtn": "Descubrir talleres",
       "readyHeading": "¿Listo para empezar?",
@@ -1764,6 +1682,24 @@
     "careers": {
       "title": "Trabajar en evig",
       "subtitle": "Puestos vacantes en evig: empleo y encargos."
+    },
+    "ways": {
+      "experts": {
+        "title": "Tus habilidades",
+        "body": "Mejorar ordenadores, instalar Linux, crear software, dar talleres."
+      },
+      "partners": {
+        "title": "Una colaboración",
+        "body": "Para escuelas, empresas y organizaciones que quieren ayudar a trabajar con IA."
+      },
+      "donate": {
+        "title": "Una donación",
+        "body": "Un equipo que aún sirve, o dinero para alguien que quiere empezar."
+      },
+      "member": {
+        "title": "Una membresía",
+        "body": "Votas hacia dónde va evig. CHF 50 al año, reducido CHF 20."
+      }
     }
   },
   "home": {
@@ -1775,11 +1711,11 @@
     "hero": {
       "title": "Potencia de cálculo. Asequible para todos.",
       "titlePrimary": "Potencia de cálculo.",
-      "ctaDiscover": "Encontrar reparación",
+      "ctaDiscover": "Trae el tuyo",
       "positioning": "IA para todos · Dispositivos, ayuda, formación · Zúrich",
       "titleSecondary": "Asequible para todos.",
-      "lede": "El ordenador más barato suele ser uno que ya existe. evig lo pone a tu alcance, lo mantiene en marcha y te muestra lo que puede hacer hoy.",
-      "ctaDonate": "Descubrir tecnología"
+      "lede": "evig da a las personas ordenadores, software abierto y conocimiento para que construyan lo que imaginan.",
+      "ctaDonate": "Monta el tuyo"
     },
     "community": {
       "heading": "Únete a la comunidad",
@@ -1839,14 +1775,31 @@
     },
     "get": {
       "title": "Usado. Y listo para más.",
-      "body": "Portátiles, estaciones de trabajo y tarjetas gráficas por una fracción del precio de nuevo. Cada dispositivo de evig indica si lo hemos probado.",
-      "cta": "Ver dispositivos"
+      "body": "Más memoria, un SSD rápido, una batería nueva y Linux: así un buen ordenador usado se convierte en una herramienta para crear.",
+      "cta": "Ver configuraciones"
     },
     "keep": {
-      "title": "O quédate con el que tienes.",
-      "body": "Un SSD más rápido, más memoria, un sistema más ligero: a menudo falta muy poco. Encuentra a alguien cerca que lo instale, o pásate a Linux.",
-      "cta": "Encontrar un técnico",
+      "title": "O trae el que tienes.",
+      "body": "Miramos qué se puede cambiar, lo instalamos y configuramos Linux. Sabes el precio de antemano.",
+      "cta": "Que lo hagamos más rápido",
       "ctaLinux": "Descubrir Linux"
+    },
+    "software": {
+      "title": "Software que te pertenece.",
+      "body": "Un Linux que está de tu lado. Programas abiertos en vez de licencias caras. Y lo que aún no existe lo creas tú con IA.",
+      "cta": "Ver software",
+      "ctaAlternatives": "Alternativas abiertas"
+    },
+    "learn": {
+      "title": "Aprender lo que ahora cuenta.",
+      "body": "La IA cambia nuestra forma de trabajar. Quien sabe usarla mejora en lo que ya hace y crea cosas que antes exigían un equipo. Te enseñamos cómo.",
+      "cta": "Ver talleres"
+    },
+    "access": {
+      "title": "Para que el dinero nunca sea el obstáculo.",
+      "body": "A algunos solo les falta el comienzo: un ordenador, una suscripción de IA, una plaza en un taller. Los ponemos en contacto con quienes lo hacen posible.",
+      "ctaAsk": "Pedir apoyo",
+      "ctaGive": "Apoyar"
     }
   },
   "itHelp": {
@@ -2927,8 +2880,8 @@
   "services": {
     "meta": {
       "title": "Für Organisationen — KI, Robotik und offene Software",
-      "description": "Wir bringen KI und Robotik in den Betrieb, bauen Weboberflächen mit offener Technik und richten Linux ein. Für Organisationen, die etwas ändern müssen.",
-      "layoutTitle": "Für Organisationen",
+      "description": "evig instala Linux, encuentra alternativas abiertas al software caro y crea contigo webs, aplicaciones e IA para tu trabajo.",
+      "layoutTitle": "Software y proyectos",
       "serviceDetailTitle": "Detalles del servicio",
       "serviceDetailDesc": "Servicios de TI profesionales de evig en Zúrich."
     },
@@ -2936,14 +2889,14 @@
       "schemaName": "Reparación de ordenadores y servicios TI",
       "schemaDescription": "Reparaciones de ordenadores profesionales, desarrollo web, recuperación de datos, soporte Linux y reciclaje de hardware.",
       "schemaCity": "Zúrich",
-      "title": "Servicios TI especializados",
-      "subtitle": "Soluciones sostenibles para tus necesidades tecnológicas. Combinamos experiencia técnica con responsabilidad medioambiental para ofrecer soluciones TI integrales que te ahorran dinero y reducen los residuos electrónicos.",
-      "servicesTitle": "Nuestros servicios",
+      "title": "Software que te pertenece.",
+      "subtitle": "Instalamos Linux, encontramos la alternativa abierta a los programas caros y creamos contigo lo que aún no existe.",
+      "servicesTitle": "Qué hacemos por ti",
       "servicesDescription": "El tiempo de reparación varía según la disponibilidad de piezas y suele ser de varias semanas.",
       "noResults": "No se encontraron servicios que coincidan con los filtros seleccionados.",
-      "ctaTitle": "¿Listo/a para renovar tu tecnología?",
-      "ctaSubtitle": "Contáctanos hoy para una consulta gratuita y descubre cómo podemos ayudarte a sacar el máximo partido de tus dispositivos.",
-      "ctaContact": "Contáctanos",
+      "ctaTitle": "¿Qué quieres crear?",
+      "ctaSubtitle": "Cuéntanoslo. La primera conversación es gratis.",
+      "ctaContact": "Hablar de un proyecto",
       "ctaInventory": "Explorar inventario",
       "pricingTbd": "Bajo consulta",
       "details": "Detalles",
@@ -2962,6 +2915,26 @@
       "ctaEyebrow": "¿LISTO?",
       "badges": {
         "soon": "Próximamente"
+      },
+      "ctaComputer": "Montar un ordenador",
+      "ctaAlternatives": "Alternativas abiertas",
+      "items": {
+        "linuxOpenSource": {
+          "title": "Instalar Linux",
+          "body": "En tu ordenador o en muchos. Te ayudamos con el cambio y seguimos disponibles si algo se atasca."
+        },
+        "openSourceSolutions": {
+          "title": "Pasar a alternativas abiertas",
+          "body": "Adiós a licencias que suben cada año. Encontramos el programa abierto adecuado y hacemos el cambio contigo."
+        },
+        "aiAdoption": {
+          "title": "IA para tu trabajo",
+          "body": "Tomamos una tarea que hoy consume tiempo y la construimos con vosotros, hasta que alguien de vuestro equipo pueda llevarla."
+        },
+        "webDesign": {
+          "title": "Webs, aplicaciones y alojamiento",
+          "body": "De la idea a estar en línea, con tecnología abierta. Lo que creamos es tuyo."
+        }
       }
     },
     "servicePage": {
@@ -4210,23 +4183,52 @@
     },
     "eyebrows": {
       "propose": "PROPONER"
+    },
+    "learn": {
+      "title": "Aprender lo que ahora cuenta.",
+      "body": "La IA cambia nuestra forma de trabajar. Quien sabe usarla mejora en lo que ya hace y crea cosas que antes exigían un equipo. Te enseñamos cómo.",
+      "tracks": "Qué puedes aprender",
+      "suggest": "Decir que te interesa",
+      "items": {
+        "build": {
+          "title": "Crear con IA",
+          "body": "De la primera idea a una web o aplicación en marcha, incluso sin experiencia."
+        },
+        "work": {
+          "title": "IA en tu profesión",
+          "body": "Textos, tablas, investigación, clientes: practicas con tus propias tareas y mejoras en lo que ya sabes hacer."
+        },
+        "restart": {
+          "title": "Volver a empezar",
+          "body": "¿Cambia tu profesión? Descubre qué asume la IA, qué queda y qué puedes hacer con ello."
+        },
+        "linux": {
+          "title": "Linux en el día a día",
+          "body": "Instalarlo, mudarte, orientarte. Después, tu ordenador vuelve a ser tuyo."
+        },
+        "own": {
+          "title": "Tu propio software",
+          "body": "Adaptar programas abiertos o escribir los tuyos en vez de pagar licencias."
+        }
+      }
     }
   },
   "donate": {
     "meta": {
       "title": "Donar",
-      "description": "Ayudar directamente. Cada donación rescata dispositivos de los residuos electrónicos y hace la tecnología accesible para todos."
+      "description": "Un ordenador, una suscripción de IA o una plaza en un taller: con eso alguien puede aprender, trabajar mejor y crear lo suyo."
     },
     "hero": {
-      "title": "Ayudar directamente.",
+      "title": "Dale a alguien",
       "body": "Cada donación rescata dispositivos de los residuos electrónicos, extiende los ciclos de vida y permite el acceso a la tecnología a personas que de otro modo no podrían permitírselo.",
       "cta": "Transferir ahora",
-      "positioning": "Apoyar · Economía circular · Zúrich",
-      "titleSecondary": "Efectivo de inmediato.",
-      "lede": "Cada donación rescata dispositivos de la basura electrónica y ofrece tecnología a quienes no podrían permitírsela.",
+      "positioning": "Apoyar",
+      "titleSecondary": "un comienzo.",
+      "lede": "Un ordenador, una suscripción de IA o una plaza en un taller: con eso alguien puede aprender, trabajar mejor y crear lo suyo.",
       "sublede": "Dinero a nuestra cuenta o un dispositivo que pueda seguir sirviendo — ambos ayudan directamente.",
       "ctaMoney": "Donar dinero",
-      "ctaDevice": "Donar un dispositivo"
+      "ctaDevice": "Donar un dispositivo",
+      "ctaAccess": "Adónde llega"
     },
     "transparency": {
       "label": "Transparencia",
@@ -8319,6 +8321,194 @@
       "body": "Descríbelo en una solicitud, o escríbenos qué te frena.",
       "primary": "Hacer una solicitud",
       "secondary": "Contactar"
+    }
+  },
+  "build": {
+    "meta": {
+      "title": "Ordenadores para crear: más rápidos, con Linux",
+      "description": "evig instala más memoria, un SSD rápido y una batería nueva en ordenadores usados y configura Linux. Compra uno listo o trae el tuyo."
+    },
+    "hero": {
+      "title": "Ordenadores para quienes crean.",
+      "body": "Tomamos un buen ordenador usado, montamos las piezas que lo hacen más rápido y configuramos Linux. Después creas tú: software, webs, imágenes, una empresa.",
+      "ctaChoose": "Monta el tuyo",
+      "ctaBring": "Trae el tuyo"
+    },
+    "parts": {
+      "title": "Qué instalamos",
+      "lede": "El procesador suele quedarse como está. Casi todo lo que hace lento a un ordenador está al lado.",
+      "memory": {
+        "title": "Más memoria",
+        "body": "Editor, navegador, base de datos e IA funcionan a la vez sin atascos."
+      },
+      "storage": {
+        "title": "Un SSD rápido",
+        "body": "El mayor salto si aún lleva disco duro: todo arranca y se abre mucho más rápido."
+      },
+      "battery": {
+        "title": "Una batería nueva",
+        "body": "Para trabajar donde quieras y no donde esté el enchufe."
+      },
+      "cooling": {
+        "title": "Refrigeración limpia",
+        "body": "Fuera el polvo, pasta térmica nueva. Un procesador fresco mantiene el ritmo más tiempo y hace menos ruido."
+      },
+      "graphics": {
+        "title": "Una tarjeta gráfica",
+        "body": "Para ordenadores de sobremesa. Decide qué tamaño de modelo de IA funciona en tu propio equipo."
+      },
+      "honest": "No todos los equipos se pueden ampliar: en algunos portátiles la memoria está soldada. Primero miramos y te decimos qué merece la pena."
+    },
+    "configs": {
+      "title": "Tres configuraciones claras",
+      "lede": "Una de ellas casi siempre encaja. Lo demás lo montamos a petición.",
+      "memory": "Memoria",
+      "storage": "SSD",
+      "graphics": "Gráficos",
+      "builtIn": "integrados",
+      "from": "desde {gb} GB",
+      "start": {
+        "title": "Empezar",
+        "body": "Programar con IA, crear webs, aprender. Los grandes modelos de IA funcionan en línea."
+      },
+      "builder": {
+        "title": "Construir",
+        "body": "Varios proyectos, bases de datos y contenedores a la vez. Los modelos de IA abiertos pequeños funcionan en el equipo."
+      },
+      "local": {
+        "title": "Tu propia IA",
+        "body": "Un sobremesa con tarjeta gráfica. Los modelos de IA abiertos funcionan en tu casa, sin suscripción, y tus datos no salen de ella."
+      },
+      "choose": "Elegir",
+      "price": "El precio depende del equipo. Lo sabrás antes de que instalemos nada."
+    },
+    "software": {
+      "title": "Con Linux. Y todo lo que necesitas para crear.",
+      "linux": {
+        "title": "Tú eliges tu Linux",
+        "body": "Por defecto viene Tlonix, nuestro propio Linux: dices lo que quieres y cada cambio se puede deshacer. Todavía es joven. Si prefieres algo probado, elige Linux Mint, Ubuntu, Fedora o Debian.",
+        "cta": "Ver Tlonix"
+      },
+      "tools": {
+        "title": "Las herramientas están listas",
+        "body": "Editor de código, Git, contenedores y un asistente de IA para programar. A petición, también modelos de IA abiertos que funcionan en el propio equipo."
+      },
+      "own": {
+        "title": "Tu propio software en vez de licencias",
+        "body": "Con IA adaptas programas abiertos o creas los tuyos. Parte de una alternativa abierta y hazla tuya.",
+        "cta": "Alternativas abiertas"
+      }
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "tell": {
+        "title": "Dices qué quieres crear",
+        "body": "Y si necesitas un ordenador o traes el tuyo."
+      },
+      "quote": {
+        "title": "Revisamos y te decimos el precio",
+        "body": "Ves qué piezas se instalan y qué aportan. Si no merece la pena, lo decimos."
+      },
+      "fit": {
+        "title": "Instalamos y configuramos",
+        "body": "Piezas, Linux, herramientas. Después probamos el equipo."
+      },
+      "build": {
+        "title": "Empiezas a crear",
+        "body": "Y si te atascas, nos preguntas."
+      }
+    },
+    "request": {
+      "title": "¿Qué quieres crear?",
+      "lede": "Sin compromiso. Recibes una respuesta con propuesta y precio.",
+      "source": "Ordenador",
+      "used": "Necesito uno",
+      "mine": "Traigo el mío",
+      "config": "Configuración",
+      "unsure": "No lo sé",
+      "linux": "Linux",
+      "note": "Tu proyecto",
+      "notePlaceholder": "Por ejemplo: una aplicación para mi asociación. Si traes el tuyo, indica el modelo.",
+      "email": "Correo para la respuesta",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando …",
+      "sent": "Gracias, tu solicitud ha llegado. Responderemos por correo.",
+      "failed": "No ha funcionado. Inténtalo de nuevo."
+    },
+    "more": {
+      "title": "Y cuando el ordenador está listo",
+      "learn": {
+        "title": "Aprender a trabajar con IA",
+        "body": "El trabajo cambia rápido. En los talleres practicas la IA con tareas reales. Propón lo que quieres aprender.",
+        "cta": "Talleres"
+      },
+      "make": {
+        "title": "Lo creamos contigo",
+        "body": "Webs, aplicaciones y alojamiento, con tecnología abierta que es tuya.",
+        "cta": "Webs y aplicaciones"
+      },
+      "repair": {
+        "title": "¿Algo está roto?",
+        "body": "No reparamos pantallas ni averías nosotros mismos. En la ayuda informática encontrarás a quien puede.",
+        "cta": "Ir a la ayuda informática"
+      }
+    }
+  },
+  "access": {
+    "meta": {
+      "title": "Acceso para todos",
+      "description": "Un ordenador, una suscripción de IA o una plaza en un taller para quien ahora no puede pagarlos. Pide o apoya."
+    },
+    "hero": {
+      "title": "Para que el dinero nunca sea el obstáculo.",
+      "body": "Un buen ordenador, una suscripción de IA, una plaza en un taller: así se empieza a aprender, a trabajar mejor, a crear algo propio. evig une a quienes lo necesitan con quienes lo hacen posible.",
+      "ctaAsk": "Pedir apoyo",
+      "ctaGive": "Apoyar"
+    },
+    "what": {
+      "title": "Un comienzo, tres formas",
+      "computer": {
+        "title": "Un ordenador",
+        "body": "Mejorado, con Linux y listo para trabajar de verdad."
+      },
+      "ai": {
+        "title": "Una suscripción de IA",
+        "body": "A tu nombre, durante unos meses, para que puedas aprender y crear."
+      },
+      "place": {
+        "title": "Una plaza en un taller",
+        "body": "Aprender a trabajar con IA, justo cuando todo cambia en tu profesión."
+      }
+    },
+    "steps": {
+      "title": "Cómo funciona",
+      "tell": {
+        "title": "Cuentas qué quieres hacer",
+        "body": "Bastan unas frases."
+      },
+      "match": {
+        "title": "Buscamos a quien lo haga posible",
+        "body": "Una persona, una empresa, un equipo donado."
+      },
+      "start": {
+        "title": "Empiezas",
+        "body": "Y quizá algún día lo hagas posible para otra persona."
+      }
+    },
+    "honest": {
+      "title": "En qué punto estamos",
+      "body": "Lo estamos construyendo ahora. evig es una asociación sin ánimo de lucro en proceso de fundación y aún no tiene cuenta propia. Ya recogemos solicitudes y compromisos, pero todavía no podemos prometer nada."
+    },
+    "form": {
+      "title": "Pedir o apoyar",
+      "lede": "Escríbenos unas frases. Respondemos por correo.",
+      "role": "¿De qué se trata?",
+      "need": "Necesito apoyo",
+      "give": "Quiero apoyar",
+      "what": "¿Con qué?",
+      "other": "Otra cosa",
+      "note": "Tu mensaje",
+      "notePlaceholder": "¿Qué quieres hacer y qué te falta? O bien: ¿qué te gustaría dar?"
     }
   }
 }

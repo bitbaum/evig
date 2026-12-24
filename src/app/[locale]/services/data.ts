@@ -1,5 +1,4 @@
 import { Server, Code, Globe, Factory } from 'lucide-react';
-import type { FilterConfig } from '@/hooks/useFiltering';
 
 export type ServiceCategoryKey = 'software' | 'organisations';
 
@@ -32,17 +31,6 @@ export interface ServiceConfig {
   navGroup: ServiceNavGroup;
   badgeKey?: 'soon';
 }
-
-/** Fully hydrated service with translated strings — built in page.tsx */
-export type Service = ServiceConfig & {
-  title: string;
-  description: string;
-  features: string[];
-  category: string;
-  highlight: string;
-  pricing?: string;
-  badge?: string;
-};
 
 /**
  * What evig offers.
@@ -105,23 +93,3 @@ export const SERVICE_CONFIGS: ServiceConfig[] = [
     navGroup: 'services',
   },
 ];
-
-/** Category keys in display order — used to build filter options */
-export const SERVICE_CATEGORY_KEYS: ServiceCategoryKey[] = ['software', 'organisations'];
-
-/** Stable filter shape — labels populated from translations in page.tsx */
-export const SERVICE_FILTER_KEY = 'category' as const;
-
-/** Type-safe filter config builder */
-export function buildServiceFilters(
-  byCategory: string,
-  categoryLabels: Record<ServiceCategoryKey, string>,
-): FilterConfig[] {
-  return [
-    {
-      key: SERVICE_FILTER_KEY,
-      label: byCategory,
-      options: SERVICE_CATEGORY_KEYS.map((k) => categoryLabels[k]),
-    },
-  ];
-}

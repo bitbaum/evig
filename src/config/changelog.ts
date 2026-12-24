@@ -28,6 +28,41 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-9-0',
+    version: '0.9.0',
+    date: '2026-12-24',
+    title: {
+      de: 'Computer für alle, die etwas bauen',
+      en: 'Computers for people who build',
+    },
+    changes: [
+      {
+        de: 'Neue Seite für alle, die etwas bauen: Was wir in gebrauchte Computer einbauen, drei klare Konfigurationen, Linux deiner Wahl und wie es abläuft.',
+        en: 'A new page for people who build: what we fit into used computers, three clear configurations, the Linux of your choice and how it goes.',
+      },
+      {
+        de: 'Du kannst dort einen Computer anfragen oder deinen eigenen schneller machen lassen. Den Preis erfährst du vorher.',
+        en: 'You can ask for a computer there, or have your own made faster. You know the price beforehand.',
+      },
+      {
+        de: 'Bei Inseraten kannst du jetzt auch Tlonix wählen, unser eigenes Linux.',
+        en: 'Listings now also offer Tlonix, our own Linux.',
+      },
+      {
+        de: 'Die Startseite zeigt jetzt, was evig Menschen gibt: Computer, offene Software, Wissen und Zugang.',
+        en: 'The homepage now shows what evig gives people: computers, open software, knowledge and access.',
+      },
+      {
+        de: 'Neue Seite «Zugang für alle»: Unterstützung für einen Computer, ein KI-Abo oder einen Workshop anfragen, oder sie anderen ermöglichen.',
+        en: 'A new page, “Access for everyone”: ask for support with a computer, an AI subscription or a workshop, or make it possible for others.',
+      },
+      {
+        de: 'Software, Workshops, Über uns und Mitmachen sind neu gestaltet, mit eigenen Bildern und klaren Texten.',
+        en: 'Software, workshops, about and join in are redesigned, with their own pictures and clear words.',
+      },
+    ],
+  },
+  {
     id: 'v0-8-0',
     version: '0.8.0',
     date: '2026-12-24',
