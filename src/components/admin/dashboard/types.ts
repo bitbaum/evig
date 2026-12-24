@@ -22,6 +22,8 @@ export interface DashboardStats {
   // non-approval action items live in DashboardStats.
 
   // Action items with age of oldest unresolved item
+  openMessages: number;
+  openMessagesOldest: string | null;
   pendingAppointments: number;
   pendingAppointmentsOldest: string | null;
   unverifiedListings: number;

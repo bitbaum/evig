@@ -374,7 +374,7 @@ describe('ListingsQuerySchema', () => {
   });
 
   it('accepts valid sort values', () => {
-    for (const sort of ['newest', 'price_asc', 'price_desc', 'popular']) {
+    for (const sort of ['featured', 'newest', 'price_asc', 'price_desc', 'popular']) {
       const result = ListingsQuerySchema.safeParse({ sort });
       expect(result.success).toBe(true);
     }

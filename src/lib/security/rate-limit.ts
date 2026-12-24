@@ -130,6 +130,9 @@ export const rateLimiters = {
   // call, so logged-in users get a tighter budget than staff.
   hirnChatUser: createRateLimiter(ONE_HOUR_MS, 20),
 
+  // Hirn public chat without an account: 10 per hour per address, free models only.
+  hirnChatVisitor: createRateLimiter(ONE_HOUR_MS, 10),
+
   // Hirn admin chat: 60 per hour per staff member (working tool, generous).
   hirnChatStaff: createRateLimiter(ONE_HOUR_MS, 60),
 

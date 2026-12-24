@@ -24,7 +24,8 @@ export interface MapMarker {
   lng: number;
   label: string;
   description?: string;
-  type: 'store' | 'helper';
+  /** `place` is a dot in the site's own colour, for a map with hundreds of them. */
+  type: 'store' | 'helper' | 'place';
 }
 
 interface LeafletMapInnerProps {
@@ -32,6 +33,7 @@ interface LeafletMapInnerProps {
   center?: [number, number];
   zoom?: number;
   highlightedMarkerId?: string | null;
+  onSelect?: (id: string) => void;
   className?: string;
 }
 
@@ -43,6 +45,20 @@ const storeIcon = new L.Icon(MAP_MARKER_ICONS.store);
 const helperIcon = new L.Icon(MAP_MARKER_ICONS.helper);
 const helperHighlightIcon = new L.Icon(MAP_MARKER_ICONS.helperHighlight);
 
+/** Text, never markup: names and addresses come from people and open data. */
+function popupFor(marker: MapMarker): HTMLElement {
+  const box = document.createElement('div');
+  const name = box.appendChild(document.createElement('p'));
+  name.className = 'text-sm font-semibold';
+  name.textContent = marker.label;
+  if (marker.description) {
+    const more = box.appendChild(document.createElement('p'));
+    more.className = 'mt-1 text-sm';
+    more.textContent = marker.description;
+  }
+  return box;
+}
+
 // =============================================================================
 // COMPONENT — uses vanilla Leaflet API to avoid react-leaflet StrictMode issues
 // =============================================================================
@@ -52,11 +68,12 @@ export default function LeafletMapInner({
   center,
   zoom = 10,
   highlightedMarkerId,
+  onSelect,
   className = '',
 }: LeafletMapInnerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
-  const markersRef = useRef<L.Marker[]>([]);
+  const markersRef = useRef<(L.Marker | L.CircleMarker)[]>([]);
   const [ready, setReady] = useState(false);
 
   const mapCenter: [number, number] = center || MAP_DEFAULTS.center;
@@ -101,13 +118,13 @@ export default function LeafletMapInner({
         icon = helperHighlightIcon;
       }
 
-      const leafletMarker = L.marker([marker.lat, marker.lng], { icon }).addTo(map);
-
-      const popupHtml = `<div class="text-sm">
-        <p class="font-semibold">${marker.label}</p>
-        ${marker.description ? `<p class="text-text-secondary mt-1">${marker.description}</p>` : ''}
-      </div>`;
-      leafletMarker.bindPopup(popupHtml);
+      const leafletMarker = (
+        marker.type === 'place'
+          ? L.circleMarker([marker.lat, marker.lng], { radius: 7, className: 'map-place' })
+          : L.marker([marker.lat, marker.lng], { icon })
+      ).addTo(map);
+      leafletMarker.bindPopup(popupFor(marker));
+      if (onSelect) leafletMarker.on('click', () => onSelect(marker.id));
 
       markersRef.current.push(leafletMarker);
     }
@@ -119,7 +136,7 @@ export default function LeafletMapInner({
       const bounds = L.latLngBounds(markers.map((m) => [m.lat, m.lng]));
       map.fitBounds(bounds, { padding: [40, 40] });
     }
-  }, [markers, highlightedMarkerId, ready]);
+  }, [markers, highlightedMarkerId, onSelect, ready]);
 
   return (
     <div

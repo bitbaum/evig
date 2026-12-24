@@ -1,6 +1,6 @@
 import type { DashboardStats, ActionItem } from './types';
 import { SERVICE_APPOINTMENT_ROUTES } from '@/config/service-appointments';
-import type { AdminSection } from '@/lib/permissions';
+import { ADMIN_SECTIONS, type AdminSection } from '@/lib/permissions';
 import { APPROVAL_SOURCES } from '@/config/approval-sources';
 import type { ApprovalCounts } from '@/lib/approvals/counts';
 
@@ -19,6 +19,18 @@ export function buildActionItems(
   canAccessSection: (section: AdminSection) => boolean,
 ): ActionItem[] {
   const items: ActionItem[] = [];
+
+  // Somebody wrote and waits for an answer: orders, requests, feedback.
+  if (stats.openMessages > 0 && canAccessSection('siteFeedback')) {
+    items.push({
+      type: 'urgent',
+      label: 'Nachrichten warten auf eine Antwort',
+      count: stats.openMessages,
+      href: ADMIN_SECTIONS.siteFeedback.path,
+      actionLabel: 'Antworten',
+      oldestAt: stats.openMessagesOldest,
+    });
+  }
 
   // Approval sources — ONE count engine (`getApprovalCounts` over the
   // APPROVAL_SOURCES SSOT), the SAME one the /admin/approvals hub reads. This

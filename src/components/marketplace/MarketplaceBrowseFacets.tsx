@@ -10,26 +10,11 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 interface MarketplaceBrowseFacetsProps {
   filters: FiltersObj;
   resetOffset: () => void;
-  /**
-   * `horizontal` — scroll rows for the mobile top strip.
-   * `vertical`   — hairline-divided wrapped groups for the desktop filter rail.
-   */
-  orientation: 'horizontal' | 'vertical';
 }
 
-/**
- * The primary browse facets — seller source + category. Single source of the
- * seller/category pill rendering, shared by the mobile top strip
- * (`MarketplaceFilterBar`) and the desktop filter rail
- * (`MarketplaceFilterSidebar`), so the two never drift.
- */
-export function MarketplaceBrowseFacets({
-  filters,
-  resetOffset,
-  orientation,
-}: MarketplaceBrowseFacetsProps) {
+/** Who sells, and what kind of thing: the first two groups of the filter sheet. */
+export function MarketplaceBrowseFacets({ filters, resetOffset }: MarketplaceBrowseFacetsProps) {
   const t = useTranslations('marketplace');
-  const isVertical = orientation === 'vertical';
 
   const sourceOptions = [
     { value: '', label: t('sellerTypes.all') },
@@ -40,12 +25,8 @@ export function MarketplaceBrowseFacets({
     { value: MARKETPLACE_SELLER_TYPE.COMMUNITY, label: t('sellerTypes.community') },
   ] as const;
 
-  // Vertical shares the rail's group treatment (hairline + wrap); horizontal is
-  // a compact scroll row for the mobile strip.
-  const blockClass = isVertical ? 'border-t border-subtle pt-5' : '';
-  const rowClass = isVertical
-    ? 'flex flex-wrap gap-1.5'
-    : 'flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin';
+  const blockClass = 'border-t border-subtle pt-5';
+  const rowClass = 'flex flex-wrap gap-1.5';
 
   return (
     <>

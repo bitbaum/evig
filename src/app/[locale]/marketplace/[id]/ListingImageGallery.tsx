@@ -10,6 +10,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap';
 
 interface ListingImageGalleryProps {
   images: ListingImageData[];
+  category: string;
   title: string;
   selectedImage: number;
   onSelectImage: (idx: number) => void;
@@ -17,6 +18,7 @@ interface ListingImageGalleryProps {
 
 export function ListingImageGallery({
   images,
+  category,
   title,
   selectedImage,
   onSelectImage,
@@ -49,7 +51,7 @@ export function ListingImageGallery({
 
   return (
     <div className="space-y-3">
-      <div className="card-shell group relative overflow-hidden">
+      <div className="group relative overflow-hidden rounded-3xl">
         {/* eslint-disable-next-line no-restricted-syntax -- full-bleed image zoom trigger, not a UI button; Button chrome (padding/height/inline-flex) would break the full-bleed image */}
         <button
           type="button"
@@ -61,7 +63,8 @@ export function ListingImageGallery({
           <ListingImage
             src={current?.url}
             alt={title}
-            className="object-cover"
+            className="object-contain p-[6%] mix-blend-multiply"
+            category={category}
             fallbackIconSize="w-24 h-24"
           />
           {hasImage && (

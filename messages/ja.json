@@ -2219,6 +2219,30 @@
       "backToHub": "Back to IT Help",
       "createRequest": "Request help",
       "requestCount": "{count, plural, one {# request} other {# requests}}"
+    },
+    "places": {
+      "title": "近くで修理する",
+      "lede": "スイス各地の修理店、リペアカフェ、パソコンショップ。",
+      "searchPlaceholder": "地名、郵便番号、店名",
+      "searchLabel": "修理店を探す",
+      "kindLabel": "種類",
+      "kinds": {
+        "all": "すべて",
+        "repair": "修理",
+        "cafe": "リペアカフェ",
+        "shop": "パソコンショップ"
+      },
+      "kindOne": {
+        "repair": "修理",
+        "cafe": "リペアカフェ",
+        "shop": "パソコンショップ"
+      },
+      "found": "{count, plural, =0 {見つかりませんでした} other {#件}}",
+      "call": "電話する",
+      "website": "ウェブサイト",
+      "map": "地図で見る",
+      "more": "さらに表示",
+      "source": "出典：<link>OpenStreetMap</link>（{date}時点）。これらの店舗はevigとは別の事業者です。修理できるかどうかは事前にお問い合わせください。"
     }
   },
   "knowhow": {
@@ -2738,6 +2762,7 @@
       "both": "両方"
     },
     "sort": {
+      "featured": "おすすめ",
       "newest": "新着順",
       "price_asc": "価格が安い順",
       "price_desc": "価格が高い順",
@@ -2787,6 +2812,25 @@
       "body": "ご希望に応じて、お好きなLinuxディストリビューションを無料でインストールします。軽量・安全で、ライセンス費用もかかりません。まずは選ぶか、比べてみてください。",
       "selected": "選択済み：{distro} — ご注文時やお問い合わせの際にお知らせください。",
       "compare": "迷っていますか？ディストリビューションを比較する"
+    },
+    "shop": {
+      "title": "まだまだ活躍できるコンピューター。",
+      "lede": "中古の機器を適正な価格で。選んで買うことも、組んでもらうこともできます。",
+      "build": {
+        "title": "合うものがありませんか？",
+        "text": "作りたいものを教えてください。状態の良い中古コンピューターを増強し、Linuxを設定します。",
+        "cta": "コンピューターを組んでもらう"
+      }
+    },
+    "order": {
+      "subject": "注文",
+      "how": "オンライン決済はまだ利用できません。注文を送っていただくと、メールで確認をお送りします。お支払いはその後、現金、TWINT、または銀行振込です。",
+      "email": "確認を受け取るメールアドレス",
+      "note": "メッセージ（任意）",
+      "send": "注文を送る",
+      "sentTitle": "ご注文が届きました。",
+      "sentText": "在庫を確認し、メールでご連絡します。お支払いはその後です。",
+      "failed": "送信できませんでした。もう一度お試しください。"
     }
   },
   "membership": {
@@ -7361,6 +7405,10 @@
         "settings": {
           "label": "設定",
           "description": "システム設定"
+        },
+        "siteFeedback": {
+          "label": "受信トレイ",
+          "description": "注文、依頼、ご意見に返信する"
         }
       },
       "groups": {
@@ -7632,8 +7680,6 @@
     "suggestionsLabel": "候補",
     "suggestedReplies": "返信の候補",
     "quickActionsLabel": "関連リンク",
-    "loginPrompt": "{orgName}のアシスタントHirnとチャットするには、ログインしてください。",
-    "loginCta": "ログイン",
     "rateLimited": "リクエストが多すぎます。しばらくしてからもう一度お試しください。",
     "error": "Hirnは現在ご利用いただけません。しばらくしてからもう一度お試しください。",
     "proactiveDismiss": "お知らせを閉じる",

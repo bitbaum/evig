@@ -1,26 +1,17 @@
 /**
  * @vitest-environment node
  *
- * POST /api/hirn/chat — public signed-in Hirn chat.
+ * POST /api/hirn/chat — the public Hirn chat, with or without an account.
  * The money rule needs the caller's id so a paying member can be told
  * apart from a signed-in non-payer.
  */
 
 const mockAuth = vi.fn();
 const mockGetChatResponse = vi.fn();
+const mockVisitorAllowed = vi.fn();
 
 vi.mock('@/auth', () => ({
   auth: (...args: unknown[]) => mockAuth(...args),
-}));
-
-vi.mock('@/lib/api/middleware', () => ({
-  withAuth: (handler: (req: Request, session: unknown) => unknown) => (req: Request) =>
-    mockAuth().then((session: unknown) => {
-      if (!session || !(session as { user?: { id?: string } }).user?.id) {
-        return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
-      }
-      return handler(req, session);
-    }),
 }));
 
 vi.mock('@/lib/hirn/providers', () => ({
@@ -41,7 +32,8 @@ vi.mock('@/config/hirn/page-contexts', () => ({
 }));
 
 vi.mock('@/lib/security/rate-limit', () => ({
-  rateLimiters: { hirnChatUser: () => true },
+  rateLimiters: { hirnChatUser: () => true, hirnChatVisitor: () => mockVisitorAllowed() },
+  getClientIdentifier: () => '127.0.0.1',
 }));
 
 vi.mock('@/lib/logger', () => ({
@@ -69,6 +61,8 @@ import { POST } from '../route';
 
 describe('POST /api/hirn/chat', () => {
   beforeEach(() => {
+    mockGetChatResponse.mockReset();
+    mockVisitorAllowed.mockReturnValue(true);
     mockAuth.mockResolvedValue({ user: { id: 'user-42' } });
     mockGetChatResponse.mockResolvedValue({
       content: 'Antwort',
@@ -86,5 +80,26 @@ describe('POST /api/hirn/chat', () => {
     const response = await POST(request);
     expect(response.status).toBe(200);
     expect(mockGetChatResponse).toHaveBeenCalledWith(expect.any(Object), 'user-42');
+  });
+
+  const ask = () =>
+    POST(
+      new NextRequest('http://localhost/api/hirn/chat', {
+        method: 'POST',
+        body: JSON.stringify({ message: 'Hallo', pathname: '/' }),
+      }),
+    );
+
+  it('answers a visitor without a user id, which means free models only', async () => {
+    mockAuth.mockResolvedValue(null);
+    expect((await ask()).status).toBe(200);
+    expect(mockGetChatResponse).toHaveBeenCalledWith(expect.any(Object), undefined);
+  });
+
+  it('stops a visitor who has used up the hour, before any model is asked', async () => {
+    mockAuth.mockResolvedValue(null);
+    mockVisitorAllowed.mockReturnValue(false);
+    expect((await ask()).status).toBe(429);
+    expect(mockGetChatResponse).not.toHaveBeenCalled();
   });
 });

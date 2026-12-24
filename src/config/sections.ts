@@ -43,6 +43,7 @@ import {
   Vote,
   BadgeCheck,
   Lightbulb,
+  Mail,
   MessageSquare,
   Clock,
   Wallet,
@@ -786,18 +787,16 @@ export const SECTIONS = {
     id: 'siteFeedback',
     path: '/admin/feedback',
     ui: {
-      label: 'Website-Feedback',
-      description: 'Rückmeldungen von Besucher:innen',
-      icon: MessageSquare,
-      emoji: '💬',
+      label: 'Posteingang',
+      description: 'Bestellungen, Anfragen und Rückmeldungen beantworten', // i18n-ok
+      icon: Mail,
+      emoji: '✉️',
       color: 'info',
     },
-    // NOT in the sidebar (admin:false): the website SLICE of «Rückmeldungen»
-    // (feedbackOverview), reachable as a drill-down. Page + permission stay live.
-    visibility: { admin: false, dashboard: false, requiresStaff: true },
-    priority: 105.8,
+    visibility: { admin: true, dashboard: false, requiresStaff: true },
+    priority: 0.5,
     category: 'content',
-    sidebarGroup: 'inhalte',
+    sidebarGroup: 'uebersicht',
   },
 
   feedbackOverview: {

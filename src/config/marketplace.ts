@@ -244,12 +244,18 @@ export function supportsDirectContact(paymentMode: string): boolean {
 // Sort Options
 // ============================================================================
 
+/** The order of the shop's first screen: laptops, desktops, tablets, monitors. */
+export const FEATURED_CATEGORIES = ['10', '20', '40', '30'] as const;
+
 export const SORT_OPTIONS = [
+  { value: 'featured', label: 'Empfohlen' },
   { value: 'newest', label: 'Neueste zuerst' },
   { value: 'price_asc', label: 'Preis aufsteigend' },
   { value: 'price_desc', label: 'Preis absteigend' },
   { value: 'popular', label: 'Beliebteste' },
 ] as const;
+
+export const DEFAULT_SORT: SortOption = 'featured';
 
 export type SortOption = (typeof SORT_OPTIONS)[number]['value'];
 

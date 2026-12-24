@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useSwrFetch } from '@/lib/api/swr';
-import { MARKETPLACE_LIMITS } from '@/config/marketplace';
+import { DEFAULT_SORT, MARKETPLACE_LIMITS } from '@/config/marketplace';
 
 export interface ListingItem {
   id: string;
@@ -53,13 +53,23 @@ export interface MarketplaceFilters {
   specDisplayMin: string;
 }
 
+/** One page of the shop, as GET /api/listings answers. */
+export interface ListingsPage {
+  items: ListingItem[];
+  pagination: Pagination;
+}
+
 interface InitialMarketplaceFilters {
   category?: string;
   sellerType?: string;
   search?: string;
 }
 
-export function useMarketplaceListings(initialFilters: InitialMarketplaceFilters = {}) {
+export function useMarketplaceListings(
+  initialFilters: InitialMarketplaceFilters = {},
+  /** What the server already read for these filters: shown at once, then refreshed. */
+  firstPage?: ListingsPage,
+) {
   const [offset, setOffset] = useState(0);
 
   // Filters
@@ -67,7 +77,7 @@ export function useMarketplaceListings(initialFilters: InitialMarketplaceFilters
   const [condition, setCondition] = useState('');
   const [delivery, setDelivery] = useState('');
   const [payment, setPayment] = useState('');
-  const [sort, setSort] = useState('newest');
+  const [sort, setSort] = useState<string>(DEFAULT_SORT);
   const [searchInput, setSearchInputState] = useState(initialFilters.search ?? '');
   const [priceMin, setPriceMin] = useState('');
   const [priceMax, setPriceMax] = useState('');
@@ -115,15 +125,17 @@ export function useMarketplaceListings(initialFilters: InitialMarketplaceFilters
   params.set('limit', String(MARKETPLACE_LIMITS.DEFAULT_PAGE_SIZE));
   params.set('offset', String(offset));
 
+  const key = `/api/listings?${params.toString()}`;
+  const [firstKey] = useState(key);
+
   const {
     data,
     error: loadError,
     isLoading,
     mutate,
-  } = useSwrFetch<{
-    items: ListingItem[];
-    pagination: Pagination;
-  }>(`/api/listings?${params.toString()}`);
+  } = useSwrFetch<ListingsPage>(key, {
+    fallbackData: key === firstKey ? firstPage : undefined,
+  });
 
   const fetchListings = useCallback(async () => {
     await mutate();
@@ -160,7 +172,7 @@ export function useMarketplaceListings(initialFilters: InitialMarketplaceFilters
     setCondition('');
     setDelivery('');
     setPayment('');
-    setSort('newest');
+    setSort(DEFAULT_SORT);
     setSearchInputState('');
     setPriceMin('');
     setPriceMax('');

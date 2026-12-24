@@ -1,20 +1,13 @@
 'use client';
 
+import { CategoryRow } from '@/components/marketplace/CategoryRow';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
-import {
-  Search,
-  Package,
-  Plus,
-  SlidersHorizontal,
-  X,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { Search, Package, SlidersHorizontal, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SORT_OPTIONS } from '@/config/marketplace';
 import { ListingCard, ListingCardGrid } from '@/components/marketplace/ListingCard';
 import { CartIcon } from '@/components/marketplace/cart/CartIcon';
@@ -22,16 +15,15 @@ import { EmptyState } from '@/components/common/EmptyState';
 import { LoadingSkeleton } from '@/components/common/LoadingState';
 import { ErrorAlert } from '@/components/common/ErrorAlert';
 import { MarketplaceFilterSidebar } from '@/components/marketplace/MarketplaceFilterSidebar';
-import { MarketplaceFilterBar } from '@/components/marketplace/MarketplaceFilterBar';
 import { ActiveFilterChips } from '@/components/marketplace/ActiveFilterChips';
-import { useMarketplaceListings } from '@/hooks/useMarketplaceListings';
+import { useMarketplaceListings, type ListingsPage } from '@/hooks/useMarketplaceListings';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { useTranslations } from 'next-intl';
 import { ROUTES } from '@/config/routes';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 
-export default function MarketplacePage() {
+export default function MarketplacePageClient({ firstPage }: { firstPage?: ListingsPage }) {
   const { data: session, status } = useSession();
   const searchParams = useSearchParams();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -54,26 +46,14 @@ export default function MarketplacePage() {
     hasActiveFilters,
     totalPages,
     currentPage,
-  } = useMarketplaceListings({
-    category: searchParams.get('category') ?? undefined,
-    sellerType: searchParams.get('seller_type') ?? undefined,
-    search: searchParams.get('search') ?? searchParams.get('q') ?? undefined,
-  });
-
-  const activeFilterCount = [
-    filters.category,
-    filters.condition,
-    filters.delivery,
-    filters.payment,
-    filters.sellerType,
-    filters.priceMin,
-    filters.priceMax,
-    filters.gratisOnly ? 'gratis' : '',
-    filters.verifiedOnly ? 'verified' : '',
-    filters.specRamMin,
-    filters.specStorageMin,
-    filters.specDisplayMin,
-  ].filter(Boolean).length;
+  } = useMarketplaceListings(
+    {
+      category: searchParams.get('category') ?? undefined,
+      sellerType: searchParams.get('seller_type') ?? undefined,
+      search: searchParams.get('search') ?? searchParams.get('q') ?? undefined,
+    },
+    firstPage,
+  );
 
   const advancedFilterCount = [
     filters.condition,
@@ -101,140 +81,83 @@ export default function MarketplacePage() {
     : '/auth/login?callbackUrl=/marketplace/sell';
 
   return (
-    <div className="bg-canvas min-h-screen">
-      {/* ── Header — monochrome, loki discipline ──────────────── */}
-      <section className="pb-4 pt-12 sm:pt-20">
-        <div className="ui-public-column">
-          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <div>
-              <Eyebrow as="div">{t('eyebrows.marketplace')}</Eyebrow>
-              <h1 className="ui-public-display-lg mt-3">{t('subtitle')}</h1>
-              <p className="mt-3 tabular-nums text-text-tertiary">
-                {t('listingsAvailable', { count: pagination.total })}
-              </p>
-            </div>
-            <div className="flex items-center gap-3 md:justify-self-end">
+    <div id="devices" className="bg-canvas">
+      <div className="ui-public-column py-10 sm:py-14">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+          <form onSubmit={handleSearch} className="relative flex-1" role="search">
+            <Search
+              className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              value={filters.searchInput}
+              onChange={(e) => filters.setSearchInput(e.target.value)}
+              placeholder={t('searchPlaceholder')}
+              aria-label={t('searchAriaLabel')}
+              className="h-12 rounded-full pl-11"
+            />
+          </form>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setMobileFiltersOpen(true)}
+              className="min-h-11 gap-2 rounded-full"
+              aria-expanded={mobileFiltersOpen}
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              {t('filters.label')}
+              {advancedFilterCount > 0 && (
+                <span className="tabular-nums">{advancedFilterCount}</span>
+              )}
+            </Button>
+            <Select
+              value={filters.sort}
+              onChange={(e) => {
+                filters.setSort(e.target.value);
+                resetOffset();
+              }}
+              className="min-h-11 w-auto min-w-0 rounded-full"
+              aria-label={t('filters.sort')}
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {t(`sort.${opt.value}` as never)}
+                </option>
+              ))}
+            </Select>
+            <div className="ml-auto">
               <CartIcon />
-              <Link href={sellHref} className="ui-public-cta inline-flex items-center gap-2">
-                <Plus className="w-4 h-4" />
-                {t('sell.label')}
-              </Link>
             </div>
           </div>
-
-          <form onSubmit={handleSearch} className="mt-8 max-w-2xl">
-            <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
-              <Input
-                type="text"
-                value={filters.searchInput}
-                onChange={(e) => filters.setSearchInput(e.target.value)}
-                placeholder={t('searchPlaceholder')}
-                aria-label={t('searchAriaLabel')}
-                className="pl-10 pr-28 text-sm"
-              />
-              <Button
-                type="submit"
-                variant="primary"
-                size="sm"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2"
-              >
-                {t('searchButton')}
-              </Button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      {/* ── Main layout ───────────────────────────────────────────── */}
-      <div className="ui-public-column py-8">
-        {/* Mobile: filter bar */}
-        <div className="flex items-center justify-between gap-3 mb-4 lg:hidden">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-2"
-            aria-expanded={mobileFiltersOpen}
-          >
-            <SlidersHorizontal className="w-4 h-4" />
-            {t('filters.label')}
-            {activeFilterCount > 0 && (
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-text-primary text-canvas text-xs font-bold tabular-nums">
-                {activeFilterCount}
-              </span>
-            )}
-          </Button>
-          <Select
-            value={filters.sort}
-            onChange={(e) => {
-              filters.setSort(e.target.value);
-              resetOffset();
-            }}
-            className="w-auto"
-            aria-label={t('filters.sort')}
-          >
-            {SORT_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {t(`sort.${opt.value}` as never)}
-              </option>
-            ))}
-          </Select>
         </div>
 
-        {/* Mobile top strip — browse facets + advanced trigger. On desktop the
-            persistent rail is the single filter surface, so this is hidden. */}
-        <div className="lg:hidden">
-          <MarketplaceFilterBar
-            filters={filters}
-            resetOffset={resetOffset}
-            onOpenAdvanced={() => setMobileFiltersOpen(true)}
-            activeAdvancedCount={advancedFilterCount}
-          />
+        <CategoryRow
+          value={filters.category}
+          onChange={(category) => {
+            filters.setCategory(category);
+            resetOffset();
+          }}
+        />
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="tabular-nums text-text-tertiary" aria-live="polite">
+            {t('listingsAvailable', { count: pagination.total })}
+          </p>
+          <Link href={sellHref} className="ui-public-link">
+            {t('sell.label')}
+          </Link>
         </div>
 
-        {/* Two-column on desktop: persistent refinement rail + results.
-            Mobile keeps the single column + drawer (below). */}
-        <div className="lg:grid lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8 lg:items-start">
-          {/* Persistent refinement rail — desktop only. Reuses the exact same
-              MarketplaceFilterSidebar rendered inside the mobile drawer (DRY). */}
-          <aside className="hidden lg:block" aria-label={t('filters.label')}>
-            <div className="sticky top-20">
-              <MarketplaceFilterSidebar {...sharedSidebarProps} showBrowse />
-            </div>
-          </aside>
-
-          {/* Results column */}
+        <div className="mt-4">
           <div className="min-w-0">
-            {/* Secondary chips — condition, price, etc. (not duplicating source/category pills) */}
             <ActiveFilterChips
               filters={filters}
               resetOffset={resetOffset}
               clearFilters={clearFilters}
               hidePrimary
             />
-            {/* Results header */}
-            <div className="hidden lg:flex items-center justify-between mb-6 pb-4 border-b border-subtle">
-              <p className="ui-public-meta tabular-nums">
-                {t('listingsAvailable', { count: pagination.total })}
-              </p>
-              <Select
-                value={filters.sort}
-                onChange={(e) => {
-                  filters.setSort(e.target.value);
-                  resetOffset();
-                }}
-                className="w-auto"
-                aria-label={t('filters.sort')}
-              >
-                {SORT_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {t(`sort.${opt.value}` as never)}
-                  </option>
-                ))}
-              </Select>
-            </div>
-
             {isLoading && <LoadingSkeleton count={skeletonCount} />}
 
             {error && !isLoading && (
@@ -323,7 +246,7 @@ export default function MarketplacePage() {
         )}
       </div>
 
-      {/* Advanced filters sheet — all breakpoints */}
+      {/* Filters sheet, on every screen */}
       {mobileFiltersOpen && (
         <div
           className="fixed inset-0 z-50"
@@ -356,6 +279,7 @@ export default function MarketplacePage() {
             <div className="flex-1 overflow-y-auto p-4">
               <MarketplaceFilterSidebar
                 {...sharedSidebarProps}
+                showBrowse
                 clearFilters={() => {
                   clearFilters();
                   setMobileFiltersOpen(false);

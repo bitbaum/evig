@@ -2219,6 +2219,30 @@
       "backToHub": "Back to IT Help",
       "createRequest": "Request help",
       "requestCount": "{count, plural, one {# request} other {# requests}}"
+    },
+    "places": {
+      "title": "가까운 수리점",
+      "lede": "스위스 전역의 수리점, 리페어 카페, 컴퓨터 매장.",
+      "searchPlaceholder": "지역, 우편번호 또는 이름",
+      "searchLabel": "수리점 찾기",
+      "kindLabel": "종류",
+      "kinds": {
+        "all": "전체",
+        "repair": "수리",
+        "cafe": "리페어 카페",
+        "shop": "컴퓨터 매장"
+      },
+      "kindOne": {
+        "repair": "수리",
+        "cafe": "리페어 카페",
+        "shop": "컴퓨터 매장"
+      },
+      "found": "{count, plural, =0 {결과 없음} other {#곳}}",
+      "call": "전화",
+      "website": "웹사이트",
+      "map": "지도에서 보기",
+      "more": "더 보기",
+      "source": "출처: <link>OpenStreetMap</link>, {date} 기준. evig와는 별개의 업체입니다. 기기를 수리하는지 먼저 문의하세요."
     }
   },
   "knowhow": {
@@ -2738,6 +2762,7 @@
       "both": "두 가지 옵션"
     },
     "sort": {
+      "featured": "추천",
       "newest": "최신순",
       "price_asc": "가격 낮은순",
       "price_desc": "가격 높은순",
@@ -2787,6 +2812,25 @@
       "body": "원하시면 선택한 Linux 배포판을 무료로 설치해 드립니다 — 가볍고 안전하며 라이선스 비용도 없습니다. 하나를 고르거나 먼저 비교해 보세요.",
       "selected": "선택함: {distro} — 주문하거나 문의할 때 알려 주세요.",
       "compare": "잘 모르겠나요? 배포판 비교하기"
+    },
+    "shop": {
+      "title": "아직 할 일이 많은 컴퓨터.",
+      "lede": "중고 기기를 합리적인 가격에. 골라서 사거나, 맞춤으로 주문하세요.",
+      "build": {
+        "title": "맞는 제품이 없나요?",
+        "text": "무엇을 만들고 싶은지 알려 주세요. 좋은 중고 컴퓨터를 업그레이드하고 Linux를 설치해 드립니다.",
+        "cta": "컴퓨터 맞춤 주문"
+      }
+    },
+    "order": {
+      "subject": "주문",
+      "how": "온라인 결제는 아직 되지 않습니다. 주문을 보내 주시면 이메일로 확인해 드리고, 그다음 현금, TWINT 또는 계좌 이체로 결제하시면 됩니다.",
+      "email": "확인 메일을 받을 이메일",
+      "note": "메시지 (선택)",
+      "send": "주문 보내기",
+      "sentTitle": "주문이 도착했습니다.",
+      "sentText": "재고를 확인한 뒤 이메일로 연락드립니다. 결제는 그다음입니다.",
+      "failed": "보내지 못했습니다. 다시 시도해 주세요."
     }
   },
   "membership": {
@@ -7302,6 +7346,10 @@
         "settings": {
           "label": "설정",
           "description": "시스템 설정"
+        },
+        "siteFeedback": {
+          "label": "받은편지함",
+          "description": "주문, 요청, 의견에 답장하기"
         }
       },
       "groups": {
@@ -7573,8 +7621,6 @@
     "suggestionsLabel": "제안",
     "suggestedReplies": "추천 답장",
     "quickActionsLabel": "관련 링크",
-    "loginPrompt": "{orgName}의 어시스턴트 Hirn과 대화하려면 로그인하세요.",
-    "loginCta": "로그인",
     "rateLimited": "요청이 너무 많습니다 — 나중에 다시 시도해 주세요.",
     "error": "Hirn에 지금 연결할 수 없습니다. 나중에 다시 시도해 주세요.",
     "proactiveDismiss": "알림 닫기",

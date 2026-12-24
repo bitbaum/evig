@@ -13,6 +13,7 @@ export function PictureSection({
   side,
   title,
   level = 2,
+  short = false,
   children,
 }: {
   src: string;
@@ -21,10 +22,12 @@ export function PictureSection({
   title: string;
   /** 1 where the picture opens the page. */
   level?: 1 | 2;
+  /** Half a screen: where what comes next should already show. */
+  short?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="dark ui-picture-section">
+    <section className={cn('dark ui-picture-section', short && 'ui-picture-section-short')}>
       <div className={cn('ui-picture', side === 'left' ? 'ui-picture-left' : 'ui-picture-right')}>
         <Image
           src={src}

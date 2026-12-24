@@ -903,6 +903,7 @@
       "both": "Both options"
     },
     "sort": {
+      "featured": "Recommended",
       "newest": "Newest first",
       "price_asc": "Price low to high",
       "price_desc": "Price high to low",
@@ -952,6 +953,25 @@
       "body": "On request, we'll install a Linux distribution of your choice for free — lightweight, secure and with no licence costs. Pick one or compare them first.",
       "selected": "Selected: {distro} — mention this when you order or get in touch.",
       "compare": "Not sure? Compare distributions"
+    },
+    "shop": {
+      "title": "Computers, ready for more.",
+      "lede": "Used devices at fair prices. Pick one, or have one built.",
+      "build": {
+        "title": "Nothing that fits?",
+        "text": "Tell us what you want to build. We take a good used computer, upgrade it and set up Linux.",
+        "cta": "Have a computer built"
+      }
+    },
+    "order": {
+      "subject": "Order",
+      "how": "Paying online is not possible yet. Send us your order: we confirm it by email, and then you pay in cash, with TWINT or by bank transfer.",
+      "email": "Email for the confirmation",
+      "note": "Message (optional)",
+      "send": "Send order",
+      "sentTitle": "Your order has arrived.",
+      "sentText": "We check that everything is still here and write to you by email. You only pay after that.",
+      "failed": "That did not work. Please try again."
     }
   },
   "services": {
@@ -2725,6 +2745,30 @@
       "backToHub": "Back to IT Help",
       "createRequest": "Request help",
       "requestCount": "{count, plural, one {# request} other {# requests}}"
+    },
+    "places": {
+      "title": "Repair near you",
+      "lede": "Repair shops, repair cafés and computer shops all over Switzerland.",
+      "searchPlaceholder": "Town, postcode or name",
+      "searchLabel": "Search for a repair shop",
+      "kindLabel": "Kind",
+      "kinds": {
+        "all": "All",
+        "repair": "Repair",
+        "cafe": "Repair cafés",
+        "shop": "Computer shops"
+      },
+      "kindOne": {
+        "repair": "Repair",
+        "cafe": "Repair café",
+        "shop": "Computer shop"
+      },
+      "found": "{count, plural, =0 {Nothing found} one {# place} other {# places}}",
+      "call": "Call",
+      "website": "Website",
+      "map": "On the map",
+      "more": "Show more",
+      "source": "From <link>OpenStreetMap</link>, as of {date}. These businesses are not part of evig. Ask first whether they repair your device."
     }
   },
   "blog": {
@@ -7373,6 +7417,10 @@
         "settings": {
           "label": "Settings",
           "description": "System configuration"
+        },
+        "siteFeedback": {
+          "label": "Inbox",
+          "description": "Answer orders, requests and feedback"
         }
       },
       "groups": {
@@ -7644,8 +7692,6 @@
     "suggestionsLabel": "Suggestions",
     "suggestedReplies": "Suggested replies",
     "quickActionsLabel": "Relevant links",
-    "loginPrompt": "Sign in to chat with Hirn — the assistant from {orgName}.",
-    "loginCta": "Sign in",
     "rateLimited": "Too many requests — please try again later.",
     "error": "Hirn isn't reachable right now. Please try again later.",
     "proactiveDismiss": "Dismiss hint",

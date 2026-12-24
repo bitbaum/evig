@@ -902,6 +902,7 @@
       "both": "Les deux options"
     },
     "sort": {
+      "featured": "Recommandés",
       "newest": "Plus récents",
       "price_asc": "Prix croissant",
       "price_desc": "Prix décroissant",
@@ -951,6 +952,25 @@
       "body": "Sur demande, nous installons gratuitement la distribution Linux de ton choix — légère, sécurisée et sans frais de licence. Choisis-en une ou compare-les d'abord.",
       "selected": "Choisie : {distro} — indique-le lors de ta commande ou de ta prise de contact.",
       "compare": "Pas sûr ? Comparer les distributions"
+    },
+    "shop": {
+      "title": "Des ordinateurs prêts pour la suite.",
+      "lede": "Des appareils d’occasion à prix juste. Choisissez-en un, ou faites-en monter un.",
+      "build": {
+        "title": "Rien qui vous convienne ?",
+        "text": "Dites-nous ce que vous voulez créer. Nous prenons un bon ordinateur d’occasion, nous l’améliorons et nous installons Linux.",
+        "cta": "Faire monter un ordinateur"
+      }
+    },
+    "order": {
+      "subject": "Commande",
+      "how": "Le paiement en ligne n’est pas encore possible. Envoyez-nous votre commande : nous la confirmons par e-mail, puis vous payez en espèces, avec TWINT ou par virement.",
+      "email": "E-mail pour la confirmation",
+      "note": "Message (facultatif)",
+      "send": "Envoyer la commande",
+      "sentTitle": "Votre commande est arrivée.",
+      "sentText": "Nous vérifions que tout est encore là et nous vous écrivons par e-mail. Vous ne payez qu’ensuite.",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
     }
   },
   "services": {
@@ -2724,6 +2744,30 @@
       "backToHub": "Back to IT Help",
       "createRequest": "Request help",
       "requestCount": "{count, plural, one {# request} other {# requests}}"
+    },
+    "places": {
+      "title": "Réparer près de chez vous",
+      "lede": "Ateliers, Repair Cafés et magasins d’informatique dans toute la Suisse.",
+      "searchPlaceholder": "Lieu, NPA ou nom",
+      "searchLabel": "Chercher un atelier",
+      "kindLabel": "Type",
+      "kinds": {
+        "all": "Tous",
+        "repair": "Réparation",
+        "cafe": "Repair Cafés",
+        "shop": "Magasins d’informatique"
+      },
+      "kindOne": {
+        "repair": "Réparation",
+        "cafe": "Repair Café",
+        "shop": "Magasin d’informatique"
+      },
+      "found": "{count, plural, =0 {Aucun résultat} one {# adresse} other {# adresses}}",
+      "call": "Appeler",
+      "website": "Site web",
+      "map": "Sur la carte",
+      "more": "Afficher plus",
+      "source": "Source : <link>OpenStreetMap</link>, état au {date}. Ces entreprises ne font pas partie d’evig. Demandez d’abord si elles réparent votre appareil."
     }
   },
   "blog": {
@@ -7373,6 +7417,10 @@
         "settings": {
           "label": "Paramètres",
           "description": "Configuration du système"
+        },
+        "siteFeedback": {
+          "label": "Boîte de réception",
+          "description": "Répondre aux commandes, demandes et retours"
         }
       },
       "groups": {
@@ -7644,8 +7692,6 @@
     "suggestionsLabel": "Suggestions",
     "suggestedReplies": "Réponses suggérées",
     "quickActionsLabel": "Liens utiles",
-    "loginPrompt": "Connecte-toi pour discuter avec Hirn — l'assistant de {orgName}.",
-    "loginCta": "Se connecter",
     "rateLimited": "Trop de requêtes — réessaie plus tard.",
     "error": "Hirn n'est pas joignable pour le moment. Réessaie plus tard.",
     "proactiveDismiss": "Fermer l'indication",

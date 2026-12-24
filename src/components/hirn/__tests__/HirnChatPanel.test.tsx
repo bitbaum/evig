@@ -2,8 +2,8 @@
  * HirnChatPanel — the public assistant as a chatkit ChatApp.
  *
  * Behaviours locked (the fleet's chat standard, through chatkit):
- *   - signed out: the login prompt, no composer
- *   - signed in, nothing said: the page context's starters; a tap sends it
+ *   - signed out: the same chat
+ *   - nothing said yet: the page context's starters; a tap sends it
  *   - an answer's `replies` become one-tap buttons under it, sent as typed
  *   - a failed turn is shown with Retry (no dead ends), which re-asks the
  *     same question without retyping and drops the failure from history
@@ -59,10 +59,11 @@ describe('HirnChatPanel', () => {
     window.localStorage.clear();
   });
 
-  it('shows the login prompt and no composer when signed out', () => {
+  it('answers a visitor without an account', async () => {
+    fetchMock.mockResolvedValueOnce(ok('Hallo.'));
     renderPanel(false);
-    expect(screen.getByText('loginCta')).toBeInTheDocument();
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Was macht evig?' }));
+    expect(await screen.findByText('Hallo.')).toBeInTheDocument();
   });
 
   it('sends a starter and shows the answer with its one-tap replies', async () => {

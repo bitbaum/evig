@@ -54,7 +54,9 @@ export const ListingsQuerySchema = z
     delivery: z.enum(DELIVERY_OPTIONS as unknown as [string, ...string[]]).optional(),
     payment: z.enum(PAYMENT_MODES as unknown as [string, ...string[]]).optional(),
     search: z.string().max(200).optional(),
-    sort: z.enum(['newest', 'price_asc', 'price_desc', 'popular'] as const).default('newest'),
+    sort: z
+      .enum(['featured', 'newest', 'price_asc', 'price_desc', 'popular'] as const)
+      .default('newest'),
     price_min: z.coerce.number().min(0).optional(),
     price_max: z.coerce.number().max(MARKETPLACE_LIMITS.MAX_PRICE_CHF).optional(),
     seller_type: z.enum(Object.values(MARKETPLACE_SELLER_TYPE) as [string, ...string[]]).optional(),

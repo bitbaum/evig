@@ -913,6 +913,7 @@
       "both": "Beide Optionen"
     },
     "sort": {
+      "featured": "Empfohlen",
       "newest": "Neueste zuerst",
       "price_asc": "Preis aufsteigend",
       "price_desc": "Preis absteigend",
@@ -952,6 +953,25 @@
       "closeAriaLabel": "Warenkorb schliessen",
       "unavailableRemoved": "«{title}» ist nicht mehr verfügbar und wurde aus dem Warenkorb entfernt.",
       "unavailableRemovedMany": "{count} Artikel sind nicht mehr verfügbar und wurden aus dem Warenkorb entfernt."
+    },
+    "shop": {
+      "title": "Computer, bereit für mehr.",
+      "lede": "Gebrauchte Geräte zu fairen Preisen. Such dir eines aus, oder lass dir eines bauen.",
+      "build": {
+        "title": "Nichts Passendes dabei?",
+        "text": "Sag uns, was du bauen möchtest. Wir nehmen einen guten gebrauchten Computer, rüsten ihn auf und richten Linux ein.",
+        "cta": "Computer bauen lassen"
+      }
+    },
+    "order": {
+      "subject": "Bestellung",
+      "how": "Online bezahlen geht noch nicht. Schick uns deine Bestellung: Wir bestätigen sie per E-Mail, danach bezahlst du bar, mit TWINT oder per Überweisung.",
+      "email": "E-Mail für die Bestätigung",
+      "note": "Nachricht (optional)",
+      "send": "Bestellung senden",
+      "sentTitle": "Deine Bestellung ist angekommen.",
+      "sentText": "Wir prüfen, ob alles noch da ist, und melden uns per E-Mail. Bezahlen musst du erst danach.",
+      "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal."
     }
   },
   "services": {
@@ -2725,6 +2745,30 @@
       "backToHub": "Zurück zur IT-Hilfe",
       "createRequest": "Hilfe anfragen",
       "requestCount": "{count, plural, one {# Anfrage} other {# Anfragen}}"
+    },
+    "places": {
+      "title": "Reparatur in deiner Nähe",
+      "lede": "Werkstätten, Repair Cafés und Computerläden in der ganzen Schweiz.",
+      "searchPlaceholder": "Ort, PLZ oder Name",
+      "searchLabel": "Werkstatt suchen",
+      "kindLabel": "Art",
+      "kinds": {
+        "all": "Alle",
+        "repair": "Reparatur",
+        "cafe": "Repair Cafés",
+        "shop": "Computerläden"
+      },
+      "kindOne": {
+        "repair": "Reparatur",
+        "cafe": "Repair Café",
+        "shop": "Computerladen"
+      },
+      "found": "{count, plural, =0 {Nichts gefunden} one {# Ort} other {# Orte}}",
+      "call": "Anrufen",
+      "website": "Website",
+      "map": "Auf der Karte",
+      "more": "Mehr anzeigen",
+      "source": "Aus <link>OpenStreetMap</link>, Stand {date}. Diese Betriebe gehören nicht zu evig. Frag vorher nach, ob sie dein Gerät reparieren."
     }
   },
   "blog": {
@@ -4547,8 +4591,6 @@
     "suggestionsLabel": "Vorschläge",
     "suggestedReplies": "Antwortvorschläge",
     "quickActionsLabel": "Passende Links",
-    "loginPrompt": "Melde dich an, um mit Hirn zu chatten — dem Assistenten von {orgName}.",
-    "loginCta": "Anmelden",
     "rateLimited": "Zu viele Anfragen — bitte versuche es später erneut.",
     "error": "Hirn ist gerade nicht erreichbar. Bitte versuche es später erneut.",
     "proactiveDismiss": "Hinweis schliessen",
@@ -7540,6 +7582,10 @@
         "settings": {
           "label": "Einstellungen",
           "description": "Systemkonfiguration"
+        },
+        "siteFeedback": {
+          "label": "Posteingang",
+          "description": "Bestellungen, Anfragen und Rückmeldungen beantworten"
         }
       },
       "groups": {

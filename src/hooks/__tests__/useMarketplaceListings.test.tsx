@@ -32,6 +32,7 @@ vi.mock('@/lib/api/client', () => ({
 }));
 
 vi.mock('@/config/marketplace', () => ({
+  DEFAULT_SORT: 'featured',
   MARKETPLACE_LIMITS: { DEFAULT_PAGE_SIZE: 20 },
 }));
 
@@ -82,7 +83,7 @@ describe('useMarketplaceListings — initial state', () => {
 
     expect(result.current.pagination).toEqual({ total: 0, limit: 20, offset: 0 });
     expect(result.current.filters.category).toBe('');
-    expect(result.current.filters.sort).toBe('newest');
+    expect(result.current.filters.sort).toBe('featured');
     expect(result.current.hasActiveFilters).toBe(false);
   });
 
@@ -95,7 +96,7 @@ describe('useMarketplaceListings — initial state', () => {
     expect(url).toContain('/api/listings');
     expect(url).toContain('limit=20');
     expect(url).toContain('offset=0');
-    expect(url).toContain('sort=newest'); // default sort
+    expect(url).toContain('sort=featured'); // default sort
   });
 });
 
@@ -445,7 +446,7 @@ describe('clearFilters', () => {
 
     expect(result.current.filters.category).toBe('');
     expect(result.current.filters.condition).toBe('');
-    expect(result.current.filters.sort).toBe('newest'); // back to default
+    expect(result.current.filters.sort).toBe('featured'); // back to default
     expect(result.current.filters.searchInput).toBe('');
     expect(result.current.filters.priceMin).toBe('');
     expect(result.current.filters.priceMax).toBe('');
@@ -474,12 +475,12 @@ describe('hasActiveFilters', () => {
     expect(result.current.hasActiveFilters).toBe(false);
   });
 
-  it('does NOT count default sort=newest as active', async () => {
+  it('does NOT count the default sort as active', async () => {
     const { result } = renderListings();
     await waitFor(() => expect(mockApiFetch).toHaveBeenCalled());
 
-    // Sort defaults to "newest" but hasActiveFilters explicitly excludes sort
-    expect(result.current.filters.sort).toBe('newest');
+    // Sort defaults to "featured" but hasActiveFilters explicitly excludes sort
+    expect(result.current.filters.sort).toBe('featured');
     expect(result.current.hasActiveFilters).toBe(false);
   });
 

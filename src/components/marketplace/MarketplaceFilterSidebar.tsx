@@ -138,13 +138,7 @@ export function MarketplaceFilterSidebar({
 
       <div className="mt-5 space-y-5">
         {/* Primary browse facets — only in the desktop rail (single surface) */}
-        {showBrowse && (
-          <MarketplaceBrowseFacets
-            filters={filters}
-            resetOffset={resetOffset}
-            orientation="vertical"
-          />
-        )}
+        {showBrowse && <MarketplaceBrowseFacets filters={filters} resetOffset={resetOffset} />}
 
         {/* Condition */}
         <PillGroup
