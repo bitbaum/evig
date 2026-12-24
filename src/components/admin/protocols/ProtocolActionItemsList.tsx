@@ -106,6 +106,30 @@ export function ProtocolActionItemsList({
     return !linked || !linked.isClosed;
   }).length;
 
+  const buckets = [
+    {
+      key: 'tasks',
+      items: tasks,
+      icon: <ListChecks className="w-3.5 h-3.5 text-action" />,
+      label: pluralTask(tasks.length),
+      accent: 'bg-action-muted/50',
+    },
+    {
+      key: 'decisions',
+      items: decisions,
+      icon: <Vote className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />,
+      label: pluralDecision(decisions.length),
+      accent: 'bg-purple-50/50 dark:bg-purple-900/10',
+    },
+    {
+      key: 'questions',
+      items: openQuestions,
+      icon: <HelpCircle className="w-3.5 h-3.5 text-text-tertiary" />,
+      label: pluralInfo(openQuestions.length),
+      accent: 'bg-surface-raised',
+    },
+  ].filter(({ items }) => items.length > 0);
+
   return (
     <Card className="overflow-hidden">
       {/* One header + one tally. The old design also printed a redundant
@@ -177,17 +201,11 @@ export function ProtocolActionItemsList({
         </div>
       )}
 
-      {/* Bucket 1: Tasks */}
-      {tasks.length > 0 && (
-        <div>
-          <BucketHeader
-            icon={<ListChecks className="w-3.5 h-3.5 text-action" />}
-            label={pluralTask(tasks.length)}
-            count={tasks.length}
-            accent="bg-action-muted/50"
-          />
+      {buckets.map(({ key, items, icon, label, accent }, index) => (
+        <div key={key} className={index > 0 ? 'border-t border-default' : ''}>
+          <BucketHeader icon={icon} label={label} count={items.length} accent={accent} />
           <div className="divide-y divide-subtle">
-            {tasks.map((item) => (
+            {items.map((item) => (
               <ActionRow
                 key={item.id}
                 item={item}
@@ -207,71 +225,7 @@ export function ProtocolActionItemsList({
             ))}
           </div>
         </div>
-      )}
-
-      {/* Bucket 2: Decisions */}
-      {decisions.length > 0 && (
-        <div className={tasks.length > 0 ? 'border-t border-default' : ''}>
-          <BucketHeader
-            icon={<Vote className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />}
-            label={pluralDecision(decisions.length)}
-            count={decisions.length}
-            accent="bg-purple-50/50 dark:bg-purple-900/10"
-          />
-          <div className="divide-y divide-subtle">
-            {decisions.map((item) => (
-              <ActionRow
-                key={item.id}
-                item={item}
-                topicTitle={item.topic_id ? topicTitleById.get(item.topic_id) : undefined}
-                isLinked={linkedActionIds.has(item.id)}
-                link={actionLinks.find((l) => l.action_item_id === item.id)}
-                canAct={canAct}
-                creatingTask={creatingTask}
-                protocolId={protocolId}
-                attendeeCount={attendeeCount}
-                linkedDecision={decisionsByActionItem.get(item.id)}
-                currentUserId={currentUserId}
-                isProtocolCreator={isProtocolCreator}
-                onCreateTask={onCreateTask}
-                onRefresh={onRefresh}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Bucket 3: Info */}
-      {openQuestions.length > 0 && (
-        <div className={tasks.length > 0 || decisions.length > 0 ? 'border-t border-default' : ''}>
-          <BucketHeader
-            icon={<HelpCircle className="w-3.5 h-3.5 text-text-tertiary" />}
-            label={pluralInfo(openQuestions.length)}
-            count={openQuestions.length}
-            accent="bg-surface-raised"
-          />
-          <div className="divide-y divide-subtle">
-            {openQuestions.map((item) => (
-              <ActionRow
-                key={item.id}
-                item={item}
-                topicTitle={item.topic_id ? topicTitleById.get(item.topic_id) : undefined}
-                isLinked={linkedActionIds.has(item.id)}
-                link={actionLinks.find((l) => l.action_item_id === item.id)}
-                canAct={canAct}
-                creatingTask={creatingTask}
-                protocolId={protocolId}
-                attendeeCount={attendeeCount}
-                linkedDecision={decisionsByActionItem.get(item.id)}
-                currentUserId={currentUserId}
-                isProtocolCreator={isProtocolCreator}
-                onCreateTask={onCreateTask}
-                onRefresh={onRefresh}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+      ))}
 
       {/* Manual add — the AI doesn't catch everything. Anything discussed in
           the meeting can be added as a task here, with the same link

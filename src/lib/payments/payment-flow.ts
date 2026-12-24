@@ -95,17 +95,20 @@ export interface ProcessPaymentResult {
 // High-Level Payment Flow
 // ============================================================================
 
+type PaymentWithoutInvoiceParams = Omit<
+  ProcessPaymentParams,
+  'invoiceLineItems' | 'invoiceNotes' | 'invoicePaymentTerms'
+>;
+type PaymentWithoutInvoice = Omit<ProcessPaymentResult, 'invoiceId' | 'invoiceNumber'>;
+
 /**
- * Process a complete payment flow:
- * 1. Get payment provider
- * 2. Calculate fees
- * 3. Create payment transaction record (need ID as referenceId)
- * 4. Create Payrexx gateway
- * 5. Update transaction with gateway ID
- * 6. Create escrow account (if enabled)
- * 7. Create invoice
+ * Take a payment whose invoice already exists, e.g. for an appointment: record
+ * the transaction, open the Payrexx gateway for it, hold the money in escrow if
+ * asked to.
  */
-export async function processPayment(params: ProcessPaymentParams): Promise<ProcessPaymentResult> {
+export async function processPaymentWithoutInvoice(
+  params: PaymentWithoutInvoiceParams,
+): Promise<PaymentWithoutInvoice> {
   const currency = params.currency || DEFAULT_CURRENCY;
   const autoReleaseDays = params.autoReleaseDays || DEFAULT_AUTO_RELEASE_DAYS;
 
@@ -159,12 +162,25 @@ export async function processPayment(params: ProcessPaymentParams): Promise<Proc
     });
   }
 
-  // 7. Create invoice
+  return {
+    gatewayId: gateway.id,
+    paymentUrl: gateway.link,
+    transactionId: transaction.transactionId,
+    totalAmountCents: fees.totalAmountCents,
+    feeCents: fees.feeCents,
+    currency,
+  };
+}
+
+/** Take a payment and write its invoice. */
+export async function processPayment(params: ProcessPaymentParams): Promise<ProcessPaymentResult> {
+  const payment = await processPaymentWithoutInvoice(params);
+
   const invoice = await createInvoice({
     userId: params.userId,
-    baseAmountCents: fees.baseAmountCents,
-    totalAmountCents: fees.totalAmountCents,
-    currency,
+    baseAmountCents: params.baseAmountCents,
+    totalAmountCents: payment.totalAmountCents,
+    currency: payment.currency,
     lineItems: params.invoiceLineItems,
     notes: params.invoiceNotes,
     paymentTerms: params.invoicePaymentTerms,
@@ -173,91 +189,12 @@ export async function processPayment(params: ProcessPaymentParams): Promise<Proc
   });
 
   logger.info('Payment flow completed', {
-    gatewayId: gateway.id,
-    transactionId: transaction.transactionId,
+    gatewayId: payment.gatewayId,
+    transactionId: payment.transactionId,
     invoiceId: invoice.invoiceId,
-    totalAmount: fees.totalAmountCents,
+    totalAmount: payment.totalAmountCents,
     escrowEnabled: params.useEscrow,
   });
 
-  return {
-    gatewayId: gateway.id,
-    paymentUrl: gateway.link,
-    transactionId: transaction.transactionId,
-    invoiceId: invoice.invoiceId,
-    invoiceNumber: invoice.invoiceNumber,
-    totalAmountCents: fees.totalAmountCents,
-    feeCents: fees.feeCents,
-    currency,
-  };
-}
-
-/**
- * Process payment without invoice creation
- * Used for scenarios like paying for existing appointments where invoice already exists
- */
-export async function processPaymentWithoutInvoice(
-  params: Omit<ProcessPaymentParams, 'invoiceLineItems' | 'invoiceNotes' | 'invoicePaymentTerms'>,
-): Promise<Omit<ProcessPaymentResult, 'invoiceId' | 'invoiceNumber'>> {
-  const currency = params.currency || DEFAULT_CURRENCY;
-  const autoReleaseDays = params.autoReleaseDays || DEFAULT_AUTO_RELEASE_DAYS;
-
-  // 1. Get payment provider
-  const provider = await getPaymentProvider();
-  if (!provider) {
-    throw new Error('Payment provider not available');
-  }
-
-  // 2. Calculate fees
-  const fees = calculateFees(params.baseAmountCents, provider, currency);
-
-  // 3. Create payment transaction record first (need ID as referenceId)
-  const transaction = await createTransaction({
-    userId: params.userId,
-    providerId: provider.id,
-    amountCents: fees.totalAmountCents,
-    feeCents: fees.feeCents,
-    netAmountCents: fees.baseAmountCents,
-    currency,
-    description: params.paymentDescription,
-    useEscrow: params.useEscrow,
-    autoReleaseDays,
-    serviceAppointmentId: params.serviceAppointmentId,
-    workshopRegistrationId: params.workshopRegistrationId,
-    metadata: params.transactionMetadata,
-  });
-
-  // 4. Create Payrexx gateway
-  const gateway = await createGateway({
-    amount: fees.totalAmountCents,
-    currency,
-    referenceId: transaction.transactionId,
-    purpose: params.purpose || params.paymentDescription,
-    successRedirectUrl: params.successRedirectUrl,
-    failedRedirectUrl: params.failedRedirectUrl,
-    cancelRedirectUrl: params.cancelRedirectUrl,
-  });
-
-  // 5. Update transaction with gateway ID
-  await updateTransactionGatewayId(transaction.transactionId, gateway.id);
-
-  // 6. Create escrow account if enabled
-  if (params.useEscrow) {
-    await createEscrowAccount({
-      transactionId: transaction.transactionId,
-      totalAmountCents: fees.totalAmountCents,
-      currency,
-      autoReleaseDays,
-      buyerId: params.userId,
-    });
-  }
-
-  return {
-    gatewayId: gateway.id,
-    paymentUrl: gateway.link,
-    transactionId: transaction.transactionId,
-    totalAmountCents: fees.totalAmountCents,
-    feeCents: fees.feeCents,
-    currency,
-  };
+  return { ...payment, invoiceId: invoice.invoiceId, invoiceNumber: invoice.invoiceNumber };
 }

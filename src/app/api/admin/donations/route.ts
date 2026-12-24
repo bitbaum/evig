@@ -7,11 +7,9 @@ import { withAdmin } from '@/lib/api/middleware';
 import { apiError, apiSuccess, apiBadRequest, hasMoreItems } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { CreateDonationSchema, GetDonationsQuerySchema } from '@/lib/schemas/donations';
+import { donationColumns, recorder } from '@/lib/services/donation-columns';
 import { logger } from '@/lib/logger';
 import { DONATION_TYPES, getEstimatedValue, DONATION_STATUSES } from '@/config/donations';
-import { alias } from 'drizzle-orm/pg-core';
-
-const recorder = alias(users, 'recorder');
 
 /**
  * GET /api/admin/donations
@@ -62,39 +60,7 @@ export const GET = withAdmin('donations', async (request: NextRequest, session) 
     const rows = await db
       .select({
         _total: sql<number>`count(*) over()`,
-        id: donations.id,
-        user_id: donations.userId,
-        user_name: users.name,
-        user_email: users.email,
-        donation_type: donations.donationType,
-        amount_cents: donations.amountCents,
-        currency: donations.currency,
-        payment_method: donations.paymentMethod,
-        payment_reference: donations.paymentReference,
-        payment_date: donations.paymentDate,
-        is_recurring: donations.isRecurring,
-        recurring_frequency: donations.recurringFrequency,
-        device_category: donations.deviceCategory,
-        device_description: donations.deviceDescription,
-        device_brand: donations.deviceBrand,
-        device_model: donations.deviceModel,
-        device_condition: donations.deviceCondition,
-        device_age_years: donations.deviceAgeYears,
-        estimated_value_cents: donations.estimatedValueCents,
-        donor_name: donations.donorName,
-        donor_email: donations.donorEmail,
-        donor_address: donations.donorAddress,
-        status: donations.status,
-        recorded_by: donations.recordedBy,
-        recorded_by_name: recorder.name,
-        receipt_requested: donations.receiptRequested,
-        receipt_sent: donations.receiptSent,
-        receipt_sent_at: donations.receiptSentAt,
-        thank_you_sent: donations.thankYouSent,
-        thank_you_sent_at: donations.thankYouSentAt,
-        notes: donations.notes,
-        created_at: donations.createdAt,
-        updated_at: donations.updatedAt,
+        ...donationColumns,
       })
       .from(donations)
       .leftJoin(users, eq(donations.userId, users.id))
