@@ -2219,6 +2219,30 @@
       "backToHub": "Back to IT Help",
       "createRequest": "Request help",
       "requestCount": "{count, plural, one {# request} other {# requests}}"
+    },
+    "places": {
+      "title": "Reparación cerca de ti",
+      "lede": "Talleres, Repair Cafés y tiendas de informática en toda Suiza.",
+      "searchPlaceholder": "Lugar, código postal o nombre",
+      "searchLabel": "Buscar un taller",
+      "kindLabel": "Tipo",
+      "kinds": {
+        "all": "Todos",
+        "repair": "Reparación",
+        "cafe": "Repair Cafés",
+        "shop": "Tiendas de informática"
+      },
+      "kindOne": {
+        "repair": "Reparación",
+        "cafe": "Repair Café",
+        "shop": "Tienda de informática"
+      },
+      "found": "{count, plural, =0 {Sin resultados} one {# lugar} other {# lugares}}",
+      "call": "Llamar",
+      "website": "Sitio web",
+      "map": "En el mapa",
+      "more": "Mostrar más",
+      "source": "De <link>OpenStreetMap</link>, a fecha de {date}. Estos negocios no pertenecen a evig. Pregunta antes si reparan tu equipo."
     }
   },
   "knowhow": {
@@ -2577,8 +2601,8 @@
       "navigation": "Navegación de páginas"
     },
     "signInCta": {
-      "title": "Inicia sesión para comprar o vender",
-      "description": "Crea una cuenta para publicar anuncios o contactar a vendedores.",
+      "title": "Vende lo que ya no necesitas.",
+      "description": "Con una cuenta publicas un anuncio y escribes a vendedores particulares. Los equipos de evig se piden sin cuenta.",
       "login": "Iniciar sesión",
       "register": "Registrarse",
       "firstListing": "Crear primer anuncio"
@@ -2738,6 +2762,7 @@
       "both": "Ambas opciones"
     },
     "sort": {
+      "featured": "Recomendados",
       "newest": "Más recientes",
       "price_asc": "Precio ascendente",
       "price_desc": "Precio descendente",
@@ -2787,6 +2812,25 @@
       "body": "Si lo deseas, instalamos gratis la distribución de Linux que elijas: ligera, segura y sin costes de licencia. Elige una o compáralas primero.",
       "selected": "Elegida: {distro} — indícalo al hacer el pedido o al contactarnos.",
       "compare": "¿No estás seguro? Compara las distribuciones"
+    },
+    "shop": {
+      "title": "Ordenadores listos para más.",
+      "lede": "Equipos usados a precios justos. Elige uno o encarga uno a medida.",
+      "build": {
+        "title": "¿Nada que te sirva?",
+        "text": "Cuéntanos qué quieres construir. Tomamos un buen ordenador usado, lo ampliamos e instalamos Linux.",
+        "cta": "Encargar un ordenador"
+      }
+    },
+    "order": {
+      "subject": "Pedido",
+      "how": "Todavía no se puede pagar en línea. Envíanos tu pedido: lo confirmamos por correo y después pagas en efectivo, con TWINT o por transferencia.",
+      "email": "Correo para la confirmación",
+      "note": "Mensaje (opcional)",
+      "send": "Enviar pedido",
+      "sentTitle": "Tu pedido ha llegado.",
+      "sentText": "Comprobamos que todo siga disponible y te escribimos por correo. Solo pagas después.",
+      "failed": "No ha funcionado. Inténtalo de nuevo."
     }
   },
   "membership": {
@@ -7371,6 +7415,10 @@
         "settings": {
           "label": "Configuración",
           "description": "Configuración del sistema"
+        },
+        "siteFeedback": {
+          "label": "Bandeja de entrada",
+          "description": "Responder a pedidos, solicitudes y comentarios"
         }
       },
       "groups": {
@@ -7642,8 +7690,6 @@
     "suggestionsLabel": "Sugerencias",
     "suggestedReplies": "Respuestas sugeridas",
     "quickActionsLabel": "Enlaces relacionados",
-    "loginPrompt": "Inicia sesión para chatear con Hirn, el asistente de {orgName}.",
-    "loginCta": "Iniciar sesión",
     "rateLimited": "Demasiadas solicitudes. Vuelve a intentarlo más tarde.",
     "error": "Hirn no está disponible en este momento. Vuelve a intentarlo más tarde.",
     "proactiveDismiss": "Cerrar aviso",

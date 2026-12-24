@@ -44,6 +44,14 @@ export interface ListingCardData {
   specs?: Array<{ key: string; value: string; unit: string | null }>;
 }
 
+/** Processor, memory and storage: the three things a buyer compares. */
+function keySpecs(specs: ListingCardData['specs']): string {
+  const find = (...keys: string[]) => specs?.find(({ key }) => keys.includes(key));
+  return [find('CPU', 'Prozessor'), find('RAM'), find('Speicher')]
+    .flatMap((spec) => (spec ? [[spec.value, spec.unit].filter(Boolean).join(' ')] : []))
+    .join(' · ');
+}
+
 interface ListingCardProps {
   listing: ListingCardData;
   variant?: 'default' | 'compact';
@@ -69,6 +77,7 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
     isVerified ? t('listing.verified').toUpperCase() : null,
   ].filter(Boolean) as string[];
 
+  const specLine = keySpecs(listing.specs);
   const location = listing.pickup_location || listing.seller_city;
   // RevampIT stock is cart-eligible; community P2P listings stay direct-buy.
   const showQuickAdd = listing.is_revampit && !isCompact && !isGratis;
@@ -82,12 +91,13 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
         className="block after:absolute after:inset-0 after:content-['']"
       >
         <div
-          className={`relative overflow-hidden rounded-2xl ${isCompact ? 'aspect-square' : 'aspect-4/5'}`}
+          className={`relative overflow-hidden rounded-3xl transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none ${isCompact ? 'aspect-square' : 'aspect-4/5'}`}
         >
           <ListingImage
             src={listing.thumbnail}
             alt={listing.title}
-            fallbackIconSize={isCompact ? 'w-8 h-8' : 'w-12 h-12'}
+            category={listing.category}
+            fallbackIconSize={isCompact ? 'w-8 h-8' : 'w-16 h-16'}
           />
         </div>
 
@@ -103,6 +113,10 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
           >
             {listing.title}
           </h3>
+
+          {specLine && !isCompact && (
+            <p className="mt-1 line-clamp-1 text-sm text-text-tertiary">{specLine}</p>
+          )}
 
           <div
             className={`mt-1 tabular-nums ${isCompact ? 'text-sm' : 'text-base'} text-text-primary`}

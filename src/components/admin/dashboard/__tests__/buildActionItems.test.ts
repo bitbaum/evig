@@ -8,6 +8,8 @@ import type { AdminSection } from '@/lib/permissions';
 // items now come exclusively from the approvalCounts arg, so these tests can
 // isolate the SSOT-driven queue.
 const ZERO_STATS: DashboardStats = {
+  openMessages: 0,
+  openMessagesOldest: null,
   pendingAppointments: 0,
   pendingAppointmentsOldest: null,
   unverifiedListings: 0,
@@ -90,6 +92,19 @@ describe('buildActionItems — approval sources are SSOT-driven', () => {
     const locSource = APPROVAL_SOURCES.find((s) => s.key === 'location')!;
     expect(items.find((i) => i.href === blogSource.reviewHref)!.type).toBe('urgent');
     expect(items.find((i) => i.href === locSource.reviewHref)!.type).toBe('warning');
+  });
+
+  it('puts unanswered messages first in the work of the day', () => {
+    const items = buildActionItems(
+      { ...ZERO_STATS, openMessages: 2, openMessagesOldest: '2026-12-24T08:00:00.000Z' },
+      emptyCounts(),
+      false,
+      allowAll,
+    );
+    expect(items[0]).toMatchObject({ type: 'urgent', count: 2, href: '/admin/feedback' });
+    expect(
+      buildActionItems({ ...ZERO_STATS, openMessages: 2 }, emptyCounts(), false, denyAll),
+    ).toHaveLength(0);
   });
 
   it('skips sources whose count query failed (never a misleading zero row)', () => {

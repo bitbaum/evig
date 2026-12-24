@@ -113,6 +113,7 @@ export const ROUTES = {
     access: '/access',
     marketplace: '/marketplace',
     marketplaceSell: '/marketplace/sell',
+    marketplaceCart: '/marketplace/cart',
     marketplaceListing: (id: string) => `/marketplace/${id}`,
     marketplaceCheckout: (id: string) => `/marketplace/checkout/${id}`,
     seller: (id: string) => `/sellers/${id}`,

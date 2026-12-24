@@ -7,8 +7,7 @@
  * supplies the transport to /api/hirn/chat (current pathname, the newest
  * turns as history), the words (the `chat` and `hirn` namespaces) and the
  * page context from src/config/hirn/page-contexts.ts (description, starters,
- * quick links). Unauthenticated visitors see a login prompt + the context
- * quick actions instead.
+ * quick links). It answers visitors without an account too.
  *
  * The server keeps no history for this route, so the chats live on this
  * device (`localConversationStore`) and a temporary chat is simply one that
@@ -29,8 +28,6 @@ import { useChatLabels } from '@/components/chat/useChatLabels';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { withClientCsrfHeader } from '@/lib/api/csrf-client';
 import { transcribeForHirn } from '@/lib/hirn/transcribe-client';
-import { ORG } from '@/config/org';
-import { ROUTES } from '@/config/routes';
 import type { HirnPageContext } from '@/config/hirn/page-contexts';
 
 interface HirnChatPanelProps {
@@ -148,100 +145,70 @@ export function HirnChatPanel({
         tabIndex={-1}
         className="fixed inset-y-0 right-0 z-[110] w-full max-w-md bg-surface-page flex flex-col focus:outline-none"
       >
-        {!isAuthenticated ? (
-          <>
-            <div className="flex items-center justify-between gap-2 px-4 py-3">
-              <span className="ck-glass hirn-glass-title">
-                <Brain className="w-4 h-4 text-action" aria-hidden="true" />
-                {t('title')}
-              </span>
-              {/* eslint-disable-next-line no-restricted-syntax -- chatkit's ck-glass header pill (fleet chat chrome); Button's variant classes would fight it */}
-              <button
-                type="button"
-                className="ck-glass"
-                onClick={onClose}
-                aria-label={tCommon('close')}
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="flex-1 flex flex-col items-center justify-center gap-4 p-6 text-center">
+        {/* The visual viewport, not the panel: on a phone the keyboard
+            shrinks it, and the composer rides on top of the keyboard. */}
+        <ChatApp
+          fill="viewport"
+          className="hirn-screen"
+          name={t('title')}
+          store={store}
+          transport={transport}
+          rememberKey="evig-hirn-public-open"
+          // The panel is 28rem wide: the list is its drawer, never a rail.
+          railQuery="not all"
+          placeholder={t('inputPlaceholder')}
+          labels={labels.app}
+          locale={locale}
+          footnote={labels.footnote}
+          // Anything that is not a ChatTurnError (offline, a dropped
+          // connection) says the same thing it always did.
+          failureMessage={() => t('error')}
+          headerEnd={
+            // eslint-disable-next-line no-restricted-syntax -- chatkit's ck-glass header pill (fleet chat chrome); Button's variant classes would fight it
+            <button
+              type="button"
+              className="ck-glass"
+              onClick={onClose}
+              aria-label={tCommon('close')}
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          }
+          composer={{
+            ariaLabel: t('inputPlaceholder'),
+            // /api/hirn/chat takes a message and no files.
+            attach: false,
+            // The server leg of the microphone needs an account; without one
+            // the browser's own recogniser listens.
+            voice: isAuthenticated ? { transcribe: transcribeForHirn } : {},
+            labels: labels.composer,
+            autoFocus: true,
+          }}
+          thread={{
+            labels: labels.thread,
+            share: { title: t('title') },
+            // The context's links follow the newest answer, not every one.
+            renderFooter: (m, { isLatest }) =>
+              isLatest && !m.failed && quickActions.length > 0 ? (
+                <QuickActions actions={quickActions} label={t('quickActionsLabel')} />
+              ) : null,
+          }}
+          starters={context.suggestions}
+          startersTitle={
+            <div className="flex flex-col items-center gap-3 text-center">
               <Brain className="w-10 h-10 text-action" aria-hidden="true" />
-              <p className="text-sm text-text-secondary max-w-xs">
-                {t('loginPrompt', { orgName: ORG.name })}
-              </p>
-              <Button as={Link} href={ROUTES.public.login} variant="primary">
-                {t('loginCta')}
-              </Button>
+              <div>
+                <Heading level={3} className="text-base font-medium text-text-primary">
+                  {t('emptyTitle')}
+                </Heading>
+                <p className="text-sm text-text-tertiary mt-1">{t('emptyHint')}</p>
+              </div>
               {quickActions.length > 0 && (
                 <QuickActions actions={quickActions} label={t('quickActionsLabel')} />
               )}
             </div>
-          </>
-        ) : (
-          // The visual viewport, not the panel: on a phone the keyboard
-          // shrinks it, and the composer rides on top of the keyboard.
-          <ChatApp
-            fill="viewport"
-            className="hirn-screen"
-            name={t('title')}
-            store={store}
-            transport={transport}
-            rememberKey="evig-hirn-public-open"
-            // The panel is 28rem wide: the list is its drawer, never a rail.
-            railQuery="not all"
-            placeholder={t('inputPlaceholder')}
-            labels={labels.app}
-            locale={locale}
-            footnote={labels.footnote}
-            // Anything that is not a ChatTurnError (offline, a dropped
-            // connection) says the same thing it always did.
-            failureMessage={() => t('error')}
-            headerEnd={
-              // eslint-disable-next-line no-restricted-syntax -- chatkit's ck-glass header pill (fleet chat chrome); Button's variant classes would fight it
-              <button
-                type="button"
-                className="ck-glass"
-                onClick={onClose}
-                aria-label={tCommon('close')}
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            }
-            composer={{
-              ariaLabel: t('inputPlaceholder'),
-              // /api/hirn/chat takes a message and no files.
-              attach: false,
-              voice: { transcribe: transcribeForHirn },
-              labels: labels.composer,
-              autoFocus: true,
-            }}
-            thread={{
-              labels: labels.thread,
-              share: { title: t('title') },
-              // The context's links follow the newest answer, not every one.
-              renderFooter: (m, { isLatest }) =>
-                isLatest && !m.failed && quickActions.length > 0 ? (
-                  <QuickActions actions={quickActions} label={t('quickActionsLabel')} />
-                ) : null,
-            }}
-            starters={context.suggestions}
-            startersTitle={
-              <div className="flex flex-col items-center gap-3 text-center">
-                <Brain className="w-10 h-10 text-action" aria-hidden="true" />
-                <div>
-                  <Heading level={3} className="text-base font-medium text-text-primary">
-                    {t('emptyTitle')}
-                  </Heading>
-                  <p className="text-sm text-text-tertiary mt-1">{t('emptyHint')}</p>
-                </div>
-                {quickActions.length > 0 && (
-                  <QuickActions actions={quickActions} label={t('quickActionsLabel')} />
-                )}
-              </div>
-            }
-          />
-        )}
+          }
+        />
       </div>
     </>
   );

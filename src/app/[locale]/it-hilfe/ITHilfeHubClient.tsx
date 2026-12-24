@@ -1,6 +1,7 @@
 'use client';
 
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import type { ReactNode } from 'react';
 import { useSession } from 'next-auth/react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
@@ -13,7 +14,7 @@ import { ROUTES } from '@/config/routes';
  * IT-Hilfe hub — single entry for "fix my computer / reinstall OS / get IT help".
  * Three paths, one product (no duplicate Techniker nav entry).
  */
-export default function ITHilfeHubClient() {
+export default function ITHilfeHubClient({ children }: { children?: ReactNode }) {
   const { data: session } = useSession();
   const t = useTranslations('itHelp.hub');
 
@@ -55,6 +56,8 @@ export default function ITHilfeHubClient() {
           </div>
         </div>
       </section>
+
+      {children}
 
       <section className="py-12 sm:py-16">
         <div className="ui-public-column">

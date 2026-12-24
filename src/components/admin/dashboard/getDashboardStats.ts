@@ -12,7 +12,7 @@ import {
   workshopRegistrations,
 } from '@/db/schema';
 import { jobApplications } from '@/db/schema/hr-vacancies';
-import { blogPosts } from '@/db/schema/content';
+import { blogPosts, siteSuggestions } from '@/db/schema/content';
 import { APPROVAL_STATUS } from '@/config/approval-status';
 import { LISTING_STATUS } from '@/config/marketplace';
 import { REQUEST_STATUS, URGENCY } from '@/config/it-hilfe';
@@ -28,6 +28,7 @@ const usersTable = getTableName(users);
 const saTable = getTableName(serviceAppointments);
 const rpTable = getTableName(repairerProfiles);
 const blogTable = getTableName(blogPosts);
+const suggestionsTable = getTableName(siteSuggestions);
 const listingsTable = getTableName(listings);
 const itHilfeTable = getTableName(itHilfeRequests);
 const jobApplicationsTable = getTableName(jobApplications);
@@ -103,6 +104,7 @@ export async function getDashboardStats(isSuper: boolean): Promise<DashboardStat
     prevItHilfeCompletedRes,
     prevWorkshopAttendeesRes,
     topListingRes,
+    messagesRes,
   ] = await Promise.allSettled([
     // Reference counts
     db.execute(sql`SELECT COUNT(*) AS count FROM ${sql.raw(usersTable)}`),
@@ -213,10 +215,16 @@ export async function getDashboardStats(isSuper: boolean): Promise<DashboardStat
       ORDER BY created_at ASC
       LIMIT 1
     `),
+    db.execute(sql`
+      SELECT COUNT(*) AS count, MIN(created_at) AS oldest
+      FROM ${sql.raw(suggestionsTable)}
+      WHERE resolved = false
+    `),
   ]);
 
   // Extract non-approval action items (approval-type counts come from the SSOT
   // `getApprovalCounts()` engine, not from here).
+  const messages = rowCountAndOldest(messagesRes, 'openMessages');
   const appointments = rowCountAndOldest(appointmentsRes, 'pendingAppointments');
   const itHilfe = rowCountAndOldest(itHilfeRes, 'urgentItHilfe');
   const jobApps = rowCountAndOldest(jobApplicationsRes, 'pendingJobApplications');
@@ -238,6 +246,8 @@ export async function getDashboardStats(isSuper: boolean): Promise<DashboardStat
   }
 
   return {
+    openMessages: messages.count,
+    openMessagesOldest: messages.oldest,
     pendingAppointments: appointments.count,
     pendingAppointmentsOldest: appointments.oldest,
     unverifiedListings,

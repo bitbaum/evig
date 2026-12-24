@@ -32,13 +32,14 @@ vi.mock('@/lib/api/client', () => ({
 }));
 
 vi.mock('@/config/marketplace', () => ({
+  DEFAULT_SORT: 'featured',
   MARKETPLACE_LIMITS: { DEFAULT_PAGE_SIZE: 20 },
 }));
 
 import type { ReactNode } from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
-import { useMarketplaceListings } from '../useMarketplaceListings';
+import { useMarketplaceListings, type ListingsPage } from '../useMarketplaceListings';
 
 // Fresh SWR cache per render — no cross-test cache leaks, no dedupe window.
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -82,8 +83,19 @@ describe('useMarketplaceListings — initial state', () => {
 
     expect(result.current.pagination).toEqual({ total: 0, limit: 20, offset: 0 });
     expect(result.current.filters.category).toBe('');
-    expect(result.current.filters.sort).toBe('newest');
+    expect(result.current.filters.sort).toBe('featured');
     expect(result.current.hasActiveFilters).toBe(false);
+  });
+
+  it('shows the first page from the server at once, while it refreshes', () => {
+    mockApiFetch.mockReturnValue(new Promise(() => {}));
+    const page = {
+      items: [{ id: 'a' }],
+      pagination: { total: 1, limit: 20, offset: 0 },
+    } as unknown as ListingsPage;
+    const { result } = renderHook(() => useMarketplaceListings({}, page), { wrapper });
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.listings).toHaveLength(1);
   });
 
   it('triggers initial fetch on mount', async () => {
@@ -95,7 +107,7 @@ describe('useMarketplaceListings — initial state', () => {
     expect(url).toContain('/api/listings');
     expect(url).toContain('limit=20');
     expect(url).toContain('offset=0');
-    expect(url).toContain('sort=newest'); // default sort
+    expect(url).toContain('sort=featured'); // default sort
   });
 });
 
@@ -445,7 +457,7 @@ describe('clearFilters', () => {
 
     expect(result.current.filters.category).toBe('');
     expect(result.current.filters.condition).toBe('');
-    expect(result.current.filters.sort).toBe('newest'); // back to default
+    expect(result.current.filters.sort).toBe('featured'); // back to default
     expect(result.current.filters.searchInput).toBe('');
     expect(result.current.filters.priceMin).toBe('');
     expect(result.current.filters.priceMax).toBe('');
@@ -474,12 +486,12 @@ describe('hasActiveFilters', () => {
     expect(result.current.hasActiveFilters).toBe(false);
   });
 
-  it('does NOT count default sort=newest as active', async () => {
+  it('does NOT count the default sort as active', async () => {
     const { result } = renderListings();
     await waitFor(() => expect(mockApiFetch).toHaveBeenCalled());
 
-    // Sort defaults to "newest" but hasActiveFilters explicitly excludes sort
-    expect(result.current.filters.sort).toBe('newest');
+    // Sort defaults to "featured" but hasActiveFilters explicitly excludes sort
+    expect(result.current.filters.sort).toBe('featured');
     expect(result.current.hasActiveFilters).toBe(false);
   });
 

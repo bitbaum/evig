@@ -16,6 +16,10 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { FormField } from '@/components/ui/form-field';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { ROUTES } from '@/config/routes';
 import { Link, useRouter } from '@/i18n/navigation';
 import Heading from '@/components/ui/Heading';
 import { ListingImage } from '@/components/marketplace/ListingImage';
@@ -27,7 +31,14 @@ import { apiFetch } from '@/lib/api/client';
 import { formatCHF, REVAMPIT_LISTING_DELIVERY } from '@/config/marketplace';
 import { BASE_REGION } from '@/config/org';
 
-export function CartPageClient() {
+const EMAIL = /^\S+@\S+\.\S+$/;
+
+/**
+ * The cart and its checkout. With online payment the order goes to the payment
+ * page; without it, it arrives as a message (admin inbox) and evig confirms by
+ * mail. That way needs no account.
+ */
+export function CartPageClient({ onlinePayment }: { onlinePayment: boolean }) {
   const t = useTranslations('marketplace.cart');
   const tCheckout = useTranslations('marketplace.checkout');
   const { items, remove, total, clear, hydrated } = useCart();
@@ -35,6 +46,10 @@ export function CartPageClient() {
   const router = useRouter();
   const [checkingOut, setCheckingOut] = useState(false);
   const [reviewing, setReviewing] = useState(false);
+  const [email, setEmail] = useState('');
+  const [note, setNote] = useState('');
+  const [ordered, setOrdered] = useState(false);
+  const tOrder = useTranslations('marketplace.order');
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'shipping'>('pickup');
   // Shared address state — prefilled from the buyer's saved profile address
   // and optionally written back on order creation (see useShippingAddress).
@@ -56,6 +71,7 @@ export function CartPageClient() {
       : 0;
   const orderTotal = total + shippingCost;
   const shippingFormValid = deliveryMethod !== 'shipping' || addressComplete;
+  const contactValid = onlinePayment || EMAIL.test(email.trim());
 
   // The cart lives in localStorage, so it can reference listings that sold
   // or got reserved in the meantime. Validate once after hydration and drop
@@ -92,10 +108,64 @@ export function CartPageClient() {
     );
   }
 
+  const sendOrder = async () => {
+    setCheckingOut(true);
+    const lines = [
+      ...items.map(
+        (item) =>
+          `${item.title} · ${formatCHF(item.priceChf)} · ${window.location.origin}${ROUTES.public.marketplaceListing(item.id)}`,
+      ),
+      '',
+      `${t('total')}: ${formatCHF(orderTotal)}`,
+      deliveryMethod === 'shipping'
+        ? `${tCheckout('delivery.shipping')}: ${shippingAddress.name}, ${shippingAddress.street}, ${shippingAddress.postal_code} ${shippingAddress.city}`
+        : tCheckout('delivery.pickup'),
+      '',
+      note.trim(),
+    ];
+    const { error } = await apiFetch('/api/suggestions', {
+      method: 'POST',
+      body: {
+        suggestion: lines.join('\n').trim(),
+        contact: email.trim(),
+        page: ROUTES.public.marketplaceCart,
+        url: `${window.location.origin}${window.location.pathname}`,
+        pageTitle: tOrder('subject'),
+        pageSection: 'order',
+        feedbackScope: 'page',
+        timestamp: new Date().toISOString(),
+      },
+    }).catch(() => ({ error: 'network' }));
+    setCheckingOut(false);
+    if (error) {
+      toast.error(tOrder('failed'));
+      return;
+    }
+    clear();
+    setOrdered(true);
+    window.scrollTo({ top: 0 });
+  };
+
+  if (ordered) {
+    return (
+      <div className="ui-public-column py-24 sm:py-32" role="status">
+        <h1 className="ui-public-display-lg">{tOrder('sentTitle')}</h1>
+        <p className="ui-public-section-lede mt-5 max-w-2xl">{tOrder('sentText')}</p>
+        <Button as={Link} href={ROUTES.public.marketplace} variant="outline" className="mt-8">
+          {t('continueShopping')}
+        </Button>
+      </div>
+    );
+  }
+
   const handleCheckout = async () => {
     if (!reviewing) {
       setReviewing(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (!onlinePayment) {
+      await sendOrder();
       return;
     }
     if (status !== 'authenticated') {
@@ -135,8 +205,12 @@ export function CartPageClient() {
         <span className={reviewing ? 'text-text-tertiary' : 'text-action'}>1 {t('title')}</span>
         <span aria-hidden="true">/</span>
         <span className={reviewing ? 'text-action' : ''}>2 {tCheckout('summary.title')}</span>
-        <span aria-hidden="true">/</span>
-        <span>3 {tCheckout('title')}</span>
+        {onlinePayment && (
+          <>
+            <span aria-hidden="true">/</span>
+            <span>3 {tCheckout('title')}</span>
+          </>
+        )}
       </nav>
 
       <PaymentReturnBanner namespace="marketplace.cart" cleanPath="/marketplace/cart" />
@@ -295,6 +369,32 @@ export function CartPageClient() {
                 )}
               </section>
             )}
+
+            {reviewing && !onlinePayment && (
+              <section className="space-y-5 rounded-xl border border-subtle bg-surface-base p-5">
+                <p className="text-sm leading-relaxed text-text-secondary">{tOrder('how')}</p>
+                <FormField label={tOrder('email')} htmlFor="order-email" required>
+                  <Input
+                    id="order-email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    maxLength={300}
+                    required
+                  />
+                </FormField>
+                <FormField label={tOrder('note')} htmlFor="order-note">
+                  <Textarea
+                    id="order-note"
+                    value={note}
+                    onChange={(event) => setNote(event.target.value)}
+                    rows={3}
+                    maxLength={1000}
+                  />
+                </FormField>
+              </section>
+            )}
           </div>
 
           {/* Summary */}
@@ -327,10 +427,12 @@ export function CartPageClient() {
               size="lg"
               className="w-full"
               onClick={handleCheckout}
-              disabled={checkingOut || (reviewing && !shippingFormValid)}
+              disabled={checkingOut || (reviewing && !(shippingFormValid && contactValid))}
             >
               {checkingOut ? (
                 <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+              ) : reviewing && !onlinePayment ? (
+                tOrder('send')
               ) : reviewing ? (
                 <>
                   <LockKeyhole className="h-4 w-4" aria-hidden="true" />{' '}
@@ -340,7 +442,7 @@ export function CartPageClient() {
                 t('checkout')
               )}
             </Button>
-            {reviewing ? (
+            {reviewing && !onlinePayment ? null : reviewing ? (
               <div className="space-y-2 border-t border-subtle pt-4 text-xs text-text-tertiary">
                 <p className="flex items-start gap-2">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-action" aria-hidden="true" />

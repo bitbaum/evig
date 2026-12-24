@@ -194,6 +194,9 @@ export const siteSuggestions = pgTable(
     authorUserId: uuid('author_user_id').references(() => users.id, { onDelete: 'set null' }),
     resolved: boolean('resolved').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' }).defaultNow(),
+    /** The answer sent from the admin inbox. */
+    reply: text('reply'),
+    repliedAt: timestamp('replied_at', { withTimezone: true, mode: 'string' }),
   },
   (table) => [index('site_suggestions_unresolved_idx').on(table.resolved, table.createdAt)],
 );

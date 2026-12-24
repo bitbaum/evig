@@ -7,6 +7,7 @@ import { auth } from '@/auth';
 import { APP_URL } from '@/config/urls';
 import { ORG } from '@/config/org';
 import { getCategoryLabel, LISTING_STATUS } from '@/config/marketplace';
+import { DEFAULT_PROVIDER_SLUG, isProviderAvailable } from '@/config/payment-providers';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { buildListingJsonLd } from '@/lib/seo/listing-json-ld';
 import {
@@ -125,7 +126,10 @@ export default async function ListingDetailPage({ params }: { params: Promise<Pa
         </ol>
       </nav>
 
-      <ListingDetailClient listing={{ ...listing, is_favorited: isFavorited }} />
+      <ListingDetailClient
+        listing={{ ...listing, is_favorited: isFavorited }}
+        onlinePayment={isProviderAvailable(DEFAULT_PROVIDER_SLUG, { requireEscrow: true })}
+      />
     </div>
   );
 }

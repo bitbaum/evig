@@ -2,7 +2,9 @@
  * API: Hirn Public Chat
  *
  * POST /api/hirn/chat
- * Page-aware assistant chat for logged-in users on the public site.
+ * Page-aware assistant chat on the public site, with or without an account.
+ * Without one the provider layer gets no user id, and that means free models
+ * only (`callerMayUsePaidHirn`); the budget is per address.
  *
  * ISOLATION (deliberate — do not "unify" with the admin route):
  *   - no RAG retrieval (hirn_documents hold internal finance/personnel data)
@@ -14,22 +16,26 @@
  */
 
 import { NextRequest } from 'next/server';
-import { withAuth } from '@/lib/api/middleware';
+import { auth } from '@/auth';
 import { getChatResponse, type Message } from '@/lib/hirn/providers';
 import { buildPublicSystemPrompt } from '@/lib/hirn/public-prompt';
 import { withSuggestedReplies, splitSuggestedReplies } from '@/lib/hirn/replies';
 import { resolveHirnContext } from '@/config/hirn/page-contexts';
 import { apiSuccess, apiError, apiRateLimited } from '@/lib/api/helpers';
-import { rateLimiters } from '@/lib/security/rate-limit';
+import { getClientIdentifier, rateLimiters } from '@/lib/security/rate-limit';
 import { logger } from '@/lib/logger';
 import { validateBody, PublicHirnChatSchema } from '@/lib/schemas';
 
 /** Keep only the most recent turns — the context chip re-anchors each call. */
 const HISTORY_LIMIT = 10;
 
-export const POST = withAuth(async (request: NextRequest, session) => {
+export async function POST(request: NextRequest) {
   try {
-    if (!rateLimiters.hirnChatUser(`${session.user.id}:hirn-chat-user`)) {
+    const userId = (await auth())?.user?.id;
+    const allowed = userId
+      ? rateLimiters.hirnChatUser(`${userId}:hirn-chat-user`)
+      : rateLimiters.hirnChatVisitor(`${getClientIdentifier(request)}:hirn-chat-visitor`);
+    if (!allowed) {
       return apiRateLimited('Zu viele Anfragen an Hirn. Bitte warte eine Stunde.');
     }
 
@@ -48,13 +54,10 @@ export const POST = withAuth(async (request: NextRequest, session) => {
 
     // Same provider layer as the admin route. userId lets a paying member
     // reach a paid model and lets a stored own key count as BYOK.
-    const response = await getChatResponse(
-      { messages, temperature: 0.7, maxTokens: 1024 },
-      session.user.id,
-    );
+    const response = await getChatResponse({ messages, temperature: 0.7, maxTokens: 1024 }, userId);
 
     logger.info('Public Hirn chat response generated', {
-      userId: session.user.id,
+      userId: userId ?? null,
       area: context.area,
       provider: response.provider,
       model: response.model,
@@ -68,4 +71,4 @@ export const POST = withAuth(async (request: NextRequest, session) => {
     });
     return apiError(error, 'Hirn ist gerade nicht erreichbar. Bitte versuche es später erneut.');
   }
-});
+}

@@ -26,6 +26,7 @@ import { ROUTES } from '@/config/routes';
 interface ListingActionButtonsProps {
   listing: ListingDetail;
   isOwner: boolean;
+  onlinePayment: boolean;
   sessionUserId: string | undefined;
   sellerName: string;
   // Favorite
@@ -53,6 +54,7 @@ interface ListingActionButtonsProps {
 export function ListingActionButtons({
   listing,
   isOwner,
+  onlinePayment,
   sessionUserId,
   sellerName,
   isFavorited,
@@ -78,13 +80,18 @@ export function ListingActionButtons({
   const isAvailable = listing.status === LISTING_STATUS.ACTIVE;
   const isGratis = Number(listing.price_chf) === 0;
   const canBuySecure =
+    onlinePayment &&
     !isOwner &&
     !isRevampit &&
     isAvailable &&
     !isGratis &&
     supportsSecureCheckout(listing.payment_mode);
   const canContactDirect =
-    !isOwner && !isRevampit && isAvailable && supportsDirectContact(listing.payment_mode);
+    !isOwner &&
+    !isRevampit &&
+    isAvailable &&
+    // Without online payment the seller is the only way to buy.
+    (!onlinePayment || supportsDirectContact(listing.payment_mode));
   const unavailableLabel =
     listing.status === LISTING_STATUS.RESERVED
       ? t('unavailableReserved')

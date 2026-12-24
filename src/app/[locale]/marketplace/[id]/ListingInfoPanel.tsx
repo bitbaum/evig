@@ -19,9 +19,15 @@ interface ListingInfoPanelProps {
   listing: ListingDetail;
   isVerified: boolean;
   isGratis: boolean;
+  onlinePayment: boolean;
 }
 
-export function ListingInfoPanel({ listing, isVerified, isGratis }: ListingInfoPanelProps) {
+export function ListingInfoPanel({
+  listing,
+  isVerified,
+  isGratis,
+  onlinePayment,
+}: ListingInfoPanelProps) {
   const t = useTranslations('marketplace.listing');
   const conditionBadge = getConditionBadge(listing.condition);
 
@@ -102,7 +108,9 @@ export function ListingInfoPanel({ listing, isVerified, isGratis }: ListingInfoP
             <CreditCard className="w-3.5 h-3.5" aria-hidden="true" /> {t('payment')}
           </span>
           <span className="font-medium text-text-primary">
-            {PAYMENT_MODE_LABELS[listing.payment_mode as PaymentMode] || listing.payment_mode}
+            {PAYMENT_MODE_LABELS[
+              onlinePayment ? (listing.payment_mode as PaymentMode) : 'direct'
+            ] || listing.payment_mode}
           </span>
         </div>
         {listing.pickup_location && (

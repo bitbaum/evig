@@ -518,6 +518,22 @@
     min-height: min(58rem, 92svh);
   }
 }
+/* The map: our own dots, and dark streets at night. */
+.map-place {
+  fill: var(--accent-action);
+  fill-opacity: 0.9;
+  stroke: var(--surface-page);
+  stroke-width: 2;
+}
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.4);
+}
+@utility ui-picture-section-short {
+  @apply pb-10;
+  @media (min-width: 1024px) {
+    min-height: min(34rem, 60svh);
+  }
+}
 @utility ui-picture {
   @apply pointer-events-none relative -mx-[14%] mb-4 aspect-[16/11] overflow-hidden;
   mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent);

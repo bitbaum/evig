@@ -24,7 +24,14 @@ import { useTranslations } from 'next-intl';
  * `listing`; this component owns only interactivity (image selection, favourite
  * toggle, contact/report/share) and the below-the-fold similar-listings fetch.
  */
-export function ListingDetailClient({ listing }: { listing: ListingDetail }) {
+export function ListingDetailClient({
+  listing,
+  onlinePayment,
+}: {
+  listing: ListingDetail;
+  /** Can money be paid on the site right now? */
+  onlinePayment: boolean;
+}) {
   const { data: session } = useSession();
   const [selectedImage, setSelectedImage] = useState(0);
   const [isFavorited, setIsFavorited] = useState(listing.is_favorited);
@@ -69,13 +76,19 @@ export function ListingDetailClient({ listing }: { listing: ListingDetail }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         <ListingImageGallery
           images={images}
+          category={listing.category}
           title={listing.title}
           selectedImage={selectedImage}
           onSelectImage={setSelectedImage}
         />
 
         <div className="space-y-4">
-          <ListingInfoPanel listing={listing} isVerified={isVerified} isGratis={isGratis} />
+          <ListingInfoPanel
+            listing={listing}
+            isVerified={isVerified}
+            isGratis={isGratis}
+            onlinePayment={onlinePayment}
+          />
 
           {/* RevampIT stock = add-to-cart (primary). P2P listings keep the
               direct buy / contact flow in ListingActionButtons below. */}
@@ -95,6 +108,7 @@ export function ListingDetailClient({ listing }: { listing: ListingDetail }) {
           <ListingActionButtons
             listing={listing}
             isOwner={isOwner}
+            onlinePayment={onlinePayment}
             sessionUserId={sessionUserId}
             sellerName={sellerName}
             isFavorited={isFavorited}
