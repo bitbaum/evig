@@ -533,6 +533,8 @@
   &[data-open='true'] {
     grid-template-rows: 1fr;
     visibility: visible;
+    /* At once, so that a link inside can take the focus. */
+    transition-duration: 520ms, 0s;
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;

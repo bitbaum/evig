@@ -77,6 +77,14 @@ export function Header({
   };
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Opened with the keyboard: go to its first link.
+  const enterPanel = useRef(false);
+  useEffect(() => {
+    if (!open || !enterPanel.current) return;
+    enterPanel.current = false;
+    ref.current?.querySelector<HTMLElement>('#header-menu a[href]')?.focus();
+  }, [open]);
+
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'Escape' || !open) return;
     show(null);
@@ -85,9 +93,8 @@ export function Header({
   const onWordKeyDown = (event: KeyboardEvent, nameKey: string) => {
     if (event.key !== 'ArrowDown') return;
     event.preventDefault();
+    enterPanel.current = true;
     show(nameKey);
-    // The links can take focus once the panel has started to unfold.
-    setTimeout(() => ref.current?.querySelector<HTMLElement>('#header-menu a[href]')?.focus(), 60);
   };
 
   const onPicture = OPENS_ON_PICTURE.includes(pathname) && atTop && !open;
