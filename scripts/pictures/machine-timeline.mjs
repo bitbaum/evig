@@ -11,7 +11,7 @@ const ease = (a, b, x) => {
 };
 
 /** Where the camera stands: moment, eye, aim, lens. */
-const CAMERA = [
+const MACHINE_CAMERA = [
   [0.0, [-3.6, 1.9, 6.6], [0, 0.18, 0], 2.55],
   [0.06, [-3.6, 2.0, 6.6], [0, 0.22, 0], 2.55],
   [0.2, [-4.6, 3.5, 8.2], [0, 1.28, 0], 2.2],
@@ -28,7 +28,7 @@ const CAMERA = [
   [1.0, [-3.7, 2.0, 6.6], [-0.05, 0.8, -0.35], 2.62],
 ];
 
-function camera(t) {
+function camera(t, CAMERA = MACHINE_CAMERA) {
   const i = Math.max(
     1,
     CAMERA.findIndex(([at]) => at >= t),
@@ -82,9 +82,32 @@ export const STILLS = {
     uMem: 0.84,
   }),
   tower: still(9, [-5.4, 2.5, 7.2], [0, 1.52, 0], 2.3, 0.02, [-0.4, 1.4, 0.6], { uGlow: 0.6 }),
+  // What is coming: a hall of robots, one of them awake; and a hand reaching out.
+  robots: still(12, [-1.15, 1.95, 3.1], [0.35, 1.45, -1.2], 1.75, 0.035, [0, 1.72, 0.2]),
+  reach: still(13, [-1.2, 1.9, 6.2], [0.15, 1.12, 0], 2.35, 0.03, [-0.6, 1.2, 0.4]),
   stick: still(10, [-2.9, 1.0, 6.3], [-0.95, 0.52, 1.6], 1.9, 0.035, [-1.45, 0.12, 3.2], {
     uLid: 1.88,
     uLit: 1,
     uGlow: 0.5,
   }),
 };
+
+/** The hand that opens (scene 11), as a function of 0…1. Words: src/config/future.ts. */
+const HAND_CAMERA = [
+  [0.0, [-1.6, 1.5, 5.4], [0, 1.25, 0], 2.7],
+  [0.16, [-1.9, 2.2, 5.6], [0, 1.3, 0], 2.55],
+  [0.36, [-1.5, 2.9, 5.7], [0, 1.35, 0], 2.45],
+  [0.6, [0.4, 3.3, 5.8], [0, 1.4, 0], 2.4],
+  [0.82, [2.6, 2.3, 5.6], [0, 1.5, 0], 2.3],
+  [1.0, [0.2, 1.7, 6.8], [0, 1.95, 0], 2.2],
+];
+
+export function handAt(t) {
+  return {
+    ...still(11, [0, 0, 1], [0, 0, 0], 1, 0, [0, 0, 0]),
+    ...camera(t, HAND_CAMERA),
+    uOpen: ease(0.06, 0.34, t),
+    uTop: 0.35 * ease(0.2, 0.5, t) + 1.5 * ease(0.82, 1, t),
+    uGlow: 0.35 + 0.65 * ease(0.1, 0.4, t),
+  };
+}

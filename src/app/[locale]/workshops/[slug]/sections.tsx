@@ -5,19 +5,24 @@
  * them; this file holds the JSX so the orchestration stays readable.
  */
 
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
-import { ArrowLeft, CheckCircle, Calendar, Clock, MapPin, BookOpen } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, MapPin } from 'lucide-react';
 import { formatDateWithWeekday, formatTime } from '@/lib/date-formats';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { StatusBanner } from '@/components/ui/status-banner';
-import { getLevelBadgeClass, normalizeLevelId } from '@/config/workshops';
+import { normalizeLevelId } from '@/config/workshops';
 import Heading from '@/components/ui/Heading';
+import { formatCentsToChf } from '@/lib/pricing';
 import type { getTranslations } from 'next-intl/server';
 import type { WorkshopInstanceWithCount } from '@/components/workshops/types';
 import type { WorkshopDetail } from './data';
 
 type TFunc = Awaited<ReturnType<typeof getTranslations<'workshops'>>>;
+
+function levelName(level: string | null, t: TFunc): string {
+  const id = normalizeLevelId(level);
+  return id ? t(`levels.${id}` as never) : level || t('detail.allLevels');
+}
 
 /* ────────────────────── Top header ────────────────────── */
 
@@ -30,138 +35,87 @@ export function WorkshopHeader({
   categoryName: string | null;
   t: TFunc;
 }) {
-  return (
-    <div className="bg-surface-base border-b border-subtle">
-      <div className="ui-public-column ui-public-measure py-8">
-        <Link
-          href="/workshops"
-          className="inline-flex items-center text-text-secondary hover:text-text-primary mb-6 font-mono text-xs uppercase tracking-[0.18em]"
-        >
-          <ArrowLeft className="w-3 h-3 mr-2" />
-          {t('detail.backToWorkshops')}
-        </Link>
-
-        <Eyebrow as="div" className="mb-3">
-          WORKSHOP{categoryName ? ` · ${categoryName}` : ''}
-        </Eyebrow>
-        <div className="flex items-start gap-3 flex-wrap">
-          <Heading level={1} className="ui-public-display-md text-text-primary">
-            {workshop.title}
-          </Heading>
-          <span
-            className={`mt-2 px-3 py-1 rounded-full text-xs font-medium ${getLevelBadgeClass(workshop.level)}`}
-          >
-            {(() => {
-              const lvlId = normalizeLevelId(workshop.level);
-              return lvlId
-                ? t(`levels.${lvlId}` as never)
-                : workshop.level || t('detail.allLevels');
-            })()}
-          </span>
-        </div>
-        {workshop.short_description && (
-          <p className="ui-public-section-lede mt-4">{workshop.short_description}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/* ────────────────────── Details card ────────────────────── */
-
-export function WorkshopDetailsCard({
-  workshop,
-  categoryName,
-  t,
-}: {
-  workshop: WorkshopDetail;
-  categoryName: string | null;
-  t: TFunc;
-}) {
-  const stats: Array<{ label: string; value: string }> = [
+  const facts: Array<{ label: string; value: string }> = [
+    { label: t('detail.category'), value: categoryName || t('detail.generalCategory') },
+    { label: t('detail.level'), value: levelName(workshop.level, t) },
     { label: t('detail.duration'), value: workshop.duration || t('detail.variableDuration') },
     { label: t('detail.maxParticipants'), value: String(workshop.max_participants) },
-    { label: t('detail.category'), value: categoryName || t('detail.generalCategory') },
     {
       label: t('detail.price'),
       value:
-        workshop.price_cents === 0
-          ? t('detail.free')
-          : t('detail.priceChf', { amount: Math.round(workshop.price_cents / 100) }),
+        workshop.price_cents === null
+          ? t('programme.priceOpen')
+          : workshop.price_cents === 0
+            ? t('detail.free')
+            : formatCentsToChf(workshop.price_cents),
     },
   ];
 
   return (
-    <div className="card-shell p-6 sm:p-8">
-      <Eyebrow as="div">{t('detail.details').toUpperCase()}</Eyebrow>
-      <Heading level={2} className="ui-public-display-md mt-3">
-        {t('detail.details')}
-      </Heading>
-
-      <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 border-t border-subtle pt-8">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <Eyebrow as="div">{s.label}</Eyebrow>
-            <div className="text-text-primary font-semibold mt-2">{s.value}</div>
+    <header className="ui-public-column pt-8 sm:pt-12">
+      <Link
+        href={ROUTES.public.workshops}
+        className="inline-flex min-h-11 items-center gap-2 text-text-secondary hover:text-text-primary"
+      >
+        <ArrowLeft className="size-4" />
+        {t('detail.backToWorkshops')}
+      </Link>
+      <h1 className="ui-public-display-lg mt-6 sm:mt-10">{workshop.title}</h1>
+      {workshop.short_description && (
+        <p className="ui-public-section-lede mt-6">{workshop.short_description}</p>
+      )}
+      <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-subtle py-8 sm:mt-16 md:grid-cols-5">
+        {facts.map(({ label, value }) => (
+          <div key={label}>
+            <dt className="text-sm text-text-tertiary">{label}</dt>
+            <dd className="mt-1 font-medium text-text-primary">{value}</dd>
           </div>
         ))}
-      </div>
-
-      {workshop.description && <p className="text-text-secondary mt-8">{workshop.description}</p>}
-
-      {workshop.target_audience && (
-        <Section title={t('detail.targetAudience')}>
-          <p className="text-text-secondary">{workshop.target_audience}</p>
-        </Section>
-      )}
-
-      {workshop.prerequisites && (
-        <Section title={t('detail.prerequisites')}>
-          <p className="text-text-secondary">{workshop.prerequisites}</p>
-        </Section>
-      )}
-
-      {workshop.learning_objectives && workshop.learning_objectives.length > 0 && (
-        <Section title={t('detail.learningObjectives')}>
-          <ul className="space-y-3">
-            {workshop.learning_objectives.map((objective, index) => (
-              <li key={index} className="flex items-start">
-                <CheckCircle className="w-4 h-4 text-action mr-3 mt-0.5 shrink-0" />
-                <span className="text-text-secondary">{objective}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {(workshop.materials_provided || workshop.materials_required) && (
-        <Section title={t('detail.materials')}>
-          {workshop.materials_provided && (
-            <div className="mb-4">
-              <Eyebrow className="mb-1">{t('detail.materialsProvided')}</Eyebrow>
-              <p className="text-text-secondary">{workshop.materials_provided}</p>
-            </div>
-          )}
-          {workshop.materials_required && (
-            <div>
-              <Eyebrow className="mb-1">{t('detail.materialsRequired')}</Eyebrow>
-              <p className="text-text-secondary">{workshop.materials_required}</p>
-            </div>
-          )}
-        </Section>
-      )}
-    </div>
+      </dl>
+    </header>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+/* ────────────────────── What it is about ────────────────────── */
+
+export function WorkshopAbout({ workshop, t }: { workshop: WorkshopDetail; t: TFunc }) {
+  const objectives = workshop.learning_objectives ?? [];
+  const more = [
+    { title: t('detail.targetAudience'), text: workshop.target_audience },
+    { title: t('detail.prerequisites'), text: workshop.prerequisites },
+    { title: t('detail.materialsProvided'), text: workshop.materials_provided },
+    { title: t('detail.materialsRequired'), text: workshop.materials_required },
+  ].filter(({ text }) => text);
+
   return (
-    <div className="mt-8 border-t border-subtle pt-8">
-      <Eyebrow as="div" className="mb-3">
-        {title}
-      </Eyebrow>
-      {children}
-    </div>
+    <>
+      {objectives.length > 0 && (
+        <section>
+          <h2 className="ui-public-display-md">{t('detail.learningObjectives')}</h2>
+          <ul className="mt-8">
+            {objectives.map((objective) => (
+              <li
+                key={objective}
+                className="border-t border-subtle py-5 text-xl leading-relaxed text-text-primary last:border-b"
+              >
+                {objective}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {workshop.description && (
+        <p className="text-lg leading-relaxed whitespace-pre-line text-text-secondary">
+          {workshop.description}
+        </p>
+      )}
+      {more.map(({ title, text }) => (
+        <section key={title}>
+          <h2 className="ui-public-card-title">{title}</h2>
+          <p className="ui-public-card-body whitespace-pre-line">{text}</p>
+        </section>
+      ))}
+    </>
   );
 }
 
@@ -179,9 +133,8 @@ export function WorkshopInstancesList({
   if (instances.length === 0) return null;
 
   return (
-    <div className="card-shell p-6 sm:p-8">
-      <Eyebrow as="div">{t('detail.upcomingDates').toUpperCase()}</Eyebrow>
-      <Heading level={2} className="ui-public-display-md mt-3">
+    <div>
+      <Heading level={2} className="ui-public-display-md">
         {t('detail.upcomingDates')}
       </Heading>
 
@@ -244,66 +197,6 @@ export function WorkshopInstancesList({
           );
         })}
       </div>
-    </div>
-  );
-}
-
-/* ────────────────────── Sidebar stats ────────────────────── */
-
-export function WorkshopStatsCard({
-  workshop,
-  categoryName,
-  upcomingCount,
-  t,
-}: {
-  workshop: WorkshopDetail;
-  categoryName: string | null;
-  upcomingCount: number;
-  t: TFunc;
-}) {
-  const rows: Array<{ label: string; value: string }> = [
-    { label: t('detail.category'), value: categoryName || t('detail.generalCategory') },
-    { label: t('detail.level'), value: workshop.level || t('detail.allLevels') },
-    { label: t('detail.duration'), value: workshop.duration || t('detail.variableDuration') },
-    { label: t('detail.maxParticipants'), value: String(workshop.max_participants) },
-  ];
-  if (upcomingCount > 0) {
-    rows.push({
-      label: t('detail.dates'),
-      value: t('detail.datesAvailable', { count: upcomingCount }),
-    });
-  }
-
-  return (
-    <div className="card-shell p-6">
-      <Eyebrow as="div">{t('detail.stats').toUpperCase()}</Eyebrow>
-      <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
-        <span className="inline-flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-text-muted" />
-          {t('detail.stats')}
-        </span>
-      </Heading>
-
-      <dl className="space-y-3 text-sm">
-        {rows.map((r) => (
-          <div key={r.label} className="flex justify-between">
-            <dt className="text-text-secondary">{r.label}</dt>
-            <dd className="font-medium text-text-primary text-right">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-export function NoUpcomingDatesNotice({ t }: { t: TFunc }) {
-  return (
-    <div className="card-shell p-6">
-      <Eyebrow as="div">{t('detail.registration').toUpperCase()}</Eyebrow>
-      <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
-        {t('detail.registration')}
-      </Heading>
-      <StatusBanner variant="warning">{t('detail.noDates')}</StatusBanner>
     </div>
   );
 }

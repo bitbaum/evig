@@ -152,7 +152,7 @@ export const ADMIN_ROUTES: InventoryRoute[] = [
   },
   {
     id: 58,
-    label: 'Create workshop (proposal flow)',
+    label: 'Create workshop',
     path: ROUTES.admin.workshopsNew,
     urlPattern: /\/admin\/workshops/,
   },

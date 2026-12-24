@@ -110,12 +110,20 @@ export const POST = withAdmin('workshops-admin', async (request, session) => {
 
     // Verify workshop exists
     const [workshop] = await db
-      .select({ id: workshops.id, maxParticipants: workshops.maxParticipants })
+      .select({
+        id: workshops.id,
+        maxParticipants: workshops.maxParticipants,
+        priceCents: workshops.priceCents,
+      })
       .from(workshops)
       .where(eq(workshops.id, workshopId));
 
     if (!workshop) {
       return apiBadRequest('Workshop not found');
+    }
+    // Without a price the booking would go through as free.
+    if (workshop.priceCents === null) {
+      return apiBadRequest('Trag zuerst beim Workshop den Preis ein, auch wenn er 0 ist.');
     }
 
     const [instance] = await db

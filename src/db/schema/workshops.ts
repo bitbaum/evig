@@ -48,6 +48,9 @@ export const workshops = pgTable(
     levelI18n: jsonb('level_i18n').$type<Record<string, string>>(),
     categoryI18n: jsonb('category_i18n').$type<Record<string, string>>(),
 
+    // Added by 150: the list of what one learns, per language.
+    learningObjectivesI18n: jsonb('learning_objectives_i18n').$type<Record<string, string[]>>(),
+
     // Added by 038: fields for proposal-to-workshop conversion
     shortDescription: text('short_description'),
     durationMinutes: integer('duration_minutes'),

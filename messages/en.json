@@ -98,7 +98,7 @@
       "aboPools": "Share subscriptions",
       "aboPoolsDesc": "One AI subscription split four ways — everyone pays their share",
       "learnDesc": "Workshops, guides and resources",
-      "workshopsDesc": "Courses on Linux, repair and sustainable IT",
+      "workshopsDesc": "Understand AI, robots and Linux, and use them yourself",
       "blogDesc": "Tips and stories",
       "getInvolvedDesc": "Become part of the movement",
       "itHelpTechnicianDesc": "Share IT knowledge and help others",
@@ -195,7 +195,9 @@
       "repairDesc": "Find someone who repairs your device",
       "repairNearby": "Workshops near you",
       "repairNearbyDesc": "Enter your postcode, see the map, go there",
-      "softwareDesc": "Linux, open programs, websites and AI"
+      "softwareDesc": "Linux, open programs, websites and AI",
+      "future": "What’s coming",
+      "futureDesc": "AI, robots and what they change for you"
     },
     "experimentalBanner": "Experimental Site",
     "experimentalBannerLink": "go to current site",
@@ -404,7 +406,7 @@
     },
     "newsletter": {
       "title": "Stay up to date",
-      "subtitle": "Learn how we make technology sustainable. No spam — only content that matters.",
+      "subtitle": "What AI and robots are changing, and what you can do with it. No spam.",
       "namePlaceholder": "Name (optional)",
       "emailPlaceholder": "Email address",
       "submit": "Subscribe",
@@ -443,6 +445,12 @@
       "body": "Some people only lack the start: a computer, an AI subscription, a place in a workshop. We bring them together with people who make it possible.",
       "ctaAsk": "Ask for support",
       "ctaGive": "Give support"
+    },
+    "future": {
+      "title": "Machines are learning to work.",
+      "body": "AI and robots can make life easier and many things cheaper. evig wants that sooner, with you in it.",
+      "cta": "What’s coming",
+      "ctaWork": "What happens to my work?"
     }
   },
   "shop": {
@@ -466,8 +474,8 @@
       "layoutTitle": "Marketplace — Buy & sell used electronics",
       "priceOnRequest": "Price on request",
       "detailTitle": "{brand}{title} | {orgName} Marketplace",
-      "detailDescription": "{brand}{title} — {price}. Buy used electronics sustainably on the {orgName} Marketplace.",
-      "detailOgDescription": "{price} — Shop sustainably at {orgName}.",
+      "detailDescription": "{brand}{title} — {price}. Used electronics on the {orgName} Marketplace.",
+      "detailOgDescription": "{price} — on the {orgName} marketplace.",
       "notFoundTitle": "Listing not found | {orgName}"
     },
     "title": "Marketplace",
@@ -1862,7 +1870,7 @@
   "workshops": {
     "meta": {
       "title": "Workshops & Courses",
-      "description": "Discover our workshops on sustainable technology, Linux, repair, programming, and more. Hands-on learning in Zurich."
+      "description": "Workshops on AI at work, building your own apps, fakes, robots and Linux. Online, in Zurich or at your place."
     },
     "title": "Workshops",
     "subtitle": "Learn from the community",
@@ -1879,36 +1887,15 @@
       "advanced": "Advanced"
     },
     "browse": {
-      "title": "Workshops & Courses",
-      "subtitle": "{count} {count, plural, one {Workshop} other {Workshops}} · Hands-on learning at {orgName}",
       "proposeButton": "Propose a workshop",
       "filterCategory": "Category",
       "allCategories": "All categories",
-      "filterLevel": "Difficulty",
-      "allLevels": "All levels",
-      "clearFilters": "Reset filters",
-      "resultCount": "{count} {count, plural, one {workshop} other {workshops}}",
-      "allLevelsLabel": "All levels",
-      "maxParticipants": "Max {count}",
-      "nextDate": "Next: {date}",
-      "dateSoon": "Date coming soon",
       "spotsLeft": "{count} {count, plural, one {spot left} other {spots left}}",
       "soldOut": "Sold out",
       "free": "Free",
       "registered": "Registered",
-      "viewDetails": "View details",
-      "manage": "Manage",
-      "registerNow": "Register now",
-      "noDate": "No date",
-      "emptyFiltered": {
-        "title": "No workshops found",
-        "subtitle": "Try different filters or check back later.",
-        "clearFilters": "Reset filters"
-      },
       "emptyAll": {
-        "title": "No date is scheduled yet",
-        "subtitle": "The programme grows out of proposals. Propose a workshop — either a topic you want to learn, or a course you would like to teach. We review it and put it on the calendar.",
-        "cta": "Propose a workshop"
+        "subtitle": "The programme grows out of proposals. Propose a workshop — either a topic you want to learn, or a course you would like to teach. We review it and put it on the calendar."
       },
       "cta": {
         "title": "Want to propose a workshop?",
@@ -1916,9 +1903,7 @@
         "button": "Propose a workshop"
       },
       "meanwhile": {
-        "eyebrow": "AVAILABLE ALREADY",
-        "title": "No date does not mean nothing to learn",
-        "subtitle": "Two things you can use right now — both maintained by us, both free.",
+        "title": "You can start with these right away.",
         "openSource": {
           "title": "Open-source alternatives",
           "body": "43 free programs that replace expensive software, each with how mature it is and how much work the switch takes.",
@@ -1935,7 +1920,6 @@
       "notFound": "Workshop not found",
       "backToWorkshops": "Back to Workshops",
       "allLevels": "All Levels",
-      "details": "Workshop Details",
       "duration": "Duration",
       "variableDuration": "Variable",
       "maxParticipants": "Max. Participants",
@@ -1943,24 +1927,19 @@
       "generalCategory": "General",
       "price": "Price",
       "free": "Free",
-      "priceChf": "CHF {amount}",
       "targetAudience": "Target Audience",
       "prerequisites": "Prerequisites",
-      "learningObjectives": "What you will learn:",
+      "learningObjectives": "What you will learn",
       "materials": "Materials",
-      "materialsProvided": "Provided:",
-      "materialsRequired": "Please bring:",
+      "materialsProvided": "Provided",
+      "materialsRequired": "Please bring",
       "upcomingDates": "Upcoming Dates",
       "soldOut": "Sold Out",
       "registrationCount": "{current}/{max} registered",
       "locationTba": "To be announced",
       "instructor": "Instructor: {name}",
       "registration": "Registration",
-      "noDates": "There are currently no dates scheduled for this workshop. Check back soon!",
-      "stats": "Workshop Statistics",
       "level": "Level",
-      "dates": "Dates",
-      "datesAvailable": "{count} available",
       "reviews": "Reviews",
       "loginHeading": "Register for workshop",
       "loginRequired": "Sign in required",
@@ -2129,7 +2108,8 @@
       "blockchain": "Blockchain & Web3",
       "privacy": "Privacy & security",
       "sustainability": "Sustainability",
-      "digital-skills": "Digital skills"
+      "digital-skills": "Digital skills",
+      "robotics": "Robotics"
     },
     "categoryDescriptions": {
       "retraining": "New skills for tomorrow's working world. Become 10x more productive with AI tools and automation.",
@@ -2141,7 +2121,8 @@
       "blockchain": "Cryptocurrencies, decentralized applications and blockchain technology.",
       "privacy": "Online security, encryption, password management and privacy.",
       "sustainability": "Sustainable IT: repair instead of replace, save energy, prevent e-waste.",
-      "digital-skills": "Fundamental digital skills for daily life and work."
+      "digital-skills": "Fundamental digital skills for daily life and work.",
+      "robotics": "How robots see, grip and learn, and how to control them."
     },
     "levels": {
       "beginner": "Beginner",
@@ -2150,36 +2131,44 @@
       "all": "All levels",
       "beginner_to_advanced": "Beginner to advanced"
     },
-    "eyebrows": {
-      "propose": "PROPOSE"
-    },
     "learn": {
       "title": "Learn what counts now.",
-      "body": "AI is changing how we work. People who can use it get better at what they already do, and build things that used to take a team. We show you how.",
-      "tracks": "What you can learn",
-      "suggest": "Say you want this",
-      "items": {
-        "build": {
-          "title": "Build with AI",
-          "body": "From the first idea to a running website or app, even with no experience."
-        },
-        "work": {
-          "title": "AI in your job",
-          "body": "Texts, spreadsheets, research, customers: you practise on your own tasks and get better at what you already do."
-        },
-        "restart": {
-          "title": "Start again",
-          "body": "Is your job changing? Find out what AI takes over, what stays and what you make of it."
-        },
-        "linux": {
-          "title": "Linux every day",
-          "body": "Set it up, move over, find your way around. After that, your computer is yours again."
-        },
-        "own": {
-          "title": "Your own software",
-          "body": "Adapt open programs or write your own instead of paying for licences."
-        }
+      "body": "AI is changing how we work. People who can use it get better at what they already do, and build things that used to take a team. We show you how."
+    },
+    "programme": {
+      "title": "The programme",
+      "lede": "Where there is no date yet, tell us you’re interested. Once enough people are in, we set the date and the price.",
+      "cta": "See the programme",
+      "priceOpen": "Price to follow",
+      "dateOpen": "Date to follow",
+      "interest": "I’m interested"
+    },
+    "places": {
+      "title": "Where we meet",
+      "online": {
+        "title": "Online",
+        "body": "Evenings, from wherever you are. Good for a start."
+      },
+      "zurich": {
+        "title": "In Zurich",
+        "body": "Preferably on Saturdays, with computers on the table. We name the room along with the date."
+      },
+      "yours": {
+        "title": "At your place",
+        "body": "In your company, school or association. We work on your own tasks.",
+        "cta": "Write to us"
       }
+    },
+    "interest": {
+      "title": "Be part of it",
+      "lede": "Tell us what suits you. We’ll write as soon as there is a date. No obligation.",
+      "where": "Where?",
+      "when": "When?",
+      "evening": "In the evening",
+      "saturday": "On a Saturday",
+      "weekday": "On a weekday",
+      "note": "What you’d like to be able to do",
+      "notePlaceholder": "For example: write quotes faster without them sounding like AI."
     }
   },
   "about": {
@@ -2811,7 +2800,7 @@
   "blog": {
     "meta": {
       "title": "Blog",
-      "description": "Tips, stories and background information on sustainable technology.",
+      "description": "What AI, robotics and open software make possible, and how to build with them.",
       "layoutTitle": "Blog — News & Knowledge"
     },
     "title": "Blog",
@@ -2853,7 +2842,7 @@
     "categories": "Categories",
     "hero": {
       "title": "Blog",
-      "subtitle": "Tips, stories and best practices around sustainable technology."
+      "subtitle": "What AI, robotics and open software make possible, and how to build with them."
     },
     "empty": {
       "title": "No articles found yet",
@@ -2866,7 +2855,7 @@
     },
     "footerCta": {
       "title": "Share your knowledge",
-      "description": "Do you have a story about sustainable technology? Submit a post.",
+      "description": "Have you built or learned something that helps others move forward? Write about it.",
       "button": "Submit a post"
     },
     "submit": {
@@ -3180,11 +3169,11 @@
   "faq": {
     "meta": {
       "title": "FAQ – Frequently Asked Questions",
-      "description": "Answers to common questions about Linux & Open Source, repair, sustainability and e-waste."
+      "description": "Answers to common questions about Linux, open source, AI, workshops and repair."
     },
     "hero": {
       "title": "Frequently Asked Questions",
-      "subtitle": "Our answers on Linux & Open Source, repair, sustainability and responsible use of resources – in the spirit of our mission against e-waste."
+      "subtitle": "Short answers about Linux, open source, workshops, repair and used devices."
     },
     "notListed": "Can't find your question? We're happy to help personally.",
     "contactTeam": "Contact our team",
@@ -3308,7 +3297,7 @@
         "items": [
           {
             "q": "Do you offer workshops or training?",
-            "a": "Yes. Topics include: Linux introduction, repair basics, sustainable IT, open-source tools – for beginners through to advanced users.",
+            "a": "Yes. Topics: AI in your own job, building apps with AI, recognising fakes, AI on your own computer, robots and Linux, from beginners to advanced.",
             "link": {
               "href": "/workshops",
               "label": "Upcoming Workshops"
@@ -3358,15 +3347,15 @@
     "technicalExperts": {
       "meta": {
         "title": "Technical experts",
-        "description": "Share your technical expertise and help us develop innovative solutions for sustainable technology."
+        "description": "Help us bring AI, robotics and open software to more people, faster."
       },
       "title": "Technical experts",
-      "description": "Share your expertise and help us develop innovative solutions for sustainable technology.",
+      "description": "Help us bring AI, robotics and open software to more people, faster.",
       "ctaText": "Express interest",
       "benefitsHeading": "Opportunities for technical experts",
       "overview": {
         "title": "Join our technical team",
-        "content": "We are always looking for technical experts who share our passion for sustainable technology and open-source solutions."
+        "content": "We’re looking for people who want to build: AI, robotics, hardware and open software."
       },
       "benefits": [
         {
@@ -3375,7 +3364,7 @@
         },
         {
           "title": "Hardware innovation",
-          "description": "Work on hardware projects that make technology more sustainable and accessible."
+          "description": "Work on hardware that gives more people more to work with."
         },
         {
           "title": "Knowledge sharing",
@@ -3383,7 +3372,7 @@
         },
         {
           "title": "Project leadership",
-          "description": "Lead technical initiatives and help shape the future of sustainable technology."
+          "description": "Lead technical projects and move them forward faster."
         }
       ],
       "sections": [
@@ -3445,10 +3434,10 @@
     "partnerships": {
       "meta": {
         "title": "Partnerships",
-        "description": "Work with us to create sustainable technology solutions and achieve lasting impact."
+        "description": "Join us in bringing AI, robotics and knowledge to more people, faster."
       },
       "title": "Partnership opportunities",
-      "description": "Join with us to create sustainable technology solutions and achieve lasting impact.",
+      "description": "Join us in bringing AI, robotics and knowledge to more people, faster.",
       "ctaText": "Express interest",
       "benefitsHeading": "Partnership benefits",
       "overview": {
@@ -3491,7 +3480,7 @@
             "Educational initiatives",
             "Research and development",
             "Community outreach programs",
-            "Sustainability projects"
+            "Robotics projects"
           ]
         }
       ],
@@ -3656,16 +3645,16 @@
       "testimonialTitle": "What our community says",
       "partnersTitle": "Our partner organisations",
       "ctaTitle": "Ready to make a difference?",
-      "ctaDescription": "Join our community of changemakers and help us create a more sustainable future through technology.",
+      "ctaDescription": "The future gets built. Build it with us.",
       "discoverWorkshops": "Discover workshops"
     },
     "donate": {
       "meta": {
         "title": "Donate",
-        "description": "Help directly. Every donation saves devices from e-waste and makes technology accessible to everyone."
+        "description": "Every donation gives people tools they couldn’t otherwise afford."
       },
       "heroTitle": "Help directly.",
-      "heroDescription": "Every donation saves devices from e-waste, extends lifecycles, and enables technology access for people who couldn't otherwise afford it.",
+      "heroDescription": "Every donation gives people tools they couldn’t otherwise afford.",
       "transferNow": "Transfer now",
       "transparencyLabel": "Transparency",
       "annualBudget": "CHF 60k",
@@ -3694,7 +3683,7 @@
       "dropOffAddress": "Drop-off address",
       "questions": "Questions? Write to us →",
       "newsletterTitle": "We'll keep you informed of how your donation makes an impact.",
-      "newsletterDescription": "No adverts. Only real updates on devices saved, CO₂ reduced, and people supported.",
+      "newsletterDescription": "No ads. Just what your donation made possible.",
       "purposeTemplate": "Donation {org} {month} {year}",
       "months": [
         "January",
@@ -3886,7 +3875,7 @@
     "meta": {
       "title": "{name} – seller on the evig Marketplace",
       "titleFallback": "Seller profile – evig Marketplace",
-      "description": "{name} on the evig Marketplace – {count} active listings. Buy used tech and contribute to the circular economy."
+      "description": "{name} on the evig Marketplace – {count} active listings for used tech."
     },
     "backToMarketplace": "Back to Marketplace",
     "publicProfile": "Seller profile",
@@ -4244,11 +4233,11 @@
   "support": {
     "meta": {
       "title": "Support evig",
-      "description": "Support high-quality, ad-free content about sustainable technology."
+      "description": "Help us write about AI, robotics and open software, free and without ads."
     },
     "hero": {
       "title": "Support evig",
-      "subtitle": "Help us create high-quality, ad-free content about sustainable technology, open source, and the future of computing."
+      "subtitle": "Help us write about AI, robotics and open software, free and without ads."
     },
     "pillars": {
       "noAds": {
@@ -4266,7 +4255,7 @@
     },
     "promise": {
       "title": "Our Promise",
-      "intro": "evig is not a company – it's a movement. We believe that high-quality information about sustainable technology should be accessible to everyone, without paywalls or intrusive advertising.",
+      "intro": "evig is a movement. Knowledge about AI, robotics and open software should be open to everyone, without paywalls or intrusive ads.",
       "enables": "Your support enables us to:",
       "items": [
         "Conduct in-depth research and analysis",
@@ -4283,7 +4272,7 @@
     },
     "monthly": {
       "title": "Monthly Support",
-      "description": "Become a supporter and help us grow sustainably.",
+      "description": "Become a supporter and help us grow faster.",
       "cta": "Become a Sponsor"
     },
     "otherWays": {
@@ -4292,7 +4281,7 @@
       "contributeCode": "Contribute Code",
       "shareArticle": "Share an Article"
     },
-    "thanks": "Thank you so much for supporting our mission for sustainable, high-quality tech content."
+    "thanks": "Thank you. This brings AI, robotics and open software to more people, faster."
   },
   "donate": {
     "meta": {
@@ -4301,7 +4290,7 @@
     },
     "hero": {
       "title": "Give someone",
-      "body": "Every donation rescues devices from e-waste, extends lifecycles and enables technology for people who couldn't otherwise afford it.",
+      "body": "Every donation gives people tools they couldn’t otherwise afford.",
       "cta": "Transfer now",
       "positioning": "Give support",
       "titleSecondary": "a start.",
@@ -4384,7 +4373,7 @@
     },
     "newsletter": {
       "title": "We'll keep you informed about the impact of your donation.",
-      "description": "No ads. Just real updates on devices rescued, CO₂ saved and people supported."
+      "description": "No ads. Just what your donation made possible."
     },
     "purposeTemplate": "Donation {orgName} {month} {year}",
     "paths": {
@@ -4439,7 +4428,13 @@
         }
       }
     },
-    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help."
+    "noAccount": "evig has no bank account of its own yet. Write to us if you want to help.",
+    "accelerate": {
+      "title": "Make progress faster.",
+      "body": "Someone who gets a computer, AI and some guidance today is building for themselves tomorrow. Your donation makes that more people, and soon.",
+      "bitcoin": "Want to give in Bitcoin or another cryptocurrency? Write to us and we’ll work out how.",
+      "cta": "Write to us"
+    }
   },
   "mitgliedWerden": {
     "meta": {
@@ -5218,7 +5213,7 @@
     },
     "newsletterSignup": {
       "title": "Did you enjoy this article?",
-      "subtitle": "Get weekly high-quality articles about sustainable technology, open source and the future of computing – delivered straight to your inbox.",
+      "subtitle": "Articles on AI, robotics and open software, straight to your inbox.",
       "free": "100% free",
       "freeDesc": "No hidden costs",
       "noAds": "No ads",
@@ -5819,7 +5814,7 @@
     "missionStrip": {
       "ariaLabel": "Our impact",
       "anchor": "Every purchase keeps a device out of landfill.",
-      "subAnchor": "Circular economy for the age of intelligence.",
+      "subAnchor": "Abundance comes when many people can build.",
       "devicesRehomed": "devices rehomed",
       "co2Avoided": "CO₂ avoided",
       "methodologyLink": "How is this calculated?",
@@ -5917,7 +5912,7 @@
   "meta": {
     "meta": {},
     "tagline": "Intelligence, affordable for everyone.",
-    "description": "{orgName} makes access to intelligence affordable: curated tech, AI and robotics, fair repair, and a circular marketplace for tested pre-owned tech."
+    "description": "{orgName} makes access to intelligence affordable: computers for building, AI and robotics, Linux, workshops and a marketplace for used tech."
   },
   "projectsMeta": {
     "title": "Our Projects",
@@ -6976,7 +6971,7 @@
     },
     "workshops": {
       "pageTitle": "Workshops",
-      "pageDescription": "Approve and manage workshop proposals"
+      "pageDescription": "The programme on the website: create, change, set dates"
     },
     "analytics": {
       "pageTitle": "Analytics",
@@ -7632,6 +7627,10 @@
         "s0": "Create a task",
         "s1": "What do you know about evig?"
       }
+    },
+    "workshopProposals": {
+      "pageDescription": "Approve and manage workshop proposals",
+      "pageTitle": "Workshop proposals"
     }
   },
   "changelog": {
@@ -8732,6 +8731,134 @@
       "other": "Something else",
       "note": "Your message",
       "notePlaceholder": "What do you plan, and what is missing? Or: what would you like to give?"
+    }
+  },
+  "future": {
+    "meta": {
+      "title": "What’s coming: AI, robots and us",
+      "description": "What AI and robots do to work, ownership and truth, what evig does about it today, and what becomes of your own work."
+    },
+    "hero": {
+      "title": "Machines are learning to work. Time for abundance.",
+      "body": "AI and robots can make knowledge, work and things so cheap that there is enough for everyone. We want to get there faster, with as many people as possible building for themselves.",
+      "ctaWork": "Check my work",
+      "ctaLearn": "See the workshops"
+    },
+    "hand": {
+      "power": {
+        "title": "A new force.",
+        "body": "AI writes, calculates and codes. Robots are learning to grip, carry and clean. It is moving faster than schools, companies and laws."
+      },
+      "whose": {
+        "title": "In whose hands?",
+        "body": "If a few own the machines, a few get the benefit. If many own and understand them, work gets easier and ideas get cheaper."
+      },
+      "open": {
+        "title": "We want them to open.",
+        "body": "evig brings computers, open software and knowledge to people who would otherwise only watch."
+      },
+      "people": {
+        "title": "Progress gets built.",
+        "body": "It comes from people who try things instead of waiting for permission. The more of them there are, the faster it goes."
+      },
+      "everyone": {
+        "title": "Abundance for everyone.",
+        "body": "That is why evig exists."
+      }
+    },
+    "check": {
+      "title": "What becomes of your work?",
+      "lede": "Pick what your days are made of. A job rarely disappears all at once. It changes task by task.",
+      "pick": "Tasks",
+      "tasks": {
+        "write": "Writing texts and emails",
+        "care": "Caring for people",
+        "plan": "Planning and organising",
+        "translate": "Translating",
+        "craft": "Building and repairing",
+        "code": "Programming",
+        "data": "Entering data",
+        "teach": "Teaching",
+        "negotiate": "Negotiating",
+        "minutes": "Taking minutes",
+        "design": "Designing",
+        "cook": "Cooking and cleaning",
+        "research": "Researching",
+        "decide": "Taking responsibility",
+        "numbers": "Analysing numbers"
+      },
+      "outcomes": {
+        "machine": {
+          "title": "AI already does most of it",
+          "body": "Let it write the draft, then check it. The time you gain is your head start, if you begin early.",
+          "cta": "Your job is changing"
+        },
+        "both": {
+          "title": "Works best together",
+          "body": "You know what matters, AI is fast. Combine the two and you do alone what used to take a team.",
+          "cta": "AI in your job"
+        },
+        "person": {
+          "title": "Stays with you for now",
+          "body": "Hands, closeness and responsibility are hard to replace. Robots are getting closer all the same. Better to know them.",
+          "cta": "Understand robots"
+        }
+      },
+      "note": "Our own assessment as of December 2026, not a forecast."
+    },
+    "questions": {
+      "title": "Six questions that concern everyone.",
+      "lede": "What is happening, what evig does today and what we can’t do yet.",
+      "happening": "What is happening",
+      "today": "What evig does today",
+      "missing": "What we can’t do yet",
+      "work": {
+        "title": "What happens to my work?",
+        "happening": "AI takes over single tasks first, then whole processes. That includes jobs long considered safe: office work, translation, graphics, programming.",
+        "today": "We are building a programme where you practise on your own tasks, including for everyone whose job is changing right now.",
+        "cta": "See the programme",
+        "missing": "We don’t offer recognised retraining with a qualification."
+      },
+      "owners": {
+        "title": "Who owns the machines?",
+        "happening": "The strongest models run in the data centres of a few companies. If you only rent, you pay their price and live by their rules.",
+        "today": "We put together computers that run AI in your own home, with Linux and open software nobody can switch off on you.",
+        "cta": "See the computers",
+        "missing": "Open models on your own machine can do less than the best rented ones. That is enough for a lot, not for everything."
+      },
+      "access": {
+        "title": "And those who can’t afford it?",
+        "happening": "A good AI subscription and a fast computer cost money many people don’t have to spare. So the gap grows exactly where it is already wide.",
+        "today": "Used computers with new parts instead of expensive new ones. And a place where you can ask for support or offer it.",
+        "cta": "Support",
+        "missing": "evig is still being founded and has no money of its own to hand out. We bring people together."
+      },
+      "truth": {
+        "title": "What is still real?",
+        "happening": "Voices, faces and letters can be faked in seconds. Fraud gets more personal, and people believe the real thing less too.",
+        "today": "We are preparing an evening where you examine fakes and agree on a few simple rules with your family.",
+        "cta": "Real or fake?",
+        "missing": "No program recognises every fake reliably. Ours wouldn’t either."
+      },
+      "self": {
+        "title": "Do I still think for myself?",
+        "happening": "AI answers fast and sounds sure, even when it is wrong. Leave everything to it and you forget how to check. Tell it everything and you give a lot of yourself away.",
+        "today": "We show how AI can help you think instead of doing it for you, and how it runs without your data leaving the house.",
+        "cta": "AI on your own computer",
+        "missing": "We don’t have anything of our own for children and schools yet. If you want to build it with us, write to us."
+      },
+      "robots": {
+        "title": "How do we live with robots?",
+        "happening": "After the factories come warehouses, kitchens, care and the home. If you understand robots you can have a say, repair them and work with them.",
+        "today": "We support companies as they introduce them, and we are preparing a day where you control a robot yourself.",
+        "cta": "AI and robotics at work",
+        "missing": "We still have to buy the robot for that day. We can’t sell any yet."
+      }
+    },
+    "close": {
+      "title": "The future gets built. Build it with us.",
+      "body": "Learn with us, build with us or help others to do it.",
+      "ctaJoin": "Join in"
     }
   }
 }

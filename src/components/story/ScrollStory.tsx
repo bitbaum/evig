@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { MACHINE_FRAMES, machineFrame } from '@/config/machine';
-import { useMachineFrames } from './useMachineFrames';
+import { FILMS, filmFrame, type Film } from '@/config/films';
+import { useFilm } from './useFilm';
 
-export interface MachineChapter {
+export interface StoryChapter {
   id: string;
   from: number;
   to: number;
@@ -15,18 +15,17 @@ export interface MachineChapter {
 }
 
 /**
- * A used laptop that opens while you scroll, gets its new parts and comes back
- * to life. The scroll position is the only clock: stop and it stops, go back
- * and it closes again.
+ * A film the reader plays by scrolling, with words at their moments. The scroll
+ * position is the only clock: stop and it stops, go back and it runs back.
  *
  * Without scripts, or for someone who asked for less motion, it is a picture
  * and a list (`ui-machine` in globals.css).
  */
-export function MachineStory({ chapters }: { chapters: MachineChapter[] }) {
+export function ScrollStory({ film, chapters }: { film: Film; chapters: StoryChapter[] }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
-  const show = useMachineFrames(canvas);
+  const show = useFilm(film, canvas);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -66,7 +65,7 @@ export function MachineStory({ chapters }: { chapters: MachineChapter[] }) {
     <section ref={section} className="dark ui-machine">
       <div className="ui-machine-stage">
         <Image
-          src={machineFrame(MACHINE_FRAMES - 1, true)}
+          src={filmFrame(film, FILMS[film].still, true)}
           alt=""
           width={1440}
           height={900}

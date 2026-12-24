@@ -28,6 +28,41 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-12-0',
+    version: '0.12.0',
+    date: '2026-12-24',
+    title: {
+      de: 'Was jetzt kommt',
+      en: 'What’s coming',
+    },
+    changes: [
+      {
+        de: 'Auf «Was jetzt kommt» steht, was KI und Roboter mit Arbeit, Besitz und Wahrheit machen, was evig heute tut und was wir noch nicht können. Beim Scrollen öffnet sich eine Roboterhand.',
+        en: '“What’s coming” says what AI and robots do to work, ownership and truth, what evig does today and what we can’t do yet. A robot hand opens as you scroll.',
+      },
+      {
+        de: 'Wähle, woraus deine Arbeit besteht, und du siehst, was KI davon übernimmt, was ihr zusammen macht und was bei dir bleibt.',
+        en: 'Pick what your work is made of and see what AI takes over, what you do together and what stays with you.',
+      },
+      {
+        de: 'Zehn Workshops stehen im Programm, von «KI ohne Vorwissen» bis «Roboter verstehen und steuern». Termine und Preise folgen; du kannst dein Interesse schon melden.',
+        en: 'Ten workshops are in the programme, from “AI from scratch” to “Understand and control robots”. Dates and prices will follow; you can already say you’re interested.',
+      },
+      {
+        de: 'Das Team legt Workshops jetzt auf einer Seite an, mit Preis, Termin und Ort. Ein Satz an die KI füllt das Formular aus.',
+        en: 'The team now creates workshops on one page, with price, date and place. One sentence to the AI fills in the form.',
+      },
+      {
+        de: 'evig sagt klarer, wofür es steht: schnellerer Fortschritt und Überfluss für alle, mit KI und Robotik. Auf der Spendenseite kannst du auch nach einer Spende in Bitcoin fragen.',
+        en: 'evig says more clearly what it stands for: faster progress and abundance for everyone, with AI and robotics. On the donation page you can also ask about giving in Bitcoin.',
+      },
+      {
+        de: 'Lange Wörter sprengen auf dem Handy keine Überschrift mehr.',
+        en: 'Long words no longer break headings on a phone.',
+      },
+    ],
+  },
+  {
     id: 'v0-11-0',
     version: '0.11.0',
     date: '2026-12-24',

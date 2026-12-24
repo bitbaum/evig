@@ -3,8 +3,8 @@
  * of this computer, then Intel's denoiser. Only for making pictures; the site
  * serves the finished files in public/home.
  *
- *   node scripts/pictures/render.mjs machine <out dir> [--from 0 --to 95] [--size 1440x900] [--spp 24]
- *   node scripts/pictures/render.mjs <scene: 0…6, bench, tower, stick> <out file> [--size …] [--spp …] [--exposure 1]
+ *   node scripts/pictures/render.mjs <machine | hand> <out dir> [--from 0 --to 95] [--size 1440x900] [--spp 24]
+ *   node scripts/pictures/render.mjs <scene: 0…6, bench, tower, stick, robots, reach> <out file> [--size …] [--spp …] [--exposure 1]
  *
  * Needs OIDN (path of oidnDenoise), BROWSER (a Chromium) and SCREEN (the
  * picture on the laptop's screen, a PNG).
@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 import sharp from 'sharp';
-import { FRAMES, machineAt, STILLS } from './machine-timeline.mjs';
+import { FRAMES, handAt, machineAt, STILLS } from './machine-timeline.mjs';
 
 const [scene, out, ...rest] = process.argv.slice(2);
 const option = (name, fallback) => {
@@ -180,11 +180,15 @@ async function picture(uniforms, file) {
   console.log(path.basename(file), `${drawn - started} ms drawn, ${Date.now() - drawn} ms cleaned`);
 }
 
-if (scene === 'machine') {
+const SEQUENCES = { machine: machineAt, hand: handAt };
+if (SEQUENCES[scene]) {
   mkdirSync(out, { recursive: true });
   const step = Number(option('step', 1));
   for (let i = Number(option('from', 0)); i <= Number(option('to', FRAMES - 1)); i += step)
-    await picture(machineAt(i / (FRAMES - 1)), path.join(out, `${String(i).padStart(3, '0')}.png`));
+    await picture(
+      SEQUENCES[scene](i / (FRAMES - 1)),
+      path.join(out, `${String(i).padStart(3, '0')}.png`),
+    );
 } else {
   await picture(STILLS[scene] ?? { uScene: Number(scene) }, out);
 }

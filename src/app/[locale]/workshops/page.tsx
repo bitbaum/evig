@@ -7,7 +7,7 @@ import { eq, desc, asc, inArray, sql, and } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { auth } from '@/auth';
 import WorkshopBrowseClient from './WorkshopBrowseClient';
-import { formatDurationDe } from './[slug]/data';
+import { formatDuration } from './[slug]/data';
 import type { WorkshopWithInstances } from '@/components/workshops/types';
 import { type WorkshopInstanceStatus, WORKSHOP_INSTANCE_STATUS } from '@/config/workshops';
 import { WORKSHOP_REGISTRATION_STATUS } from '@/config/workshop-registration-status';
@@ -51,9 +51,9 @@ async function getWorkshopsWithInstances(locale: string): Promise<WorkshopWithIn
         level: workshops.level,
         title_i18n: workshops.titleI18n,
         description_i18n: workshops.descriptionI18n,
+        short_description: workshops.shortDescription,
+        short_description_i18n: workshops.shortDescriptionI18n,
         duration_i18n: workshops.durationI18n,
-        level_i18n: workshops.levelI18n,
-        category_i18n: workshops.categoryI18n,
         max_participants: workshops.maxParticipants,
         price_cents: workshops.priceCents,
         is_active: workshops.isActive,
@@ -136,13 +136,15 @@ async function getWorkshopsWithInstances(locale: string): Promise<WorkshopWithIn
       id: w.id,
       slug: w.slug,
       title: pickI18n(w.title, w.title_i18n, locale) ?? w.title,
-      description: pickI18n(w.description, w.description_i18n, locale),
-      category: pickI18n(w.category, w.category_i18n, locale),
+      description:
+        pickI18n(w.short_description, w.short_description_i18n, locale) ??
+        pickI18n(w.description, w.description_i18n, locale),
+      category: w.category,
       duration:
-        pickI18n(w.duration, w.duration_i18n, locale) ?? formatDurationDe(w.duration_minutes),
-      level: pickI18n(w.level, w.level_i18n, locale),
+        pickI18n(w.duration, w.duration_i18n, locale) ?? formatDuration(w.duration_minutes, locale),
+      level: w.level,
       max_participants: w.max_participants ?? 12,
-      price_cents: w.price_cents ?? 0,
+      price_cents: w.price_cents,
       is_active: w.is_active ?? true,
       created_at: w.created_at ?? '',
       updated_at: w.updated_at ?? '',

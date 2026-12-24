@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MACHINE_PARTS } from '@/config/machine';
 import { cn } from '@/lib/utils';
-import { useMachineFrames } from './useMachineFrames';
+import { useFilm } from '@/components/story/useFilm';
 
 export interface MachinePart {
   id: string;
@@ -18,7 +18,7 @@ export interface MachinePart {
 /** Name a part and the machine opens to it. */
 export function MachineParts({ parts }: { parts: MachinePart[] }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const show = useMachineFrames(canvas);
+  const show = useFilm('machine', canvas);
   const now = useRef(0);
   const [active, setActive] = useState(parts[0].id);
 

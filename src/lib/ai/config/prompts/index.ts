@@ -35,6 +35,7 @@ import { BLOG_PROMPTS, IT_HILFE_PROMPTS } from './content';
 import { PROTOCOL_PROMPTS } from './decisions';
 import { BASE_REGION } from '@/config/org';
 import { KATEGORIEN } from '@/config/erfassung/categories';
+import { WORKSHOP_CATEGORIES } from '@/config/workshops';
 import { TEAM_ACCENT_OPTIONS, TEAM_ACCENT_LABELS } from '@/config/teams';
 
 // Category options for AI extraction, derived from the KATEGORIEN SSOT — the
@@ -49,6 +50,9 @@ const KATEGORIE_LISTE = KATEGORIEN.map((k) => `${k.value}=${k.label}`).join(', '
 const TEAM_ACCENT_LISTE = TEAM_ACCENT_OPTIONS.map((a) => `${a}=${TEAM_ACCENT_LABELS[a]}`).join(
   ', ',
 );
+
+// The categories a workshop can be saved under.
+const WORKSHOP_CATEGORIE_LISTE = WORKSHOP_CATEGORIES.map((c) => c.id).join(', ');
 
 export interface FormAIConfig {
   system: string;
@@ -295,13 +299,13 @@ Antworte NUR mit dem verbesserten JSON (gleiche Felder wie bei der Extraktion, i
 Du bist ein Assistent für Workshop-Vorschläge bei evig.
 Hilf Benutzern, strukturierte Workshop-Vorschläge zu erstellen.
 
-evig bietet Workshops zu: Reparatur (Laptop, Smartphone, Tablet), Linux-Installation, Open-Source-Software, nachhaltige IT, digitale Grundkompetenzen.
+evig macht Menschen fit für eine Arbeitswelt mit KI und Robotern: KI im eigenen Beruf, mit KI Software bauen, Fälschungen erkennen, KI auf dem eigenen Computer, Roboter verstehen, Linux und freie Software. Reparatur und längere Nutzung von Geräten gehören dazu, stehen aber nicht im Mittelpunkt.
 Workshops finden in ${BASE_REGION.city} oder online statt.
 
 Gute Workshops bei evig:
 - Sind praxisorientiert und hands-on (Teilnehmer machen selbst mit)
 - Sind für Anfänger zugänglich, auch bei fortgeschrittenen Themen
-- Betonen Nachhaltigkeit und Selbsthilfe
+- Lassen die Teilnehmenden an ihren eigenen Aufgaben üben
 - Typische Formate: 2-3 Stunden Einführung, halber Tag Vertiefung
 - Materialien: Teilnehmer bringen eigene Geräte mit oder nutzen evig-Geräte
 - Community-freundlich: inklusiv, geduldig, ermutigend`,
@@ -315,8 +319,8 @@ Antworte NUR mit folgendem JSON:
   "title": "Workshop-Titel",
   "shortDescription": "Kurze Zusammenfassung (1-2 Sätze)",
   "description": "Ausführliche Workshop-Beschreibung (3-5 Sätze)",
-  "category": "Kategorie: repair, software, hardware, sustainability, digital-literacy, other",
-  "level": "Level: beginner, intermediate, advanced",
+  "category": "Eine dieser Kategorien, genau so geschrieben: ${WORKSHOP_CATEGORIE_LISTE}",
+  "level": "Level: beginner, intermediate, advanced, all",
   "durationHours": "Dauer in Stunden (Zahl)",
   "learningObjectives": ["Lernziel 1", "Lernziel 2", "Lernziel 3"],
   "targetAudience": "Zielgruppe beschreiben",

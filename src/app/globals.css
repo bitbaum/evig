@@ -706,6 +706,13 @@
     }
   }
 }
+@utility ui-work-outcome {
+  /* A pile nobody has put anything on steps back. */
+  transition: opacity 420ms ease-out;
+  &[data-empty='true'] {
+    opacity: 0.45;
+  }
+}
 @utility ui-fold {
   /* Opens to its own height. */
   display: grid;

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import { apiFetch } from '@/lib/api/client';
+import { ROUTES } from '@/config/routes';
 import { formatDateShort } from '@/lib/date-formats';
 import Heading from '@/components/admin/AdminHeading';
 import { Card } from '@/components/ui/card';
@@ -67,7 +68,10 @@ export function WorkshopProposalsSection() {
         <Heading level={2} className="font-semibold text-text-primary">
           Workshop-Vorschläge
         </Heading>
-        <Link href="/admin/workshops" className="text-sm text-action hover:underline">
+        <Link
+          href={ROUTES.admin.workshopsProposals}
+          className="text-sm text-action hover:underline"
+        >
           Alle Workshops →
         </Link>
       </div>

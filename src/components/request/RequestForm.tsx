@@ -62,6 +62,7 @@ export function RequestForm({
   questions,
   noteLabel,
   notePlaceholder,
+  noteOptional = false,
 }: {
   /** Id of the section this form stands in. */
   anchor: string;
@@ -70,6 +71,8 @@ export function RequestForm({
   questions: RequestQuestion[];
   noteLabel: string;
   notePlaceholder: string;
+  /** The choices alone already say enough. */
+  noteOptional?: boolean;
 }) {
   const t = useTranslations('build.request');
   const [answers, setAnswers] = useState(() =>
@@ -137,7 +140,7 @@ export function RequestForm({
           onChange={(value) => setAnswers((current) => ({ ...current, [id]: value }))}
         />
       ))}
-      <FormField label={noteLabel} htmlFor={`${anchor}-note`} required>
+      <FormField label={noteLabel} htmlFor={`${anchor}-note`} required={!noteOptional}>
         <Textarea
           id={`${anchor}-note`}
           value={note}
@@ -145,7 +148,7 @@ export function RequestForm({
           placeholder={notePlaceholder}
           rows={4}
           maxLength={4000}
-          required
+          required={!noteOptional}
         />
       </FormField>
       <FormField label={t('email')} htmlFor={`${anchor}-email`} required>

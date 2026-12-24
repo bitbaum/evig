@@ -62,9 +62,9 @@ export const ROUTES = {
     hrApplication: (id: string) => `/admin/hr/applications/${id}`,
     tasksForUser: (userId: string) => `/admin/tasks?assigned_to=${encodeURIComponent(userId)}`,
     workshops: '/admin/workshops',
-    // Workshop creation happens via the proposal flow on the workshops admin
-    // home — there is no standalone create form.
-    workshopsNew: '/admin/workshops',
+    workshopsNew: '/admin/workshops/new',
+    workshop: (id: string) => `/admin/workshops/${id}`,
+    workshopsProposals: '/admin/workshops/proposals',
     workshopsInstances: '/admin/workshops/instances',
     workshopInstance: (id: string) => `/admin/workshops/instances/${id}`,
     workshopProposal: (id: string) => `/admin/workshops/proposals/${id}`,
@@ -132,6 +132,7 @@ export const ROUTES = {
     blog: '/blog',
     blogPost: (slug: string) => `/blog/${slug}`,
     blogSubmit: '/blog/submit',
+    future: '/future',
     workshops: '/workshops',
     workshopsPropose: '/workshops/propose',
     /** evig's own projects showcase (SSOT: src/config/evig-projects.ts). */

@@ -8,15 +8,14 @@ import WorkshopReviews from '@/components/workshops/WorkshopReviews';
 import WorkshopMaterials from '@/components/workshops/WorkshopMaterials';
 import Heading from '@/components/ui/Heading';
 import { getTranslations } from 'next-intl/server';
-import { PageShell } from '@/components/layout/PageShell';
+import { RequestForm } from '@/components/request/RequestForm';
+import { ROUTES } from '@/config/routes';
 import { getWorkshop, getWorkshopInstances } from './data';
-import {
-  WorkshopHeader,
-  WorkshopDetailsCard,
-  WorkshopInstancesList,
-  WorkshopStatsCard,
-  NoUpcomingDatesNotice,
-} from './sections';
+import { WorkshopHeader, WorkshopAbout, WorkshopInstancesList } from './sections';
+
+const INTEREST = 'interest';
+const PLACES = ['online', 'zurich', 'yours'] as const;
+const TIMES = ['evening', 'saturday', 'weekday'] as const;
 
 interface Props {
   params: Promise<{ slug: string; locale: string }>;
@@ -25,7 +24,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params;
   const t = await getTranslations({ locale, namespace: 'workshops' });
-  const workshop = await getWorkshop(slug);
+  const workshop = await getWorkshop(slug, locale);
 
   if (!workshop) {
     return {
@@ -49,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function WorkshopDetailPage({ params }: Props) {
   const { slug, locale } = await params;
   const t = await getTranslations({ locale, namespace: 'workshops' });
-  const workshop = await getWorkshop(slug);
+  const workshop = await getWorkshop(slug, locale);
 
   if (!workshop) notFound();
 
@@ -71,7 +70,8 @@ export default async function WorkshopDetailPage({ params }: Props) {
     duration: workshop.duration,
     level: workshop.level,
     max_participants: workshop.max_participants,
-    price_cents: workshop.price_cents,
+    // A workshop with a date has a price; the team's form and API insist on it.
+    price_cents: workshop.price_cents ?? 0,
     is_active: workshop.is_active,
     created_at: workshop.created_at,
     updated_at: workshop.updated_at,
@@ -81,11 +81,11 @@ export default async function WorkshopDetailPage({ params }: Props) {
     <>
       <WorkshopHeader workshop={workshop} categoryName={categoryName} t={t} />
 
-      <PageShell maxWidth="4xl" py="py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="ui-public-column py-16 sm:py-20">
+        <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           {/* Main column */}
-          <div className="lg:col-span-2 space-y-8">
-            <WorkshopDetailsCard workshop={workshop} categoryName={categoryName} t={t} />
+          <div className="space-y-14">
+            <WorkshopAbout workshop={workshop} t={t} />
             <WorkshopInstancesList
               instances={upcomingInstances}
               fallbackMax={workshop.max_participants}
@@ -100,34 +100,57 @@ export default async function WorkshopDetailPage({ params }: Props) {
                 <WorkshopRegistrationForm workshop={workshopForForm} instance={nextInstance} />
               </div>
             ) : (
-              <NoUpcomingDatesNotice t={t} />
+              <div id={INTEREST} className="card-shell scroll-mt-20 p-6 sm:p-8">
+                <h2 className="ui-public-card-title">{t('interest.title')}</h2>
+                <p className="mt-2 mb-8 text-text-secondary">{t('interest.lede')}</p>
+                <RequestForm
+                  anchor={INTEREST}
+                  page={`${ROUTES.public.workshops}/${workshop.slug}`}
+                  subject={workshop.title}
+                  questions={[
+                    {
+                      id: 'where',
+                      label: t('interest.where'),
+                      initial: 'zurich',
+                      options: PLACES.map((id) => ({ value: id, label: t(`places.${id}.title`) })),
+                    },
+                    {
+                      id: 'when',
+                      label: t('interest.when'),
+                      initial: 'evening',
+                      options: TIMES.map((id) => ({ value: id, label: t(`interest.${id}`) })),
+                    },
+                  ]}
+                  noteLabel={t('interest.note')}
+                  notePlaceholder={t('interest.notePlaceholder')}
+                  noteOptional
+                />
+              </div>
             )}
 
-            <WorkshopStatsCard
-              workshop={workshop}
-              categoryName={categoryName}
-              upcomingCount={upcomingInstances.length}
-              t={t}
-            />
+            {/* Neither exists before a workshop has taken place once. */}
+            {instances.length > 0 && (
+              <>
+                <div className="card-shell p-6">
+                  <Eyebrow as="div">{t('detail.materials').toUpperCase()}</Eyebrow>
+                  <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
+                    {t('detail.materials')}
+                  </Heading>
+                  <WorkshopMaterials workshopSlug={workshop.slug} />
+                </div>
 
-            <div className="card-shell p-6">
-              <Eyebrow as="div">{t('detail.materials').toUpperCase()}</Eyebrow>
-              <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
-                {t('detail.materials')}
-              </Heading>
-              <WorkshopMaterials workshopSlug={workshop.slug} />
-            </div>
-
-            <div className="card-shell p-6">
-              <Eyebrow as="div">{t('detail.reviews').toUpperCase()}</Eyebrow>
-              <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
-                {t('detail.reviews')}
-              </Heading>
-              <WorkshopReviews workshopSlug={workshop.slug} />
-            </div>
+                <div className="card-shell p-6">
+                  <Eyebrow as="div">{t('detail.reviews').toUpperCase()}</Eyebrow>
+                  <Heading level={3} className="font-semibold text-text-primary mt-3 mb-4">
+                    {t('detail.reviews')}
+                  </Heading>
+                  <WorkshopReviews workshopSlug={workshop.slug} />
+                </div>
+              </>
+            )}
           </div>
         </div>
-      </PageShell>
+      </div>
     </>
   );
 }

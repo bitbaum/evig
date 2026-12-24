@@ -38,6 +38,7 @@ const STATIC_PAGES: Array<{
   { path: R.access, priority: 0.8, changeFrequency: 'monthly' },
   { path: R.builders, priority: 0.9, changeFrequency: 'weekly' },
   { path: R.marketplace, priority: 0.9, changeFrequency: 'daily' },
+  { path: R.future, priority: 0.9, changeFrequency: 'monthly' },
   { path: R.workshops, priority: 0.8, changeFrequency: 'weekly' },
   { path: R.blog, priority: 0.8, changeFrequency: 'daily' },
   { path: '/services', priority: 0.8, changeFrequency: 'monthly' },
