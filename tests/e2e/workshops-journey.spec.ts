@@ -60,15 +60,8 @@ test.describe('Workshops dual-persona journey', () => {
         await expect(openRegister).toBeVisible({ timeout: 15_000 });
         await openRegister.click();
 
-        const submitRegister = page.getByRole('button', { name: 'Anmelden', exact: true });
-        await expect(submitRegister).toBeVisible({ timeout: 15_000 });
-        await submitRegister.click();
-
-        await expect(
-          page.getByText(/Erfolgreich angemeldet|angemeldet|Bestätigung/i).first(),
-        ).toBeVisible({
-          timeout: 30_000,
-        });
+        // One click registers; a free workshop has no second step.
+        await expect(page.getByText('Erfolgreich angemeldet!')).toBeVisible({ timeout: 30_000 });
 
         const afterRegister = await getRegistrationForInstance(page.request, instance.id);
         if (!afterRegister.registration?.id) {
