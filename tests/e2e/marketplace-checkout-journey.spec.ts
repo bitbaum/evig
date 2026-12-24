@@ -54,11 +54,21 @@ test.describe('Marketplace dual-persona checkout journey', () => {
       // 2. Admin (buyer) sees buy CTA on listing detail
       await loginWithCredentials(page, `/marketplace/${listingId}`, buyer.email, buyer.password);
       const buyNow = page.getByRole('button', { name: /Jetzt kaufen|Buy now/i });
-      await expect(buyNow).toBeVisible({ timeout: 15000 });
-      await buyNow.click();
-      await page.waitForURL(new RegExp(`/marketplace/checkout/${listingId}`), {
-        timeout: 15000,
-      });
+      // Without a payment provider the button would only lead to an error, so the
+      // page offers the message to the seller instead.
+      const { data } = await (await page.request.get('/api/payments/providers?escrow=1')).json();
+      if (data.providers.length > 0) {
+        await expect(buyNow).toBeVisible({ timeout: 15000 });
+        await buyNow.click();
+        await page.waitForURL(new RegExp(`/marketplace/checkout/${listingId}`), {
+          timeout: 15000,
+        });
+      } else {
+        await expect(
+          page.getByRole('button', { name: /Frage stellen|Ask a question/i }),
+        ).toBeVisible({ timeout: 15000 });
+        await expect(buyNow).toHaveCount(0);
+      }
 
       // 2b. Public Q&A — buyer asks, seller answers
       await loginWithCredentials(page, `/marketplace/${listingId}`, buyer.email, buyer.password);

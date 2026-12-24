@@ -220,9 +220,10 @@ async function seed() {
       [userId, adminId],
     );
 
-    await client.query(`DELETE FROM listings WHERE seller_id = $1 AND title = 'E2E Seed Listing'`, [
-      userId,
-    ]);
+    await client.query(
+      `DELETE FROM listings WHERE seller_id = $1 AND title IN ('E2E Seed Listing', 'E2E Shop Device')`,
+      [userId],
+    );
     await client.query(
       `
         INSERT INTO service_types (
@@ -419,6 +420,20 @@ async function seed() {
           'secure',
           'active',
           false,
+          NOW()
+        ),
+        (
+          $1,
+          'E2E Shop Device',
+          'Sold by the shop itself, for the order journey.',
+          1,
+          '99',
+          'good',
+          'pickup',
+          'Zurich',
+          'secure',
+          'active',
+          true,
           NOW()
         )
         ON CONFLICT DO NOTHING
