@@ -143,6 +143,7 @@ export function CartPageClient({ onlinePayment }: { onlinePayment: boolean }) {
     }
     clear();
     setOrdered(true);
+    window.scrollTo({ top: 0 });
   };
 
   if (ordered) {

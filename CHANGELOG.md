@@ -2,6 +2,15 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.10.0] - 2026-12-24
+
+- **Shop, find a repair, ask.**
+- The marketplace is redesigned: large pictures, devices with a photo first, key specs at a glance and filters that stay out of the way.
+- You can now order evig devices without an account. You send the order, and we get back to you by email.
+- Repair near you: a map of repair shops, repair cafés and computer shops across Switzerland, searchable by town and postcode. The data comes from OpenStreetMap.
+- You can now ask the assistant without signing in.
+- Requests and orders now reach us in one inbox, and we answer straight from it.
+
 ## [0.9.0] - 2026-12-24
 
 - **Computers for people who build.**

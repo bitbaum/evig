@@ -212,7 +212,8 @@ export function useMarketplaceListings(
     // Data
     listings,
     pagination,
-    isLoading,
+    // SWR says «loading» while it refreshes a first page that is already here.
+    isLoading: isLoading && !data,
     error,
     // Filters
     filters: {

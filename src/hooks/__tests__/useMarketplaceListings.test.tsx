@@ -39,7 +39,7 @@ vi.mock('@/config/marketplace', () => ({
 import type { ReactNode } from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { SWRConfig } from 'swr';
-import { useMarketplaceListings } from '../useMarketplaceListings';
+import { useMarketplaceListings, type ListingsPage } from '../useMarketplaceListings';
 
 // Fresh SWR cache per render — no cross-test cache leaks, no dedupe window.
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -85,6 +85,17 @@ describe('useMarketplaceListings — initial state', () => {
     expect(result.current.filters.category).toBe('');
     expect(result.current.filters.sort).toBe('featured');
     expect(result.current.hasActiveFilters).toBe(false);
+  });
+
+  it('shows the first page from the server at once, while it refreshes', () => {
+    mockApiFetch.mockReturnValue(new Promise(() => {}));
+    const page = {
+      items: [{ id: 'a' }],
+      pagination: { total: 1, limit: 20, offset: 0 },
+    } as unknown as ListingsPage;
+    const { result } = renderHook(() => useMarketplaceListings({}, page), { wrapper });
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.listings).toHaveLength(1);
   });
 
   it('triggers initial fetch on mount', async () => {

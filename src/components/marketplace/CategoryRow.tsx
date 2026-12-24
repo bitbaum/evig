@@ -24,7 +24,7 @@ export function CategoryRow({
           key={category || 'all'}
           active={value === category}
           onClick={() => onChange(category)}
-          className="min-h-11 px-5"
+          className="min-h-11 px-4"
         >
           {t(`categories.${category || 'all'}` as never)}
         </FilterPill>

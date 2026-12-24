@@ -50,13 +50,20 @@ export default async function InboxPage({
       iconColor="blue"
       actions={open.length > 0 && <CopyOpenMessages messages={open} />}
     >
+      {/* adminkit's own sentence points to its health page, which evig does not have. */}
+      {failed && (
+        <p role="alert" className="mb-4 text-sm font-semibold text-error-600">
+          Die Antwort ging nicht raus. Die Nachricht bleibt offen: Schreib direkt an die Adresse
+          unten.
+        </p>
+      )}
       <Inbox
         product={ORG.name}
         lang="de"
         items={rows.map(toInboxItem)}
         reply={sendReply}
         setDone={setDone}
-        notice={sent ? 'sent' : failed ? 'failed' : undefined}
+        notice={sent ? 'sent' : undefined}
       />
     </AdminPageWrapper>
   );

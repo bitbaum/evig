@@ -2,6 +2,7 @@
 // due to React-null circular dep in SSR bundle during parallel static generation workers.
 export const dynamic = 'force-dynamic';
 
+import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { PictureSection } from '@/components/home/PictureSection';
@@ -13,6 +14,9 @@ import { logger } from '@/lib/logger';
 import { browseListings } from '@/lib/marketplace/browse-listings';
 import { ListingsQuerySchema } from '@/lib/schemas';
 import MarketplacePageClient from './MarketplacePageClient';
+
+/** Longer than this and the page opens without waiting for the devices. */
+const FIRST_PAGE_WAIT_MS = 1500;
 
 /** The first page of devices is in the document, so the shop opens with goods in it. */
 async function firstPage(search: {
@@ -29,8 +33,12 @@ async function firstPage(search: {
   });
   if (!query.success) return undefined;
   try {
+    const page = await Promise.race([
+      browseListings(query.data),
+      new Promise<undefined>((resolve) => setTimeout(resolve, FIRST_PAGE_WAIT_MS)),
+    ]);
     // Through JSON, as the browser would get it from /api/listings.
-    return JSON.parse(JSON.stringify(await browseListings(query.data)));
+    return page && JSON.parse(JSON.stringify(page));
   } catch (error) {
     // The page still opens and reads the devices itself.
     logger.warn('Shop: first page could not be read on the server', { error });
@@ -65,7 +73,9 @@ export default async function MarketplacePage({
         </div>
       </section>
       {/* The devices come first; why buying one matters closes the page. */}
-      <MissionStrip />
+      <Suspense fallback={null}>
+        <MissionStrip />
+      </Suspense>
     </>
   );
 }

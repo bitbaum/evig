@@ -28,6 +28,37 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-10-0',
+    version: '0.10.0',
+    date: '2026-12-24',
+    title: {
+      de: 'Einkaufen, reparieren lassen, fragen',
+      en: 'Shop, find a repair, ask',
+    },
+    changes: [
+      {
+        de: 'Der Marktplatz ist neu gestaltet: grosse Bilder, Geräte mit Foto zuerst, technische Daten auf einen Blick und Filter, die nicht im Weg sind.',
+        en: 'The marketplace is redesigned: large pictures, devices with a photo first, key specs at a glance and filters that stay out of the way.',
+      },
+      {
+        de: 'Geräte von evig kannst du jetzt ohne Konto bestellen. Du schickst die Bestellung ab, und wir melden uns per E-Mail.',
+        en: 'You can now order evig devices without an account. You send the order, and we get back to you by email.',
+      },
+      {
+        de: 'Reparatur in deiner Nähe: eine Karte mit Werkstätten, Repair Cafés und Computerläden in der ganzen Schweiz, durchsuchbar nach Ort und Postleitzahl. Die Angaben stammen von OpenStreetMap.',
+        en: 'Repair near you: a map of repair shops, repair cafés and computer shops across Switzerland, searchable by town and postcode. The data comes from OpenStreetMap.',
+      },
+      {
+        de: 'Den Assistenten kannst du jetzt fragen, ohne dich anzumelden.',
+        en: 'You can now ask the assistant without signing in.',
+      },
+      {
+        de: 'Anfragen und Bestellungen landen bei uns in einem Posteingang, aus dem wir direkt antworten.',
+        en: 'Requests and orders now reach us in one inbox, and we answer straight from it.',
+      },
+    ],
+  },
+  {
     id: 'v0-9-0',
     version: '0.9.0',
     date: '2026-12-24',
