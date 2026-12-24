@@ -97,3 +97,17 @@ export function computeDiscount(
   if (discountCents <= 0) return { ok: false, reason: 'zero_discount' };
   return { ok: true, discountCents };
 }
+
+/** User-facing German message for an invalid-code reason. */
+export const PROMO_INVALID_MESSAGES: Record<PromoInvalidReason, string> = {
+  not_found: 'Dieser Code ist ungültig.',
+  inactive: 'Dieser Code ist nicht mehr aktiv.',
+  not_yet_valid: 'Dieser Code ist noch nicht gültig.',
+  expired: 'Dieser Code ist abgelaufen.',
+  wrong_scope: 'Dieser Code gilt nicht für diesen Einkauf.',
+  below_min_order: 'Der Mindestbestellwert für diesen Code ist nicht erreicht.',
+  usage_limit_reached: 'Dieser Code wurde bereits vollständig eingelöst.',
+  per_user_limit_reached: 'Du hast diesen Code bereits eingelöst.',
+  no_balance: 'Dieses Guthaben ist aufgebraucht.',
+  zero_discount: 'Dieser Code ergibt keinen Rabatt für diesen Einkauf.',
+};

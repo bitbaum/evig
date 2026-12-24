@@ -129,7 +129,7 @@ vi.mock('@/lib/logger', () => ({
   logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() },
 }));
 
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { GET } from '../route';
 
 const MOCK_REPAIRER_SESSION = {
@@ -255,15 +255,13 @@ beforeEach(() => {
 describe('GET /api/repairer/dashboard — authentication', () => {
   it('returns 401 when no session', async () => {
     mockAuth.mockResolvedValueOnce(null);
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(401);
   });
 
   it('returns 401 when user has no session.user', async () => {
     mockAuth.mockResolvedValueOnce({ expires: '2027-01-01' });
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(401);
   });
 
@@ -272,8 +270,7 @@ describe('GET /api/repairer/dashboard — authentication', () => {
       user: { id: 'user-2', email: 'customer@example.com', role: 'customer', isStaff: false },
       expires: '2027-01-01',
     });
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(401);
   });
 });
@@ -285,8 +282,7 @@ describe('GET /api/repairer/dashboard — authentication', () => {
 describe('GET /api/repairer/dashboard — success', () => {
   it('returns 200 with dashboard data for repairer role', async () => {
     setupSuccessSelectMocks();
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body.success).toBe(true);
@@ -298,15 +294,13 @@ describe('GET /api/repairer/dashboard — success', () => {
   it('returns 200 for staff user', async () => {
     mockAuth.mockResolvedValueOnce(MOCK_STAFF_SESSION);
     setupSuccessSelectMocks();
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(200);
   });
 
   it('returns correct stats shape', async () => {
     setupSuccessSelectMocks();
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     const body = await response.json();
     const { stats } = body.data;
     expect(typeof stats.totalBookings).toBe('number');
@@ -320,8 +314,7 @@ describe('GET /api/repairer/dashboard — success', () => {
 
   it('converts price_charged_cents to CHF in bookings', async () => {
     setupSuccessSelectMocks();
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     const body = await response.json();
     // 8000 cents = 80 CHF
     expect(body.data.bookings[0].price).toBe(80);
@@ -329,8 +322,7 @@ describe('GET /api/repairer/dashboard — success', () => {
 
   it('converts total_revenue cents to CHF in stats', async () => {
     setupSuccessSelectMocks();
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     const body = await response.json();
     // 50000 cents = 500 CHF
     expect(body.data.stats.totalRevenue).toBe(500);
@@ -340,8 +332,7 @@ describe('GET /api/repairer/dashboard — success', () => {
     mockSelect.mockImplementation(() => {
       throw new Error('DB error');
     });
-    const req = new NextRequest('http://localhost/api/repairer/dashboard');
-    const response = await GET(req);
+    const response = await GET();
     expect(response.status).toBe(500);
     const body = await response.json();
     expect(body.success).toBe(false);

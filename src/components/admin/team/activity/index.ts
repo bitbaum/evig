@@ -14,7 +14,6 @@ export { CreateHelpRequestModal } from './CreateHelpRequestModal';
 
 // Hooks
 export { useActivityStream } from './useActivityStream';
-export { useActivityUpdates } from './useActivityUpdates';
 export { useHelpRequests, useHelpRequestMutations } from './useHelpRequests';
 export { useCurrentFocus } from './useCurrentFocus';
 export { useDigest } from './useDigest';
