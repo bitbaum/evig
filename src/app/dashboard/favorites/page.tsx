@@ -5,7 +5,7 @@ import { useSwrFetch } from '@/lib/api/swr';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Heart, Loader2, AlertCircle, RefreshCw, MapPin } from 'lucide-react';
 import { ListingImage } from '@/components/marketplace/ListingImage';
 import { useTranslations } from 'next-intl';

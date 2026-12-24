@@ -7,7 +7,7 @@
  * single most-important thing to surface, since the user has to act on them.
  */
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { TIMECARD_STATUS_COLORS, TIMECARD_STATUSES } from '@/config/timecards';
 import type { TimecardStatus } from '@/config/timecards';

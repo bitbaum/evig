@@ -17,5 +17,4 @@ export const MACHINE_PARTS = [
 ] as const;
 
 /** From here on the machine is whole again and its screen comes on. */
-export const MACHINE_OPENS_AT = 0.07;
 export const MACHINE_DONE_AT = 0.9;

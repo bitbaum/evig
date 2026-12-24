@@ -1,6 +1,3 @@
-// SSR only — lucide-react in server component scope causes React-null in certain Turbopack SSG bundles
-export const dynamic = 'force-dynamic';
-
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import React from 'react';
 import { Metadata } from 'next';

@@ -161,11 +161,23 @@ const eslintConfig = [
       'no-console': 'off',
     },
   },
-  // Public locale routes: same strict rules (kept explicit for clarity in reviews).
   {
-    files: ['src/app/[locale]/**/*.{ts,tsx}'],
+    // next/link knows nothing of languages: a French visitor who follows one
+    // lands on the German page. 45 files had it on 2026-12-24.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/i18n/navigation.tsx', 'src/app/error.tsx', 'src/**/admin/**'],
     rules: {
-      'no-restricted-syntax': ['error', ...DESIGN_SYSTEM_SYNTAX],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              message: "Use { Link } from '@/i18n/navigation': it keeps the visitor's language.",
+            },
+          ],
+        },
+      ],
     },
   },
   {

@@ -3,7 +3,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { ExternalLink, MapPin, Package, Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';

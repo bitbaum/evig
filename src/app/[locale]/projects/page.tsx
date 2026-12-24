@@ -1,7 +1,3 @@
-// SSR only — lucide-react in server component scope can cause React-null in
-// certain Turbopack SSG bundles (same guard as /space, /transparenz/kennzahlen).
-export const dynamic = 'force-dynamic';
-
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';

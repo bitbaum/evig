@@ -86,9 +86,8 @@ export function Header({
     if (event.key !== 'ArrowDown') return;
     event.preventDefault();
     show(nameKey);
-    requestAnimationFrame(() =>
-      ref.current?.querySelector<HTMLElement>('#header-menu a[href]')?.focus(),
-    );
+    // The links can take focus once the panel has started to unfold.
+    setTimeout(() => ref.current?.querySelector<HTMLElement>('#header-menu a[href]')?.focus(), 60);
   };
 
   const onPicture = OPENS_ON_PICTURE.includes(pathname) && atTop && !open;

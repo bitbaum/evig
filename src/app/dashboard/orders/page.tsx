@@ -5,7 +5,7 @@ import { useSwrFetch } from '@/lib/api/swr';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { ShoppingBag, Package, Loader2, ChevronLeft, ChevronRight } from 'lucide-react';

@@ -1,7 +1,7 @@
 'use client';
 
 import { use } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Heading from '@/components/ui/Heading';

@@ -233,4 +233,4 @@ Public header dropdowns follow one contract (x.ai-inspired, design-system strict
 | Section footer | Mono “Overview →” linking to the section hub route |
 | Avoid | Hero cards, stacked description paragraphs, `primary-*` rings, `divide-neutral-*` |
 
-Structure SSOT: `src/config/navigation.tsx`. Rendering: `MegaMenuContent.tsx` (desktop) and `MobileMenu.tsx` (grouped sections). Labels: `nav.items.*` in locale messages.
+Structure SSOT: `src/config/navigation.ts`. Rendering: `components/layout/header/` (desktop) and `components/layout/MobileMenu.tsx`. Labels: `nav.items.*` in locale messages.

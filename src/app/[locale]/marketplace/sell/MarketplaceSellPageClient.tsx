@@ -66,7 +66,7 @@ function SellPageContent() {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center">
         <Package className="w-16 h-16 text-text-muted mx-auto mb-4" />
-        <Heading level={2} className="text-xl text-text-primary mb-2">
+        <Heading level={1} className="text-xl text-text-primary mb-2">
           {t('loginRequired')}
         </Heading>
         <p className="text-text-secondary mb-6">{t('loginRequiredDesc')}</p>

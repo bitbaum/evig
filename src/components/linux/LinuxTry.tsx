@@ -37,13 +37,13 @@ export function LinuxTry({
   texts: Record<DistroId, DistroTexts>;
 }) {
   const [id, setId] = useState<DistroId>(DISTROS[0].id);
-  const [open, setOpen] = useState<DeskWindow | null>(null);
+  const [open, setOpen] = useState<DeskWindow | null>('menu');
   const distro = DISTROS.find((entry) => entry.id === id)!;
   const text = texts[id];
 
   const pick = (next: DistroId) => {
     setId(next);
-    setOpen(null);
+    setOpen('menu');
   };
 
   return (

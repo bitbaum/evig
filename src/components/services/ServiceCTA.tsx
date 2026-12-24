@@ -5,7 +5,7 @@
  * Maintains consistent branding and CTAs.
  */
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import AppointmentBookingForm from './AppointmentBookingForm';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Section } from '@/components/layout/Section';

@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/components/ui/button-class';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';

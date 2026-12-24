@@ -40,9 +40,14 @@ export default async function GetInvolvedPage({ params }: GetInvolvedPageProps) 
 
   return (
     <div className="bg-canvas">
-      <PageHero picture="/home/planet-wide.webp" title={t('hero.title')} subtitle={t('hero.subtitle')} size="display" />
+      <PageHero
+        picture="/home/planet-wide.webp"
+        title={t('hero.title')}
+        subtitle={t('hero.subtitle')}
+        size="display"
+      />
 
-      <section className="ui-public-column pb-20 sm:pb-28">
+      <section className="ui-public-column py-20 sm:py-28">
         <LineList
           items={WAYS.map(({ id, href }) => ({
             id,

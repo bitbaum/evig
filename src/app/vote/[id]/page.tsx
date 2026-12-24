@@ -7,7 +7,7 @@
  */
 
 import { Metadata } from 'next';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 import { DECISION_STATUS } from '@/config/decisions';

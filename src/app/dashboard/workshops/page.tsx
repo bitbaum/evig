@@ -3,7 +3,7 @@
 import { Calendar, CheckCircle, XCircle, AlertCircle, ArrowLeft } from 'lucide-react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { WORKSHOP_REGISTRATION_STATUS } from '@/config/workshop-registration-status';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { formatDate } from '@/lib/date-formats';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Modal } from '@/components/ui/Modal';

@@ -8,18 +8,18 @@ import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { AIFormAssist } from '@/components/ai/AIFormAssist';
-import { DEVICE_CATEGORIES, URGENCY_LEVELS, SERVICE_TYPES, BUDGET_TIERS } from '@/config/it-hilfe';
+import { DEVICE_CATEGORIES, BUDGET_TIERS } from '@/config/it-hilfe';
 import { cn } from '@/lib/utils';
 import { AIDiagnosisCard } from '@/components/it-hilfe/AIDiagnosisCard';
 import { ITHilfeImageUpload } from '@/components/it-hilfe/ITHilfeImageUpload';
 import { ProblemDetailsSection } from '@/components/it-hilfe-create/ProblemDetailsSection';
+import { BudgetAmount, OptionsSection } from '@/components/it-hilfe-create/OptionsSection';
 import { LocationSection } from '@/components/it-hilfe-create/LocationSection';
 import { SkillsSection } from '@/components/it-hilfe-create/SkillsSection';
 import { ErrorAlert } from '@/components/common/ErrorAlert';
 import Heading from '@/components/ui/Heading';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
 import { type AIFieldMetadataEntry } from '@/hooks/useAIFormAssist';
 import { useCreateITHilfeForm } from '@/hooks/useCreateITHilfeForm';
 import { PageShell } from '@/components/layout/PageShell';
@@ -347,64 +347,21 @@ export default function CreatePeerRepairPage() {
               })}
             </div>
             {BUDGET_TIERS.find((tier) => tier.id === formData.budgetTier)?.requiresAmount && (
-              <div className="flex items-center gap-3 mt-4">
-                <span className="text-text-tertiary">CHF</span>
-                <Input
-                  type="number"
+              <div className="mt-4">
+                <BudgetAmount
                   value={formData.maxBudget}
-                  onChange={(e) => updateField('maxBudget', e.target.value)}
-                  placeholder={t('budgetPlaceholder')}
-                  min="0"
-                  step="5"
-                  className="w-32"
+                  onChange={(value) => updateField('maxBudget', value)}
                 />
-                <span className="text-sm text-text-tertiary">
-                  {!formData.maxBudget
-                    ? t('budgetFree')
-                    : t('budgetUpTo', { amount: formData.maxBudget })}
-                </span>
               </div>
             )}
           </Card>
 
-          {/* Service Type & Urgency */}
-          <Card className="p-6">
-            <Heading level={2} className="text-lg text-text-primary mb-4">
-              {t('sectionOptions')}
-            </Heading>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-text-secondary mb-1">
-                  {t('serviceTypeLabel')}
-                </label>
-                <Select
-                  value={formData.serviceType}
-                  onChange={(e) => updateField('serviceType', e.target.value)}
-                >
-                  {SERVICE_TYPES.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-text-secondary mb-1">
-                  {t('urgencyLabel')}
-                </label>
-                <Select
-                  value={formData.urgency}
-                  onChange={(e) => updateField('urgency', e.target.value)}
-                >
-                  {URGENCY_LEVELS.map((u) => (
-                    <option key={u.id} value={u.id}>
-                      {u.name}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-            </div>
-          </Card>
+          <OptionsSection
+            serviceType={formData.serviceType}
+            urgency={formData.urgency}
+            onServiceTypeChange={(value) => updateField('serviceType', value)}
+            onUrgencyChange={(value) => updateField('urgency', value)}
+          />
 
           <SkillsSection skillsNeeded={formData.skillsNeeded} onSkillToggle={handleSkillToggle} />
 

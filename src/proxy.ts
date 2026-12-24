@@ -3,6 +3,7 @@ import type { NextRequest } from 'next/server';
 import createIntlMiddleware from 'next-intl/middleware';
 import { sharedAuth } from '@/lib/auth/shared/runtime';
 import { routing, locales } from '@/i18n/routing';
+import { isUnlocalised } from '@/i18n/unlocalised';
 import {
   csrfMiddleware,
   generateCsrfToken,
@@ -12,20 +13,6 @@ import {
 
 // next-intl handles locale detection and URL rewriting for public pages
 const intlMiddleware = createIntlMiddleware(routing);
-
-// Routes that bypass intl routing and are handled directly
-const BYPASS_INTL = [
-  '/api/',
-  '/admin',
-  '/auth',
-  '/dashboard',
-  '/profil',
-  '/vote',
-  '/d/',
-  '/r/',
-  '/einladung',
-  '/_next',
-];
 
 // Non-default locales appear as a URL prefix (e.g. /fr/dashboard). Strip
 // it before running protected-route checks — otherwise `/fr/dashboard` would
@@ -84,7 +71,7 @@ export async function proxy(request: NextRequest) {
     if (csrfResult) return csrfResult;
   }
 
-  // Non-localized (BYPASS_INTL) routes must never carry a locale prefix.
+  // Non-localized (unlocalised) routes must never carry a locale prefix.
   // A locale-aware <Link href="/admin"> on e.g. an /ru page renders /ru/admin,
   // which matches no route under [locale] and 404s for logged-in users (the
   // auth check passes because it strips the prefix, but intl routing then has
@@ -93,7 +80,7 @@ export async function proxy(request: NextRequest) {
   const bypassPrefixMatch = pathname.match(LOCALE_PREFIX_REGEX);
   if (bypassPrefixMatch) {
     const stripped = stripLocalePrefix(pathname);
-    if (BYPASS_INTL.some((prefix) => stripped.startsWith(prefix))) {
+    if (isUnlocalised(stripped)) {
       const target = new URL(stripped + request.nextUrl.search, request.url);
       const redirect = NextResponse.redirect(target);
       redirect.cookies.set('NEXT_LOCALE', bypassPrefixMatch[1], {
@@ -113,7 +100,7 @@ export async function proxy(request: NextRequest) {
       const redirectResponse = NextResponse.redirect(loginUrl);
       // Preserve the user's locale across the redirect into the
       // non-locale-prefixed /auth shell. Without this, a user on
-      // /en/admin lands on a German login page (BYPASS_INTL means
+      // /en/admin lands on a German login page (unlocalised means
       // /auth routes never see requestLocale, so request.ts falls
       // back to defaultLocale unless NEXT_LOCALE tells it otherwise).
       const localeMatch = pathname.match(LOCALE_PREFIX_REGEX);
@@ -129,7 +116,7 @@ export async function proxy(request: NextRequest) {
   }
 
   // For every locale-prefixed request, write the NEXT_LOCALE cookie so
-  // any subsequent BYPASS_INTL navigation (e.g. /auth/register from an
+  // any subsequent unlocalised navigation (e.g. /auth/register from an
   // /en/* page) renders in the right language. No-op if the cookie is
   // already correct.
   const visitedLocaleMatch = pathname.match(LOCALE_PREFIX_REGEX);
@@ -137,7 +124,7 @@ export async function proxy(request: NextRequest) {
     visitedLocaleMatch && visitedLocaleMatch[1] !== request.cookies.get('NEXT_LOCALE')?.value;
 
   // Skip intl routing for non-public paths
-  const skipIntl = BYPASS_INTL.some((prefix) => pathname.startsWith(prefix));
+  const skipIntl = isUnlocalised(pathname);
   if (skipIntl) {
     const response = NextResponse.next({ request: { headers: requestHeaders } });
     if (
@@ -162,7 +149,7 @@ export async function proxy(request: NextRequest) {
     response.headers.set('Set-Cookie', createCsrfCookie(token));
   }
 
-  // Persist the URL-derived locale so BYPASS_INTL routes can recover it.
+  // Persist the URL-derived locale so unlocalised routes can recover it.
   if (writeLocaleCookie && visitedLocaleMatch) {
     response.cookies.set('NEXT_LOCALE', visitedLocaleMatch[1], {
       path: '/',

@@ -2,6 +2,17 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.11.0] - 2026-12-24
+
+- **See inside, try it out.**
+- The homepage shows a machine that opens as you scroll: you see what we replace and what it gives you.
+- On “Computers for people who build” you tap a part and see what it does. Say what you want to do and you get the configuration that fits.
+- Linux to try: choose what matters to you, and a drawn laptop shows how Tlonix, Mint, Ubuntu, Fedora, Debian and MX Linux differ.
+- A new menu with pictures, a new header and footer, and a new menu on the phone. They are now on every page, sign-in and account included.
+- Pages flow into each other, and a device’s picture grows from the marketplace into its listing.
+- New pictures of our own: the workbench, the tower with its graphics card, the stick with Linux. Learn, AI, contact, join in and vision now open large.
+- Links from your account and from sign-in keep your language.
+
 ## [0.10.0] - 2026-12-24
 
 - **Shop, find a repair, ask.**

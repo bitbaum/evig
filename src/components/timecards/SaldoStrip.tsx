@@ -8,7 +8,7 @@
  */
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Clock4, Plane, ArrowRight } from 'lucide-react';
 import { useTimecardIntl } from '@/hooks/useTimecardIntl';
 import { cn } from '@/lib/utils';

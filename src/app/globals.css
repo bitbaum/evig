@@ -1025,6 +1025,12 @@
 @utility ui-picture-section-top {
   /* Behind the header; its height comes back as padding. */
   @apply -mt-14 pt-14 sm:-mt-16 sm:pt-16 lg:pt-16;
+  /* Keeps the header's words readable where the picture is bright. */
+  &::before {
+    @apply pointer-events-none absolute inset-x-0 top-0 z-1 h-28;
+    background: linear-gradient(var(--picture-ground), transparent);
+    content: '';
+  }
 }
 @utility ui-picture {
   @apply pointer-events-none relative -mx-[14%] mb-4 aspect-[16/11] overflow-hidden;

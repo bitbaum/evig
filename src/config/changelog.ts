@@ -28,6 +28,45 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-11-0',
+    version: '0.11.0',
+    date: '2026-12-24',
+    title: {
+      de: 'Hineinschauen und ausprobieren',
+      en: 'See inside, try it out',
+    },
+    changes: [
+      {
+        de: 'Die Startseite zeigt eine Maschine, die sich beim Scrollen öffnet: Du siehst, was wir austauschen und was das bringt.',
+        en: 'The homepage shows a machine that opens as you scroll: you see what we replace and what it gives you.',
+      },
+      {
+        de: 'Auf «Computer zum Bauen» tippst du ein Bauteil an und siehst, was es tut. Sag, was du vorhast, und du bekommst die passende Konfiguration.',
+        en: 'On “Computers for people who build” you tap a part and see what it does. Say what you want to do and you get the configuration that fits.',
+      },
+      {
+        de: 'Linux zum Ausprobieren: Wähle, was dir wichtig ist, und ein gezeichneter Laptop zeigt, wie sich Tlonix, Mint, Ubuntu, Fedora, Debian und MX Linux unterscheiden.',
+        en: 'Linux to try: choose what matters to you, and a drawn laptop shows how Tlonix, Mint, Ubuntu, Fedora, Debian and MX Linux differ.',
+      },
+      {
+        de: 'Neues Menü mit Bildern, neue Kopf- und Fusszeile, neues Menü auf dem Handy. Sie stehen jetzt auf jeder Seite, auch bei der Anmeldung und im Konto.',
+        en: 'A new menu with pictures, a new header and footer, and a new menu on the phone. They are now on every page, sign-in and account included.',
+      },
+      {
+        de: 'Seiten gehen ineinander über, und das Bild eines Geräts wächst aus dem Marktplatz in sein Inserat.',
+        en: 'Pages flow into each other, and a device’s picture grows from the marketplace into its listing.',
+      },
+      {
+        de: 'Neue eigene Bilder: die Werkbank, der Turm mit der Grafikkarte, der Stick mit Linux. Lernen, KI, Kontakt, Mitmachen und Vision öffnen jetzt gross.',
+        en: 'New pictures of our own: the workbench, the tower with its graphics card, the stick with Linux. Learn, AI, contact, join in and vision now open large.',
+      },
+      {
+        de: 'Links aus Konto und Anmeldung behalten deine Sprache.',
+        en: 'Links from your account and from sign-in keep your language.',
+      },
+    ],
+  },
+  {
     id: 'v0-10-0',
     version: '0.10.0',
     date: '2026-12-24',

@@ -1,6 +1,3 @@
-// SSR only — lucide-react in server component scope causes React-null in certain Turbopack SSG bundles
-export const dynamic = 'force-dynamic';
-
 import { ORG } from '@/config/org';
 import { PageHero } from '@/components/layout/PageHero';
 import { RegistrySearch } from './components/RegistrySearch';
@@ -45,7 +42,11 @@ export default async function OpenSourceSolutionsPage({
 
   return (
     <div>
-      <PageHero picture="/home/open.webp" title={t('meta.title')} subtitle={t('meta.description')} />
+      <PageHero
+        picture="/home/open.webp"
+        title={t('meta.title')}
+        subtitle={t('meta.description')}
+      />
 
       <Section density="default" tone="tinted">
         {/* Quick stats */}

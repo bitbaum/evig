@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { auth } from '@/auth';
 import { redirect } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import Heading from '@/components/ui/Heading';
 import { Card } from '@/components/ui/card';
 import { getTextColor } from '@/lib/design-system';
@@ -142,98 +142,21 @@ export default async function TechnikerDashboardPage() {
           </div>
         </div>
 
-        {/* Stats row */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-          <Card className="p-5">
-            <p
-              className={cn(
-                'text-xs font-medium uppercase tracking-wide',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-muted',
-              )}
-            >
-              {t('statsCompleted')}
-            </p>
-            <p
-              className={cn(
-                'text-3xl font-bold mt-1',
-                getTextColor('neutral', 'primary'),
-                'dark:text-white',
-              )}
-            >
-              {profile.totalJobsCompleted}
-            </p>
-            <p
-              className={cn(
-                'text-xs mt-0.5',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-tertiary',
-              )}
-            >
-              {t('statsCompletedSub')}
-            </p>
-          </Card>
-
-          <Card className="p-5">
-            <p
-              className={cn(
-                'text-xs font-medium uppercase tracking-wide',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-muted',
-              )}
-            >
-              {t('statsRating')}
-            </p>
-            <p
-              className={cn(
-                'text-3xl font-bold mt-1',
-                getTextColor('neutral', 'primary'),
-                'dark:text-white',
-              )}
-            >
-              {ratingDisplay}
-            </p>
-            <p
-              className={cn(
-                'text-xs mt-0.5',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-tertiary',
-              )}
-            >
-              {t('statsRatingSub')}
-            </p>
-          </Card>
-
-          <Card className="p-5 col-span-2 md:col-span-1">
-            <p
-              className={cn(
-                'text-xs font-medium uppercase tracking-wide',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-muted',
-              )}
-            >
-              {t('statsActiveOffers')}
-            </p>
-            <p
-              className={cn(
-                'text-3xl font-bold mt-1',
-                getTextColor('neutral', 'primary'),
-                'dark:text-white',
-              )}
-            >
-              {activeOfferCount}
-            </p>
-            <p
-              className={cn(
-                'text-xs mt-0.5',
-                getTextColor('neutral', 'muted'),
-                'dark:text-text-tertiary',
-              )}
-            >
-              {t('statsActiveOffersSub')}
-            </p>
-          </Card>
-        </div>
+        <dl className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+          {[
+            ['statsCompleted', profile.totalJobsCompleted],
+            ['statsRating', ratingDisplay],
+            ['statsActiveOffers', activeOfferCount],
+          ].map(([key, value]) => (
+            <Card key={key} className="p-5">
+              <dt className="text-sm text-text-tertiary">{t(key as never)}</dt>
+              <dd className="mt-1 text-3xl font-semibold tabular-nums text-text-primary">
+                {value}
+              </dd>
+              <dd className="mt-0.5 text-xs text-text-tertiary">{t(`${key}Sub` as never)}</dd>
+            </Card>
+          ))}
+        </dl>
 
         {/* Main content: two sections */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -1,7 +1,7 @@
 export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { ExternalLink, Calculator, FileText } from 'lucide-react';
 import { ORG, CONTACT, EXTERNAL_LINKS } from '@/config/org';
 import { ORG_NUMBERS_DEFAULTS } from '@/lib/org-numbers.defaults';
