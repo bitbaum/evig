@@ -48,22 +48,26 @@ export function LinuxTry({
 
   return (
     <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
-      <div role="group" aria-label={labels.needs} className="order-2 lg:order-1">
-        <ul className="divide-y divide-subtle border-y border-subtle">
+      <div role="group" aria-label={labels.needs} className="min-w-0">
+        {/* On a phone a row to swipe, so the laptop stays in sight below it. */}
+        <ul className="divide-subtle border-subtle max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:gap-3 max-lg:overflow-x-auto max-lg:px-5 max-lg:scroll-px-5 lg:divide-y lg:border-y">
           {DISTROS.map((entry) => {
             const picked = entry.id === id;
             return (
-              <li key={entry.id}>
+              <li key={entry.id} className="max-lg:w-60 max-lg:shrink-0 max-lg:snap-start">
                 <Button
                   type="button"
                   variant="ghost"
                   aria-pressed={picked}
                   onClick={() => pick(entry.id)}
-                  className="h-auto min-h-touch w-full flex-col items-start gap-0.5 whitespace-normal rounded-none px-0 py-3.5 text-left hover:bg-transparent"
+                  className={cn(
+                    'h-full min-h-touch w-full flex-col items-start justify-start gap-0.5 whitespace-normal rounded-2xl border px-4 py-3.5 text-left hover:bg-transparent lg:h-auto lg:rounded-none lg:border-0 lg:px-0',
+                    picked ? 'border-action' : 'border-subtle',
+                  )}
                 >
                   <span
                     className={cn(
-                      'font-display text-xl font-normal tracking-[-0.02em] transition-colors duration-300 sm:text-2xl',
+                      'font-display text-lg font-normal tracking-[-0.02em] transition-colors duration-300 lg:text-2xl',
                       picked ? 'text-text-primary' : 'text-text-tertiary',
                     )}
                   >
@@ -84,7 +88,7 @@ export function LinuxTry({
         </ul>
       </div>
 
-      <div className="order-1 lg:sticky lg:top-24 lg:order-2 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <div className="ui-laptop">
           <DesktopSketch
             key={id}
@@ -103,7 +107,7 @@ export function LinuxTry({
               aria-pressed={open === kind}
               onClick={() => setOpen(open === kind ? null : kind)}
               className={cn(
-                'min-h-touch rounded-full border px-5 font-normal',
+                'min-h-touch rounded-full border px-3.5 text-sm font-normal sm:px-5',
                 open === kind
                   ? 'border-strong text-text-primary'
                   : 'border-default text-text-secondary',
@@ -116,7 +120,7 @@ export function LinuxTry({
         <p className="mt-3 text-center text-sm text-text-tertiary">{labels.drawn}</p>
       </div>
 
-      <div key={id} aria-live="polite" className="ui-menu-rise order-3 lg:col-span-2">
+      <div key={id} aria-live="polite" className="ui-menu-rise lg:col-span-2">
         <h3 className="ui-public-display-lg">{distro.name}</h3>
         <p className="ui-public-section-lede mt-4">{text.feel}</p>
         <p className="mt-4 max-w-2xl text-text-secondary">{text.why}</p>
