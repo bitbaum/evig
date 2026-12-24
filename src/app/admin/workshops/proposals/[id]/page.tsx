@@ -59,7 +59,7 @@ export default function WorkshopProposalDetailPage() {
               {error || 'Vorschlag nicht gefunden'}
             </p>
             <Link
-              href={ROUTES.admin.workshops}
+              href={ROUTES.admin.workshopsProposals}
               className="inline-flex items-center mt-4 text-action hover:text-action"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -79,7 +79,7 @@ export default function WorkshopProposalDetailPage() {
       <div className="bg-surface-base shadow-xs border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <Link
-            href={ROUTES.admin.workshops}
+            href={ROUTES.admin.workshopsProposals}
             className="inline-flex items-center text-action hover:text-action mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -289,7 +289,7 @@ export default function WorkshopProposalDetailPage() {
                   Erstellter Workshop
                 </Heading>
                 <Link
-                  href={ROUTES.admin.workshops}
+                  href={ROUTES.admin.workshopsProposals}
                   className="flex items-center gap-2 text-sm text-action hover:text-action font-medium"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />

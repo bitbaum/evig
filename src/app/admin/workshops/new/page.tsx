@@ -1,12 +1,19 @@
-import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
+import { WorkshopForm } from '@/components/admin/workshops/WorkshopForm';
+import { requireSection } from '@/lib/admin/guards';
+import { uuidSchema } from '@/lib/schemas/common';
+import { getWorkshopForEdit } from '@/lib/services/workshops';
 
-/**
- * Workshops are created through the proposal flow (Vorschlag → Freigabe →
- * insert). The form that used to live here validated, waited 1s and silently
- * discarded everything — a fake submit. Redirect straight to /admin/workshops
- * (proposals are triaged there; /admin/workshops/proposals is itself only a
- * redirect stub for old email deep links — avoid the double hop).
- */
-export default function AdminWorkshopNewRedirect() {
-  redirect('/admin/workshops');
+export const metadata: Metadata = { title: 'Neuer Workshop' };
+
+/** An empty form, or with `?from=<id>` one filled from an existing workshop. */
+export default async function NewWorkshopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ from?: string }>;
+}) {
+  await requireSection('workshops-admin');
+  const from = uuidSchema.safeParse((await searchParams).from);
+  const source = from.success ? await getWorkshopForEdit(from.data) : null;
+  return <WorkshopForm workshop={source?.workshop} copy />;
 }

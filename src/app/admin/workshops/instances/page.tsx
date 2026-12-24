@@ -49,7 +49,7 @@ export default function AdminWorkshopInstancesPage() {
                 className={`inline-flex items-center px-4 py-2 border border-default rounded-lg text-text-secondary ${adminInteractive.rowHover} transition-colors`}
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Workshop-Vorschläge
+                Workshops
               </Link>
               <Button onClick={() => hook.setShowCreateModal(true)} variant="primary" size="sm">
                 <Plus className="w-4 h-4 mr-2" />

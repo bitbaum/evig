@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { ArrowDown } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { NewsletterSignup } from '@/components/community/NewsletterSignup';
+import { PictureSection } from '@/components/home/PictureSection';
 import { DropoffForm } from '@/components/donate/DropoffForm';
 import { CopyButton } from '@/components/community/CopyButton';
 import { Section } from '@/components/layout/Section';
@@ -107,6 +108,14 @@ export default async function DonatePage({ params }: DonatePageProps) {
           </div>
         </div>
       </Section>
+
+      <PictureSection src="/home/reach.webp" side="right" title={t('accelerate.title')}>
+        <p className="ui-public-section-lede mt-6">{t('accelerate.body')}</p>
+        <p className="mt-6 text-text-secondary">{t('accelerate.bitcoin')}</p>
+        <a href={`mailto:${CONTACT.email}`} className="ui-public-cta mt-10 inline-flex">
+          {t('accelerate.cta')}
+        </a>
+      </PictureSection>
 
       {hasBank && (
         <>

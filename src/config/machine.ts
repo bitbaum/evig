@@ -1,12 +1,4 @@
-/**
- * The machine that opens itself: rendered frames, and where each part arrives.
- * The pictures come from `scripts/pictures/machine-timeline.mjs`; the moments
- * here are the same 0…1 as there.
- */
-export const MACHINE_FRAMES = 96;
-
-export const machineFrame = (index: number, wide: boolean) =>
-  `/machine/${wide ? 'wide' : 'narrow'}/${String(index).padStart(3, '0')}.webp`;
+/** The machine that opens itself (`machine` in config/films.ts): where each part arrives. */
 
 /** `from`…`to` is where the part travels; `rest` is where it sits in view. */
 export const MACHINE_PARTS = [

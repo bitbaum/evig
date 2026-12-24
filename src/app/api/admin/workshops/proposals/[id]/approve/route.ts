@@ -7,6 +7,7 @@ import { ERROR_MESSAGES } from '@/config/error-messages';
 import { APPROVAL_STATUS } from '@/config/approval-status';
 import { WORKSHOP_INSTANCE_STATUS } from '@/config/workshops';
 import { logger } from '@/lib/logger';
+import { freeWorkshopSlug } from '@/lib/services/workshops';
 import { sendEmail } from '@/lib/email';
 import { notifyUsers } from '@/lib/services/notifications';
 import { NOTIFICATION_TYPES, RELATED_TYPES } from '@/config/notifications';
@@ -97,7 +98,7 @@ export const POST = withAdmin<{ id: string }>(
           const [workshop] = await tx
             .insert(workshops)
             .values({
-              slug: `${proposal.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now()}`,
+              slug: await freeWorkshopSlug(tx, proposal.title),
               title: proposal.title,
               description: proposal.description,
               shortDescription: proposal.shortDescription,

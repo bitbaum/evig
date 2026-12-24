@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
-import { MACHINE_FRAMES, machineFrame } from '@/config/machine';
+import { FILM_FRAMES, filmFrame, type Film } from '@/config/films';
 
 /** Every 16th picture first, so the whole movement exists early and then fills in. */
 function loadingOrder(): number[] {
   const order: number[] = [];
   const seen = new Set<number>();
   for (const step of [16, 8, 4, 2, 1])
-    for (let index = 0; index < MACHINE_FRAMES; index += step)
+    for (let index = 0; index < FILM_FRAMES; index += step)
       if (!seen.has(index)) {
         seen.add(index);
         order.push(index);
@@ -18,10 +18,10 @@ const savesData = () =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
 /**
- * Loads the machine's pictures once the canvas comes near and draws the one
+ * Loads a film's pictures once the canvas comes near and draws the one
  * closest to a moment between 0 and 1. Returns `show(moment)`.
  */
-export function useMachineFrames(canvasRef: RefObject<HTMLCanvasElement | null>) {
+export function useFilm(film: Film, canvasRef: RefObject<HTMLCanvasElement | null>) {
   const frames = useRef<(HTMLImageElement | undefined)[]>([]);
   const moment = useRef(0);
   const drawn = useRef<HTMLImageElement>(undefined);
@@ -31,7 +31,7 @@ export function useMachineFrames(canvasRef: RefObject<HTMLCanvasElement | null>)
       const canvas = canvasRef.current;
       const context = canvas?.getContext('2d');
       if (!canvas || !context) return;
-      const wanted = moment.current * (MACHINE_FRAMES - 1);
+      const wanted = moment.current * (FILM_FRAMES - 1);
       let best: HTMLImageElement | undefined;
       let distance = Infinity;
       frames.current.forEach((frame, index) => {
@@ -70,7 +70,7 @@ export function useMachineFrames(canvasRef: RefObject<HTMLCanvasElement | null>)
         for (let index = queue.shift(); index !== undefined; index = queue.shift()) {
           if (stopped) return;
           const image = new Image();
-          image.src = machineFrame(index, wide);
+          image.src = filmFrame(film, index, wide);
           // A picture that fails is simply not among the ones to choose from.
           const arrived = await image.decode().then(
             () => true,
@@ -98,7 +98,7 @@ export function useMachineFrames(canvasRef: RefObject<HTMLCanvasElement | null>)
       near.disconnect();
       fit.disconnect();
     };
-  }, [canvasRef, draw]);
+  }, [film, canvasRef, draw]);
 
   return useCallback(
     (next: number) => {

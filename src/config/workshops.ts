@@ -11,6 +11,7 @@ import {
   HardDrive,
   Globe,
   Bitcoin,
+  Bot,
   Brain,
   Shield,
   Leaf,
@@ -48,9 +49,8 @@ export interface WorkshopLevel {
 /**
  * Workshop categories
  *
- * `retraining` is the category that matters most now: AI and robots are taking
- * over tasks people live on, and the ones who can work with them lose less and
- * gain more.
+ * The order is the order of the programme: what AI and robots change comes
+ * first, keeping hardware longer comes last.
  *
  * NOTE — the German `name` and `description` here are a SECOND COPY of
  * workshops.categories.<id> / workshops.categoryDescriptions.<id> in the
@@ -62,6 +62,13 @@ export interface WorkshopLevel {
  */
 export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
   {
+    id: 'ai',
+    name: 'KI & Machine Learning',
+    description: 'Künstliche Intelligenz verstehen und nutzen. ChatGPT, Automatisierung, AI-Tools.',
+    icon: Brain,
+    color: 'bg-pink-500',
+  },
+  {
     id: 'retraining',
     name: 'Umschulung & Karriere',
     description:
@@ -70,18 +77,11 @@ export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
     color: 'bg-orange-500',
   },
   {
-    id: 'linux',
-    name: 'Linux & Open Source',
-    description: 'Betriebssysteme, Terminal, Server-Administration und Open-Source-Tools.',
-    icon: BookOpen,
-    color: 'bg-success-500',
-  },
-  {
-    id: 'hardware',
-    name: 'Hardware-Reparatur',
-    description: 'Computer reparieren, aufrüsten und warten. Löten, Diagnose, Fehlersuche.',
-    icon: HardDrive,
-    color: 'bg-neutral-500',
+    id: 'robotics',
+    name: 'Robotik',
+    description: 'Wie Roboter sehen, greifen und lernen, und wie man sie steuert.',
+    icon: Bot,
+    color: 'bg-indigo-500',
   },
   {
     id: 'development',
@@ -91,6 +91,20 @@ export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
     color: 'bg-purple-500',
   },
   {
+    id: 'privacy',
+    name: 'Datenschutz & Sicherheit',
+    description: 'Online-Sicherheit, Verschlüsselung, Passwort-Management und Privatsphäre.',
+    icon: Shield,
+    color: 'bg-error-500',
+  },
+  {
+    id: 'linux',
+    name: 'Linux & Open Source',
+    description: 'Betriebssysteme, Terminal, Server-Administration und Open-Source-Tools.',
+    icon: BookOpen,
+    color: 'bg-success-500',
+  },
+  {
     id: 'web',
     name: 'Webentwicklung',
     description: 'Websites erstellen mit modernen Tools: HTML, CSS, React, Next.js.',
@@ -98,11 +112,18 @@ export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
     color: 'bg-teal-500',
   },
   {
-    id: 'ai',
-    name: 'KI & Machine Learning',
-    description: 'Künstliche Intelligenz verstehen und nutzen. ChatGPT, Automatisierung, AI-Tools.',
-    icon: Brain,
-    color: 'bg-pink-500',
+    id: 'digital-skills',
+    name: 'Digital Skills',
+    description: 'Grundlegende digitale Kompetenzen für Alltag und Beruf.',
+    icon: Smartphone,
+    color: 'bg-indigo-500',
+  },
+  {
+    id: 'hardware',
+    name: 'Hardware-Reparatur',
+    description: 'Computer reparieren, aufrüsten und warten. Löten, Diagnose, Fehlersuche.',
+    icon: HardDrive,
+    color: 'bg-neutral-500',
   },
   {
     id: 'blockchain',
@@ -112,25 +133,11 @@ export const WORKSHOP_CATEGORIES: WorkshopCategory[] = [
     color: 'bg-warning-500',
   },
   {
-    id: 'privacy',
-    name: 'Datenschutz & Sicherheit',
-    description: 'Online-Sicherheit, Verschlüsselung, Passwort-Management und Privatsphäre.',
-    icon: Shield,
-    color: 'bg-error-500',
-  },
-  {
     id: 'sustainability',
     name: 'Nachhaltigkeit',
     description: 'Nachhaltige IT: Reparieren statt wegwerfen, Energie sparen, E-Waste vermeiden.',
     icon: Leaf,
     color: 'bg-success-500',
-  },
-  {
-    id: 'digital-skills',
-    name: 'Digital Skills',
-    description: 'Grundlegende digitale Kompetenzen für Alltag und Beruf.',
-    icon: Smartphone,
-    color: 'bg-indigo-500',
   },
 ];
 

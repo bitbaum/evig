@@ -2,6 +2,16 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.12.0] - 2026-12-24
+
+- **What’s coming.**
+- “What’s coming” says what AI and robots do to work, ownership and truth, what evig does today and what we can’t do yet. A robot hand opens as you scroll.
+- Pick what your work is made of and see what AI takes over, what you do together and what stays with you.
+- Ten workshops are in the programme, from “AI from scratch” to “Understand and control robots”. Dates and prices will follow; you can already say you’re interested.
+- The team now creates workshops on one page, with price, date and place. One sentence to the AI fills in the form.
+- evig says more clearly what it stands for: faster progress and abundance for everyone, with AI and robotics. On the donation page you can also ask about giving in Bitcoin.
+- Long words no longer break headings on a phone.
+
 ## [0.11.0] - 2026-12-24
 
 - **See inside, try it out.**

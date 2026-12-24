@@ -87,7 +87,7 @@
       "learn": "Lernen",
       "learnDesc": "Workshops, Guides und Ressourcen",
       "workshops": "Workshops",
-      "workshopsDesc": "Kurse zu Linux, Reparatur und nachhaltiger IT",
+      "workshopsDesc": "KI, Roboter und Linux verstehen und selbst nutzen",
       "blog": "Blog",
       "blogDesc": "Tipps und Geschichten",
       "getInvolved": "Mitmachen",
@@ -162,7 +162,9 @@
       "repairDesc": "Jemanden finden, der dein Gerät repariert",
       "repairNearby": "Werkstätten in der Nähe",
       "repairNearbyDesc": "Postleitzahl eingeben, Karte ansehen, hingehen",
-      "softwareDesc": "Linux, offene Programme, Websites und KI"
+      "softwareDesc": "Linux, offene Programme, Websites und KI",
+      "future": "Was jetzt kommt",
+      "futureDesc": "KI, Roboter und was sie für dich ändern"
     },
     "language": "Sprache",
     "missionHistory": "Mission & Geschichte",
@@ -404,7 +406,7 @@
     },
     "newsletter": {
       "title": "Bleib auf dem Laufenden",
-      "subtitle": "Erfahre, wie wir Technologie nachhaltig machen. Kein Spam, nur Inhalte die zählen.",
+      "subtitle": "Was KI und Roboter verändern und was du damit anfangen kannst. Kein Spam.",
       "namePlaceholder": "Name (optional)",
       "emailPlaceholder": "E-Mail-Adresse",
       "submit": "Abonnieren",
@@ -443,6 +445,12 @@
       "body": "Manchen fehlt nur der Anfang: ein Computer, ein KI-Abo, ein Platz im Workshop. Wir bringen sie mit Menschen zusammen, die ihn ermöglichen.",
       "ctaAsk": "Unterstützung anfragen",
       "ctaGive": "Unterstützen"
+    },
+    "future": {
+      "title": "Maschinen lernen arbeiten.",
+      "body": "KI und Roboter können das Leben leichter und vieles günstiger machen. evig will das schneller, und mit dir dabei.",
+      "cta": "Was jetzt kommt",
+      "ctaWork": "Was wird aus meiner Arbeit?"
     }
   },
   "shop": {
@@ -466,8 +474,8 @@
       "layoutTitle": "Marktplatz — Gebrauchte Elektronik kaufen & verkaufen",
       "priceOnRequest": "Preis auf Anfrage",
       "detailTitle": "{brand}{title} | {orgName} Marktplatz",
-      "detailDescription": "{brand}{title} — {price}. Gebrauchte Elektronik nachhaltig kaufen auf dem {orgName} Marktplatz.",
-      "detailOgDescription": "{price} — Nachhaltig einkaufen bei {orgName}.",
+      "detailDescription": "{brand}{title} — {price}. Gebrauchte Elektronik auf dem {orgName} Marktplatz.",
+      "detailOgDescription": "{price} — auf dem Marktplatz von {orgName}.",
       "notFoundTitle": "Inserat nicht gefunden | {orgName}"
     },
     "title": "Marketplace",
@@ -1866,7 +1874,7 @@
   "workshops": {
     "meta": {
       "title": "Workshops & Kurse",
-      "description": "Entdecke unsere Workshops zu nachhaltiger Technologie, Linux, Reparatur, Programmierung und mehr. Praxisnah lernen in Zürich."
+      "description": "Workshops zu KI im Beruf, eigenen Apps, Fälschungen, Robotern und Linux. Online, in Zürich oder bei euch."
     },
     "title": "Workshops",
     "subtitle": "Lerne von der Community",
@@ -1883,36 +1891,15 @@
       "advanced": "Experten"
     },
     "browse": {
-      "title": "Workshops & Kurse",
-      "subtitle": "{count} {count, plural, one {Workshop} other {Workshops}} · Praxisnah lernen bei {orgName}",
       "proposeButton": "Workshop vorschlagen",
       "filterCategory": "Kategorie",
       "allCategories": "Alle Kategorien",
-      "filterLevel": "Schwierigkeitsgrad",
-      "allLevels": "Alle Stufen",
-      "clearFilters": "Filter zurücksetzen",
-      "resultCount": "{count} {count, plural, one {Workshop} other {Workshops}}",
-      "allLevelsLabel": "Alle Stufen",
-      "maxParticipants": "Max {count}",
-      "nextDate": "Nächster Termin: {date}",
-      "dateSoon": "Termin folgt in Kürze",
       "spotsLeft": "{count} {count, plural, one {Platz frei} other {Plätze frei}}",
       "soldOut": "Ausgebucht",
       "free": "Kostenlos",
       "registered": "Angemeldet",
-      "viewDetails": "Details ansehen",
-      "manage": "Verwalten",
-      "registerNow": "Jetzt anmelden",
-      "noDate": "Kein Termin",
-      "emptyFiltered": {
-        "title": "Keine Workshops gefunden",
-        "subtitle": "Versuche andere Filter oder schau später wieder vorbei.",
-        "clearFilters": "Filter zurücksetzen"
-      },
       "emptyAll": {
-        "title": "Noch ist kein Termin ausgeschrieben",
-        "subtitle": "Das Programm entsteht aus Vorschlägen. Schlag einen Workshop vor — als Thema, das du lernen willst, oder als Kurs, den du selbst geben möchtest. Wir schauen ihn an und schreiben ihn aus.",
-        "cta": "Workshop vorschlagen"
+        "subtitle": "Das Programm entsteht aus Vorschlägen. Schlag einen Workshop vor — als Thema, das du lernen willst, oder als Kurs, den du selbst geben möchtest. Wir schauen ihn an und schreiben ihn aus."
       },
       "cta": {
         "title": "Workshop vorschlagen?",
@@ -1920,9 +1907,7 @@
         "button": "Workshop vorschlagen"
       },
       "meanwhile": {
-        "eyebrow": "SCHON JETZT VERFÜGBAR",
-        "title": "Kein Termin heisst nicht: nichts zu lernen",
-        "subtitle": "Zwei Dinge kannst du sofort nutzen — beide von uns gepflegt, beide kostenlos.",
+        "title": "Damit kannst du sofort anfangen.",
         "openSource": {
           "title": "Open-Source-Alternativen",
           "body": "43 freie Programme, die teure Software ersetzen — mit Einschätzung, wie ausgereift sie sind und wie aufwendig der Umstieg ist.",
@@ -1939,7 +1924,6 @@
       "notFound": "Workshop nicht gefunden",
       "backToWorkshops": "Zurück zu Workshops",
       "allLevels": "Alle Stufen",
-      "details": "Workshop Details",
       "duration": "Dauer",
       "variableDuration": "Variabel",
       "maxParticipants": "Max. Teilnehmer",
@@ -1947,24 +1931,19 @@
       "generalCategory": "Allgemein",
       "price": "Preis",
       "free": "Kostenlos",
-      "priceChf": "CHF {amount}",
       "targetAudience": "Zielgruppe",
       "prerequisites": "Voraussetzungen",
-      "learningObjectives": "Was du lernst:",
+      "learningObjectives": "Was du lernst",
       "materials": "Materialien",
-      "materialsProvided": "Wird bereitgestellt:",
-      "materialsRequired": "Bitte mitbringen:",
+      "materialsProvided": "Wird bereitgestellt",
+      "materialsRequired": "Bitte mitbringen",
       "upcomingDates": "Kommende Termine",
       "soldOut": "Ausgebucht",
       "registrationCount": "{current}/{max} angemeldet",
       "locationTba": "Wird noch bekannt gegeben",
       "instructor": "Leitung: {name}",
       "registration": "Anmeldung",
-      "noDates": "Aktuell sind keine Termine für diesen Workshop geplant. Schau bald wieder vorbei!",
-      "stats": "Workshop Statistiken",
       "level": "Level",
-      "dates": "Termine",
-      "datesAvailable": "{count} verfügbar",
       "reviews": "Bewertungen",
       "loginHeading": "Für Workshop anmelden",
       "loginRequired": "Anmeldung erforderlich",
@@ -2133,7 +2112,8 @@
       "blockchain": "Blockchain & Web3",
       "privacy": "Datenschutz & Sicherheit",
       "sustainability": "Nachhaltigkeit",
-      "digital-skills": "Digital Skills"
+      "digital-skills": "Digital Skills",
+      "robotics": "Robotik"
     },
     "categoryDescriptions": {
       "retraining": "Neue Fähigkeiten für die Arbeitswelt von morgen. Werde 10x produktiver mit AI-Tools und Automatisierung.",
@@ -2145,7 +2125,8 @@
       "blockchain": "Kryptowährungen, dezentrale Anwendungen und Blockchain-Technologie.",
       "privacy": "Online-Sicherheit, Verschlüsselung, Passwort-Management und Privatsphäre.",
       "sustainability": "Nachhaltige IT: Reparieren statt wegwerfen, Energie sparen, E-Waste vermeiden.",
-      "digital-skills": "Grundlegende digitale Kompetenzen für Alltag und Beruf."
+      "digital-skills": "Grundlegende digitale Kompetenzen für Alltag und Beruf.",
+      "robotics": "Wie Roboter sehen, greifen und lernen, und wie man sie steuert."
     },
     "levels": {
       "beginner": "Anfänger",
@@ -2154,36 +2135,44 @@
       "all": "Alle Stufen",
       "beginner_to_advanced": "Anfänger bis Fortgeschrittene"
     },
-    "eyebrows": {
-      "propose": "VORSCHLAGEN"
-    },
     "learn": {
       "title": "Lernen, was jetzt zählt.",
-      "body": "KI verändert, wie wir arbeiten. Wer sie nutzen kann, wird besser in dem, was er schon kann, und baut Dinge, für die es früher ein Team brauchte. Wir zeigen dir, wie.",
-      "tracks": "Was du lernen kannst",
-      "suggest": "Wunsch melden",
-      "items": {
-        "build": {
-          "title": "Mit KI bauen",
-          "body": "Vom ersten Einfall zur laufenden Website oder App, auch ohne Vorkenntnisse."
-        },
-        "work": {
-          "title": "KI in deinem Beruf",
-          "body": "Texte, Tabellen, Recherche, Kundschaft: Du übst an deinen eigenen Aufgaben und wirst besser in dem, was du schon kannst."
-        },
-        "restart": {
-          "title": "Neu anfangen",
-          "body": "Dein Beruf verändert sich? Finde heraus, was KI übernimmt, was bleibt und was du daraus machst."
-        },
-        "linux": {
-          "title": "Linux im Alltag",
-          "body": "Einrichten, umziehen, sich zurechtfinden. Danach gehört dein Computer wieder dir."
-        },
-        "own": {
-          "title": "Eigene Software",
-          "body": "Offene Programme anpassen oder eigene schreiben, statt für Lizenzen zu bezahlen."
-        }
+      "body": "KI verändert, wie wir arbeiten. Wer sie nutzen kann, wird besser in dem, was er schon kann, und baut Dinge, für die es früher ein Team brauchte. Wir zeigen dir, wie."
+    },
+    "programme": {
+      "title": "Das Programm",
+      "lede": "Wo noch kein Termin steht, meldest du dein Interesse. Sind genug dabei, legen wir Datum und Preis fest.",
+      "cta": "Programm ansehen",
+      "priceOpen": "Preis folgt",
+      "dateOpen": "Termin folgt",
+      "interest": "Interesse melden"
+    },
+    "places": {
+      "title": "Wo wir uns treffen",
+      "online": {
+        "title": "Online",
+        "body": "Abende von überall aus. Gut für den Anfang."
+      },
+      "zurich": {
+        "title": "In Zürich",
+        "body": "Am liebsten samstags, mit Computern auf dem Tisch. Den Raum nennen wir mit dem Termin."
+      },
+      "yours": {
+        "title": "Bei euch",
+        "body": "In deiner Firma, deiner Schule oder deinem Verein. Wir arbeiten an euren eigenen Aufgaben.",
+        "cta": "Schreib uns"
       }
+    },
+    "interest": {
+      "title": "Dabei sein",
+      "lede": "Sag uns, was dir passt. Wir melden uns, sobald ein Datum steht. Das ist unverbindlich.",
+      "where": "Wo?",
+      "when": "Wann?",
+      "evening": "Am Abend",
+      "saturday": "Am Samstag",
+      "weekday": "Tagsüber unter der Woche",
+      "note": "Was du danach können möchtest",
+      "notePlaceholder": "Zum Beispiel: Offerten schneller schreiben, ohne dass sie nach KI klingen."
     }
   },
   "about": {
@@ -2815,7 +2804,7 @@
   "blog": {
     "meta": {
       "title": "Blog",
-      "description": "Tipps, Geschichten und Hintergründe rund um nachhaltige Technologie.",
+      "description": "Was KI, Robotik und offene Software möglich machen, und wie du damit baust.",
       "layoutTitle": "Blog — Neuigkeiten & Wissen"
     },
     "title": "Blog",
@@ -2857,7 +2846,7 @@
     "categories": "Kategorien",
     "hero": {
       "title": "Blog",
-      "subtitle": "Tipps, Geschichten und Best Practices rund um nachhaltige Technologie."
+      "subtitle": "Was KI, Robotik und offene Software möglich machen, und wie du damit baust."
     },
     "empty": {
       "title": "Noch keine Artikel gefunden",
@@ -2870,7 +2859,7 @@
     },
     "footerCta": {
       "title": "Teile dein Wissen",
-      "description": "Hast du eine Geschichte über nachhaltige Technologie? Reiche einen Beitrag ein.",
+      "description": "Hast du etwas gebaut oder gelernt, das andere weiterbringt? Schreib darüber.",
       "button": "Beitrag einreichen"
     },
     "submit": {
@@ -3213,15 +3202,15 @@
     "technicalExperts": {
       "meta": {
         "title": "Technische Experten",
-        "description": "Teile deine technische Expertise und hilf uns, innovative Lösungen für nachhaltige Technologie zu entwickeln."
+        "description": "Hilf uns, KI, Robotik und offene Software schneller zu mehr Menschen zu bringen."
       },
       "title": "Technische Experten",
-      "description": "Teile deine Expertise und hilf uns, innovative Lösungen für nachhaltige Technologie zu entwickeln.",
+      "description": "Hilf uns, KI, Robotik und offene Software schneller zu mehr Menschen zu bringen.",
       "ctaText": "Interesse bekunden",
       "benefitsHeading": "Möglichkeiten für technische Experten",
       "overview": {
         "title": "Tritt unserem technischen Team bei",
-        "content": "Wir suchen immer technische Experten, die unsere Leidenschaft für nachhaltige Technologie und Open-Source-Lösungen teilen."
+        "content": "Wir suchen Menschen, die bauen wollen: KI, Robotik, Hardware und offene Software."
       },
       "benefits": [
         {
@@ -3230,7 +3219,7 @@
         },
         {
           "title": "Hardware-Innovation",
-          "description": "Arbeite an Hardware-Projekten, die Technologie nachhaltiger und zugänglicher machen."
+          "description": "Arbeite an Hardware, die mehr Menschen mehr Möglichkeiten gibt."
         },
         {
           "title": "Wissensaustausch",
@@ -3238,7 +3227,7 @@
         },
         {
           "title": "Projektleitung",
-          "description": "Leite technische Initiativen und hilf, die Zukunft nachhaltiger Technologie zu gestalten."
+          "description": "Leite technische Vorhaben und bring sie schneller voran."
         }
       ],
       "sections": [
@@ -3300,10 +3289,10 @@
     "partnerships": {
       "meta": {
         "title": "Partnerschaften",
-        "description": "Arbeite mit uns zusammen, um nachhaltige Technologielösungen zu schaffen und eine dauerhafte Wirkung zu erzielen."
+        "description": "Bring mit uns KI, Robotik und Wissen schneller zu mehr Menschen."
       },
       "title": "Partnerschaften",
-      "description": "Schliess dich mit uns zusammen, um nachhaltige Technologielösungen zu schaffen und eine dauerhafte Wirkung zu erzielen.",
+      "description": "Bring mit uns KI, Robotik und Wissen schneller zu mehr Menschen.",
       "ctaText": "Interesse bekunden",
       "benefitsHeading": "Partnerschaftsvorteile",
       "overview": {
@@ -3346,7 +3335,7 @@
             "Bildungsinitiativen",
             "Forschung und Entwicklung",
             "Gemeinschafts-Öffentlichkeitsprogramme",
-            "Nachhaltigkeitsprojekte"
+            "Robotikprojekte"
           ]
         }
       ],
@@ -3511,16 +3500,16 @@
       "testimonialTitle": "Was unsere Gemeinschaft sagt",
       "partnersTitle": "Unsere Partnerorganisationen",
       "ctaTitle": "Bereit, einen Unterschied zu machen?",
-      "ctaDescription": "Schliess dich unserer Gemeinschaft von Veränderern an und hilf uns, eine nachhaltigere Zukunft durch Technologie zu schaffen.",
+      "ctaDescription": "Die Zukunft wird gebaut. Bau mit.",
       "discoverWorkshops": "Workshops entdecken"
     },
     "donate": {
       "meta": {
         "title": "Spenden",
-        "description": "Direkt helfen. Jede Spende rettet Geräte vor dem Elektroschrott und macht Technologie für alle zugänglich."
+        "description": "Jede Spende gibt Menschen Werkzeuge, die sie sich sonst nicht leisten könnten."
       },
       "heroTitle": "Direkt helfen.",
-      "heroDescription": "Jede Spende rettet Geräte vor dem Elektroschrott, verlängert Lebenszyklen und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
+      "heroDescription": "Jede Spende gibt Menschen Werkzeuge, die sie sich sonst nicht leisten könnten.",
       "transferNow": "Jetzt überweisen",
       "transparencyLabel": "Transparenz",
       "annualBudget": "CHF 60k",
@@ -3549,7 +3538,7 @@
       "dropOffAddress": "Abgabe-Adresse",
       "questions": "Fragen? Schreib uns →",
       "newsletterTitle": "Wir informieren dich, wie deine Spende wirkt.",
-      "newsletterDescription": "Keine Werbung. Nur echte Updates zu Geräten gerettet, CO₂ eingespart und Menschen unterstützt.",
+      "newsletterDescription": "Keine Werbung. Nur, was deine Spende möglich gemacht hat.",
       "purposeTemplate": "Spende {org} {month} {year}",
       "months": [
         "Januar",
@@ -4030,11 +4019,11 @@
   "support": {
     "meta": {
       "title": "evig unterstützen",
-      "description": "Unterstütze qualitativ hochwertige, werbefreie Inhalte über nachhaltige Technologie."
+      "description": "Hilf uns, frei und ohne Werbung über KI, Robotik und offene Software zu schreiben."
     },
     "hero": {
       "title": "Unterstütze evig",
-      "subtitle": "Hilf uns, qualitativ hochwertige, werbefreie Inhalte über nachhaltige Technologie, Open Source und die Zukunft des Computing zu erstellen."
+      "subtitle": "Hilf uns, frei und ohne Werbung über KI, Robotik und offene Software zu schreiben."
     },
     "pillars": {
       "noAds": {
@@ -4052,7 +4041,7 @@
     },
     "promise": {
       "title": "Unser Versprechen",
-      "intro": "evig ist kein Unternehmen – es ist eine Bewegung. Wir glauben daran, dass qualitativ hochwertige Informationen über nachhaltige Technologie für alle zugänglich sein sollten, ohne Bezahlschranken oder aufdringliche Werbung.",
+      "intro": "evig ist eine Bewegung. Wissen über KI, Robotik und offene Software soll allen offenstehen, ohne Bezahlschranke und ohne aufdringliche Werbung.",
       "enables": "Deine Unterstützung ermöglicht es uns:",
       "items": [
         "Tiefgreifende Recherchen und Analysen durchzuführen",
@@ -4069,7 +4058,7 @@
     },
     "monthly": {
       "title": "Monatlicher Support",
-      "description": "Werde Unterstützer und hilf uns nachhaltig zu wachsen.",
+      "description": "Werde Unterstützer und hilf uns, schneller zu wachsen.",
       "cta": "Sponsor werden"
     },
     "otherWays": {
@@ -4078,7 +4067,7 @@
       "contributeCode": "Code beitragen",
       "shareArticle": "Artikel teilen"
     },
-    "thanks": "Vielen Dank für deine Unterstützung unserer Mission für nachhaltige, qualitativ hochwertige Technologie-Inhalte."
+    "thanks": "Danke. So kommen KI, Robotik und offene Software schneller zu mehr Menschen."
   },
   "techniker": {
     "meta": {
@@ -4182,7 +4171,7 @@
     "meta": {
       "title": "{name} – Verkäufer auf dem evig Marketplace",
       "titleFallback": "Verkäuferprofil – evig Marketplace",
-      "description": "{name} auf dem evig Marketplace – {count} aktive Inserate. Gebrauchte Technik kaufen und zur Kreislaufwirtschaft beitragen."
+      "description": "{name} auf dem evig Marketplace – {count} aktive Inserate für gebrauchte Technik."
     },
     "backToMarketplace": "Zurück zum Marketplace",
     "publicProfile": "Verkäuferprofil",
@@ -4208,11 +4197,11 @@
   "faq": {
     "meta": {
       "title": "FAQ – Häufige Fragen",
-      "description": "Antworten auf häufige Fragen zu Linux & Open Source, Reparatur, Nachhaltigkeit und Elektroschrott."
+      "description": "Antworten auf häufige Fragen zu Linux, Open Source, KI, Workshops und Reparatur."
     },
     "hero": {
       "title": "Häufige Fragen (FAQ)",
-      "subtitle": "Unsere Antworten zu Linux & Open Source, Reparatur, Nachhaltigkeit und fairem Umgang mit Ressourcen – im Sinne unserer Mission gegen Elektroschrott."
+      "subtitle": "Kurze Antworten zu Linux, Open Source, Workshops, Reparatur und gebrauchten Geräten."
     },
     "notListed": "Deine Frage ist nicht dabei? Wir helfen gerne persönlich weiter.",
     "contactTeam": "Kontaktiere unser Team",
@@ -4336,7 +4325,7 @@
         "items": [
           {
             "q": "Bietet ihr Workshops oder Schulungen an?",
-            "a": "Ja. Themen: Linux-Einführung, Reparatur-Basics, nachhaltige IT, Open-Source-Tools – für Einsteigerinnen bis Fortgeschrittene.",
+            "a": "Ja. Themen: KI im eigenen Beruf, mit KI Apps bauen, Fälschungen erkennen, KI auf dem eigenen Computer, Roboter und Linux – für Einsteigerinnen bis Fortgeschrittene.",
             "link": {
               "href": "/workshops",
               "label": "Aktuelle Workshops"
@@ -4367,7 +4356,7 @@
       "sublede": "Geld an unser Konto oder ein Gerät, das weiterleben kann — beides hilft direkt.",
       "ctaMoney": "Geld spenden",
       "ctaDevice": "Gerät abgeben",
-      "body": "Jede Spende rettet Geräte vor dem Elektroschrott, verlängert Lebenszyklen und ermöglicht Technologie für Menschen, die sich das sonst nicht leisten können.",
+      "body": "Jede Spende gibt Menschen Werkzeuge, die sie sich sonst nicht leisten könnten.",
       "cta": "Jetzt überweisen",
       "ctaAccess": "So kommt es an"
     },
@@ -4456,7 +4445,7 @@
     },
     "newsletter": {
       "title": "Wir informieren dich, wie deine Spende wirkt.",
-      "description": "Keine Werbung. Nur echte Updates zu Geräten gerettet, CO₂ eingespart und Menschen unterstützt."
+      "description": "Keine Werbung. Nur, was deine Spende möglich gemacht hat."
     },
     "purposeTemplate": "Spende {orgName} {month} {year}",
     "wishlist": {
@@ -4499,7 +4488,13 @@
         }
       }
     },
-    "noAccount": "evig hat noch kein eigenes Bankkonto. Schreib uns, wenn du unterstützen willst."
+    "noAccount": "evig hat noch kein eigenes Bankkonto. Schreib uns, wenn du unterstützen willst.",
+    "accelerate": {
+      "title": "Mach Fortschritt schneller.",
+      "body": "Wer heute einen Computer, KI und etwas Anleitung bekommt, baut morgen selbst. Mit deiner Spende werden es mehr, und zwar bald.",
+      "bitcoin": "Du willst in Bitcoin oder einer anderen Kryptowährung spenden? Schreib uns, dann klären wir den Weg.",
+      "cta": "Schreib uns"
+    }
   },
   "mitgliedWerden": {
     "meta": {
@@ -5370,7 +5365,7 @@
     },
     "newsletterSignup": {
       "title": "Hat dir dieser Artikel gefallen?",
-      "subtitle": "Erhalte wöchentlich qualitativ hochwertige Artikel über nachhaltige Technologie, Open Source und die Zukunft des Computing – direkt in deinen Posteingang.",
+      "subtitle": "Artikel über KI, Robotik und offene Software, direkt in dein Postfach.",
       "free": "100% kostenlos",
       "freeDesc": "Keine versteckten Kosten",
       "noAds": "Keine Werbung",
@@ -5971,7 +5966,7 @@
     "missionStrip": {
       "ariaLabel": "Unsere Wirkung",
       "anchor": "Jeder Kauf hält ein Gerät aus dem Müll.",
-      "subAnchor": "Kreislaufwirtschaft für das Zeitalter der Intelligenz.",
+      "subAnchor": "Überfluss entsteht, wenn viele bauen können.",
       "devicesRehomed": "Geräte weitergegeben",
       "co2Avoided": "CO₂ vermieden",
       "methodologyLink": "Wie berechnet?",
@@ -6088,7 +6083,7 @@
   "meta": {
     "meta": {},
     "tagline": "Intelligenz, für alle bezahlbar.",
-    "description": "{orgName} macht Zugang zu Intelligenz bezahlbar: kuratierte Technik, KI und Robotik, faire Reparatur und ein Kreislauf-Marktplatz für geprüfte gebrauchte Technik."
+    "description": "{orgName} macht Zugang zu Intelligenz bezahlbar: Computer zum Bauen, KI und Robotik, Linux, Workshops und ein Marktplatz für gebrauchte Technik."
   },
   "projectsMeta": {
     "title": "Unsere Projekte",
@@ -7145,7 +7140,7 @@
     },
     "workshops": {
       "pageTitle": "Workshop-Verwaltung",
-      "pageDescription": "Genehmige und verwalte Workshop-Vorschläge"
+      "pageDescription": "Das Programm auf der Website: anlegen, ändern, Termine setzen"
     },
     "analytics": {
       "pageTitle": "Analytics",
@@ -7801,6 +7796,10 @@
         "s0": "Erstelle eine Aufgabe",
         "s1": "Was weisst du über evig?"
       }
+    },
+    "workshopProposals": {
+      "pageDescription": "Genehmige und verwalte Workshop-Vorschläge",
+      "pageTitle": "Workshop-Vorschläge"
     }
   },
   "changelog": {
@@ -8761,6 +8760,134 @@
       "other": "Etwas anderes",
       "note": "Deine Nachricht",
       "notePlaceholder": "Was hast du vor, und was fehlt dir dazu? Oder: Was möchtest du geben?"
+    }
+  },
+  "future": {
+    "meta": {
+      "title": "Was jetzt kommt: KI, Roboter und wir",
+      "description": "Was KI und Roboter mit Arbeit, Besitz und Wahrheit machen, was evig heute tut, und was aus deiner eigenen Arbeit wird."
+    },
+    "hero": {
+      "title": "Maschinen lernen arbeiten. Zeit für Überfluss.",
+      "body": "KI und Roboter können Wissen, Arbeit und Dinge so günstig machen, dass genug für alle da ist. Wir wollen schneller dorthin, mit möglichst vielen Menschen, die selbst bauen.",
+      "ctaWork": "Meine Arbeit prüfen",
+      "ctaLearn": "Zu den Workshops"
+    },
+    "hand": {
+      "power": {
+        "title": "Eine neue Kraft.",
+        "body": "KI schreibt, rechnet und programmiert. Roboter lernen greifen, tragen und putzen. Das geht schneller, als Schulen, Firmen und Gesetze sich bewegen."
+      },
+      "whose": {
+        "title": "In wessen Händen?",
+        "body": "Besitzen wenige die Maschinen, haben wenige den Nutzen. Besitzen und verstehen viele sie, wird Arbeit leichter und Ideen werden billiger."
+      },
+      "open": {
+        "title": "Wir wollen, dass sie sich öffnen.",
+        "body": "evig bringt Computer, offene Software und Wissen zu Menschen, die sonst nur zuschauen."
+      },
+      "people": {
+        "title": "Fortschritt wird gebaut.",
+        "body": "Er kommt von Menschen, die etwas ausprobieren, statt auf Erlaubnis zu warten. Je mehr es sind, desto schneller geht es."
+      },
+      "everyone": {
+        "title": "Überfluss für alle.",
+        "body": "Dafür gibt es evig."
+      }
+    },
+    "check": {
+      "title": "Was wird aus deiner Arbeit?",
+      "lede": "Wähle, woraus deine Tage bestehen. Ein Beruf verschwindet selten auf einmal. Er verändert sich Aufgabe um Aufgabe.",
+      "pick": "Aufgaben",
+      "tasks": {
+        "write": "Texte und Mails schreiben",
+        "care": "Pflegen und betreuen",
+        "plan": "Planen und organisieren",
+        "translate": "Übersetzen",
+        "craft": "Bauen und reparieren",
+        "code": "Programmieren",
+        "data": "Daten erfassen",
+        "teach": "Unterrichten",
+        "negotiate": "Verhandeln",
+        "minutes": "Protokolle schreiben",
+        "design": "Gestalten",
+        "cook": "Kochen und putzen",
+        "research": "Recherchieren",
+        "decide": "Verantwortung tragen",
+        "numbers": "Zahlen auswerten"
+      },
+      "outcomes": {
+        "machine": {
+          "title": "Macht KI schon weitgehend",
+          "body": "Lass sie den Entwurf machen und prüfe ihn. Was du an Zeit gewinnst, ist dein Vorsprung, wenn du früh anfängst.",
+          "cta": "Dein Beruf verändert sich"
+        },
+        "both": {
+          "title": "Geht am besten zusammen",
+          "body": "Du weisst, worauf es ankommt, die KI ist schnell. Wer beides verbindet, schafft allein, was früher ein Team brauchte.",
+          "cta": "KI in deinem Beruf"
+        },
+        "person": {
+          "title": "Bleibt vorerst bei dir",
+          "body": "Hände, Nähe und Verantwortung sind schwer zu ersetzen. Roboter kommen trotzdem näher. Gut, wenn du sie kennst.",
+          "cta": "Roboter verstehen"
+        }
+      },
+      "note": "Unsere Einschätzung vom Dezember 2026, keine Vorhersage."
+    },
+    "questions": {
+      "title": "Sechs Fragen, die alle angehen.",
+      "lede": "Was passiert, was evig heute tut und was wir noch nicht können.",
+      "happening": "Was passiert",
+      "today": "Was evig heute tut",
+      "missing": "Was wir noch nicht können",
+      "work": {
+        "title": "Was wird aus meiner Arbeit?",
+        "happening": "KI übernimmt zuerst einzelne Aufgaben, dann ganze Abläufe. Das trifft auch Berufe, die lange als sicher galten: Büro, Übersetzung, Grafik, Programmieren.",
+        "today": "Wir bauen ein Programm auf, in dem du an deinen eigenen Aufgaben übst, auch für alle, deren Beruf sich gerade verändert.",
+        "cta": "Zum Programm",
+        "missing": "Eine anerkannte Umschulung mit Abschluss bieten wir nicht an."
+      },
+      "owners": {
+        "title": "Wem gehören die Maschinen?",
+        "happening": "Die stärksten Modelle laufen in den Rechenzentren weniger Firmen. Wer nur mietet, zahlt ihren Preis und lebt mit ihren Regeln.",
+        "today": "Wir stellen Computer zusammen, auf denen KI bei dir zu Hause läuft, mit Linux und offener Software, die dir niemand abstellt.",
+        "cta": "Computer ansehen",
+        "missing": "Offene Modelle auf dem eigenen Gerät können weniger als die besten gemieteten. Für vieles reicht das, für alles nicht."
+      },
+      "access": {
+        "title": "Und wer es sich nicht leisten kann?",
+        "happening": "Ein gutes KI-Abo und ein schneller Computer kosten Geld, das viele nicht übrig haben. So wächst der Abstand genau dort, wo er schon gross ist.",
+        "today": "Gebrauchte Computer mit neuen Teilen statt teurer neuer. Und eine Stelle, an der du Unterstützung anfragen oder anbieten kannst.",
+        "cta": "Unterstützung",
+        "missing": "evig ist in Gründung und hat selbst noch kein Geld zu verteilen. Wir bringen Menschen zusammen."
+      },
+      "truth": {
+        "title": "Was ist noch echt?",
+        "happening": "Stimmen, Gesichter und Briefe lassen sich in Sekunden fälschen. Betrug wird persönlicher, und auch dem Echten glaubt man weniger.",
+        "today": "Wir bereiten einen Abend vor, an dem du Fälschungen untersuchst und mit deiner Familie ein paar einfache Regeln abmachst.",
+        "cta": "Echt oder gefälscht?",
+        "missing": "Ein Programm, das jede Fälschung sicher erkennt, gibt es nicht. Auch bei uns nicht."
+      },
+      "self": {
+        "title": "Denke ich noch selbst?",
+        "happening": "KI antwortet schnell und klingt sicher, auch wenn sie sich irrt. Wer ihr alles überlässt, verlernt das Prüfen. Wer ihr alles erzählt, gibt viel von sich preis.",
+        "today": "Wir zeigen, wie KI beim Denken hilft, statt es dir abzunehmen, und wie sie läuft, ohne dass deine Daten das Haus verlassen.",
+        "cta": "KI auf dem eigenen Computer",
+        "missing": "Für Kinder und Schulen haben wir noch kein eigenes Angebot. Willst du eines mit uns aufbauen, schreib uns."
+      },
+      "robots": {
+        "title": "Wie leben wir mit Robotern?",
+        "happening": "Nach den Fabriken kommen Lager, Küchen, Pflege und Haushalt. Wer Roboter versteht, kann mitreden, sie reparieren und mit ihnen arbeiten.",
+        "today": "Wir begleiten Betriebe bei der Einführung und bereiten einen Tag vor, an dem du selbst einen Roboter steuerst.",
+        "cta": "KI und Robotik im Betrieb",
+        "missing": "Den Roboter für diesen Tag müssen wir erst anschaffen. Verkaufen können wir noch keine."
+      }
+    },
+    "close": {
+      "title": "Die Zukunft wird gebaut. Bau mit.",
+      "body": "Lern mit uns, bau mit uns oder hilf, dass andere es können.",
+      "ctaJoin": "Mitmachen"
     }
   }
 }

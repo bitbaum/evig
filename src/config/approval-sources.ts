@@ -60,7 +60,7 @@ export const APPROVAL_SOURCES: readonly ApprovalSourceConfig[] = [
     description: 'Vorgeschlagene Kurse prüfen und freigeben',
     icon: CalendarPlus,
     reviewMode: 'inline',
-    reviewHref: '/admin/workshops',
+    reviewHref: '/admin/workshops/proposals',
     permission: 'workshops',
   },
   {

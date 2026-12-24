@@ -87,7 +87,7 @@
       "learn": "배우기",
       "learnDesc": "워크숍, 가이드 및 리소스",
       "workshops": "워크숍",
-      "workshopsDesc": "리눅스, 수리, 지속 가능한 IT 강좌",
+      "workshopsDesc": "AI, 로봇, 리눅스를 이해하고 직접 쓰기",
       "blog": "블로그",
       "blogDesc": "팁과 이야기",
       "getInvolved": "참여하기",
@@ -162,7 +162,9 @@
       "repairDesc": "기기를 고쳐 줄 사람 찾기",
       "repairNearby": "가까운 수리점",
       "repairNearbyDesc": "우편번호를 입력하고 지도에서 찾아가기",
-      "softwareDesc": "Linux, 오픈 프로그램, 웹사이트, AI"
+      "softwareDesc": "Linux, 오픈 프로그램, 웹사이트, AI",
+      "future": "이제 다가올 일",
+      "futureDesc": "AI와 로봇, 그리고 당신에게 달라지는 것"
     },
     "language": "언어",
     "missionHistory": "미션 & 역사",
@@ -945,12 +947,12 @@
   "blog": {
     "meta": {
       "title": "블로그",
-      "description": "지속 가능한 기술에 관한 팁, 이야기, 배경 정보.",
+      "description": "AI, 로봇, 열린 소프트웨어로 무엇이 가능한지, 그리고 어떻게 만드는지.",
       "layoutTitle": "블로그 — 소식 & 지식"
     },
     "hero": {
       "title": "블로그",
-      "subtitle": "지속 가능한 기술에 관한 팁, 이야기, 모범 사례."
+      "subtitle": "AI, 로봇, 열린 소프트웨어로 무엇이 가능한지, 그리고 어떻게 만드는지."
     },
     "empty": {
       "title": "아직 글이 없습니다",
@@ -963,7 +965,7 @@
     },
     "footerCta": {
       "title": "지식을 나눠주세요",
-      "description": "지속 가능한 기술에 관한 이야기가 있으신가요? 글을 제출해 주세요.",
+      "description": "다른 사람을 앞으로 나아가게 할 무언가를 만들거나 배웠나요? 글로 써 주세요.",
       "button": "글 제출하기"
     },
     "submit": {
@@ -1144,11 +1146,11 @@
   "faq": {
     "meta": {
       "title": "FAQ — 자주 묻는 질문",
-      "description": "Linux & 오픈 소스, 수리, 지속 가능성, 전자 폐기물에 관한 자주 묻는 질문 답변."
+      "description": "Linux, 오픈 소스, AI, 워크숍, 수리에 관한 자주 묻는 질문과 답변."
     },
     "hero": {
       "title": "자주 묻는 질문 (FAQ)",
-      "subtitle": "Linux & 오픈 소스, 수리, 지속 가능성, 자원의 공정한 사용에 관한 저희의 답변 — 전자 폐기물에 맞서는 미션의 정신으로."
+      "subtitle": "Linux, 오픈 소스, 워크숍, 수리, 중고 기기에 관한 짧은 답변."
     },
     "notListed": "질문이 없으신가요? 개인적으로 도와드리겠습니다.",
     "contactTeam": "팀에 문의하기",
@@ -1272,7 +1274,7 @@
         "items": [
           {
             "q": "워크숍이나 교육을 제공하나요?",
-            "a": "네. 주제: Linux 입문, 수리 기초, 지속 가능한 IT, 오픈 소스 도구 — 입문자부터 고급자까지.",
+            "a": "네. 주제는 직업에서의 AI, AI로 앱 만들기, 가짜 구별하기, 내 컴퓨터에서 돌리는 AI, 로봇, 리눅스입니다. 초보자부터 숙련자까지 참여할 수 있습니다.",
             "link": {
               "href": "/workshops",
               "label": "현재 워크숍"
@@ -1322,15 +1324,15 @@
     "technicalExperts": {
       "meta": {
         "title": "기술 전문가",
-        "description": "기술 전문 지식을 공유하고 지속 가능한 기술을 위한 혁신적인 솔루션을 개발하는 데 도움을 주세요."
+        "description": "AI, 로봇, 열린 소프트웨어를 더 많은 사람에게 더 빨리 전하도록 도와주세요."
       },
       "title": "기술 전문가",
-      "description": "전문 지식을 공유하고 지속 가능한 기술을 위한 혁신적인 솔루션을 개발하는 데 도움을 주세요.",
+      "description": "AI, 로봇, 열린 소프트웨어를 더 많은 사람에게 더 빨리 전하도록 도와주세요.",
       "ctaText": "관심 표명하기",
       "benefitsHeading": "기술 전문가를 위한 기회",
       "overview": {
         "title": "저희 기술팀에 합류하십시오",
-        "content": "지속 가능한 기술과 오픈 소스 솔루션에 대한 저희의 열정을 공유하는 기술 전문가를 항상 찾고 있습니다."
+        "content": "만들고 싶은 사람을 찾습니다. AI, 로봇, 하드웨어, 열린 소프트웨어."
       },
       "benefits": [
         {
@@ -1339,7 +1341,7 @@
         },
         {
           "title": "하드웨어 혁신",
-          "description": "기술을 더 지속 가능하고 접근 가능하게 만드는 하드웨어 프로젝트에 참여."
+          "description": "더 많은 사람에게 더 많은 가능성을 주는 하드웨어를 만듭니다."
         },
         {
           "title": "지식 공유",
@@ -1347,7 +1349,7 @@
         },
         {
           "title": "프로젝트 리딩",
-          "description": "기술 이니셔티브를 이끌고 지속 가능한 기술의 미래를 만든다."
+          "description": "기술 프로젝트를 이끌고 더 빨리 앞으로 나아가게 합니다."
         }
       ],
       "sections": [
@@ -1409,10 +1411,10 @@
     "partnerships": {
       "meta": {
         "title": "파트너십",
-        "description": "지속 가능한 기술 솔루션을 만들고 지속적인 영향을 미치기 위해 협력해 주세요."
+        "description": "AI, 로봇, 지식을 더 많은 사람에게 더 빨리. 함께 전해요."
       },
       "title": "파트너십 기회",
-      "description": "지속 가능한 기술 솔루션을 만들고 지속적인 영향을 미치기 위해 저희와 함께 하십시오.",
+      "description": "AI, 로봇, 지식을 더 많은 사람에게 더 빨리. 함께 전해요.",
       "ctaText": "관심 표명하기",
       "benefitsHeading": "파트너십 혜택",
       "overview": {
@@ -1455,7 +1457,7 @@
             "교육 이니셔티브",
             "연구 및 개발",
             "지역사회 봉사 프로그램",
-            "지속 가능성 프로젝트"
+            "로봇 프로젝트"
           ]
         }
       ],
@@ -1620,16 +1622,16 @@
       "testimonialTitle": "커뮤니티가 말하는 것",
       "partnersTitle": "파트너 단체",
       "ctaTitle": "변화를 만들 준비가 되셨나요?",
-      "ctaDescription": "변화를 만드는 커뮤니티에 동참하여 기술을 통해 더 지속 가능한 미래를 만드는 데 도움을 주세요.",
+      "ctaDescription": "미래는 만드는 것입니다. 함께 만들어요.",
       "discoverWorkshops": "워크숍 탐색"
     },
     "donate": {
       "meta": {
         "title": "기부",
-        "description": "직접 도와주세요. 모든 기부가 기기를 전자 폐기물에서 구하고 기술을 모두에게 접근 가능하게 만듭니다."
+        "description": "모든 기부는 그렇지 않으면 가질 수 없던 도구를 사람들에게 전합니다."
       },
       "heroTitle": "직접 도와주세요.",
-      "heroDescription": "모든 기부가 기기를 전자 폐기물에서 구하고 수명 주기를 연장하며 스스로 감당할 수 없는 사람들에게 기술을 가능하게 합니다.",
+      "heroDescription": "모든 기부는 그렇지 않으면 가질 수 없던 도구를 사람들에게 전합니다.",
       "transferNow": "지금 이체하기",
       "transparencyLabel": "투명성",
       "annualBudget": "CHF 60k",
@@ -1658,7 +1660,7 @@
       "dropOffAddress": "반납 주소",
       "questions": "질문이 있으신가요? 저희에게 연락해 주세요 →",
       "newsletterTitle": "기부가 어떤 효과를 내는지 알려드립니다.",
-      "newsletterDescription": "광고 없음. 구조된 기기, 절감된 CO₂, 지원받은 사람들에 대한 진짜 업데이트만.",
+      "newsletterDescription": "광고는 없습니다. 당신의 기부로 가능해진 일만 전합니다.",
       "purposeTemplate": "기부 {org} {month} {year}",
       "months": [
         "1월",
@@ -1771,7 +1773,7 @@
     },
     "newsletter": {
       "title": "최신 소식 받기",
-      "subtitle": "기술을 지속 가능하게 만드는 방법을 알아보세요. 스팸 없이, 중요한 내용만.",
+      "subtitle": "AI와 로봇이 무엇을 바꾸고 당신이 무엇을 할 수 있는지. 스팸은 없습니다.",
       "namePlaceholder": "이름 (선택)",
       "emailPlaceholder": "이메일 주소",
       "submit": "구독",
@@ -1810,6 +1812,12 @@
       "body": "시작할 수단만 없는 사람들이 있습니다. 컴퓨터, AI 구독, 워크숍 자리. 그것을 가능하게 해 줄 사람들과 이어 드립니다.",
       "ctaAsk": "지원 요청하기",
       "ctaGive": "지원하기"
+    },
+    "future": {
+      "title": "기계가 일하는 법을 배우고 있습니다.",
+      "body": "AI와 로봇은 삶을 더 편하게, 많은 것을 더 싸게 만들 수 있습니다. evig는 그날이 더 빨리, 당신과 함께 오기를 바랍니다.",
+      "cta": "이제 다가올 일",
+      "ctaWork": "내 일은 어떻게 될까?"
     }
   },
   "itHelp": {
@@ -2325,8 +2333,8 @@
       "layoutTitle": "마켓플레이스 — 중고 전자기기 구매 & 판매",
       "priceOnRequest": "가격 문의",
       "detailTitle": "{brand}{title} | {orgName} 마켓플레이스",
-      "detailDescription": "{brand}{title} — {price}. {orgName} 마켓플레이스에서 중고 전자기기를 지속 가능하게 구매하세요.",
-      "detailOgDescription": "{price} — {orgName}에서 지속 가능하게 쇼핑하세요.",
+      "detailDescription": "{brand}{title} — {price}. {orgName} 마켓의 중고 전자기기.",
+      "detailOgDescription": "{price} — {orgName} 마켓에서.",
       "notFoundTitle": "게시물을 찾을 수 없습니다 | {orgName}"
     },
     "title": "마켓플레이스",
@@ -3754,11 +3762,11 @@
   "support": {
     "meta": {
       "title": "evig 후원하기",
-      "description": "지속 가능한 기술에 관한 고품질, 광고 없는 콘텐츠를 지원해 주세요."
+      "description": "AI, 로봇, 열린 소프트웨어에 대해 자유롭게, 광고 없이 쓸 수 있도록 도와주세요."
     },
     "hero": {
       "title": "evig를 후원해 주세요",
-      "subtitle": "지속 가능한 기술, 오픈 소스, 컴퓨팅의 미래에 관한 고품질 광고 없는 콘텐츠 제작을 도와주세요."
+      "subtitle": "AI, 로봇, 열린 소프트웨어에 대해 자유롭게, 광고 없이 쓸 수 있도록 도와주세요."
     },
     "pillars": {
       "noAds": {
@@ -3776,7 +3784,7 @@
     },
     "promise": {
       "title": "우리의 약속",
-      "intro": "evig는 기업이 아닙니다 — 운동입니다. 저희는 지속 가능한 기술에 관한 고품질 정보가 유료 장벽이나 방해가 되는 광고 없이 모든 사람이 이용할 수 있어야 한다고 믿습니다.",
+      "intro": "evig는 하나의 움직임입니다. AI, 로봇, 열린 소프트웨어에 관한 지식은 유료 장벽이나 성가신 광고 없이 모두에게 열려 있어야 합니다.",
       "enables": "귀하의 후원으로 저희가 할 수 있는 것:",
       "items": [
         "심층 연구 및 분석 수행",
@@ -3793,7 +3801,7 @@
     },
     "monthly": {
       "title": "월정 후원",
-      "description": "후원자가 되어 지속 가능한 성장을 도와주세요.",
+      "description": "후원자가 되어 우리가 더 빨리 성장하도록 도와주세요.",
       "cta": "후원자 되기"
     },
     "otherWays": {
@@ -3802,7 +3810,7 @@
       "contributeCode": "코드 기여",
       "shareArticle": "글 공유하기"
     },
-    "thanks": "지속 가능한 고품질 기술 콘텐츠를 위한 저희 미션을 지원해 주셔서 감사합니다."
+    "thanks": "고맙습니다. AI, 로봇, 열린 소프트웨어가 더 빨리 더 많은 사람에게 닿습니다."
   },
   "techniker": {
     "meta": {
@@ -3879,7 +3887,7 @@
     "meta": {
       "title": "{name} – evig Marketplace 의 판매자",
       "titleFallback": "판매자 프로필 – evig Marketplace",
-      "description": "evig Marketplace 의 {name} – 활성 상품 {count} 개. 중고 기술 제품을 구매하고 순환 경제에 기여하세요."
+      "description": "evig 마켓의 {name} – 중고 기기 판매 글 {count}개."
     },
     "backToMarketplace": "마켓플레이스로 돌아가기",
     "publicProfile": "판매자 프로필",
@@ -3905,39 +3913,18 @@
   "workshops": {
     "meta": {
       "title": "워크숍 & 강좌",
-      "description": "지속 가능한 기술, Linux, 수리, 프로그래밍 등에 관한 워크숍을 찾아보세요. 취리히에서 실습 학습."
+      "description": "직장에서의 AI, 나만의 앱, 가짜 구별, 로봇, 리눅스 워크숍. 온라인, 취리히 또는 여러분이 있는 곳에서."
     },
     "browse": {
-      "title": "워크숍 & 강좌",
-      "subtitle": "{count, plural, other {# 개}} 워크숍 · {orgName}에서 실습 학습",
       "proposeButton": "워크숍 제안하기",
       "filterCategory": "카테고리",
       "allCategories": "모든 카테고리",
-      "filterLevel": "난이도",
-      "allLevels": "모든 수준",
-      "clearFilters": "필터 초기화",
-      "resultCount": "{count, plural, other {# 개}} 워크숍",
-      "allLevelsLabel": "모든 수준",
-      "maxParticipants": "최대 {count}명",
-      "nextDate": "다음 일정: {date}",
-      "dateSoon": "일정이 곧 공개됩니다",
       "spotsLeft": "{count, plural, other {# 자리}} 남음",
       "soldOut": "마감",
       "free": "무료",
       "registered": "등록됨",
-      "viewDetails": "자세히 보기",
-      "manage": "관리",
-      "registerNow": "지금 등록하기",
-      "noDate": "일정 없음",
-      "emptyFiltered": {
-        "title": "워크숍을 찾을 수 없습니다",
-        "subtitle": "다른 필터를 사용하거나 나중에 다시 확인해 주세요.",
-        "clearFilters": "필터 초기화"
-      },
       "emptyAll": {
-        "title": "아직 잡힌 일정이 없습니다",
-        "subtitle": "과정은 제안에서 시작됩니다. 배우고 싶은 주제도 좋고, 직접 가르치고 싶은 강좌도 좋습니다. 제안해 주시면 검토해서 일정을 잡습니다.",
-        "cta": "워크숍 제안하기"
+        "subtitle": "과정은 제안에서 시작됩니다. 배우고 싶은 주제도 좋고, 직접 가르치고 싶은 강좌도 좋습니다. 제안해 주시면 검토해서 일정을 잡습니다."
       },
       "cta": {
         "title": "워크숍을 제안하시겠어요?",
@@ -3945,9 +3932,7 @@
         "button": "워크숍 제안하기"
       },
       "meanwhile": {
-        "eyebrow": "지금 바로 쓸 수 있는 것",
-        "title": "일정이 없다고 배울 것이 없는 건 아닙니다",
-        "subtitle": "지금 바로 쓸 수 있는 두 가지. 둘 다 저희가 관리하고, 둘 다 무료입니다.",
+        "title": "지금 바로 시작할 수 있습니다.",
         "openSource": {
           "title": "오픈소스 대안",
           "body": "비싼 소프트웨어를 대체하는 43개의 자유 프로그램. 각각의 성숙도와 전환에 드는 수고까지.",
@@ -3964,7 +3949,6 @@
       "notFound": "워크샵을 찾을 수 없습니다",
       "backToWorkshops": "워크샵 목록으로 돌아가기",
       "allLevels": "모든 수준",
-      "details": "워크샵 세부정보",
       "duration": "기간",
       "variableDuration": "변동",
       "maxParticipants": "최대 참가자",
@@ -3972,24 +3956,19 @@
       "generalCategory": "일반",
       "price": "가격",
       "free": "무료",
-      "priceChf": "CHF {amount}",
       "targetAudience": "대상 참가자",
       "prerequisites": "사전 요건",
-      "learningObjectives": "배울 내용:",
+      "learningObjectives": "배울 내용",
       "materials": "교재",
-      "materialsProvided": "제공됨:",
-      "materialsRequired": "지참 사항:",
+      "materialsProvided": "제공됨",
+      "materialsRequired": "지참 사항",
       "upcomingDates": "예정된 일정",
       "soldOut": "마감",
       "registrationCount": "{current}/{max}명 등록됨",
       "locationTba": "추후 공지",
       "instructor": "강사: {name}",
       "registration": "등록",
-      "noDates": "이 워크샵의 일정이 현재 없습니다. 곧 다시 확인해 주세요!",
-      "stats": "워크샵 통계",
       "level": "수준",
-      "dates": "일정",
-      "datesAvailable": "{count}개 가능",
       "reviews": "리뷰",
       "loginHeading": "워크숍 등록",
       "loginPrompt": "이 워크숍에 등록하려면 로그인하세요.",
@@ -4172,7 +4151,8 @@
       "blockchain": "블록체인 및 Web3",
       "privacy": "개인정보 및 보안",
       "sustainability": "지속 가능성",
-      "digital-skills": "디지털 역량"
+      "digital-skills": "디지털 역량",
+      "robotics": "로봇 공학"
     },
     "categoryDescriptions": {
       "retraining": "내일의 직장 환경을 위한 새로운 기술. AI 도구와 자동화로 10배 더 생산적으로.",
@@ -4184,7 +4164,8 @@
       "blockchain": "암호화폐, 분산 애플리케이션, 블록체인 기술.",
       "privacy": "온라인 보안, 암호화, 비밀번호 관리, 개인정보 보호.",
       "sustainability": "지속 가능한 IT: 교체 대신 수리, 에너지 절약, 전자 폐기물 방지.",
-      "digital-skills": "일상과 직장을 위한 기본 디지털 역량."
+      "digital-skills": "일상과 직장을 위한 기본 디지털 역량.",
+      "robotics": "로봇이 어떻게 보고, 잡고, 배우는지, 그리고 어떻게 조종하는지."
     },
     "levels": {
       "beginner": "초급",
@@ -4193,36 +4174,44 @@
       "all": "모든 수준",
       "beginner_to_advanced": "초급에서 고급까지"
     },
-    "eyebrows": {
-      "propose": "제안하기"
-    },
     "learn": {
       "title": "지금 필요한 것을 배우기.",
-      "body": "AI는 일하는 방식을 바꾸고 있습니다. 쓸 줄 알면 이미 하던 일을 더 잘하게 되고, 예전에는 팀이 필요했던 것을 만들 수 있습니다. 방법을 보여 드립니다.",
-      "tracks": "배울 수 있는 것",
-      "suggest": "신청 의사 알리기",
-      "items": {
-        "build": {
-          "title": "AI로 만들기",
-          "body": "첫 아이디어에서 돌아가는 웹사이트나 앱까지, 경험이 없어도."
-        },
-        "work": {
-          "title": "내 직업에서의 AI",
-          "body": "글, 표, 조사, 고객 응대. 자기 업무로 연습하며 이미 하던 일을 더 잘하게 됩니다."
-        },
-        "restart": {
-          "title": "새로 시작하기",
-          "body": "직업이 바뀌고 있나요? AI가 맡을 일, 남을 일, 그리고 거기서 무엇을 할지 찾아봅니다."
-        },
-        "linux": {
-          "title": "일상의 리눅스",
-          "body": "설정하고, 옮기고, 익숙해지기. 그러고 나면 컴퓨터는 다시 당신의 것입니다."
-        },
-        "own": {
-          "title": "나만의 소프트웨어",
-          "body": "라이선스를 사는 대신 열린 프로그램을 고치거나 직접 만듭니다."
-        }
+      "body": "AI는 일하는 방식을 바꾸고 있습니다. 쓸 줄 알면 이미 하던 일을 더 잘하게 되고, 예전에는 팀이 필요했던 것을 만들 수 있습니다. 방법을 보여 드립니다."
+    },
+    "programme": {
+      "title": "프로그램",
+      "lede": "아직 날짜가 없는 것은 관심을 알려 주세요. 인원이 모이면 날짜와 가격을 정합니다.",
+      "cta": "프로그램 보기",
+      "priceOpen": "가격 미정",
+      "dateOpen": "날짜 미정",
+      "interest": "관심 있어요"
+    },
+    "places": {
+      "title": "만나는 곳",
+      "online": {
+        "title": "온라인",
+        "body": "어디서든 참여하는 저녁 시간. 시작하기 좋습니다."
+      },
+      "zurich": {
+        "title": "취리히에서",
+        "body": "주로 토요일, 책상 위에 컴퓨터를 두고. 장소는 날짜와 함께 알려 드립니다."
+      },
+      "yours": {
+        "title": "여러분이 있는 곳에서",
+        "body": "회사, 학교, 단체로 찾아갑니다. 여러분의 실제 작업으로 함께합니다.",
+        "cta": "연락하기"
       }
+    },
+    "interest": {
+      "title": "함께하기",
+      "lede": "언제 어디가 좋은지 알려 주세요. 날짜가 정해지면 연락드립니다. 부담은 없습니다.",
+      "where": "어디서?",
+      "when": "언제?",
+      "evening": "저녁",
+      "saturday": "토요일",
+      "weekday": "평일 낮",
+      "note": "할 수 있게 되고 싶은 것",
+      "notePlaceholder": "예: AI 티가 나지 않는 견적서를 더 빨리 쓰기."
     }
   },
   "donate": {
@@ -4232,7 +4221,7 @@
     },
     "hero": {
       "title": "누군가에게",
-      "body": "모든 기부는 전자 폐기물에서 기기를 구하고, 수명을 연장하며, 그렇지 않으면 감당할 수 없는 사람들이 기술에 접근할 수 있게 합니다.",
+      "body": "모든 기부는 그렇지 않으면 가질 수 없던 도구를 사람들에게 전합니다.",
       "cta": "지금 이체하기",
       "positioning": "지원",
       "titleSecondary": "시작을.",
@@ -4315,7 +4304,7 @@
     },
     "newsletter": {
       "title": "기부의 영향에 대해 알려드리겠습니다.",
-      "description": "광고 없음. 구조된 기기, 절감된 CO₂, 지원된 사람들에 대한 실제 업데이트만."
+      "description": "광고는 없습니다. 당신의 기부로 가능해진 일만 전합니다."
     },
     "purposeTemplate": "{orgName} 기부 {month} {year}",
     "paths": {
@@ -4370,7 +4359,13 @@
         }
       }
     },
-    "noAccount": "evig에는 아직 자체 은행 계좌가 없습니다. 돕고 싶다면 연락해 주세요."
+    "noAccount": "evig에는 아직 자체 은행 계좌가 없습니다. 돕고 싶다면 연락해 주세요.",
+    "accelerate": {
+      "title": "진보를 더 빠르게.",
+      "body": "오늘 컴퓨터와 AI와 약간의 안내를 받은 사람은 내일 스스로 만듭니다. 당신의 기부로 그런 사람이 더 빨리 늘어납니다.",
+      "bitcoin": "비트코인이나 다른 암호화폐로 기부하고 싶나요? 연락 주시면 방법을 함께 찾겠습니다.",
+      "cta": "연락하기"
+    }
   },
   "mitgliedWerden": {
     "meta": {
@@ -5149,7 +5144,7 @@
     },
     "newsletterSignup": {
       "title": "이 글이 마음에 드셨나요?",
-      "subtitle": "지속 가능한 기술, 오픈 소스, 컴퓨팅의 미래에 관한 고품질 기사를 매주 받아보세요.",
+      "subtitle": "AI, 로봇, 열린 소프트웨어에 관한 글을 받은편지함으로 보내 드립니다.",
       "free": "100% 무료",
       "freeDesc": "숨겨진 비용 없음",
       "noAds": "광고 없음",
@@ -5750,7 +5745,7 @@
     "missionStrip": {
       "ariaLabel": "저희의 임팩트",
       "anchor": "구매 하나가 기기 하나를 쓰레기에서 구합니다.",
-      "subAnchor": "지능의 시대를 위한 순환 경제.",
+      "subAnchor": "풍요는 많은 사람이 만들 수 있을 때 생깁니다.",
       "devicesRehomed": "전달된 기기",
       "co2Avoided": "CO₂ 절감량",
       "methodologyLink": "어떻게 계산했나요?",
@@ -5848,7 +5843,7 @@
   "meta": {
     "meta": {},
     "tagline": "지능을, 모두가 누릴 수 있는 가격으로.",
-    "description": "{orgName}는 지능에 대한 접근을 누구나 누릴 수 있게 만듭니다: 엄선된 기술, AI와 로보틱스, 공정한 수리, 그리고 검증된 중고 기술을 위한 순환형 마켓플레이스."
+    "description": "{orgName}는 지능을 누구나 쓸 수 있게 합니다. 만들기 위한 컴퓨터, AI와 로봇, Linux, 워크숍, 중고 기기 마켓."
   },
   "projectsMeta": {
     "title": "우리의 프로젝트",
@@ -6905,7 +6900,7 @@
     },
     "workshops": {
       "pageTitle": "워크숍 관리",
-      "pageDescription": "워크숍 제안을 승인하고 관리합니다"
+      "pageDescription": "웹사이트의 프로그램: 만들기, 바꾸기, 날짜 정하기"
     },
     "analytics": {
       "pageTitle": "Analytics",
@@ -7561,6 +7556,10 @@
         "s0": "작업 만들기",
         "s1": "evig에 대해 알려줘"
       }
+    },
+    "workshopProposals": {
+      "pageDescription": "워크숍 제안을 승인하고 관리합니다",
+      "pageTitle": "워크숍 제안"
     }
   },
   "changelog": {
@@ -8558,6 +8557,134 @@
       "other": "다른 것",
       "note": "메시지",
       "notePlaceholder": "무엇을 하고 싶고, 무엇이 부족한가요? 또는 무엇을 나누고 싶으신가요?"
+    }
+  },
+  "future": {
+    "meta": {
+      "title": "이제 다가올 일: AI, 로봇 그리고 우리",
+      "description": "AI와 로봇이 일, 소유, 진실에 무엇을 하는지, evig가 오늘 무엇을 하는지, 그리고 당신의 일이 어떻게 될지."
+    },
+    "hero": {
+      "title": "기계가 일하는 법을 배웁니다. 이제 풍요의 시간입니다.",
+      "body": "AI와 로봇은 지식과 노동과 물건을 모두에게 충분할 만큼 싸게 만들 수 있습니다. 우리는 스스로 만드는 사람을 최대한 늘리면서 더 빨리 그곳에 가고 싶습니다.",
+      "ctaWork": "내 일 살펴보기",
+      "ctaLearn": "워크숍 보기"
+    },
+    "hand": {
+      "power": {
+        "title": "새로운 힘.",
+        "body": "AI는 쓰고, 계산하고, 프로그래밍합니다. 로봇은 잡고, 나르고, 청소하는 법을 배웁니다. 학교와 회사와 법보다 빠르게 움직입니다."
+      },
+      "whose": {
+        "title": "누구의 손에?",
+        "body": "소수가 기계를 가지면 소수만 이득을 봅니다. 많은 사람이 갖고 이해하면 일은 가벼워지고 아이디어는 싸게 이루어집니다."
+      },
+      "open": {
+        "title": "우리는 그 손이 열리기를 바랍니다.",
+        "body": "evig는 그렇지 않으면 구경만 했을 사람들에게 컴퓨터, 열린 소프트웨어, 지식을 전합니다."
+      },
+      "people": {
+        "title": "진보는 만드는 것입니다.",
+        "body": "허락을 기다리지 않고 해 보는 사람들에게서 나옵니다. 그런 사람이 많을수록 더 빨라집니다."
+      },
+      "everyone": {
+        "title": "모두를 위한 풍요.",
+        "body": "그래서 evig가 있습니다."
+      }
+    },
+    "check": {
+      "title": "당신의 일은 어떻게 될까요?",
+      "lede": "당신의 하루를 이루는 일을 고르세요. 직업이 한꺼번에 사라지는 일은 드뭅니다. 작업 하나하나씩 바뀝니다.",
+      "pick": "작업",
+      "tasks": {
+        "write": "글과 메일 쓰기",
+        "care": "돌봄",
+        "plan": "계획하고 정리하기",
+        "translate": "번역",
+        "craft": "만들고 고치기",
+        "code": "프로그래밍",
+        "data": "데이터 입력",
+        "teach": "가르치기",
+        "negotiate": "협상",
+        "minutes": "회의록 쓰기",
+        "design": "디자인",
+        "cook": "요리와 청소",
+        "research": "조사",
+        "decide": "책임지기",
+        "numbers": "숫자 분석"
+      },
+      "outcomes": {
+        "machine": {
+          "title": "이미 대부분 AI가 합니다",
+          "body": "초안은 AI에게 맡기고 당신이 확인하세요. 일찍 시작하면 아낀 시간이 앞서가는 힘이 됩니다.",
+          "cta": "당신의 직업이 바뀝니다"
+        },
+        "both": {
+          "title": "함께할 때 가장 좋습니다",
+          "body": "무엇이 중요한지는 당신이 알고, AI는 빠릅니다. 둘을 합치면 예전에 팀이 필요했던 일을 혼자 해냅니다.",
+          "cta": "당신의 직업에 AI를"
+        },
+        "person": {
+          "title": "당분간은 당신의 몫",
+          "body": "손길, 가까움, 책임은 대신하기 어렵습니다. 그래도 로봇은 다가오고 있습니다. 알아 두면 좋습니다.",
+          "cta": "로봇 이해하기"
+        }
+      },
+      "note": "2026년 12월 현재 우리의 평가이며 예측이 아닙니다."
+    },
+    "questions": {
+      "title": "모두에게 닿는 여섯 가지 질문.",
+      "lede": "무슨 일이 일어나는지, evig가 오늘 하는 일, 아직 못 하는 일.",
+      "happening": "일어나는 일",
+      "today": "evig가 오늘 하는 일",
+      "missing": "아직 못 하는 일",
+      "work": {
+        "title": "내 일은 어떻게 될까?",
+        "happening": "AI는 먼저 개별 작업을, 그다음 전체 과정을 맡습니다. 사무, 번역, 그래픽, 프로그래밍처럼 오래 안전하다던 직업도 마찬가지입니다.",
+        "today": "자신의 작업으로 연습하는 프로그램을 준비하고 있습니다. 지금 직업이 바뀌고 있는 분들을 위한 시간도 있습니다.",
+        "cta": "프로그램 보기",
+        "missing": "자격증이 나오는 공인 재교육은 제공하지 않습니다."
+      },
+      "owners": {
+        "title": "기계는 누구의 것일까?",
+        "happening": "가장 강한 모델은 몇몇 회사의 데이터 센터에서 돌아갑니다. 빌리기만 하면 그들의 가격을 내고 그들의 규칙을 따라야 합니다.",
+        "today": "집에서 AI가 돌아가는 컴퓨터를 맞춰 드립니다. 리눅스와, 아무도 꺼 버릴 수 없는 열린 소프트웨어를 씁니다.",
+        "cta": "컴퓨터 보기",
+        "missing": "내 기기의 열린 모델은 가장 좋은 유료 모델보다 할 수 있는 일이 적습니다. 많은 일에는 충분하지만 전부는 아닙니다."
+      },
+      "access": {
+        "title": "감당할 수 없는 사람은?",
+        "happening": "좋은 AI 구독과 빠른 컴퓨터에는 많은 사람에게 여유가 없는 돈이 듭니다. 그래서 이미 벌어진 곳에서 격차가 더 커집니다.",
+        "today": "비싼 새 제품 대신 새 부품을 넣은 중고 컴퓨터. 그리고 지원을 요청하거나 제안할 수 있는 창구.",
+        "cta": "지원",
+        "missing": "evig는 설립 중이며 나눠 줄 자체 자금이 아직 없습니다. 우리는 사람들을 이어 줍니다."
+      },
+      "truth": {
+        "title": "무엇이 아직 진짜일까?",
+        "happening": "목소리, 얼굴, 편지를 몇 초 만에 위조할 수 있습니다. 사기는 더 개인적으로 변하고, 진짜도 덜 믿게 됩니다.",
+        "today": "가짜를 살펴보고 가족과 간단한 규칙을 정하는 저녁 모임을 준비하고 있습니다.",
+        "cta": "진짜일까, 가짜일까?",
+        "missing": "모든 가짜를 확실히 알아내는 프로그램은 없습니다. 우리도 마찬가지입니다."
+      },
+      "self": {
+        "title": "나는 아직 스스로 생각할까?",
+        "happening": "AI는 빠르게 답하고, 틀려도 자신 있게 들립니다. 모두 맡기면 확인하는 법을 잊고, 모두 말하면 자신을 많이 내주게 됩니다.",
+        "today": "AI가 생각을 대신하지 않고 돕게 하는 법, 그리고 데이터가 집을 떠나지 않게 쓰는 법을 보여 드립니다.",
+        "cta": "내 컴퓨터에서 돌리는 AI",
+        "missing": "어린이와 학교를 위한 것은 아직 없습니다. 함께 만들고 싶다면 연락해 주세요."
+      },
+      "robots": {
+        "title": "로봇과 어떻게 살아갈까?",
+        "happening": "공장 다음은 창고, 주방, 돌봄, 가정입니다. 로봇을 이해하는 사람은 의견을 내고, 고치고, 함께 일할 수 있습니다.",
+        "today": "도입하는 회사를 돕고, 직접 로봇을 조종하는 하루를 준비하고 있습니다.",
+        "cta": "일터의 AI와 로봇",
+        "missing": "그날 쓸 로봇은 아직 사야 합니다. 판매는 아직 할 수 없습니다."
+      }
+    },
+    "close": {
+      "title": "미래는 만드는 것입니다. 함께 만들어요.",
+      "body": "함께 배우고, 함께 만들거나, 다른 사람이 할 수 있도록 도와주세요.",
+      "ctaJoin": "참여하기"
     }
   }
 }

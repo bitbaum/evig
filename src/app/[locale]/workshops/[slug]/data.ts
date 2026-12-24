@@ -8,6 +8,7 @@
 
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
+import { pickI18n } from '@/lib/i18n/db-content';
 import { logger } from '@/lib/logger';
 import { type WorkshopInstanceStatus } from '@/config/workshops';
 import { WORKSHOP_REGISTRATION_STATUS } from '@/config/workshop-registration-status';
@@ -25,7 +26,8 @@ export interface WorkshopDetail {
   duration_minutes: number | null;
   level: string | null;
   max_participants: number;
-  price_cents: number;
+  /** Null: not decided yet. */
+  price_cents: number | null;
   is_active: boolean;
   prerequisites: string | null;
   learning_objectives: string[] | null;
@@ -52,32 +54,48 @@ interface WorkshopInstanceRow {
   current_participants: string;
 }
 
-/** Human German duration from minutes (matches the free-text `duration` column
- *  style, e.g. "2 Tage"). Used when the legacy text column is empty — which it
- *  always is for workshops created via the proposal-approval flow (that path
- *  only fills the structured duration_minutes). */
-export function formatDurationDe(min: number | null): string | null {
-  if (!min || min <= 0) return null;
-  if (min < 60) return `${min} Minuten`;
-  const hours = min / 60;
-  if (Number.isInteger(hours)) return `${hours} ${hours === 1 ? 'Stunde' : 'Stunden'}`;
-  return `${hours.toFixed(1).replace('.', ',')} Stunden`;
+/** "90 Minuten", "3 Stunden", in the reader's language. */
+export function formatDuration(minutes: number | null, locale: string): string | null {
+  if (!minutes || minutes <= 0) return null;
+  const [value, unit] =
+    minutes < 120 && minutes % 60 !== 0 ? [minutes, 'minute'] : [minutes / 60, 'hour'];
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit,
+    unitDisplay: 'long',
+    maximumFractionDigits: 1,
+  }).format(value);
 }
 
-export async function getWorkshop(slug: string): Promise<WorkshopDetail | null> {
+/** What the database holds besides the shape the page reads. */
+type WorkshopRow = WorkshopDetail & {
+  title_i18n: Record<string, string> | null;
+  description_i18n: Record<string, string> | null;
+  short_description_i18n: Record<string, string> | null;
+  learning_objectives_i18n: Record<string, string[]> | null;
+};
+
+export async function getWorkshop(slug: string, locale: string): Promise<WorkshopDetail | null> {
   try {
-    const result = await query(
-      `SELECT id, slug, title, description, short_description, category, duration, duration_minutes, level,
+    const result = await query<WorkshopRow>(
+      `SELECT id, slug, title, description, short_description,
+              title_i18n, description_i18n, short_description_i18n, learning_objectives_i18n,
+              category, duration, duration_minutes, level,
               max_participants, price_cents, is_active, prerequisites, learning_objectives,
               target_audience, materials_provided, materials_required, created_at, updated_at
        FROM ${TABLE_NAMES.WORKSHOPS} WHERE slug = $1 AND is_active = true`,
       [slug],
     );
-    const row = result.rows[0] as WorkshopDetail | undefined;
+    const row = result.rows[0];
     if (!row) return null;
-    // Fall back to the structured duration when the legacy text column is empty.
-    if (!row.duration) row.duration = formatDurationDe(row.duration_minutes);
-    return row;
+    return {
+      ...row,
+      title: pickI18n(row.title, row.title_i18n, locale) ?? row.title,
+      description: pickI18n(row.description, row.description_i18n, locale),
+      short_description: pickI18n(row.short_description, row.short_description_i18n, locale),
+      learning_objectives: row.learning_objectives_i18n?.[locale] ?? row.learning_objectives,
+      duration: row.duration || formatDuration(row.duration_minutes, locale),
+    };
   } catch (error) {
     logger.error('Error fetching workshop', { error });
     return null;

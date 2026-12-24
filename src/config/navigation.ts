@@ -32,6 +32,8 @@ const PICTURES = {
   bench: '/home/bench.webp',
   tower: '/home/tower.webp',
   stick: '/home/stick.webp',
+  robots: '/home/robots.webp',
+  reach: '/home/reach.webp',
 } as const;
 
 function item(
@@ -88,7 +90,8 @@ export const mainNavigation: NavigationGroup[] = [
   {
     ...item('learn', ROUTES.public.knowhow, 'knowledge'),
     items: [
-      item('workshops', ROUTES.public.workshops, 'knowledge'),
+      item('future', ROUTES.public.future, 'robots', { badge: 'new' }),
+      item('workshops', ROUTES.public.workshops, 'reach'),
       item('resources', `${ROUTES.public.knowhow}#ressourcen`, 'open'),
       item('blog', ROUTES.public.blog, 'planet'),
     ],
@@ -127,6 +130,7 @@ export const OPENS_ON_PICTURE: readonly string[] = [
   '/ai',
   '/builders',
   '/contact',
+  '/future',
   '/get-involved',
   '/knowhow',
   '/marketplace',

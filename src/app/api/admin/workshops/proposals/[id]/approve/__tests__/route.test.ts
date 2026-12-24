@@ -89,6 +89,10 @@ vi.mock('@/config/workshops', () => ({
   WORKSHOP_INSTANCE_STATUS: { SCHEDULED: 'scheduled' },
 }));
 
+vi.mock('@/lib/services/workshops', () => ({
+  freeWorkshopSlug: async () => 'laptop-repair-workshop',
+}));
+
 vi.mock('@/lib/email', () => ({
   sendEmail: (...args: unknown[]) => mockSendEmail(...args),
 }));

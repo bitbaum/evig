@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { ORG } from '@/config/org';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { BUILD_ANCHORS } from '@/config/builds';
+import { WORK_ANCHOR } from '@/config/future';
 import { MACHINE_DONE_AT, MACHINE_PARTS } from '@/config/machine';
 import { ROUTES } from '@/config/routes';
 import { JOURNEY_ENTRYPOINTS } from '@/config/customer-journeys';
@@ -14,7 +15,7 @@ import { PictureSection } from '@/components/home/PictureSection';
 import { PillarIndex } from '@/components/home/PillarIndex';
 import { ProblemsSection } from '@/components/home/ProblemsSection';
 import { SiliconPlanet } from '@/components/home/SiliconPlanet';
-import { MachineStory } from '@/components/machine/MachineStory';
+import { ScrollStory } from '@/components/story/ScrollStory';
 
 const OG_LOCALE_MAP: Record<string, string> = {
   de: 'de_CH',
@@ -168,9 +169,25 @@ export default async function Home() {
         <p className="ui-public-display-md max-w-[34ch]">{t('hero.lede')}</p>
       </section>
 
+      {/* ── Why now ─────────────────────────────────────────────────── */}
+      <div className="pt-20 sm:pt-28 lg:pt-36">
+        <PictureSection src="/home/robots.webp" side="right" title={t('future.title')}>
+          <p className="ui-public-section-lede mt-6">{t('future.body')}</p>
+          <div className="ui-public-cta-row">
+            <Link href={ROUTES.public.future} className="ui-public-cta">
+              {t('future.cta')}
+            </Link>
+            <Link href={`${ROUTES.public.future}#${WORK_ANCHOR}`} className="ui-public-cta-ghost">
+              {t('future.ctaWork')}
+            </Link>
+          </div>
+        </PictureSection>
+      </div>
+
       {/* ── What evig does to a computer, while you scroll ──────────── */}
       <div className="pt-20 sm:pt-28 lg:pt-36">
-        <MachineStory
+        <ScrollStory
+          film="machine"
           chapters={[
             { id: 'get', from: 0, to: 0.24, title: t('get.title'), body: t('get.body') },
             ...MACHINE_PARTS.map(({ id, from, to }) => ({

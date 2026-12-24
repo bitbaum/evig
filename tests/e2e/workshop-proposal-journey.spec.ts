@@ -68,7 +68,9 @@ test.describe('Workshop proposal dual-persona journey', () => {
       });
 
       await loginWithCredentials(page, '/admin/workshops', admin.email, admin.password);
-      await expect(page.getByText(approveTitle).first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText(approveTitle).filter({ visible: true }).first()).toBeVisible({
+        timeout: 15_000,
+      });
 
       await reviewWorkshopProposal(
         page.request,

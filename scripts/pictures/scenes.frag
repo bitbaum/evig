@@ -101,7 +101,55 @@ vec2 stick(vec3 p){ // Linux on a stick, the running computer behind it
   vec2 r=machine(p); vec3 q=p-vec3(-1.55,.105,3.15); q.xz=R(-.62)*q.xz; r=mn(r,vec2(rb(q,vec3(.46,.085,.17),.045),2)); r=mn(r,vec2(rb(q-vec3(.02,0,0),vec3(.012,.0875,.1725),.045),13));
   float d=rb(q-vec3(.64,0,0),vec3(.22,.052,.118),.01); d=max(d,-rb(q-vec3(.70,.0,0),vec3(.2,.040,.106),.004)); r=mn(r,vec2(d,1)); r=mn(r,vec2(rb(q-vec3(.66,-.018,0),vec3(.18,.016,.10),.003),2));
   vec3 c=q-vec3(.72,.0,0); c.z-=clamp(floor(c.z/.05+.5),-1.5,1.5)*.05; r=mn(r,vec2(rb(c,vec3(.08,.004,.014),.001),7)); return r; }
+// ── What is coming (scenes 11, 12, 13) ──────────────────────────────────────
+// 14 pale shell, 15 the small planet, 16 dark visor, 17 lit visor
+vec3 globeAt(){ return vec3(-.02,.22,.62+.75*uTop); }
+const float GLOBE=.41;
+vec2 curl(vec2 q,float a){ float c=cos(a),s=sin(a); return vec2(q.x*c+q.y*s,-q.x*s+q.y*c); }
+vec2 digit(vec3 q,vec3 L,vec3 a,float w){ // from the knuckle along y, bending towards z
+  vec2 r=vec2(1e3,0);
+  for(int k=0;k<3;k++){ q.yz=curl(q.yz,a[k]); float l=L[k];
+    vec3 j=q.yxz; r=mn(r,vec2(cyl(j,w*.80,w*.86,w*.14),1)); r=mn(r,vec2(cyl(j,w*.44,w*.97,w*.08),7));
+    vec3 c=q-vec3(0,l*.5,0); r=mn(r,vec2(rb(c,vec3(w*.42,l*.5,w*.42),w*.3),2));
+    float tip=k==2?1.:0.; float n=1.-.16*clamp(c.y/l+.5,0.,1.); vec3 e=vec3(c.x/n,c.y-tip*w*.40,c.z/n+w*.08);
+    float d=rb(e,vec3(w*.98,l*.5-w*(.66-tip*.40),w*.88),w*.50)*.86; d=max(d,-(abs(c.z-w*.42)-w*.035)); r=mn(r,vec2(d,14));
+    if(k==2) r=mn(r,vec2(rb(c-vec3(0,w*.35,w*.36),vec3(w*.66,l*.36,w*.46),w*.40),2));
+    q.y-=l; }
+  return r; }
+vec2 hand(vec3 p,vec4 bend,float thumb){ // bend: how far each finger is closed; index … little
+  vec2 r=vec2(1e3,0); float far=length(p-vec3(0,.3,.3))-1.95;
+  if(far<.25){
+    for(int i=0;i<4;i++){ float f=float(i); vec3 q=p-vec3(-.435+f*.29,.60-.07*abs(f-1.15)*abs(f-1.15)*.6,0.); q.xy=R((f-1.4)*.075*(1.-bend[i]))*q.xy;
+      float b=length(q-vec3(0,.35,.4))-1.15; if(b>.3){ r=mn(r,vec2(b,14)); continue; }
+      float k=i==1?1.:i==2?.95:i==0?.92:.76; r=mn(r,digit(q,vec3(.66,.45,.33)*k,mix(vec3(.08,.16,.12),vec3(1.12,.80,.66),bend[i]),.112-.010*step(2.5,f))); }
+    vec3 q=p-vec3(-.50,-.22,.10); q.xy=R(-.98)*q.xy; q.xz=R(.95)*q.xz; r=mn(r,digit(q,vec3(.52,.44,.32),mix(vec3(.10,.12,.10),vec3(.66,.52,.46),thumb),.126));
+    q=p-vec3(0,.02,-.02); q.x/=1.+.10*clamp(q.y,-.6,.6); float d=rb(q,vec3(.575,.60,.155),.12)*.92; d=max(d,-(abs(q.z-.035)-.008)); d=max(d,-(abs(q.y+.36)-.007)); r=mn(r,vec2(d,14));
+    r=mn(r,vec2(rb(q-vec3(0,0,0),vec3(.555,.585,.13),.10),2)); r=mn(r,vec2(rb(q-vec3(.03,.10,.130),vec3(.44,.36,.05),.045),2));
+    }
+  else r=vec2(far,14);
+  vec3 a=p-vec3(0,-.74,-.02); r=mn(r,vec2(cyl(a,.27,.20,.03),2)); for(int i=0;i<2;i++) r=mn(r,vec2(cyl(a-vec3(0,-.02+float(i)*.12,0),.295,.028,.012),1));
+  r=mn(r,vec2(max(cyl(a-vec3(0,-.222,0),.442,.010,.004),-(length(a.xz)-.422)),13));
+  a=p-vec3(0,-3.02,-.02); float w=.40+.09*smoothstep(1.8,.2,a.y); float d=cyl(a,w,2.05,.09)*.9; d=max(d,-(abs(a.x)-.010)); d=max(d,-(abs(a.y-1.35)-.012)); r=mn(r,vec2(d,14)); r=mn(r,vec2(cyl(a,w-.03,2.0,.05),2));
+  return r; }
+vec3 inHand(vec3 p){ vec3 y=normalize(vec3(-.74,.30,.52)); vec3 z=vec3(.24,.95,.12); z=normalize(z-y*dot(y,z)); vec3 x=cross(y,z); p-=vec3(.28,.92,0); return vec3(dot(p,x),dot(p,y),dot(p,z)); }
+vec2 offering(vec3 p){ vec3 q=inHand(p); float o=1.-uOpen; vec2 r=hand(q,clamp(vec4(o*1.0,o*1.06,o*1.12,o*1.2)-vec4(0,.06,.12,.2)*step(.0,uOpen)*(1.-o)*0.,0.,1.),clamp(o,0.,1.)); return mn(r,vec2(length(q-globeAt())-GLOBE,15)); }
+vec2 reaching(vec3 p){ // one finger, one point of light
+  vec3 y=normalize(vec3(-.93,.10,.22)),z=vec3(.05,-.80,.60); z=normalize(z-y*dot(y,z)); vec3 x=cross(y,z); vec3 q=p-vec3(1.15,1.15,0); q=vec3(dot(q,x),dot(q,y),dot(q,z));
+  vec2 r=hand(q,vec4(-.12,.40,.60,.74),.38); return mn(r,vec2(length(p-vec3(-1.02,1.24,.46))-.085,11)); }
+vec2 robot(vec3 q,float on){ // standing, seen from the chest up
+  q.x=q.x; vec3 h=(q-vec3(0,1.70,0))/.90; h.yz=R(on*.10)*h.yz; vec2 r=vec2(length(q-vec3(0,.6,0))-1.9,14); if(r.x>.3) return r;
+    vec3 e=h/vec3(.235,.315,.275); float d=(length(e)-1.)*.235; vec3 v=(h-vec3(0,.0,.045))/vec3(.212,.235,.245); float f=(length(v)-1.)*.212; float cut=max(d,-(f-.012)); r=vec2(max(cut,-(h.z-.0)*step(9.,h.z)),14); r=mn(r,vec2(f,on>.5?17:16)); r.x*=.9;
+  r=mn(r,vec2(cyl(q-vec3(0,1.36,-.02),.095,.16,.02),2)); for(int i=0;i<3;i++) r=mn(r,vec2(cyl(q-vec3(0,1.30+float(i)*.055,-.02),.108,.012,.005),1));
+  vec3 c=q-vec3(0,.80,-.02); float t=1.-.30*smoothstep(.35,-.55,c.y); c.x/=t; c.z/=t; d=rb(c,vec3(.43,.44,.215),.17)*.8; d=max(d,-(abs(c.x)-.007)); d=max(d,-(abs(c.y-.02)-.007)); r=mn(r,vec2(d,14)); r=mn(r,vec2(rb(c,vec3(.41,.42,.195),.16)*.8,2));
+  vec3 s=q; s.x=abs(s.x)-.555; r=mn(r,vec2(rb(s-vec3(-.02,1.03,-.02),vec3(.135,.175,.165),.13),14)); r=mn(r,vec2(cyl((s-vec3(-.13,1.05,-.02)).yxz,.10,.06,.01),1));
+  s-=vec3(.02,.50,-.02); d=rb(s,vec3(.098,.33,.11),.085); r=mn(r,vec2(d,14)); r=mn(r,vec2(cyl((q-vec3(0,.24,-.02)),.20,.5,.05),2)); r=mn(r,vec2(rb(q-vec3(0,-.45,-.02),vec3(.36,.45,.2),.15),14));
+  return r; }
+const vec2 RANK=vec2(1.75,2.05);
+vec2 rankOf(vec3 p){ return floor(p.xz/RANK+.5); }
+vec2 ranks(vec3 p){ vec2 c=rankOf(p); vec2 r=vec2(p.y+.9,4); if(c.y>0.5) return mn(r,vec2(max(p.z*-1.+.55*RANK.y,.2),14)); vec3 q=p; q.xz-=c*RANK; vec2 e=(.5-abs(fract(p.xz/RANK+.5)-.5))*RANK; float edge=min(e.x,e.y)+.10;
+  float on=(c.x==0.&&c.y==0.)?1.:0.; vec2 o=robot(q,on); if(o.x>edge) o=vec2(edge,14); return mn(r,o); }
 vec2 map(vec3 p){
+  if(uScene>12.5) return reaching(p); if(uScene>11.5) return ranks(p); if(uScene>10.5) return offering(p);
   if(uScene>9.5) return stick(p); if(uScene>8.5) return tower(p); if(uScene>7.5) return bench(p);
   if(uScene>6.5) return machine(p);
   vec2 r=vec2(1e3,0);
@@ -160,6 +208,11 @@ vec3 nor(vec3 p,float e){ vec2 k=vec2(1,-1); return normalize(k.xyy*map(p+k.xyy*
 float boxL(vec3 d,vec3 c,vec3 u,vec3 v,vec2 s){ vec3 n=normalize(cross(u,v)); float t=dot(d,normalize(c)); if(t<=0.) return 0.; vec3 q=d/t-normalize(c); return smoothstep(s.x,s.x*.8,abs(dot(q,u)))*smoothstep(s.y,s.y*.8,abs(dot(q,v))); }
 vec3 env(vec3 d){
   vec3 c=vec3(.0025,.003,.005);
+  if(uScene>10.5){ // a dark hall: one long cold light above and behind, one warm from the side
+    c+=vec3(.62,.78,1.)*10.*boxL(d,vec3(-.55,1.,-.75),normalize(vec3(.8,0,-.55)),normalize(vec3(.2,1,.6)),vec2(.95,.10));
+    c+=vec3(1.,.64,.36)*8.*boxL(d,vec3(1.,.35,-.55),normalize(vec3(.5,0,1.)),vec3(0,1,0),vec2(.12,.8));
+    c+=vec3(.55,.70,1.)*2.4*boxL(d,vec3(-1.,.35,.45),normalize(vec3(.5,0,1.)),vec3(0,1,0),vec2(.12,.9));
+    c+=vec3(.6,.72,1.)*(.035+.05*max(0.,d.y)); return c; }
   if(uScene>6.5){ c+=vec3(.66,.80,1.)*4.*boxL(d,vec3(-.8,1.,-.5),normalize(vec3(.5,0,-.8)),normalize(vec3(.3,1,.2)),vec2(.24,.95)); c+=vec3(1.,.72,.46)*2.4*pow(max(0.,dot(d,normalize(vec3(1.,.28,-.75)))),14.); c+=vec3(.7,.8,1.)*.55*boxL(d,vec3(.2,.7,1.),vec3(1,0,0),vec3(0,1,0),vec2(.6,.5)); c+=vec3(.6,.74,1.)*.05*max(0.,d.y); if(uScene>8.5&&uScene<9.5) c+=vec3(.80,.88,1.)*3.4*boxL(d,vec3(-.35,.55,1.),vec3(1,0,.35),vec3(0,1,-.5),vec2(.55,.30))+vec3(1.,.74,.5)*2.*pow(max(0.,dot(d,normalize(vec3(1.,.5,.6)))),10.); return c; }
   if(uScene>4.5&&uScene<5.5){ c+=vec3(.10,.17,.42)*.35*exp(-abs(d.y)*5.)*smoothstep(.3,-1.,d.z)+vec3(.5,.62,1.)*.12*max(0.,d.y); return c; }
   if(uScene>5.5){ c+=vec3(.62,.78,1.)*2.6*boxL(d,vec3(-.7,.9,.35),normalize(vec3(.5,0,.8)),normalize(vec3(.3,1,-.2)),vec2(.35,.95))+vec3(1.,.70,.45)*.22*pow(max(0.,dot(d,normalize(vec3(1.,.2,.1)))),4.)+vec3(.6,.72,1.)*.06*max(0.,d.z); return c; }
@@ -183,6 +236,14 @@ void surf(vec3 p,float m,vec3 n,out vec3 alb,out float ro,out float spec,out vec
   else if(m<7.5){ alb=vec3(.93,.50,.30); ro=.26; spec=1.; }
   else if(m<8.5){ alb=vec3(.035,.036,.04); ro=.5; }
   else if(m<9.5){ float w=dot(n,vec3(.3,.9,.4))*2.+p.x*2.2+p.z*1.6; vec2 g=floor(p.xz*28.); alb=mix(vec3(.5),.5+.5*cos(6.2832*(w+vec3(0,.36,.68))),.7)*(.35+.65*h2(g)); ro=.14; spec=1.; }
+  else if(m>16.5){ alb=vec3(.006); ro=.06; float y=p.y-1.70; em=vec3(1.,.86,.62)*3.2*smoothstep(.016,.004,abs(y-.02))*smoothstep(.17,.13,abs(p.x))+vec3(.5,.7,1.)*.02; }
+  else if(m>15.5){ alb=vec3(.005); ro=.07; }
+  else if(m>14.5){ // the planet of the front page, small: dark, with its streets lit
+    vec2 u=vec2(atan(n.z,n.x),asin(clamp(n.y,-1.,1.)))*6.; alb=vec3(.012,.016,.03); ro=.22; spec=.05;
+    vec3 q=n*2.3+4.; float shore=.5+.5*sin(q.x*2.1+1.7*sin(q.y*2.3+q.z))*cos(q.z*2.4+1.3*sin(q.x*1.9)); float land=smoothstep(.40,.62,shore+.22*(h2(floor(u*2.))-.5));
+    float lit=0.; for(int i=0;i<3;i++){ float k=2.2*pow(1.9,float(i)); vec2 g=u*k,e=abs(fract(g)-.5); vec2 a=vec2(floor(g.x+.5),floor(g.y*.3)),b=vec2(floor(g.x*.3),floor(g.y+.5))+31.; lit+=(smoothstep(.45,.495,e.x)*step(.45,h2(a))*h2(a+5.)+smoothstep(.45,.495,e.y)*step(.45,h2(b))*h2(b+5.))*(1.1-.25*float(i)); }
+    em=vec3(1.,.66,.30)*lit*land*2.6+vec3(1.,.62,.28)*land*.07+vec3(.004,.012,.045)*(1.-land); em*=.35+.9*uGlow; }
+  else if(m>13.5){ alb=uScene>11.5&&uScene<12.5?vec3(.17,.18,.20):vec3(.46,.48,.52); ro=.26; spec=.07; }
   else if(m>12.5){ alb=vec3(.3,.5,.05); em=vec3(.56,1.,.06)*(.12+5.*uGlow); }
   else if(m>11.5){ alb=vec3(.028,.029,.033); ro=.28; spec=.09; }
   else if(m>10.5){ alb=vec3(0); em=uScene>5.5?vec3(1.,.52,.20)*6.:vec3(1.,.82,.58)*13.; }
@@ -209,9 +270,10 @@ void main(){
     float t=0.,m=0.; bool hit=false;
     for(int i=0;i<170;i++){ vec2 h=map(o+d*t); if(h.x<.0004+.00012*t){ hit=true; m=h.y; break; } t+=h.x; if(t>(uScene>4.5&&uScene<5.5?90.:34.)) break; }
     if(!hit){ vec3 e=env(d); if(b==0) e=uScene>4.5&&uScene<5.5?vec3(.12,.24,.62)*.10*exp(-abs(d.y+.02)*26.):uScene>1.5&&uScene<2.5?vec3(.02,.04,.10)*smoothstep(-.1,.25,d.y)+vec3(1.,.62,.36)*1.6*exp(-abs(d.y)*16.)*exp(-pow((d.x-.42)*3.2,2.))+vec3(.16,.34,1.)*.35*exp(-abs(d.y)*12.):vec3(0); if(mirror) e=vec3(0); L+=th*e; break; }
-    vec3 p=o+d*t, n=nor(p,.0006); vec3 alb,em; float ro,sp; surf(p,m,n,alb,ro,sp,em); if(b==0){ outAlb=vec4(min(alb+min(em,1.),1.),1.); outNor=vec4(n,1.); }
+    vec3 p=o+d*t, n=nor(p,.0006); vec3 alb,em; float ro,sp; surf(p,m,n,alb,ro,sp,em); if(m>14.5&&m<15.5) em+=vec3(.16,.42,1.)*pow(1.-max(0.,dot(-d,n)),4.)*1.5*(.35+.9*uGlow); if(b==0){ outAlb=vec4(min(alb+min(em,1.),1.),1.); outNor=vec4(n,1.); }
     L+=th*min(em,vec3(b==0?9.:4.));
     mirror=uScene>6.5&&m>3.5&&m<4.5; float fr=sp>.5?1.:sp+(1.-sp)*pow(1.-max(0.,dot(-d,n)),5.);
+    if(uScene>11.5&&uScene<12.5&&b==0) th*=exp(-max(0.,t-4.)*.16);
     if(uScene>4.5&&uScene<5.5&&b==0) th*=exp(-max(0.,t-26.)*.022);
     if(uScene>1.5&&uScene<2.5) { float fog=exp(-t*.055); th*=fog; }
     if(rnd()<max(fr,.12)){ float pr=max(fr,.12); vec3 rf=reflect(d,n); rf=normalize(rf+(cosine(n)-rf*0.)*ro*ro*1.5); if(dot(rf,n)<0.) rf=reflect(d,n); d=rf; th*=(sp>.5?alb:vec3(1.))*fr/pr; }
