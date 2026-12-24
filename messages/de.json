@@ -407,8 +407,8 @@
       "subtitle": "Erfahre, wie wir Technologie nachhaltig machen. Kein Spam, nur Inhalte die zählen.",
       "namePlaceholder": "Name (optional)",
       "emailPlaceholder": "E-Mail-Adresse",
-      "submit": "Anmelden",
-      "submitting": "Wird angemeldet...",
+      "submit": "Abonnieren",
+      "submitting": "Wird abonniert...",
       "successMessage": "Danke! Bestätige deine E-Mail, um den Newsletter zu aktivieren.",
       "networkError": "Netzwerkfehler. Bitte versuche es später."
     },

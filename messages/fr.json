@@ -406,8 +406,8 @@
       "subtitle": "Découvrez comment nous rendons la technologie durable. Pas de spam, seulement l'essentiel.",
       "namePlaceholder": "Nom (optionnel)",
       "emailPlaceholder": "Adresse e-mail",
-      "submit": "S'inscrire",
-      "submitting": "Inscription en cours...",
+      "submit": "S'abonner",
+      "submitting": "Abonnement en cours...",
       "successMessage": "Merci! Confirmez votre e-mail pour activer la newsletter.",
       "networkError": "Erreur réseau. Veuillez réessayer plus tard."
     },

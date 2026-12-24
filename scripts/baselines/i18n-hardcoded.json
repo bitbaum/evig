@@ -7433,6 +7433,41 @@
       "snippet": "Zürich"
     },
     {
+      "file": "src/config/promo-codes.ts",
+      "line": 103,
+      "snippet": "Dieser Code ist ungültig."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 105,
+      "snippet": "Dieser Code ist noch nicht gültig."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 107,
+      "snippet": "Dieser Code gilt nicht für diesen Einkauf."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 108,
+      "snippet": "Der Mindestbestellwert für diesen Code ist nicht erreicht."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 109,
+      "snippet": "Dieser Code wurde bereits vollständig eingelöst."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 110,
+      "snippet": "Du hast diesen Code bereits eingelöst."
+    },
+    {
+      "file": "src/config/promo-codes.ts",
+      "line": 112,
+      "snippet": "Dieser Code ergibt keinen Rabatt für diesen Einkauf."
+    },
+    {
       "file": "src/config/protocols.ts",
       "line": 81,
       "snippet": "Rückblick letzte Woche"

@@ -1774,8 +1774,8 @@
       "subtitle": "テクノロジーを持続可能にする方法をお伝えします。スパムなし、大切な内容のみ。",
       "namePlaceholder": "名前（任意）",
       "emailPlaceholder": "メールアドレス",
-      "submit": "登録",
-      "submitting": "登録中...",
+      "submit": "購読する",
+      "submitting": "購読中...",
       "successMessage": "ありがとうございます！メールを確認してニュースレターを有効にしてください。",
       "networkError": "ネットワークエラーが発生しました。後でもう一度お試しください。"
     },
