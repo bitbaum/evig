@@ -9,7 +9,6 @@ vi.mock('next/server', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import {
   validateBody,
   validateQuery,
@@ -25,12 +24,9 @@ import {
   AppointmentActionSchema,
   // Review schemas
   CreateReviewSchema,
-  GetReviewsQuerySchema,
-  ReviewResponseSchema,
   ReviewVoteSchema,
   // Workshop schemas
   WorkshopRegistrationSchema,
-  WorkshopProposalSchema,
   WorkshopRegisterWithPaymentSchema,
   // Message schemas
   SendMessageSchema,
@@ -45,7 +41,6 @@ import {
   // Inventory schemas
   ImportCSVSchema,
 } from '@/lib/schemas';
-import { ZodError } from 'zod';
 
 // ── Helper tests ──────────────────────────────────────────────
 

@@ -66,8 +66,6 @@ export async function query<T = unknown>(
   text: string,
   params?: QueryParams,
 ): Promise<{ rows: T[]; rowCount: number }> {
-  let lastError: unknown;
-
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       const pool = getPool();
@@ -80,8 +78,6 @@ export async function query<T = unknown>(
       if (!isConnectionError(error)) {
         throw error;
       }
-
-      lastError = error;
 
       if (attempt < MAX_RETRIES) {
         const delay = RETRY_DELAYS[attempt];
@@ -108,8 +104,6 @@ export async function query<T = unknown>(
  * Retries up to 2 times on connection errors with exponential backoff.
  */
 export async function getClient(): Promise<PoolClient> {
-  let lastError: unknown;
-
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       const pool = getPool();
@@ -118,8 +112,6 @@ export async function getClient(): Promise<PoolClient> {
       if (!isConnectionError(error)) {
         throw error;
       }
-
-      lastError = error;
 
       if (attempt < MAX_RETRIES) {
         const delay = RETRY_DELAYS[attempt];

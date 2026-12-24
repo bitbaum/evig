@@ -24,28 +24,17 @@
  */
 
 // Re-export main functions
-export { chat, getChatHistory, getUserSessions, deleteSession, clearUserHistory } from './chat';
+export { chat, getChatHistory, getUserSessions, deleteSession } from './chat';
 export type { ChatOptions, ChatResponse } from './chat';
 
-export { ingestDocument, ingestFile, ingestDirectory, getIngestionStats } from './ingestion';
+export { getIngestionStats } from './ingestion';
 export type { DocumentInput, IngestResult } from './ingestion';
 
-export { searchSimilar, formatContext, listDocuments, deleteDocument } from './retrieval';
+export { listDocuments, deleteDocument } from './retrieval';
 export type { RetrievalResult, RetrievalOptions } from './retrieval';
 
-export { chunkText, chunkMarkdown, chunkCode, estimateTokens } from './chunking';
 export type { Chunk, ChunkOptions } from './chunking';
 
-export {
-  createProvider,
-  getDefaultChatProvider,
-  getEmbeddingProvider,
-  generateEmbeddings,
-  getProviderSettings,
-  updateProviderSettings,
-  setDefaultProvider,
-  addUserProvider,
-} from './providers';
 export type {
   AIProvider,
   ProviderName,

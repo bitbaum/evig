@@ -50,6 +50,3 @@ export function formatPercent(value: number): string {
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat('de-CH').format(value);
 }
-
-// Re-export numeric format from SSOT
-export { formatDateNumeric as formatDate } from '@/lib/date-formats';

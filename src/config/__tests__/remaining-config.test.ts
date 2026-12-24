@@ -151,7 +151,7 @@ describe('getDepartmentColor', () => {
 // urls.ts — getVerificationUrl, getPasswordResetUrl
 // ============================================================================
 
-import { getVerificationUrl, getPasswordResetUrl, APP_URL } from '../urls';
+import { getVerificationUrl, getPasswordResetUrl } from '../urls';
 
 describe('getVerificationUrl', () => {
   it('returns a string containing the token', () => {

@@ -1,6 +1,6 @@
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
-import { repairerProfiles, userProfiles, users, userSkills } from '@/db/schema';
+import { repairerProfiles, userProfiles, users } from '@/db/schema';
 import { eq, and, sql, desc, ne } from 'drizzle-orm';
 import { apiError, apiSuccess, parsePagination, hasMoreItems } from '@/lib/api/helpers';
 import { TABLE_NAMES } from '@/config/database';

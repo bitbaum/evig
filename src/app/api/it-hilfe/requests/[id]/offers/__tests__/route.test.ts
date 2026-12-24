@@ -193,14 +193,6 @@ function makeRequest(id: string, method = 'GET', body?: unknown) {
 }
 
 // Chain builders
-function buildSelectChain(rows: unknown[]) {
-  mockOrderBy.mockResolvedValue(rows);
-  mockWhere.mockReturnValue({ orderBy: mockOrderBy });
-  mockLeftJoin.mockReturnValue({ leftJoin: mockLeftJoin, where: mockWhere });
-  mockInnerJoin.mockReturnValue({ where: mockWhere, leftJoin: mockLeftJoin });
-  mockFrom.mockReturnValue({ where: mockWhere, innerJoin: mockInnerJoin });
-  mockSelect.mockReturnValue({ from: mockFrom });
-}
 
 // ── GET Tests ──────────────────────────────────────────────────────────────
 

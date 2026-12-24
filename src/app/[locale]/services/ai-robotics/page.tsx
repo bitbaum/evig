@@ -1,6 +1,3 @@
-// SSR only — lucide-react in server component scope causes React-null in certain Turbopack SSG bundles
-export const dynamic = 'force-dynamic';
-
 import { Metadata } from 'next';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import Heading from '@/components/ui/Heading';
@@ -50,8 +47,13 @@ export default async function AiRoboticsPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'services.aiAdoption' });
 
   return (
-    <main className="min-h-screen">
-      <PageHero size="display" title={t('hero.title')} subtitle={t('hero.lede')} />
+    <div className="min-h-screen">
+      <PageHero
+        picture="/home/knowledge.webp"
+        size="display"
+        title={t('hero.title')}
+        subtitle={t('hero.lede')}
+      />
 
       {/* ── Why — the problem an organisation actually has ───────────── */}
       <Section density="spacious" contained={false}>
@@ -123,6 +125,6 @@ export default async function AiRoboticsPage({ params }: Props) {
           </div>
         </div>
       </Section>
-    </main>
+    </div>
   );
 }

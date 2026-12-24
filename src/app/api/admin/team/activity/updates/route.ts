@@ -7,7 +7,6 @@
  * Access: Staff with 'team' permission
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { activityUpdates, users } from '@/db/schema';
 import { eq, and, gte, lte, desc, sql } from 'drizzle-orm';
@@ -23,7 +22,7 @@ import { getDbUserId } from '@/lib/api/task-helpers';
  * GET /api/admin/team/activity/updates
  * List activity updates with optional filters
  */
-export const GET = withAdmin('team', async (request, session) => {
+export const GET = withAdmin('team', async (request) => {
   try {
     // Parse filters from query params
     const { searchParams } = new URL(request.url);

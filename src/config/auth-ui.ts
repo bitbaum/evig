@@ -6,13 +6,6 @@
  */
 
 /**
- * localStorage key used to persist the in-progress registration state
- * (name, email, userId, emailVerified) so a page reload mid-wizard
- * doesn't lose progress. Password is NEVER persisted.
- */
-export const REGISTRATION_STORAGE_KEY = 'revampit_registration_state';
-
-/**
  * Fallback display name used in email templates + logs when the user
  * skipped the optional name field at signup. Same string is used by
  * register, verify-code, resend-code, and welcome-email paths.

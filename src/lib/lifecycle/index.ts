@@ -21,7 +21,6 @@ export {
 
 export {
   resolveTransition,
-  canTransition,
   type Transition,
   type TransitionTable,
   type ResolveReason,

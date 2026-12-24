@@ -53,23 +53,6 @@ export const adminSurface = {
 
 // ─── Spacing ─────────────────────────────────────────────────────────────────
 
-export const adminSpace = {
-  /** Outer page padding (matches AdminLayoutClient main) */
-  page: 'p-4 lg:p-6',
-  /** Inner card padding — standard */
-  card: 'p-4',
-  /** Inner card padding — form sections with more breathing room */
-  cardForm: 'p-5',
-  /** Vertical rhythm between major page sections */
-  sections: 'space-y-5',
-  /** Gap inside a stats grid or card grid */
-  grid: 'gap-4',
-  /** Gap between chips/badges in a row */
-  chips: 'gap-1.5',
-  /** Gap between form field groups */
-  form: 'gap-5',
-} as const;
-
 // ─── Icon Box ─────────────────────────────────────────────────────────────────
 // The colored-square-with-icon pattern used in stat cards and page headers.
 
@@ -204,18 +187,3 @@ export const adminChrome = {
 } as const;
 
 // ─── Form ─────────────────────────────────────────────────────────────────────
-
-export const adminForm = {
-  /** Standard text input */
-  input: designPrimitive.form.input,
-  /** Textarea */
-  textarea: `${designPrimitive.form.textarea} resize-none`,
-  /** Select */
-  select: designPrimitive.form.select,
-  /** Field label */
-  label: `${designPrimitive.form.label} mb-1`,
-  /** Helper text below a field */
-  hint: designPrimitive.form.hint,
-  /** Error message below a field */
-  error: designPrimitive.form.error,
-} as const;

@@ -27,7 +27,6 @@ import { formatDateShort } from '@/lib/date-formats';
 import { leavePeriodKindOptions, type LeavePeriodKind } from '@/lib/schemas/team';
 import {
   LEAVE_PERIOD_KIND_LABELS,
-  LEAVE_PERIOD_KIND_COLORS,
   getLeavePeriodKindLabel,
   getLeavePeriodKindColor,
 } from '@/config/team';

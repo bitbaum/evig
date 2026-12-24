@@ -1,136 +1,132 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { Drawer } from '@/components/ui/Drawer';
-import { NavigationItem } from '@/config/navigation';
-import { ORG } from '@/config/org';
-import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/ui/Logo';
+import { ArrowRight, ChevronLeft, X } from 'lucide-react';
+import Image from 'next/image';
 import { useSession } from 'next-auth/react';
-import { cn } from '@/lib/utils';
-import { MobileMenuNav } from '@/components/layout/mobile-menu/MobileMenuNav';
-import { MobileMenuFooter } from '@/components/layout/mobile-menu/MobileMenuFooter';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { Avatar } from '@/components/ui/Avatar';
+import { Button } from '@/components/ui/button';
+import { Drawer } from '@/components/ui/Drawer';
+import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher';
+import { Logo } from '@/components/ui/Logo';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { mainNavigation } from '@/config/navigation';
+import { ROUTES } from '@/config/routes';
+import { Link } from '@/i18n/navigation';
 
-interface MobileMenuProps {
-  isOpen: boolean;
-  onClose: () => void;
-  navigationItems: NavigationItem[];
-}
+const WORD =
+  'flex min-h-touch w-full items-center justify-between gap-4 whitespace-normal rounded-none px-0 py-2.5 text-left font-display font-normal tracking-[-0.025em] text-text-primary hover:bg-transparent';
 
-/**
- * MobileMenu Component
- * Clean, modern mobile navigation matching the new header design
- */
-export function MobileMenu({ isOpen, onClose, navigationItems }: MobileMenuProps) {
-  const router = useRouter();
-  const { data: session } = useSession();
+/** The menu on a phone: a full screen of large words; each opens its own page of links. */
+export function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const t = useTranslations('nav');
-  const tBadge = useTranslations('nav.badge');
   const tAccessibility = useTranslations('accessibility');
-  const tTheme = useTranslations('accessibility.theme');
+  const { data: session } = useSession();
+  const [open, setOpen] = useState<string | null>(null);
+  const group = mainNavigation.find(({ nameKey }) => nameKey === open);
+  const label = (key: string) => t(`items.${key}` as never);
 
-  // navigation config uses `badge: 'new'` (i18n key, not literal). Map
-  // here so consumers below stay simple.
-  function badgeLabel(key: string | undefined): string | null {
-    if (!key) return null;
-    try {
-      return tBadge(key as never);
-    } catch {
-      return key;
-    }
-  }
-  // Portal, backdrop, focus-trap (Escape / initial focus / Tab cycle / focus
-  // restore) and body scroll-lock all live in <Drawer>.
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-
-  const handleNavigation = (href: string) => {
-    if (href === '#') return;
-    router.push(href);
-    setTimeout(() => {
-      onClose();
-      setOpenDropdown(null);
-    }, 50);
+  const close = () => {
+    setOpen(null);
+    onClose();
   };
-
-  const handleDropdownToggle = (itemName: string) => {
-    setOpenDropdown(openDropdown === itemName ? null : itemName);
-  };
-
-  // Separate primary nav from action items
-  const primaryItems = navigationItems.filter((item) => !item.highlight);
-  const actionItems = navigationItems.filter((item) => item.highlight);
 
   return (
     <Drawer
       isOpen={isOpen}
-      onClose={onClose}
-      side="right"
-      ariaLabel="Mobile Navigation"
+      onClose={close}
+      ariaLabel={t('moreLabel')}
       rootClassName="lg:hidden"
+      className="ui-menu-screen border-0 bg-surface-page sm:max-w-none"
     >
-      {/* Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-subtle dark:border-white/6">
+      <div className="flex h-14 shrink-0 items-center justify-between px-5 sm:h-16 sm:px-8">
+        {group ? (
+          <Button
+            variant="ghost"
+            onClick={() => setOpen(null)}
+            className="-ml-2 min-h-touch gap-1 px-2 text-base text-text-secondary hover:bg-transparent"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            {t('back')}
+          </Button>
+        ) : (
+          <span onClickCapture={close}>
+            <Logo />
+          </span>
+        )}
         <Button
-          type="button"
-          variant="ghost"
-          onClick={onClose}
-          className="cursor-pointer bg-transparent border-none p-0 h-auto"
-        >
-          <Logo />
-        </Button>
-        <Button
-          type="button"
           variant="ghost"
           size="icon"
-          className={cn(
-            '-mr-2 rounded-lg',
-            'text-text-tertiary hover:text-text-primary hover:bg-surface-raised dark:hover:bg-surface-base/6',
-            'transition-colors duration-200',
-          )}
-          onClick={onClose}
+          onClick={close}
           aria-label={tAccessibility('closeMenu')}
+          className="-mr-2.5 h-11 w-11 text-text-primary hover:bg-transparent"
         >
-          <X className="h-5 w-5" aria-hidden="true" />
+          <X className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
         </Button>
       </div>
 
-      {/* Experimental Site Banner — only when a legacy site exists to link to */}
-      {ORG.websiteLegacy && (
-        <div className="mx-4 mt-3 sm:mx-6">
-          <div className="flex items-center gap-2 rounded-lg border border-warning-100 bg-warning-50 px-3 py-2 text-xs text-warning-700 dark:border-warning-500/20 dark:bg-warning-500/10 dark:text-warning-400">
-            <div className="w-2 h-2 bg-warning-400 rounded-full animate-pulse shrink-0" />
-            <span>
-              {t('experimentalBanner')} –
-              <a
-                href={ORG.websiteLegacy}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-warning-800 dark:text-warning-300 hover:text-warning-900 dark:hover:text-warning-200 underline ml-1"
-                onClick={onClose}
-              >
-                {t('experimentalBannerLink')}
-              </a>
-            </span>
-          </div>
+      <nav className="flex-1 overflow-y-auto px-5 pb-8 pt-4 sm:px-8" key={open ?? 'all'}>
+        {group ? (
+          <>
+            <div className="dark ui-picture-ground ui-menu-rise relative mb-6 aspect-[16/9] overflow-hidden rounded-3xl">
+              <Image src={group.picture} alt="" fill sizes="100vw" className="object-cover" />
+            </div>
+            <ul>
+              {group.items.map((item, index) => (
+                <li key={item.nameKey} className="ui-menu-rise" style={{ '--i': index } as never}>
+                  <Link href={item.href} onClick={close} className="block py-3">
+                    <span className="font-display text-2xl tracking-[-0.02em] text-text-primary">
+                      {label(item.nameKey)}
+                    </span>
+                    <span className="mt-0.5 block text-text-tertiary">
+                      {label(item.descriptionKey)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <ul>
+            {mainNavigation.map(({ nameKey }, index) => (
+              <li key={nameKey} className="ui-menu-rise" style={{ '--i': index } as never}>
+                <Button
+                  variant="ghost"
+                  onClick={() => setOpen(nameKey)}
+                  className={`${WORD} h-auto text-4xl`}
+                >
+                  {label(nameKey)}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </nav>
+
+      <div className="shrink-0 border-t border-subtle px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 sm:px-8">
+        <div className="flex items-center justify-between">
+          <LocaleSwitcher openUpward className="-ml-2" />
+          <ThemeToggle className="-mr-2.5" />
         </div>
-      )}
-
-      {/* Navigation */}
-      <MobileMenuNav
-        primaryItems={primaryItems}
-        actionItems={actionItems}
-        openDropdown={openDropdown}
-        handleDropdownToggle={handleDropdownToggle}
-        handleNavigation={handleNavigation}
-        t={t}
-        badgeLabel={badgeLabel}
-        onClose={onClose}
-      />
-
-      <MobileMenuFooter session={session} t={t} tTheme={tTheme} onClose={onClose} />
+        <div className="mt-2">
+          {session?.user ? (
+            <Link href={ROUTES.account} onClick={close} className="ui-public-cta w-full gap-3">
+              <Avatar
+                src={session.user.image}
+                name={session.user.name || session.user.email}
+                size="sm"
+              />
+              {t('toDashboard')}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link href={ROUTES.public.login} onClick={close} className="ui-public-cta w-full">
+              {t('login')}
+            </Link>
+          )}
+        </div>
+      </div>
     </Drawer>
   );
 }

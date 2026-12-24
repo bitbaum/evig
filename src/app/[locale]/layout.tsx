@@ -6,10 +6,10 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
-import ConditionalMainLayout from '@/components/layout/ConditionalMainLayout';
+import MainLayout from '@/components/layout/MainLayout';
 import { CartDrawer } from '@/components/marketplace/cart/CartDrawer';
 import { ORG } from '@/config/org';
-import { routing, type Locale } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 
@@ -60,7 +60,7 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages} locale={locale}>
-      <ConditionalMainLayout>{children}</ConditionalMainLayout>
+      <MainLayout>{children}</MainLayout>
       {/* Cart drawer lives here (inside intl context) — cart state comes from
           the root-level CartProvider, which is an ancestor of this layout. */}
       <CartDrawer />

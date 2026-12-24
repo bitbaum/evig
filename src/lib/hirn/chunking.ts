@@ -496,54 +496,6 @@ export function chunkCode(
 }
 
 /**
- * Chunk SQL with statement awareness
- */
-export function chunkSQL(content: string, filePath: string, options: ChunkOptions = {}): Chunk[] {
-  const opts = { ...DEFAULT_OPTIONS, ...options, maxChunkSize: 2000 };
-  const chunks: Chunk[] = [];
-  let index = 0;
-
-  // Split by major SQL statements
-  const statements = content.split(
-    /(?=(?:^|\n)(?:CREATE|ALTER|DROP|INSERT|UPDATE|DELETE|SELECT|--\s*={3,}|--\s*\d+\.))/gm,
-  );
-
-  let currentChunk = '';
-
-  for (const statement of statements) {
-    if (!statement.trim()) continue;
-
-    // Extract statement type from first line
-    const typeMatch = statement.match(/^\s*(CREATE|ALTER|DROP|INSERT|UPDATE|DELETE|SELECT|--)/i);
-    const stmtType = typeMatch ? typeMatch[1].toUpperCase() : 'OTHER';
-
-    if (currentChunk.length + statement.length > opts.maxChunkSize) {
-      if (currentChunk) {
-        chunks.push({
-          content: `-- File: ${filePath}\n\n${currentChunk.trim()}`,
-          index,
-          metadata: { type: 'sql', filePath },
-        });
-        index++;
-      }
-      currentChunk = statement;
-    } else {
-      currentChunk = currentChunk ? `${currentChunk}\n${statement}` : statement;
-    }
-  }
-
-  if (currentChunk.trim()) {
-    chunks.push({
-      content: `-- File: ${filePath}\n\n${currentChunk.trim()}`,
-      index,
-      metadata: { type: 'sql', filePath },
-    });
-  }
-
-  return chunks;
-}
-
-/**
  * Estimate token count (rough approximation)
  * Average: ~4 characters per token for English text
  */

@@ -1,14 +1,10 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale } from 'next-intl/server';
 import { auth } from '@/auth';
 import { isSuperAdmin } from '@/lib/permissions';
 import { getActiveTechnicianProfileId } from '@/lib/it-hilfe/technician';
-import ConditionalMainLayout from '@/components/layout/ConditionalMainLayout';
+import SiteShell from '@/components/layout/SiteShell';
 import { DashboardMobileNav } from '@/components/dashboard/DashboardMobileNav';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const messages = await getMessages();
-  const locale = await getLocale();
   const session = await auth();
 
   // Pass only serializable primitives across the server→client boundary. The
@@ -24,24 +20,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
   };
 
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      {/* Session/Theme/Csrf providers come from the root layout (src/app/layout.tsx),
-          seeded with the server session. We must NOT re-wrap in a second, unseeded
-          <Providers> here — that nested SessionProvider starts unauthenticated and
-          makes client pages (e.g. messages) false-redirect logged-in staff to /admin
-          (React 418 hydration mismatch). /admin works precisely because it never
-          double-wrapped. */}
-      {/* .has-bottom-nav wraps the WHOLE shell (incl. MainLayout's floating
-          buttons) so every bottom-anchored element inherits the clearance var. */}
-      <div className="has-bottom-nav">
-        <ConditionalMainLayout leanChrome>
-          {/* Desktop dashboard nav lives in the account dropdown + the home-page
-              sectioned index — no redundant horizontal strip. Mobile (<lg) keeps a
-              thumb-reachable bottom tab bar + "Mehr" sheet; the padding clears it. */}
-          <div className="pb-[var(--bottom-nav-clearance,0px)]">{children}</div>
-          <DashboardMobileNav {...navUser} />
-        </ConditionalMainLayout>
-      </div>
-    </NextIntlClientProvider>
+    // `.has-bottom-nav` wraps the whole shell, so everything anchored to the
+    // bottom clears the tab bar.
+    <div className="has-bottom-nav">
+      <SiteShell leanChrome>
+        <div className="pb-[var(--bottom-nav-clearance,0px)]">{children}</div>
+        <DashboardMobileNav {...navUser} />
+      </SiteShell>
+    </div>
   );
 }

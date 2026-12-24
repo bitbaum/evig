@@ -23,18 +23,12 @@ vi.mock('@/lib/api/client', () => ({
   apiFetch: (...args: unknown[]) => mockApiFetch(...args),
 }));
 
-import { renderHook, act, waitFor } from '@testing-library/react';
+import { renderHook, act } from '@testing-library/react';
 import { useRegistration } from '../useRegistration';
 
 beforeEach(() => {
   mockApiFetch.mockReset();
 });
-
-const validParams = {
-  email: 'anna@b.ch',
-  password: 'super-secret-pw',
-  name: 'Anna Müller',
-};
 
 // ============================================================================
 // Initial state

@@ -40,7 +40,7 @@ interface UnifiedActivity {
  * GET /api/admin/team/activity
  * Get unified activity stream from all sources
  */
-export const GET = withAdmin('team', async (request, session) => {
+export const GET = withAdmin('team', async (request) => {
   try {
     // Parse filters from query params
     const { searchParams } = new URL(request.url);

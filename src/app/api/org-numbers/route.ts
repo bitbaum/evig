@@ -1,5 +1,4 @@
 import type { NextRequest } from 'next/server';
-import { logger } from '@/lib/logger';
 import { apiSuccessCached, apiBadRequest, apiError } from '@/lib/api/helpers';
 import { getOrgNumbers, ORG_NUMBERS_DEFAULTS, type OrgNumberCategory } from '@/lib/org-numbers';
 import { ERROR_MESSAGES } from '@/config/error-messages';

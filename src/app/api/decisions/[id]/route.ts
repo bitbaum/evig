@@ -13,7 +13,7 @@ import { getDbUserId } from '@/lib/api/task-helpers';
 import { updateDecisionSchema } from '@/lib/schemas/decisions';
 import { getDecisionById, updateDecision, deleteDecision } from '@/lib/services/decisions';
 import { isSuperAdmin } from '@/lib/permissions';
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/config/error-messages';
+import { ERROR_MESSAGES } from '@/config/error-messages';
 import { logger } from '@/lib/logger';
 
 type RouteParams = { id: string };

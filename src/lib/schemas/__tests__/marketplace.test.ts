@@ -10,7 +10,6 @@
 
 import {
   CreateListingSchema,
-  UpdateListingSchema,
   ContactSellerSchema,
   AskListingQuestionSchema,
   AnswerListingQuestionSchema,

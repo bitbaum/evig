@@ -255,12 +255,11 @@ describe('PATCH /api/protocols/[id] — success', () => {
     expect(body.data.id).toBe('proto-1');
   });
 
-  it('passes protocolId, parsed data, and dbUserId to updateProtocol', async () => {
+  it('passes protocolId and parsed data to updateProtocol', async () => {
     await PATCH(makeRequest('PATCH', { title: 'New Title' }), makeContext('proto-99'));
     expect(mockUpdateProtocol).toHaveBeenCalledWith(
       'proto-99',
       expect.objectContaining({ title: 'New Title' }),
-      'db-user-1',
     );
   });
 });
@@ -318,5 +317,14 @@ describe('DELETE /api/protocols/[id] — success', () => {
     mockIsSuperAdmin.mockReturnValue(true);
     await DELETE(makeRequest('DELETE'), makeContext('proto-77'));
     expect(mockDeleteProtocol).toHaveBeenCalledWith('proto-77', 'db-user-1', true);
+  });
+});
+
+describe('PATCH /api/protocols/[id] — a private protocol of someone else', () => {
+  it('returns 404 and changes nothing', async () => {
+    mockGetProtocolById.mockResolvedValue(null);
+    const response = await PATCH(makeRequest('PATCH', { title: 'Updated' }), makeContext());
+    expect(response.status).toBe(404);
+    expect(mockUpdateProtocol).not.toHaveBeenCalled();
   });
 });

@@ -6,7 +6,7 @@
  * document (ArG record, authorities, referring institutions).
  */
 
-import { and, desc, eq, lte } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { teamProfiles, timecards, users } from '@/db/schema';
 import { getTimecardByIdForReview, type TimecardWithEntries } from '@/lib/services/timecards';

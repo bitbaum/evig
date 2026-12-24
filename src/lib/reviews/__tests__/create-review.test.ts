@@ -210,15 +210,10 @@ describe('createReview', () => {
   });
 
   it('returns immediately without waiting for rating update', async () => {
-    let updateStarted = false;
-    mockDbExecute.mockImplementationOnce(async () => {
-      updateStarted = true;
-      return { rowCount: 1 };
-    });
+    // A rating update that never ends must not hold the review up.
+    mockDbExecute.mockImplementationOnce(() => new Promise(() => {}));
 
-    const result = createReview(BASE_PARAMS);
-    // result is still a promise — the insert is what we await
-    expect(await result).toHaveProperty('reviewId');
+    expect(await createReview(BASE_PARAMS)).toHaveProperty('reviewId');
   });
 });
 

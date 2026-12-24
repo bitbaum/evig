@@ -25,7 +25,7 @@ export default async function ImpressumPage({ params }: ImpressumPageProps) {
   const t = await getTranslations({ locale, namespace: 'impressum' });
 
   return (
-    <main className="ui-public-column ui-public-measure py-16 min-h-screen">
+    <div className="ui-public-column ui-public-measure py-16 min-h-screen">
       <Heading level={1} className="mb-8 text-3xl">
         {t('title')}
       </Heading>
@@ -89,6 +89,6 @@ export default async function ImpressumPage({ params }: ImpressumPageProps) {
 
         <p className="mt-12 text-sm text-text-tertiary">{t('asOf')}</p>
       </section>
-    </main>
+    </div>
   );
 }

@@ -3,14 +3,6 @@
  */
 
 export type LocationType = 'venue' | 'home' | 'online' | 'community_center' | 'business';
-export const LOCATION_TYPE_VALUES: LocationType[] = [
-  'venue',
-  'home',
-  'online',
-  'community_center',
-  'business',
-];
-
 export const LOCATION_STATUS = {
   PENDING: 'pending',
   APPROVED: 'approved',

@@ -22,9 +22,7 @@ import {
 
 export {
   ORANGECAT_LINK_TTL_SECONDS,
-  ORANGECAT_PROVIDER_ID,
   mintLinkToken,
-  orangecatClient,
   orangecatProvider,
   readLinkToken,
 } from '@bitbaum/accountkit/orangecat';

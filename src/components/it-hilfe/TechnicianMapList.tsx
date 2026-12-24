@@ -14,7 +14,6 @@ import { useTranslations } from 'next-intl';
 import { apiFetch } from '@/lib/api/client';
 import { Sparkles, TrendingUp, Award } from 'lucide-react';
 import { logger } from '@/lib/logger';
-import { getSkillById } from '@/config/it-hilfe';
 import { getCantonCoordinates } from '@/config/canton-coordinates';
 import type { MapMarker } from '@/components/map/LeafletMap';
 import { TechnicianMatchCard } from './TechnicianMatchCard';

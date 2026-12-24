@@ -37,11 +37,3 @@ export {
 
 // QQ.6 — standalone decisions linked back to a protocol action item.
 export { getDecisionsByProtocolId, type ProtocolDecisionSummary } from './decisions-crud';
-
-// Protocol decision → task bridge (post-QQ.6)
-export {
-  createFollowUpTaskFromDecision,
-  getTaskProtocolSource,
-  getDecisionOutcomePassed,
-  buildFollowUpTaskPayload,
-} from './protocol-decision-tasks';

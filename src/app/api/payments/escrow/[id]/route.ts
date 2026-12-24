@@ -1,5 +1,5 @@
 import { withAuth } from '@/lib/api/middleware';
-import { captureTransaction, cancelTransaction } from '@/lib/payments/payrexx-client';
+import { captureTransaction } from '@/lib/payments/payrexx-client';
 import { db } from '@/db';
 import { escrowAccounts, escrowReleases, paymentTransactions, users } from '@/db/schema';
 import { eq, and, sql } from 'drizzle-orm';

@@ -5,9 +5,8 @@
  * POST  /api/admin/projects/[slug]/needs       — create new need
  */
 
-import { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { and, asc, eq } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { projects, projectNeeds } from '@/db/schema';
 import { withAdmin } from '@/lib/api/middleware';

@@ -51,14 +51,6 @@ export function HelpRequestCard({
   showActions = true,
   currentUserEmail,
 }: HelpRequestCardProps) {
-  const requesterInitials = request.requester_name
-    ? request.requester_name
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .substring(0, 2)
-    : request.requester_email[0].toUpperCase();
-
   const requesterDisplayName = request.requester_name || request.requester_email.split('@')[0];
 
   const isOpen = request.status === HELP_REQUEST_STATUSES.OPEN;

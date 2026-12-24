@@ -1,11 +1,6 @@
 import { apiError, apiSuccess } from '@/lib/api/helpers';
 import { withAuth } from '@/lib/api/middleware';
-import {
-  getOrCreateReferralCode,
-  getReferralStats,
-  REFERRAL_INVITEE_CENTS,
-  REFERRAL_REWARD_CENTS,
-} from '@/lib/referral';
+import { getReferralStats, REFERRAL_INVITEE_CENTS, REFERRAL_REWARD_CENTS } from '@/lib/referral';
 
 export const GET = withAuth(async (_request, session) => {
   try {

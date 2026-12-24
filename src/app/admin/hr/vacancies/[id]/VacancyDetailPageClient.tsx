@@ -9,7 +9,6 @@ import { ROUTES } from '@/config/routes';
 import { apiFetch } from '@/lib/api/client';
 import { VacancyFormFields, VacancyCard, useHrVacancies } from '@/components/admin/hr';
 import type { VacancyFormData, VacancyListItem } from '@/components/admin/hr/types';
-import { ROLE_TRACKS } from '@/config/hr-vacancies';
 
 function toForm(v: VacancyListItem): VacancyFormData {
   return {

@@ -7,7 +7,6 @@
  */
 
 import { useState } from 'react';
-import { adminInteractive } from '@/lib/admin-ui';
 import { Plus, Filter, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';

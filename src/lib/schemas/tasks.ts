@@ -23,7 +23,6 @@ const taskCategories = Object.values(TASK_CATEGORIES) as [string, ...string[]];
 const taskPriorities = Object.values(TASK_PRIORITIES) as [string, ...string[]];
 const taskStatuses = Object.values(TASK_STATUSES) as [string, ...string[]];
 const projectStatuses = Object.values(PROJECT_STATUSES) as [string, ...string[]];
-const requestStatuses = Object.values(REQUEST_STATUSES) as [string, ...string[]];
 
 /**
  * Task creation schema

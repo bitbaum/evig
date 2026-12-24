@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { workshops, workshopInstances } from '@/db/schema';
 import { eq, asc, sql } from 'drizzle-orm';
@@ -7,7 +6,7 @@ import { apiError, apiSuccess } from '@/lib/api/helpers';
 import { logger } from '@/lib/logger';
 
 // GET /api/admin/workshops/list - List all workshops for admin selection
-export const GET = withAdmin('workshops-admin', async (request, session) => {
+export const GET = withAdmin('workshops-admin', async (request) => {
   try {
     const searchParams = request.nextUrl.searchParams;
     const activeOnly = searchParams.get('activeOnly') !== 'false';

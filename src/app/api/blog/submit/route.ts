@@ -9,13 +9,13 @@
 import { NextRequest } from 'next/server';
 import { apiSuccess, apiError } from '@/lib/api/helpers';
 import { logger } from '@/lib/logger';
-import { withAdmin, ValidSession } from '@/lib/api/middleware';
+import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { blogSubmissions, blogCategories, users } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
-export const GET = withAdmin('content', async (request: NextRequest, session: ValidSession) => {
+export const GET = withAdmin('content', async (request: NextRequest) => {
   try {
     // Get query params for filtering
     const { searchParams } = new URL(request.url);

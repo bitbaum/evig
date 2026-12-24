@@ -13,11 +13,7 @@ import {
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { logger } from '@/lib/logger';
 import { PAYMENT_STATUS, PAYMENT_TRANSACTION_TYPE } from '@/config/payment-status';
-import {
-  processPaymentWithoutInvoice,
-  centsToDisplay,
-  DEFAULT_AUTO_RELEASE_DAYS,
-} from '@/lib/payments/payment-flow';
+import { processPaymentWithoutInvoice, centsToDisplay } from '@/lib/payments/payment-flow';
 import { isPayableBookingStatus } from '@/config/booking-status';
 import { APP_URL } from '@/config/urls';
 import { SERVICE_APPOINTMENT_ROUTES } from '@/config/service-appointments';

@@ -232,6 +232,4 @@ export const proposedTaskSchema = z.object({
   estimated_minutes: z.number().nullable().optional(),
 });
 
-export const proposedTaskListSchema = z.array(proposedTaskSchema);
-
 export type ProposedTask = z.infer<typeof proposedTaskSchema>;

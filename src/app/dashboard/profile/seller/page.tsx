@@ -6,7 +6,7 @@ import Heading from '@/components/ui/Heading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { ArrowLeft, User, Loader2, AlertCircle, CheckCircle, Save, Upload, X } from 'lucide-react';
 import { useSellerProfile } from '@/hooks/useSellerProfile';
 

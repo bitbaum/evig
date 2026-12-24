@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { Link as PublicLink } from '@/i18n/navigation';
 import { Menu, Globe } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';

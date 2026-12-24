@@ -5,7 +5,6 @@
  * Accepts a CSV or Excel file upload and returns parsed BulkProduct array.
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { logger } from '@/lib/logger';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';

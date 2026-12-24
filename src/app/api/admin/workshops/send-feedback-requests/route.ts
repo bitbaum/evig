@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { workshopRegistrations, workshopInstances, workshops, users } from '@/db/schema';
@@ -12,7 +11,7 @@ import { formatDateWithWeekday } from '@/lib/date-formats';
 import { APP_URL } from '@/config/urls';
 
 // POST /api/admin/workshops/send-feedback-requests - Send feedback requests for completed workshops
-export const POST = withAdmin('workshops-admin', async (request, session) => {
+export const POST = withAdmin('workshops-admin', async (request) => {
   try {
     const body = await request.json();
     const validation = validateBody(AdminSendFeedbackRequestsSchema, body);

@@ -156,23 +156,6 @@ export async function getTechnicianById(id: string): Promise<TechnicianDetail | 
   };
 }
 
-/**
- * Resolve a technician by repairer_profiles.id (canonical) or legacy userId.
- * Public URLs and create-flow query params MUST use profile id.
- */
-export async function getTechnicianByIdOrUserId(id: string): Promise<TechnicianDetail | null> {
-  const byProfileId = await getTechnicianById(id);
-  if (byProfileId) return byProfileId;
-
-  const [profile] = await db
-    .select({ profileId: repairerProfiles.id })
-    .from(repairerProfiles)
-    .where(and(eq(repairerProfiles.userId, id), eq(repairerProfiles.isActive, true)));
-
-  if (!profile) return null;
-  return getTechnicianById(profile.profileId);
-}
-
 // ============================================================================
 // Self-service profile (community technicians) — read + write
 // ============================================================================

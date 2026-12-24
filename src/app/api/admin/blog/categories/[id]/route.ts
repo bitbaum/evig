@@ -6,7 +6,6 @@
  * DELETE /api/admin/blog/categories/[id] - Delete category
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { blogCategories, blogPosts } from '@/db/schema';
 import { eq, and, ne, sql } from 'drizzle-orm';

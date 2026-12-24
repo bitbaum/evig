@@ -6,7 +6,7 @@ import { db } from '@/db';
 import { jobApplications, jobApplicationEvents, jobPostings } from '@/db/schema/hr-vacancies';
 import { users } from '@/db/schema';
 import { tasks } from '@/db/schema/tasks';
-import { eq, and, desc, ilike, or, count } from 'drizzle-orm';
+import { eq, and, desc, ilike, or } from 'drizzle-orm';
 import { canTransitionApplication } from '@/lib/domain/hr/application-transitions';
 import { employmentTypeForRoleTrack, extractProfileFromTrackResponses } from '@/lib/domain/hr/hire';
 import { canApplyToVacancy } from '@/lib/domain/hr/vacancy-transitions';
@@ -337,12 +337,4 @@ export async function hireApplication(
   return updated
     ? { ok: true, teamProfileId: profileId, application: updated }
     : { ok: false, error: 'update_failed' };
-}
-
-export async function countApplicationsByStatus(status: ApplicationStatus): Promise<number> {
-  const [row] = await db
-    .select({ cnt: count() })
-    .from(jobApplications)
-    .where(eq(jobApplications.status, status));
-  return Number(row?.cnt ?? 0);
 }

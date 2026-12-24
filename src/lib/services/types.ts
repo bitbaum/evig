@@ -166,12 +166,3 @@ export interface ServiceListItem {
 
 import type { ServiceCategory } from '@/config/database';
 export type { ServiceCategory };
-
-export const SERVICE_CATEGORY_LABELS: Record<ServiceCategory, string> = {
-  repair: 'Reparatur',
-  data: 'Daten',
-  recycling: 'Recycling',
-  software: 'Software',
-  web: 'Web',
-  general: 'Allgemein',
-};

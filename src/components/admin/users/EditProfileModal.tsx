@@ -9,10 +9,8 @@ import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/input';
 import { FormField } from '@/components/ui/form-field';
 import { Button } from '@/components/ui/button';
-import type { UserRow } from './types';
 
 interface EditProfileModalProps {
-  user: UserRow;
   editName: string;
   editEmail: string;
   isSaving: boolean;
@@ -24,7 +22,6 @@ interface EditProfileModalProps {
 }
 
 export function EditProfileModal({
-  user,
   editName,
   editEmail,
   isSaving,

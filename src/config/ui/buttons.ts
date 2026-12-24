@@ -57,26 +57,3 @@ export const BUTTONS = {
     outline: designPrimitive.badge.outline,
   },
 } as const;
-
-/**
- * Helper function to get button classes
- */
-export function getButtonClasses(
-  variant:
-    keyof typeof BUTTONS.marketplace | keyof typeof BUTTONS.itHilfe | keyof typeof BUTTONS.common,
-  size: keyof typeof BUTTONS.sizes = 'medium',
-  theme: 'marketplace' | 'itHilfe' | 'common' = 'common',
-): string {
-  const sizeClass = BUTTONS.sizes[size];
-  let variantClass: string;
-
-  if (theme === 'common') {
-    variantClass = BUTTONS.common[variant as keyof typeof BUTTONS.common];
-  } else if (theme === 'marketplace') {
-    variantClass = BUTTONS.marketplace[variant as keyof typeof BUTTONS.marketplace];
-  } else {
-    variantClass = BUTTONS.itHilfe[variant as keyof typeof BUTTONS.itHilfe];
-  }
-
-  return `${BUTTONS.base} ${sizeClass} ${variantClass}`;
-}

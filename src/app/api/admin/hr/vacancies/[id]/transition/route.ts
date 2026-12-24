@@ -2,7 +2,6 @@
  * POST /api/admin/hr/vacancies/[id]/transition
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';
 import { transitionVacancySchema } from '@/lib/schemas/hr-vacancies';

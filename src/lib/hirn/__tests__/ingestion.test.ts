@@ -26,7 +26,6 @@
  *   - returns totalDocuments, totalChunks, lastIndexed, byType
  */
 
-import type { Mock } from 'vitest';
 import * as crypto from 'crypto';
 
 // ---------------------------------------------------------------------------

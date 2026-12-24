@@ -18,7 +18,7 @@ export default async function ClaimInvitePage({ params, searchParams }: PageProp
   const invite = await getClaimInvite(token);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-surface-raised p-4">
+    <div className="min-h-screen flex items-center justify-center bg-surface-raised p-4">
       <Card className="w-full max-w-md p-6 sm:p-8">
         {!invite ? (
           <div className="text-center space-y-3">
@@ -70,6 +70,6 @@ export default async function ClaimInvitePage({ params, searchParams }: PageProp
           </>
         )}
       </Card>
-    </main>
+    </div>
   );
 }

@@ -8,11 +8,6 @@
  */
 
 const mockSelect = vi.fn();
-const mockFrom = vi.fn();
-const mockInnerJoin = vi.fn();
-const mockLeftJoin = vi.fn();
-const mockWhere = vi.fn();
-const mockOrderBy = vi.fn();
 const mockExecute = vi.fn();
 
 vi.mock('@/db', () => ({

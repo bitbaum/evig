@@ -7,7 +7,7 @@
 
 import { db } from '@/db';
 import { hirnDocuments, hirnChunks } from '@/db/schema';
-import { eq, sql, count, desc } from 'drizzle-orm';
+import { eq, sql, count } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { generateEmbeddings } from './providers';
 

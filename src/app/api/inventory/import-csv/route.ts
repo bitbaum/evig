@@ -4,7 +4,6 @@ import { parse } from 'csv-parse/sync';
 import { aiExtractedProducts, inventoryItems, sustainabilityScores } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
-import { logger } from '@/lib/logger';
 import { withAdmin, ValidSession } from '@/lib/api/middleware';
 import { validateBody, ImportCSVSchema } from '@/lib/schemas';
 import { APPROVAL_STATUS } from '@/config/approval-status';

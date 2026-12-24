@@ -153,7 +153,16 @@
       "builders": "Ordenadores para crear",
       "buildersDesc": "Más rápidos, con Linux, comprados o traídos",
       "access": "Acceso para todos",
-      "accessDesc": "Ordenador, IA o taller cuando falta dinero"
+      "accessDesc": "Ordenador, IA o taller cuando falta dinero",
+      "computers": "Ordenadores",
+      "computersDesc": "Ordenadores usados, más rápidos y con Linux",
+      "ownFaster": "Acelera el tuyo",
+      "ownFasterDesc": "Trae tu ordenador: ponemos más memoria, un SSD o una batería",
+      "repair": "Reparación",
+      "repairDesc": "Encuentra a alguien que repare tu aparato",
+      "repairNearby": "Talleres cerca de ti",
+      "repairNearbyDesc": "Escribe tu código postal, mira el mapa y ve",
+      "softwareDesc": "Linux, programas abiertos, sitios web e IA"
     },
     "language": "Idioma",
     "missionHistory": "Misión & Historia",
@@ -202,7 +211,8 @@
     "more": "Más",
     "moreLabel": "Abrir todas las áreas",
     "builders": "Ordenadores para crear",
-    "access": "Acceso para todos"
+    "access": "Acceso para todos",
+    "back": "Atrás"
   },
   "common": {
     "loading": "Cargando...",
@@ -3433,8 +3443,39 @@
         "bestFor": "Ideal para:",
         "pros": "Ventajas:",
         "cons": "Consideraciones:",
-        "items": [
-          {
+        "chooser": {
+          "heading": "¿Qué distribución encaja contigo?",
+          "subtitle": "¿No estás seguro? Elige lo que más te importa y te recomendamos un buen punto de partida.",
+          "recommendedLabel": "Recomendación",
+          "needs": {
+            "mint": {
+              "need": "Cambio desde Windows / principiantes",
+              "why": "Interfaz familiar, funciona al instante, apenas requiere aprendizaje."
+            },
+            "ubuntu": {
+              "need": "La mayor cantidad de guías y ayuda en la red",
+              "why": "La comunidad más grande: para casi cualquier problema hay una guía."
+            },
+            "fedora": {
+              "need": "Software y tecnología más recientes",
+              "why": "Los paquetes más actuales, cerca del desarrollo: para usuarios curiosos."
+            },
+            "debian": {
+              "need": "Máxima estabilidad y durabilidad",
+              "why": "Extremadamente estable: ideal para servidores y equipos que simplemente deben funcionar."
+            },
+            "mx": {
+              "need": "Hardware antiguo o de bajos recursos",
+              "why": "Ligero: da nueva vida incluso a equipos más antiguos."
+            },
+            "tlonix": {
+              "need": "Decir lo que quieres en vez de buscarlo",
+              "why": "Nuestro propio Linux. Todavía es joven, pero cada cambio se puede deshacer."
+            }
+          }
+        },
+        "distros": {
+          "ubuntu": {
             "description": "Distribución fácil de usar, perfecta para principiantes y profesionales por igual. Ofrece un entorno de escritorio refinado y un amplio repositorio de software.",
             "useCases": ["Informática de escritorio", "Desarrollo", "Despliegue de servidores"],
             "pros": [
@@ -3443,9 +3484,11 @@
               "Actualizaciones regulares",
               "Documentación extensa"
             ],
-            "cons": ["Algo de software propietario", "Más pesado que algunas alternativas"]
+            "cons": ["Algo de software propietario", "Más pesado que algunas alternativas"],
+            "feel": "A la izquierda, una barra con tus programas; arriba, el reloj. Y en internet hay respuesta para casi cada pregunta.",
+            "example": "Tu primer ordenador para programar."
           },
-          {
+          "mint": {
             "description": "Basado en Ubuntu pero ofrece una experiencia de escritorio más tradicional. Conocido por su estabilidad y facilidad de uso.",
             "useCases": ["Informática de escritorio", "Trabajo de oficina", "Multimedia"],
             "pros": [
@@ -3454,9 +3497,11 @@
               "Estable y fiable",
               "Ideal para principiantes"
             ],
-            "cons": ["Actualizaciones menos frecuentes", "Funcionalidades empresariales limitadas"]
+            "cons": ["Actualizaciones menos frecuentes", "Funcionalidades empresariales limitadas"],
+            "feel": "Menú abajo a la izquierda, programas en la barra, ventanas como siempre. Quien viene de Windows se orienta enseguida.",
+            "example": "El portátil de la familia para correo, fotos y facturas."
           },
-          {
+          "fedora": {
             "description": "Distribución de vanguardia que muestra las últimas tecnologías de código abierto. Respaldado por Red Hat.",
             "useCases": ["Desarrollo", "Empresa", "Innovación"],
             "pros": [
@@ -3465,9 +3510,11 @@
               "Listo para empresas",
               "Excelentes herramientas de desarrollo"
             ],
-            "cons": ["Actualizaciones frecuentes", "Ciclos de soporte más cortos"]
+            "cons": ["Actualizaciones frecuentes", "Ciclos de soporte más cortos"],
+            "feel": "Una pantalla casi vacía, nada distrae. Una tecla muestra todas las ventanas y programas. Cada seis meses, más o menos, sale una versión nueva.",
+            "example": "Un equipo reciente en el que pruebas las últimas herramientas."
           },
-          {
+          "debian": {
             "description": "Una de las distribuciones más estables y fiables, que sirve como base para muchos otros sistemas Linux.",
             "useCases": ["Servidores", "Empresa", "Sistemas estables"],
             "pros": [
@@ -3476,46 +3523,40 @@
               "Largos ciclos de soporte",
               "Fuerte seguridad"
             ],
-            "cons": ["Versiones de software más antiguas", "Menos fácil de usar"]
+            "cons": ["Versiones de software más antiguas", "Menos fácil de usar"],
+            "feel": "Cambia poco y funciona durante años. Cada dos años, más o menos, sale una versión nueva; entremedio, solo correcciones.",
+            "example": "El pequeño servidor del armario, que simplemente funciona."
           },
-          {
+          "mx": {
             "description": "Distribución ligera basada en Debian, conocida por su excelente rendimiento e interfaz fácil de usar.",
             "useCases": ["Hardware antiguo", "Informática de escritorio", "Eficiencia de recursos"],
             "pros": ["Ligero", "Rendimiento rápido", "Fácil de usar", "Base estable"],
-            "cons": ["Comunidad más pequeña", "Funcionalidades empresariales limitadas"]
+            "cons": ["Comunidad más pequeña", "Funcionalidades empresariales limitadas"],
+            "feel": "Una barra estrecha en el borde, casi sin efectos. Pide poca memoria y mantiene útiles los equipos viejos.",
+            "example": "El portátil viejo que con Windows solo te hace esperar."
+          },
+          "tlonix": {
+            "description": "Nuestro propio Linux, hecho para trabajar con IA.",
+            "useCases": ["Crear con IA", "Aprender", "Programas propios"],
+            "pros": [
+              "Se configura con tus palabras",
+              "Cada cambio se puede deshacer",
+              "Código abierto"
+            ],
+            "cons": ["Todavía joven", "Comunidad pequeña"],
+            "feel": "Dices o escribes lo que quieres y el sistema lo hace. Si no te convence, lo deshaces.",
+            "example": "«Prepara todo para crear un sitio web.»"
           }
-        ],
-        "chooser": {
-          "heading": "¿Qué distribución encaja contigo?",
-          "subtitle": "¿No estás seguro? Elige lo que más te importa y te recomendamos un buen punto de partida.",
-          "recommendedLabel": "Recomendación",
-          "items": [
-            {
-              "need": "Cambio desde Windows / principiantes",
-              "distro": "Linux Mint",
-              "why": "Interfaz familiar, funciona al instante, apenas requiere aprendizaje."
-            },
-            {
-              "need": "La mayor cantidad de guías y ayuda en la red",
-              "distro": "Ubuntu",
-              "why": "La comunidad más grande: para casi cualquier problema hay una guía."
-            },
-            {
-              "need": "Software y tecnología más recientes",
-              "distro": "Fedora",
-              "why": "Los paquetes más actuales, cerca del desarrollo: para usuarios curiosos."
-            },
-            {
-              "need": "Máxima estabilidad y durabilidad",
-              "distro": "Debian",
-              "why": "Extremadamente estable: ideal para servidores y equipos que simplemente deben funcionar."
-            },
-            {
-              "need": "Hardware antiguo o de bajos recursos",
-              "distro": "MX Linux",
-              "why": "Ligero: da nueva vida incluso a equipos más antiguos."
-            }
-          ]
+        },
+        "show": {
+          "menu": "Abrir programas",
+          "files": "Archivos",
+          "browser": "Navegador",
+          "close": "Cerrar",
+          "drawn": "Dibujo simplificado, para ver las diferencias.",
+          "ask": "Pedir con {name}",
+          "prompt": "¿Qué quieres hacer?",
+          "example": "Por ejemplo"
         }
       },
       "finalCta": {
@@ -8214,7 +8255,7 @@
         },
         "strands": {
           "eyebrow": "En qué trabajamos",
-          "heading": "Tres piezas que van juntas",
+          "heading": "Cuatro piezas que van juntas",
           "assistant": {
             "title": "El asistente",
             "body": "En cada página de esta plataforma hay un asistente que conoce el contexto de la página y responde preguntas sobre ella. Forma parte de la plataforma y no es un producto aparte — ni una segunda suscripción ni un acceso separado."
@@ -8497,6 +8538,41 @@
         "title": "¿Algo está roto?",
         "body": "No reparamos pantallas ni averías nosotros mismos. En la ayuda informática encontrarás a quien puede.",
         "cta": "Ir a la ayuda informática"
+      }
+    },
+    "uses": {
+      "question": "¿Qué quieres hacer con él?",
+      "office": {
+        "title": "Escribir, navegar, oficina",
+        "why": "16 GB bastan de sobra: decenas de pestañas abiertas, textos y tablas a la vez."
+      },
+      "code": {
+        "title": "Programar con IA",
+        "why": "El modelo de IA trabaja en línea. Tu ordenador solo necesita espacio para el editor, el navegador y tu código."
+      },
+      "cloud": {
+        "title": "Tu propia nube en casa",
+        "why": "Fotos y archivos en tu casa y no en la de una gran empresa. Pide poca potencia, pero un buen SSD."
+      },
+      "apps": {
+        "title": "Crear apps con base de datos",
+        "why": "Base de datos, servidor y entorno de pruebas funcionan a la vez. Para eso están los 32 GB."
+      },
+      "photo": {
+        "title": "Editar fotos y vídeos",
+        "why": "Los archivos grandes piden memoria y espacio: 32 GB y 1 TB."
+      },
+      "music": {
+        "title": "Hacer música",
+        "why": "Muchas pistas y sonidos están en memoria a la vez. Con 32 GB sobra margen."
+      },
+      "models": {
+        "title": "IA en tu propio equipo",
+        "why": "El modelo tiene que caber en la memoria gráfica. En 16 GB funcionan modelos abiertos de unos 8 a 20 mil millones de parámetros."
+      },
+      "threeD": {
+        "title": "3D y juegos",
+        "why": "Blender y los juegos calculan en la tarjeta gráfica. Para eso, un ordenador de sobremesa es la elección correcta."
       }
     }
   },

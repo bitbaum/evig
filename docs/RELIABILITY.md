@@ -11,12 +11,9 @@ This project is configured to favor reliability of Auth and Database.
     - Adds critical indexes for interactions, preferences, segments, workshop instances, registrations, service appointments, and JSONB fields.
   - Every deploy (`scripts/selfhost-deploy-evig.sh`) applies unrecorded migrations to the prod DB before activating; see [MIGRATIONS.md](./MIGRATIONS.md).
 
-- Redis-backed rate limiter and lockout (optional)
-  - Configured in `src/config/redis.ts`, used by `src/lib/security/rate-limit.ts`.
-  - Enable via env:
-    - `ENABLE_REDIS_RATE_LIMITER=true`
-    - `REDIS_URL=redis://localhost:6380`
-  - Falls back to in-memory if Redis client is not available.
+- Rate limiter and account lockout
+  - `src/lib/security/rate-limit.ts` (limits, built on `limitkit`) and `src/lib/auth/lockout.ts`.
+  - Counted in memory: evig runs as one process.
 
 ## How to run migrations locally
 

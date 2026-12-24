@@ -25,7 +25,6 @@ vi.mock('@/lib/logger', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import { parsePagination } from '../helpers';
 import { API_DEFAULTS } from '@/config/api-defaults';
 

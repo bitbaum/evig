@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { withAdmin, type ValidSession } from '@/lib/api/middleware';
-import { apiBadRequest, apiError, apiSuccess } from '@/lib/api/helpers';
+import { apiError, apiSuccess } from '@/lib/api/helpers';
 import { logger } from '@/lib/logger';
 import { parsePagination } from '@/lib/api/helpers';
 import { validateQuery } from '@/lib/schemas';

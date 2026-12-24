@@ -33,7 +33,6 @@ interface StaffCandidate {
 interface Props {
   teamId: string;
   teamName: string;
-  teamAccent: string;
   members: TeamMemberRow[];
   candidates: StaffCandidate[];
   /** All active teams (incl. this one), for the Move modal. */
@@ -45,7 +44,6 @@ interface Props {
 export default function MembershipManager({
   teamId,
   teamName,
-  teamAccent,
   members,
   candidates,
   allTeams,

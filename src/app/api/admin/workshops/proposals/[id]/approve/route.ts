@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { workshopProposals, workshops, workshopInstances, users } from '@/db/schema';

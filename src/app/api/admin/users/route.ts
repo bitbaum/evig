@@ -13,7 +13,6 @@
  * Access: Staff with 'users' permission
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { users } from '@/db/schema';
 import { eq, and, or, ilike, isNull, isNotNull, desc, sql } from 'drizzle-orm';
@@ -32,7 +31,7 @@ const usersFilterSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional().default(25),
 });
 
-export const GET = withAdmin('users', async (request, session) => {
+export const GET = withAdmin('users', async (request) => {
   try {
     // Parse and validate query params
     const { searchParams } = new URL(request.url);

@@ -58,7 +58,7 @@ vi.mock('@/db/schema/auth', () => ({
 }));
 
 vi.mock('drizzle-orm', () => ({
-  sql: Object.assign((...args: unknown[]) => ({ __sql: true }), {
+  sql: Object.assign(() => ({ __sql: true }), {
     raw: (s: string) => ({ __raw: s }),
     join: (parts: unknown[], _sep: unknown) => ({ __join: parts }),
   }),

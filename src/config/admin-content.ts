@@ -60,16 +60,3 @@ export const ADMIN_CONTENT = {
     errorMessage: 'Fehler beim Laden der Spenden',
   },
 } as const;
-
-export const ADMIN_COMMON = {
-  retry: 'Erneut versuchen',
-  loading: 'Wird geladen...',
-  noResults: 'Keine Ergebnisse',
-  search: 'Suchen...',
-  clearFilters: 'Filter zurücksetzen',
-  pagination: {
-    previous: 'Zurück',
-    next: 'Weiter',
-    pageOf: (current: number, total: number) => `Seite ${current} von ${total}`,
-  },
-} as const;

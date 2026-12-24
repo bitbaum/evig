@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { CheckCircle, Vote, UserPlus } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useTranslations } from 'next-intl';

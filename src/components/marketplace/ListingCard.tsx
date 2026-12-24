@@ -20,6 +20,7 @@ import { formatCHF } from '@/config/marketplace';
 import { Button } from '@/components/ui/button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { ListingImage } from './ListingImage';
+import { ListingPhoto, rememberListing } from './ListingPhoto';
 import { CO2Badge } from './CO2Badge';
 import { useCart } from './cart/CartProvider';
 import { ORG } from '@/config/org';
@@ -88,18 +89,23 @@ export function ListingCard({ listing, variant = 'default', className = '' }: Li
     <div className={`group relative flex flex-col ${className}`}>
       <Link
         href={`/marketplace/${listing.id}`}
+        onClick={() =>
+          rememberListing({ id: listing.id, title: listing.title, photo: listing.thumbnail })
+        }
         className="block after:absolute after:inset-0 after:content-['']"
       >
-        <div
-          className={`relative overflow-hidden rounded-3xl transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none ${isCompact ? 'aspect-square' : 'aspect-4/5'}`}
-        >
-          <ListingImage
-            src={listing.thumbnail}
-            alt={listing.title}
-            category={listing.category}
-            fallbackIconSize={isCompact ? 'w-8 h-8' : 'w-16 h-16'}
-          />
-        </div>
+        <ListingPhoto id={listing.id}>
+          <div
+            className={`relative overflow-hidden rounded-3xl transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none ${isCompact ? 'aspect-square' : 'aspect-4/5'}`}
+          >
+            <ListingImage
+              src={listing.thumbnail}
+              alt={listing.title}
+              category={listing.category}
+              fallbackIconSize={isCompact ? 'w-8 h-8' : 'w-16 h-16'}
+            />
+          </div>
+        </ListingPhoto>
 
         <div className={isCompact ? 'pt-3' : 'pt-4'}>
           {eyebrowParts.length > 0 && (

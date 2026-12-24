@@ -4,7 +4,7 @@ import { db } from '@/db';
 import { workshopProposals, locations, users } from '@/db/schema';
 import { eq, and, gte, sql } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest } from '@/lib/api/helpers';
-import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '@/config/error-messages';
+import { ERROR_MESSAGES } from '@/config/error-messages';
 import { APPROVAL_STATUS } from '@/config/approval-status';
 import { sendEmail } from '@/lib/email';
 import { logger } from '@/lib/logger';

@@ -1,17 +1,15 @@
 'use client';
 
 import { useEffect } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { VerifyStep } from '@/components/auth/steps';
-import { Logo } from '@/components/ui/Logo';
+import { AuthShell } from '@/components/auth/AuthShell';
+import { VerifyStep } from '@/components/auth/steps/VerifyStep';
 import { ROUTES } from '@/config/routes';
 import { useRegistration } from '@/hooks/useRegistration';
-
-const DASHBOARD = '/dashboard';
 
 /**
  * Where a new sign-up lands: evig's 6-digit code confirms the address (the
@@ -19,9 +17,10 @@ const DASHBOARD = '/dashboard';
  * one tap; the dashboard banner sends a new code later.
  */
 export default function VerifyEmailPage() {
-  const t = useTranslations('auth.login');
+  const t = useTranslations('auth.verify');
+  const tLogin = useTranslations('auth.login');
   const router = useRouter();
-  const leave = () => router.replace(DASHBOARD);
+  const leave = () => router.replace(ROUTES.account);
   const { data: session, status } = useSession();
   const { verifyError, verifyCode, resendCode } = useRegistration();
   const email = session?.user?.email ?? '';
@@ -30,41 +29,35 @@ export default function VerifyEmailPage() {
   const done = status === 'authenticated' && (session?.user?.emailVerified || !deliverable);
 
   useEffect(() => {
-    if (done) router.replace(DASHBOARD);
+    if (done) router.replace(ROUTES.account);
   }, [done, router]);
 
+  if (status === 'unauthenticated') {
+    return (
+      <AuthShell title={t('heading')}>
+        <Link href={ROUTES.public.login} className="ui-public-link">
+          {tLogin('title')}
+        </Link>
+      </AuthShell>
+    );
+  }
+
   return (
-    <main className="min-h-screen bg-surface-raised px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-md">
-        <div className="mb-8 flex justify-center">
-          <Logo showText={true} />
-        </div>
-        {status === 'unauthenticated' ? (
-          <p className="text-center text-sm text-text-secondary">
-            <Link href={ROUTES.public.login} className="font-medium text-action hover:underline">
-              {t('title')}
-            </Link>
-          </p>
-        ) : status === 'loading' || done ? (
-          <div className="flex justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-action" />
-          </div>
-        ) : (
-          <div className="card-shell rounded-2xl p-6 sm:p-8">
-            <VerifyStep
-              email={email}
-              onVerify={async (code) => {
-                const ok = await verifyCode(email, code);
-                if (ok) leave();
-                return ok;
-              }}
-              onResend={() => resendCode(email)}
-              onSkip={leave}
-              error={verifyError}
-            />
-          </div>
-        )}
-      </div>
-    </main>
+    <AuthShell title={t('heading')} subtitle={email && t('description', { email })}>
+      {status === 'loading' || done ? (
+        <Loader2 className="h-8 w-8 animate-spin text-action" aria-hidden="true" />
+      ) : (
+        <VerifyStep
+          onVerify={async (code) => {
+            const ok = await verifyCode(email, code);
+            if (ok) leave();
+            return ok;
+          }}
+          onResend={() => resendCode(email)}
+          onSkip={leave}
+          error={verifyError}
+        />
+      )}
+    </AuthShell>
   );
 }

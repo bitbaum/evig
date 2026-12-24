@@ -29,7 +29,6 @@ import {
   getProfilesBySlugs,
   validateProfileSlugs,
   getProfilesByCategory,
-  CUSTOMER_PROFILES,
 } from '../profiles';
 
 // ============================================================================

@@ -153,18 +153,6 @@ export const ACTION_ITEM_TYPE_LABELS: Record<ActionItemType, string> = {
   info: 'Information',
 };
 
-export const ACTION_ITEM_TYPE_COLORS: Record<ActionItemType, string> = {
-  task: 'bg-success-100 dark:bg-success-900/30 text-success-800 dark:text-success-300',
-  decision: 'bg-purple-100 text-purple-800',
-  info: 'bg-neutral-100 text-neutral-800',
-};
-
-export const ACTION_ITEM_BORDER_COLORS: Record<ActionItemType, string> = {
-  task: 'border-l-4 border-l-success-400',
-  decision: 'border-l-4 border-l-purple-400',
-  info: 'border-l-4 border-l-neutral-300',
-};
-
 export const FOLLOW_UP_STATUS_COLORS: Record<string, string> = {
   erledigt: 'bg-success-100 dark:bg-success-900/30 text-success-800 dark:text-success-300',
   'in Arbeit': 'bg-success-100 dark:bg-success-900/30 text-success-800 dark:text-success-300',
@@ -189,20 +177,6 @@ export const INPUT_METHOD_LABELS: Record<InputMethod, string> = {
   transcript: 'Transkript',
   notes: 'Strukturierte Notizen',
   tasks: 'Aufgabenliste',
-};
-
-export const INPUT_METHOD_DESCRIPTIONS: Record<InputMethod, string> = {
-  audio: 'Audiodatei hochladen und automatisch transkribieren',
-  transcript: 'Rohtext einfügen oder .txt hochladen',
-  notes: 'JSON oder Freitext hochladen',
-  tasks: 'Aufgaben direkt importieren',
-};
-
-export const INPUT_METHOD_ICONS: Record<InputMethod, string> = {
-  audio: 'Mic',
-  transcript: 'FileText',
-  notes: 'ListTree',
-  tasks: 'ListChecks',
 };
 
 export const INPUT_METHOD_ICON_COMPONENTS: Record<
@@ -234,18 +208,6 @@ export const DECISION_RESULTS = {
   PENDING: 'pending',
 } as const;
 
-export const DECISION_RESULT_LABELS: Record<DecisionResult, string> = {
-  approved: 'Angenommen',
-  rejected: 'Abgelehnt',
-  pending: 'Offen',
-};
-
-export const DECISION_RESULT_COLORS: Record<DecisionResult, string> = {
-  approved: 'bg-success-100 dark:bg-success-900/30 text-success-800 dark:text-success-300',
-  rejected: 'bg-error-100 text-error-800',
-  pending: 'bg-warning-100 dark:bg-warning-900/30 text-warning-800 dark:text-warning-200',
-};
-
 // Types derived from constants
 export type MeetingType = (typeof MEETING_TYPES)[keyof typeof MEETING_TYPES];
 export type { ProtocolStatus };
@@ -254,12 +216,3 @@ export type ActionItemType = (typeof ACTION_ITEM_TYPES)[keyof typeof ACTION_ITEM
 export type InputMethod = (typeof INPUT_METHODS)[keyof typeof INPUT_METHODS];
 export type DecisionVoteType = (typeof DECISION_VOTE_TYPES)[keyof typeof DECISION_VOTE_TYPES];
 export type DecisionResult = (typeof DECISION_RESULTS)[keyof typeof DECISION_RESULTS];
-
-// Options arrays for forms (derived from constants)
-export const MEETING_TYPE_OPTIONS = Object.values(MEETING_TYPES) as [string, ...string[]];
-export const PROTOCOL_STATUS_OPTIONS = Object.values(PROTOCOL_STATUSES) as [string, ...string[]];
-export const PROTOCOL_VISIBILITY_OPTIONS = Object.values(PROTOCOL_VISIBILITY) as [
-  string,
-  ...string[],
-];
-export const INPUT_METHOD_OPTIONS = Object.values(INPUT_METHODS) as [string, ...string[]];

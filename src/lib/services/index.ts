@@ -25,9 +25,7 @@ import {
   getBookableServiceTypes,
   getServiceTypeBySlug,
   getServiceTypeById,
-  getServiceTypesByCategory,
   getAllServiceSlugs as getAllServiceSlugsFromDb,
-  // Admin functions
   getAllServiceTypesForAdmin,
   updateServiceType,
   createServiceType,
@@ -36,13 +34,7 @@ import {
 } from './db';
 import { getServicePresentation, getServicePricing, servicePresentation } from './presentation';
 import { getIconByName } from '@/config/service-icons';
-import type {
-  DbServiceType,
-  UnifiedService,
-  ServiceListItem,
-  ServiceCategory,
-  ServiceFeature,
-} from './types';
+import type { DbServiceType, UnifiedService, ServiceFeature } from './types';
 
 // Re-export types
 export type {
@@ -54,8 +46,6 @@ export type {
   ServicePricing,
   ServiceHero,
 } from './types';
-
-export { SERVICE_CATEGORY_LABELS } from './types';
 
 // ============================================================================
 // Internal: Merge DB + Presentation
@@ -152,25 +142,6 @@ function mergeServiceData(dbService: DbServiceType): UnifiedService {
   };
 }
 
-/**
- * Convert to list item (minimal data for lists)
- */
-function toListItem(service: UnifiedService): ServiceListItem {
-  return {
-    id: service.id,
-    slug: service.slug,
-    name: service.name,
-    description: service.description,
-    category: service.category,
-    icon: service.icon,
-    priceCents: service.priceCents,
-    priceDisplay: service.pricing.base,
-    isBookable: service.isBookable,
-    isFeatured: service.isFeatured,
-    displayOrder: service.displayOrder,
-  };
-}
-
 // ============================================================================
 // Presentation-only fallback
 // ============================================================================
@@ -262,32 +233,6 @@ export async function getBookableServices(): Promise<UnifiedService[]> {
 }
 
 /**
- * Get services by category
- * Returns full unified services
- */
-export async function getServicesByCategory(category: ServiceCategory): Promise<UnifiedService[]> {
-  const dbServices = await getServiceTypesByCategory(category);
-  return dbServices.map(mergeServiceData);
-}
-
-/**
- * Get all featured services as list items (minimal data)
- * Use this for service cards/grids where full data isn't needed
- */
-export async function getFeaturedServiceList(): Promise<ServiceListItem[]> {
-  const services = await getFeaturedServices();
-  return services.map(toListItem);
-}
-
-/**
- * Get all bookable services as list items (minimal data)
- */
-export async function getBookableServiceList(): Promise<ServiceListItem[]> {
-  const services = await getBookableServices();
-  return services.map(toListItem);
-}
-
-/**
  * Get all service slugs (for static generation)
  * Merges DB slugs with presentation config slugs to ensure all nav-linked services are covered
  */
@@ -317,16 +262,6 @@ export async function serviceExists(slug: string): Promise<boolean> {
 export async function isServiceBookable(slug: string): Promise<boolean> {
   const service = await getServiceTypeBySlug(slug);
   return service?.is_bookable ?? false;
-}
-
-/**
- * Get service for booking (ensures it's bookable)
- * Returns null if service doesn't exist or isn't bookable
- */
-export async function getServiceForBooking(slug: string): Promise<UnifiedService | null> {
-  const service = await getService(slug);
-  if (!service || !service.isBookable) return null;
-  return service;
 }
 
 // ============================================================================

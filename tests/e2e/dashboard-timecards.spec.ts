@@ -8,7 +8,7 @@ const AUTH_FILE = path.join(__dirname, '.auth/user.json');
 test.describe('Dashboard timecards — submit flow', () => {
   test.setTimeout(120000);
 
-  test.beforeEach(async ({ page }) => {
+  test.beforeEach(async () => {
     const hasSession =
       !!process.env.AUTH_TEST_EMAIL ||
       !!process.env.PLAYWRIGHT_STORAGE_STATE ||

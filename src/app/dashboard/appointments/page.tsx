@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { EmptyState } from '@/components/ui/EmptyState';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { formatDateTime } from '@/lib/date-formats';
 import { BOOKING_STATUS, getBookingStatusLabel } from '@/config/booking-status';

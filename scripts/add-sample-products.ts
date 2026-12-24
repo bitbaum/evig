@@ -131,7 +131,7 @@ Ideal für Content Creation, Gaming oder professionelle Anwendungen. Mit origina
 
     for (const product of products) {
       // Insert product
-      const productResult = await client.query(
+      await client.query(
         `
         INSERT INTO product (
           id, title, handle, description, status, thumbnail, images, tags, variants,

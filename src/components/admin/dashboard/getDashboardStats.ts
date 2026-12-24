@@ -66,7 +66,7 @@ function rowCountAndOldest(
 
 // ---- main -------------------------------------------------------------------
 
-export async function getDashboardStats(isSuper: boolean): Promise<DashboardStats> {
+export async function getDashboardStats(): Promise<DashboardStats> {
   const weekAgo = new Date();
   weekAgo.setDate(weekAgo.getDate() - 7);
   const weekAgoISO = weekAgo.toISOString();

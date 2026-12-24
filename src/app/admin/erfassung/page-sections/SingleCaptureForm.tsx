@@ -20,7 +20,7 @@ export function SingleCaptureForm({ form, reviewRef }: SingleCaptureFormProps) {
     <form
       ref={reviewRef}
       data-product-form
-      onSubmit={(e) => form.handleSubmit(e, 'erfassen')}
+      onSubmit={form.handleSubmit}
       className="scroll-mt-24 space-y-5"
     >
       {form.saveError && (
@@ -82,7 +82,6 @@ export function SingleCaptureForm({ form, reviewRef }: SingleCaptureFormProps) {
           formData={form.formData}
           aiMetadata={form.aiMetadata}
           showAdvanced={form.showAdvanced}
-          isEditMode={form.isEditMode}
           onFieldChange={form.handleChange}
           onSpecChange={form.handleSpecChange}
           onCategoryChange={form.handleKategorieChange}

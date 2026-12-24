@@ -98,6 +98,8 @@ export const ROUTES = {
     analyseTransparenz: '/admin/analyse/transparenz',
     settings: '/admin/settings',
   },
+  /** What a signed-in person sees first. */
+  account: '/dashboard',
   public: {
     home: '/',
     /** Online shop canonical route. Legacy /shop URLs redirect here. */
@@ -163,6 +165,9 @@ export const ROUTES = {
     roadmap: '/roadmap',
     // The founding vision / manifesto — a full-bleed dark brand surface.
     vision: '/vision',
+    about: '/about',
+    faq: '/faq',
+    knowhow: '/knowhow',
     // evig divisions that own a page (SSOT: src/config/divisions.ts). The other
     // two — computers and repairs — route to /marketplace and /it-hilfe.
     ai: '/ai',

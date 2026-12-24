@@ -20,8 +20,6 @@ import {
   createMarketplaceOrder,
   deleteMarketplaceListing,
   fetchMarketplaceOrder,
-  askListingQuestion,
-  answerListingQuestion,
   fetchListingQuestions,
   isHostedPayrexxUrl,
   isMockPayrexxUrl,

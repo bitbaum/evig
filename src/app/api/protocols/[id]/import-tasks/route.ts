@@ -8,13 +8,11 @@
 
 import { NextRequest } from 'next/server';
 import { withAdmin, ValidSession } from '@/lib/api/middleware';
-import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';
-import { getDbUserId } from '@/lib/api/task-helpers';
-import { isSuperAdmin } from '@/lib/permissions';
+import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { importTasksSchema } from '@/lib/schemas/protocols';
-import { getProtocolById, importTasks } from '@/lib/services/protocols';
+import { importTasks } from '@/lib/services/protocols';
 import { ERROR_MESSAGES } from '@/config/error-messages';
-import { PROTOCOL_STATUSES } from '@/config/protocols';
+import { openProtocol } from '@/lib/protocols/access';
 import { logger } from '@/lib/logger';
 
 type RouteParams = { id: string };
@@ -39,23 +37,9 @@ export const POST = withAdmin<RouteParams>(
         );
       }
 
-      const userLookup = await getDbUserId(session);
-      if ('error' in userLookup) return userLookup.error;
-      const { dbUserId } = userLookup;
-
-      const isAdmin = isSuperAdmin(session.user.email);
-
-      const protocol = await getProtocolById(protocolId, dbUserId, isAdmin);
-      if (!protocol) {
-        return apiNotFound('Protokoll');
-      }
-
-      if (
-        protocol.status !== PROTOCOL_STATUSES.DRAFT &&
-        protocol.status !== PROTOCOL_STATUSES.REVIEW
-      ) {
-        return apiBadRequest(ERROR_MESSAGES.PROTOCOL_NOT_EDITABLE);
-      }
+      const opened = await openProtocol(session, protocolId, { toEdit: true });
+      if ('error' in opened) return opened.error;
+      const { dbUserId } = opened;
 
       logger.info('Importing protocol tasks', {
         protocolId,

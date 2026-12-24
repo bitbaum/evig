@@ -43,7 +43,3 @@ export function validateAudioUpload(file: AudioFileLike): string | null {
 
   return null;
 }
-
-export const AUDIO_UPLOAD_LIMITS = {
-  maxSizeBytes: FILE_SIZE_LIMITS.AUDIO_MAX,
-};

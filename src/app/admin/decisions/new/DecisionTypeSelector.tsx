@@ -2,7 +2,6 @@
 
 import { Button } from '@/components/ui/button';
 import { DECISION_TYPES, DECISION_TYPE_CONFIG, type DecisionType } from '@/config/decisions';
-import { adminInteractive } from '@/lib/admin-ui';
 
 interface Props {
   selected: DecisionType;

@@ -15,8 +15,8 @@ import {
 } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { db } from '@/db';
-import { subscriptionPools, poolMemberships, users } from '@/db/schema';
-import { eq, and, sql } from 'drizzle-orm';
+import { subscriptionPools, users } from '@/db/schema';
+import { eq, sql } from 'drizzle-orm';
 import { TABLE_NAMES, POOL_STATUS, POOL_MEMBERSHIP_STATUS } from '@/config/database';
 import { logger } from '@/lib/logger';
 

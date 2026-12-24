@@ -8,11 +8,7 @@ import { getTranslations } from 'next-intl/server';
 import { requireAnySection } from '@/lib/admin/guards';
 import { loadAllYearsData } from '@/lib/hirn/data/financial-loader';
 import { compareYears, generateYearInsights } from '@/lib/hirn/data/analysis';
-import {
-  getMissingDataMetrics,
-  getMetricsByCategory,
-  CATEGORY_LABELS,
-} from '@/config/analyse/metrics';
+import { getMissingDataMetrics } from '@/config/analyse/metrics';
 import Link from 'next/link';
 import { ArrowLeft, BarChart3, AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -33,7 +29,7 @@ export default async function AnalysePage() {
   // Load financial data
   let allData: Map<
     number,
-    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<infer K, infer V> ? V : never
+    Awaited<ReturnType<typeof loadAllYearsData>> extends Map<number, infer V> ? V : never
   > = new Map();
   let latestYear: number | null = null;
   let previousYear: number | null = null;

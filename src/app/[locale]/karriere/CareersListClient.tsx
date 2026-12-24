@@ -8,7 +8,6 @@ import {
   getVacancyStatusLabel,
   vacancyAcceptsApplications,
   VACANCY_STATUS,
-  type RoleTrack,
   type VacancyStatus,
 } from '@/config/hr-vacancies';
 import { ROUTES } from '@/config/routes';

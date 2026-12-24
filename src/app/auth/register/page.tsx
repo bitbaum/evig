@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { connection } from 'next/server';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { authLabelsFor } from '@bitbaum/accountkit/auth';
@@ -15,13 +15,9 @@ import { evigMethods } from '@/lib/auth/shared/methods';
  */
 export default async function RegisterPage() {
   await connection();
-  const [t, tLogin, locale] = await Promise.all([
-    getTranslations('auth.register'),
-    getTranslations('auth.login'),
-    getLocale(),
-  ]);
+  const [t, locale] = await Promise.all([getTranslations('auth.register'), getLocale()]);
   return (
-    <AuthShell backHome={tLogin('backHome')} title={t('heading')} subtitle={t('subtitle')}>
+    <AuthShell title={t('heading')} subtitle={t('subtitle')}>
       <ReferralKeeper />
       <SignUpForm
         labels={authLabelsFor(locale)}

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, Save, Loader2, CheckCircle, MapPin, Clock, Euro, Users } from 'lucide-react';

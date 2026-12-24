@@ -11,7 +11,6 @@ import {
   formatCurrency,
   calculateVAT,
   calculatePaymentFees,
-  getServicePricing,
   isValidCurrency,
   getCurrencyConfig,
   getSupportedCurrencies,

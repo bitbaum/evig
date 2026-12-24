@@ -12,7 +12,7 @@ import { useSwrFetch } from '@/lib/api/swr';
 import type { UnifiedActivity, ActivityStreamFilter } from './types';
 
 // Re-export sub-hooks for backward compatibility with barrel index
-export { useActivityUpdates, useActivityUpdateMutations } from './useActivityUpdates';
+export { useActivityUpdateMutations } from './useActivityUpdates';
 export { useHelpRequests, useHelpRequestMutations } from './useHelpRequests';
 export { useCurrentFocus } from './useCurrentFocus';
 export { useDigest } from './useDigest';

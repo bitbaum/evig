@@ -290,7 +290,6 @@ describe('POST /api/listings/[id]/duplicate — success', () => {
     mockTransactionFn.mockImplementation(async (callback: (tx: unknown) => unknown) => {
       const mockTxReturning = vi.fn().mockResolvedValue([{ id: 'new-listing-id' }]);
       const mockTxValues = vi.fn().mockReturnValue({ returning: mockTxReturning });
-      const mockTxInsert = vi.fn().mockReturnValue({ values: mockTxValues });
 
       // Track when insert is called a second time (for specs)
       let insertCallCount = 0;

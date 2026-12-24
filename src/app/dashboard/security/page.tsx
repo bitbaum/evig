@@ -40,7 +40,7 @@ export default async function SecurityPage() {
   const email = session.user.email;
 
   return (
-    <main className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-canvas">
       <article className="mx-auto max-w-2xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
         <header className="space-y-2 border-b border-subtle pb-6">
           <h1 className="text-2xl font-semibold text-text-primary">{t('title')}</h1>
@@ -74,6 +74,6 @@ export default async function SecurityPage() {
           />
         </section>
       </article>
-    </main>
+    </div>
   );
 }

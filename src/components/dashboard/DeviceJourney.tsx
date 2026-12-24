@@ -18,7 +18,7 @@ import {
   Recycle,
   ExternalLink,
 } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import {
   DONATION_JOURNEY_STAGES,
   DONATION_JOURNEY_STAGE_ORDER,

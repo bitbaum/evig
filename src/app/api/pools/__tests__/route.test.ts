@@ -26,7 +26,6 @@ vi.mock('@/lib/api/middleware', async () => ({
 }));
 
 const mockSelect = vi.fn();
-const mockFrom = vi.fn();
 const mockLeftJoin = vi.fn();
 const mockWhere = vi.fn();
 const mockOrderBy = vi.fn();
@@ -148,7 +147,6 @@ beforeEach(() => {
 
 describe('GET /api/pools — public', () => {
   it('returns 200 with pool list', async () => {
-    const req = new NextRequest('http://localhost/api/pools');
     const response = await GET();
     expect(response.status).toBe(200);
     const body = await response.json();
@@ -158,7 +156,6 @@ describe('GET /api/pools — public', () => {
 
   it('returns 200 with empty list', async () => {
     mockOrderBy.mockResolvedValueOnce([]);
-    const req = new NextRequest('http://localhost/api/pools');
     const response = await GET();
     expect(response.status).toBe(200);
     const body = await response.json();

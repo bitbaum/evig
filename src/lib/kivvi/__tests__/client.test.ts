@@ -100,7 +100,6 @@ afterEach(() => {
 // Imports (after mock and env setup — must come after global.fetch assignment)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import {
   createKivviInventoryItem,
   updateKivviInventoryItem,

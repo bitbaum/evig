@@ -28,19 +28,6 @@ export type {
   ErfassungAction,
 } from '@/lib/schemas/erfassung';
 
-// Re-export schemas for validation use
-export {
-  specFieldSchema,
-  verificationSourceSchema,
-  aiFieldSourceSchema,
-  erfassungFormDataSchema,
-  voiceProductDataSchema,
-  erfassungPayloadSchema,
-  bulkProductSchema,
-  bulkSaveRequestSchema,
-  bulkSaveResponseSchema,
-} from '@/lib/schemas/erfassung';
-
 // Import types needed for utility functions
 import type {
   ErfassungFormData,

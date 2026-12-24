@@ -18,7 +18,6 @@ import { notificationEmail } from '@/lib/email/templates/notification';
 /** Results to return from the various chain terminators. */
 let insertReturningResult: unknown[] = [];
 let selectResult: unknown[] = [];
-let updateResult: unknown[] = [];
 
 const mockInsertChain = {
   values: vi.fn().mockReturnThis(),
@@ -30,12 +29,6 @@ const mockSelectChain = {
   innerJoin: vi.fn().mockReturnThis(),
   leftJoin: vi.fn().mockReturnThis(),
   where: vi.fn().mockImplementation(() => Promise.resolve(selectResult)),
-};
-
-const mockUpdateChain = {
-  set: vi.fn().mockReturnThis(),
-  where: vi.fn().mockImplementation(() => Promise.resolve(updateResult)),
-  catch: vi.fn().mockReturnThis(),
 };
 
 // The update().set().where() chain needs a .catch() on its terminal — but
@@ -116,7 +109,6 @@ beforeEach(() => {
   vi.clearAllMocks();
   insertReturningResult = [];
   selectResult = [];
-  updateResult = [];
   mockSendEmail.mockResolvedValue({ success: true });
 
   // Reset chain implementations that may have been overridden

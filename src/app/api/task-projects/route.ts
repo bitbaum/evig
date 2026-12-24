@@ -13,7 +13,7 @@ import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { db } from '@/db';
 import { taskProjects, tasks, users } from '@/db/schema';
-import { eq, sql, and, not } from 'drizzle-orm';
+import { eq, sql, and } from 'drizzle-orm';
 import { createProjectSchema } from '@/lib/schemas/tasks';
 import { PROJECT_STATUSES } from '@/config/tasks';
 import { getDbUserId } from '@/lib/api/task-helpers';

@@ -5,14 +5,13 @@
  * POST /api/admin/services - Create new service
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { logger } from '@/lib/logger';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { getAdminServices, createServiceType } from '@/lib/services';
 import { validateBody, AdminCreateServiceSchema } from '@/lib/schemas';
 
-export const GET = withAdmin('services', async (request, session) => {
+export const GET = withAdmin('services', async () => {
   try {
     const services = await getAdminServices();
 

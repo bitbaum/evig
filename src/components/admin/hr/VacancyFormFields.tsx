@@ -1,56 +1,11 @@
 'use client';
 
-import {
-  ROLE_TRACK_OPTIONS,
-  ROLE_TRACK_LABELS,
-  VACANCY_STATUS_OPTIONS,
-  VACANCY_STATUS_LABELS,
-  type RoleTrack,
-  type VacancyStatus,
-} from '@/config/hr-vacancies';
+import { ROLE_TRACK_OPTIONS, ROLE_TRACK_LABELS, type RoleTrack } from '@/config/hr-vacancies';
 import { DEPARTMENT_OPTIONS, DEPARTMENT_LABELS, type Department } from '@/config/team';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select } from '@/components/ui/select';
 import { FormField } from '@/components/ui/form-field';
-
-interface Props {
-  statusFilter: string;
-  searchQuery: string;
-  onStatusChange: (value: string) => void;
-  onSearchChange: (value: string) => void;
-}
-
-export function VacancyFilters({
-  statusFilter,
-  searchQuery,
-  onStatusChange,
-  onSearchChange,
-}: Props) {
-  return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <Select
-        value={statusFilter}
-        onChange={(e) => onStatusChange(e.target.value)}
-        className="sm:w-48"
-      >
-        <option value="">Alle Status</option>
-        {VACANCY_STATUS_OPTIONS.map((s) => (
-          <option key={s} value={s}>
-            {VACANCY_STATUS_LABELS[s as VacancyStatus]}
-          </option>
-        ))}
-      </Select>
-      <Input
-        type="search"
-        placeholder="Suche nach Titel oder Slug…"
-        value={searchQuery}
-        onChange={(e) => onSearchChange(e.target.value)}
-        className="flex-1"
-      />
-    </div>
-  );
-}
 
 interface FormProps {
   form: {

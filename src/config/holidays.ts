@@ -72,8 +72,3 @@ export function getHolidayDateSet(fromYear: number, toYear: number): Set<string>
   }
   return set;
 }
-
-export function isPublicHoliday(isoDate: string): boolean {
-  const year = Number(isoDate.slice(0, 4));
-  return getPublicHolidays(year).some((h) => h.date === isoDate);
-}

@@ -5,7 +5,7 @@ import { useSwrFetch } from '@/lib/api/swr';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { ShoppingBag, Package, Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -40,7 +40,7 @@ const PAGE_SIZE = MARKETPLACE_LIMITS.DEFAULT_PAGE_SIZE;
 
 export default function DashboardOrdersPage() {
   const t = useTranslations('dashboard.orders');
-  const { data: session, status: sessionStatus } = useSession();
+  const { status: sessionStatus } = useSession();
   const router = useRouter();
   const TABS = [
     { key: '', label: t('tabAll') },

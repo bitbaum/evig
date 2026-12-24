@@ -9,8 +9,6 @@
  */
 
 import { CheckCircle2, Clock, AlertCircle, Edit3, type LucideIcon } from 'lucide-react';
-import { formatTimecardPeriodLabel } from './timecard-period-label';
-
 /**
  * Map timecard status → lucide icon.
  *
@@ -24,20 +22,3 @@ export const TIMECARD_STATUS_ICONS: Record<string, LucideIcon> = {
   approved: CheckCircle2,
   rejected: AlertCircle,
 };
-
-/**
- * Format a timecard period as a human-readable label.
- *
- * Week periods render as "Woche dd.mm.yyyy–dd.mm.yyyy" with the INCLUSIVE
- * date range visible (period_end is stored exclusive); month periods
- * collapse to "Mai 2026" because the full range adds no information for a
- * calendar month. Implementation lives in timecard-period-label.ts so
- * server code (notifications, activity log) shares the same label.
- */
-export function formatTimecardPeriod(
-  periodType: string,
-  periodStart: string,
-  periodEnd: string,
-): string {
-  return formatTimecardPeriodLabel(periodType, periodStart, periodEnd);
-}

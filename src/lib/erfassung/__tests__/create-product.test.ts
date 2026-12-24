@@ -140,7 +140,6 @@ vi.mock('@/lib/marketplace/publish-revampit-listing', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { generateItemUUID, createErfassungProduct } from '../create-product';
 import type { ErfassungPayload } from '@/types/erfassung';
 

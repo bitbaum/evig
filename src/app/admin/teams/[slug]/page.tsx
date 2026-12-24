@@ -190,7 +190,6 @@ export default async function TeamDetailPage({ params }: PageProps) {
           <MembershipManager
             teamId={team.id}
             teamName={team.name}
-            teamAccent={team.accent}
             members={members}
             candidates={candidates}
             allTeams={teamRefs}

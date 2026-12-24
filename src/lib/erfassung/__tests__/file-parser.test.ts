@@ -21,7 +21,6 @@ vi.mock('next/server', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import { parseCSV } from '../file-parser';
 
 // ============================================================================

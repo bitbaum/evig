@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { repairerProfiles } from '@/db/schema';

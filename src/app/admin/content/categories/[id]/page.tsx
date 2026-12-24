@@ -3,7 +3,7 @@
  */
 
 import { Metadata } from 'next';
-import { redirect, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import CategoryForm from '@/components/admin/CategoryForm';

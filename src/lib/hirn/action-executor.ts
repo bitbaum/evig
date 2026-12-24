@@ -9,8 +9,7 @@ import { createDecisionSchema } from '@/lib/schemas/decisions';
 import { createProtocolSchema } from '@/lib/schemas/protocols';
 import { createDecision } from '@/lib/services/decisions';
 import { createProtocol } from '@/lib/services/protocols';
-import { logger } from '@/lib/logger';
-import { type ExecuteActionInput, isRiskyAction } from './action-executor-contracts';
+import { type ExecuteActionInput } from './action-executor-contracts';
 
 /** Coerce AI-generated task payload to match schema enums.
  *  The LLM doesn't know exact enum values — apply sensible defaults. */
@@ -92,14 +91,6 @@ function coerceProtocolPayload(payload: Record<string, unknown>): Record<string,
 }
 
 export async function executeHirnAction(input: ExecuteActionInput, dbUserId: string) {
-  if (isRiskyAction(input.actionType) && input.dryRun) {
-    return {
-      mode: 'dry-run' as const,
-      preview: buildPreview(input.actionType, input.payload),
-      suggestedNextStep: 'Wenn alles passt, klick uf «Jetzt usfüehre».',
-    };
-  }
-
   switch (input.actionType) {
     case 'create_task': {
       const parsed = createTaskSchema.safeParse(coerceTaskPayload(input.payload));
@@ -182,14 +173,4 @@ export async function executeHirnAction(input: ExecuteActionInput, dbUserId: str
       };
     }
   }
-}
-
-function buildPreview(
-  actionType: ExecuteActionInput['actionType'],
-  payload: Record<string, unknown>,
-) {
-  return {
-    title: 'Aktion wird vorbereitet',
-    fields: payload,
-  };
 }

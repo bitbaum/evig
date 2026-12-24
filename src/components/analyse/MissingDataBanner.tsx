@@ -76,29 +76,3 @@ export function MissingDataBanner({ metrics, compact = false }: MissingDataBanne
     </div>
   );
 }
-
-interface SingleMissingDataProps {
-  metric: MetricDefinition;
-}
-
-/**
- * Inline indicator for a single metric that needs data.
- */
-export function MissingDataIndicator({ metric }: SingleMissingDataProps) {
-  return (
-    <div className="flex items-center gap-2 text-warning-600 dark:text-warning-400">
-      <AlertCircle className="w-4 h-4" />
-      <div className="text-sm">
-        <span className="font-medium">Daten benötigt</span>
-        {metric.dataNeeded && (
-          <span className="block text-xs text-warning-500">{metric.dataNeeded}</span>
-        )}
-        {metric.responsibleTeam && (
-          <span className="block text-xs text-warning-500">
-            Verantwortlich: {metric.responsibleTeam}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-}

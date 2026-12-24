@@ -8,7 +8,6 @@
 import { z } from 'zod';
 import {
   EMPLOYMENT_TYPE_OPTIONS,
-  DEPARTMENT_OPTIONS,
   CONTACT_METHOD_OPTIONS,
   EMERGENCY_RELATION_OPTIONS,
 } from '@/config/team';

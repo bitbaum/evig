@@ -2,7 +2,7 @@
 
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Heading from '@/components/ui/Heading';

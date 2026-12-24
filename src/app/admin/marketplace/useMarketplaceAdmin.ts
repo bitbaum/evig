@@ -76,134 +76,59 @@ export function useMarketplaceAdmin() {
     refreshStats();
   }, [refreshStats]);
 
-  const fetchListings = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      status: listingsFilter.status,
-      seller_type: listingsFilter.seller_type,
-      verified: listingsFilter.verified,
-      reported: listingsFilter.reported,
-      limit: '50',
-      offset: String(listingsOffset),
-    });
-    if (listingsFilter.category) params.set('category', listingsFilter.category);
-    if (listingsFilter.search) params.set('search', listingsFilter.search);
-    const result = await apiFetch<PaginatedResponse<ListingRow>>(
-      `/api/admin/marketplace?${params}`,
-    );
-    if (result.success && result.data) setListings(result.data);
-    setLoading(false);
-  }, [listingsFilter, listingsOffset]);
-
-  const fetchReports = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      status: reportsFilter.status,
-      limit: '50',
-      offset: String(reportsOffset),
-    });
-    const result = await apiFetch<PaginatedResponse<ReportRow>>(
-      `/api/admin/marketplace/reports?${params}`,
-    );
-    if (result.success && result.data) setReports(result.data);
-    setLoading(false);
-  }, [reportsFilter, reportsOffset]);
-
-  const fetchOrders = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      status: ordersFilter.status,
-      limit: '50',
-      offset: String(ordersOffset),
-    });
-    const result = await apiFetch<PaginatedResponse<OrderRow>>(
-      `/api/admin/marketplace/orders?${params}`,
-    );
-    if (result.success && result.data) setOrders(result.data);
-    setLoading(false);
-  }, [ordersFilter, ordersOffset]);
-
-  const fetchQuestions = useCallback(async () => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      status: questionsFilter.status,
-      limit: '50',
-      offset: String(questionsOffset),
-    });
-    const result = await apiFetch<PaginatedResponse<QuestionRow>>(
-      `/api/admin/marketplace/questions?${params}`,
-    );
-    if (result.success && result.data) setQuestions(result.data);
-    setLoading(false);
-  }, [questionsFilter, questionsOffset]);
-
-  // Data fetching — subscribe to external API data (valid effect usage)
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      if (tab === 'listings') {
-        const params = new URLSearchParams({
-          status: listingsFilter.status,
-          seller_type: listingsFilter.seller_type,
-          verified: listingsFilter.verified,
-          reported: listingsFilter.reported,
-          limit: '50',
-          offset: String(listingsOffset),
-        });
-        if (listingsFilter.category) params.set('category', listingsFilter.category);
-        if (listingsFilter.search) params.set('search', listingsFilter.search);
-        const result = await apiFetch<PaginatedResponse<ListingRow>>(
-          `/api/admin/marketplace?${params}`,
-        );
-        if (!cancelled && result.success && result.data) setListings(result.data);
-      } else if (tab === 'reports') {
-        const params = new URLSearchParams({
-          status: reportsFilter.status,
-          limit: '50',
-          offset: String(reportsOffset),
-        });
-        const result = await apiFetch<PaginatedResponse<ReportRow>>(
-          `/api/admin/marketplace/reports?${params}`,
-        );
-        if (!cancelled && result.success && result.data) setReports(result.data);
-      } else if (tab === 'orders') {
-        const params = new URLSearchParams({
-          status: ordersFilter.status,
-          limit: '50',
-          offset: String(ordersOffset),
-        });
-        const result = await apiFetch<PaginatedResponse<OrderRow>>(
-          `/api/admin/marketplace/orders?${params}`,
-        );
-        if (!cancelled && result.success && result.data) setOrders(result.data);
-      } else if (tab === 'questions') {
-        const params = new URLSearchParams({
-          status: questionsFilter.status,
-          limit: '50',
-          offset: String(questionsOffset),
-        });
-        const result = await apiFetch<PaginatedResponse<QuestionRow>>(
-          `/api/admin/marketplace/questions?${params}`,
-        );
-        if (!cancelled && result.success && result.data) setQuestions(result.data);
+  const loadTab = useCallback(
+    async (isCurrent: () => boolean = () => true) => {
+      async function show<T>(
+        path: string,
+        filter: Record<string, string>,
+        offset: number,
+        set: (page: PaginatedResponse<T>) => void,
+      ) {
+        const params = new URLSearchParams({ limit: '50', offset: String(offset) });
+        for (const [key, value] of Object.entries(filter)) if (value) params.set(key, value);
+        const result = await apiFetch<PaginatedResponse<T>>(`${path}?${params}`);
+        if (!isCurrent()) return;
+        if (result.success && result.data) set(result.data);
+        setLoading(false);
       }
-      if (!cancelled) setLoading(false);
-    }
-    load();
+      const root = '/api/admin/marketplace';
+      switch (tab) {
+        case 'listings':
+          return show(root, listingsFilter, listingsOffset, setListings);
+        case 'reports':
+          return show(`${root}/reports`, reportsFilter, reportsOffset, setReports);
+        case 'orders':
+          return show(`${root}/orders`, ordersFilter, ordersOffset, setOrders);
+        case 'questions':
+          return show(`${root}/questions`, questionsFilter, questionsOffset, setQuestions);
+      }
+    },
+    [
+      tab,
+      listingsFilter,
+      listingsOffset,
+      reportsFilter,
+      reportsOffset,
+      ordersFilter,
+      ordersOffset,
+      questionsFilter,
+      questionsOffset,
+    ],
+  );
+
+  useEffect(() => {
+    let current = true;
+    loadTab(() => current);
     return () => {
-      cancelled = true;
+      current = false;
     };
-  }, [
-    tab,
-    listingsFilter,
-    listingsOffset,
-    reportsFilter,
-    reportsOffset,
-    ordersFilter,
-    ordersOffset,
-    questionsFilter,
-    questionsOffset,
-  ]);
+  }, [loadTab]);
+
+  /** Show the open tab again after something in it changed. */
+  const reload = () => {
+    setLoading(true);
+    return loadTab();
+  };
 
   // ------- Actions -------
 
@@ -216,7 +141,7 @@ export function useMarketplaceAdmin() {
     });
     setEditLoading(false);
     setEditId(null);
-    fetchListings();
+    reload();
     refreshStats();
   }
 
@@ -229,7 +154,7 @@ export function useMarketplaceAdmin() {
     const { id } = pendingRemove;
     setPendingRemove(null);
     await apiFetch<void>(`/api/admin/marketplace/${id}`, { method: 'DELETE' });
-    fetchListings();
+    reload();
     refreshStats();
   }
 
@@ -243,7 +168,7 @@ export function useMarketplaceAdmin() {
     setReportLoading(false);
     setHandlingReportId(null);
     setReportNotes('');
-    fetchReports();
+    reload();
     refreshStats();
   }
 
@@ -252,7 +177,7 @@ export function useMarketplaceAdmin() {
       method: 'PATCH',
       body: { action },
     });
-    fetchQuestions();
+    reload();
   }
 
   function openEditModal(id: string, admin_notes: string, status: string) {
@@ -283,7 +208,7 @@ export function useMarketplaceAdmin() {
   }
 
   return {
-    fetchListings,
+    reload,
     // Tab
     tab,
     switchTab,

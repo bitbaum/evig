@@ -6,8 +6,6 @@
  */
 
 export const TECHNICIAN_LABEL = 'Techniker';
-export const TECHNICIAN_LABEL_PLURAL = 'Techniker';
-
 /** Genitive / "Nur der …" phrasing */
 export const TECHNICIAN_LABEL_DATIVE = 'Techniker';
 

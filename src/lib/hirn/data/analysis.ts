@@ -5,7 +5,7 @@
  * with transparent calculations.
  */
 
-import type { YearlyAggregation, MonthlyData, TracedValue } from './financial-loader';
+import type { YearlyAggregation } from './financial-loader';
 import { formatCHF, formatPercent } from '../format';
 
 // ============================================================================

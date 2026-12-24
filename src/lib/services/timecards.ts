@@ -5,7 +5,7 @@ import { logger } from '@/lib/logger';
 import { createNotification, notifyUsers } from '@/lib/services/notifications';
 import { logActivity } from '@/lib/activity';
 import { NOTIFICATION_TYPES, RELATED_TYPES } from '@/config/notifications';
-import { TIMECARD_STATUSES, type TimecardStatus } from '@/config/timecards';
+import { TIMECARD_STATUSES } from '@/config/timecards';
 import {
   buildTimecardEntriesForMonth,
   buildTimecardEntriesFromSchedule,

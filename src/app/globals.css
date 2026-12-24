@@ -509,6 +509,496 @@
     padding: clamp(6rem, 15svh, 11rem) max(2rem, calc((100vw - 77.5rem) / 2)) 0;
   }
 }
+/* ─── Header, menu, footer ─────────────────────────────────────────── */
+@utility ui-header {
+  view-transition-name: site-header;
+  transition:
+    transform 420ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 300ms ease-out;
+}
+@utility ui-header-glass {
+  background: color-mix(in oklab, var(--surface-page) 72%, transparent);
+  backdrop-filter: saturate(1.6) blur(20px);
+}
+@utility ui-picture-ground {
+  background: var(--picture-ground);
+}
+@utility ui-menu-panel {
+  /* Unfolds from the bar; the words follow one after another. */
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 520ms;
+  &[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    /* At once, so that a link inside can take the focus. */
+    transition-duration: 520ms, 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+@utility ui-menu-scrim {
+  @apply pointer-events-none fixed inset-0 z-40 opacity-0;
+  background: color-mix(in oklab, var(--surface-page) 45%, transparent);
+  backdrop-filter: blur(14px);
+  transition: opacity 420ms ease-out;
+  &[data-open='true'] {
+    @apply opacity-100;
+  }
+}
+@utility ui-menu-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ui-rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(60ms + var(--i, 0) * 38ms);
+  }
+}
+@keyframes ui-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@utility ui-menu-screen {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ui-rise 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@utility ui-footer {
+  padding-bottom: var(--bottom-nav-clearance, 0px);
+}
+@utility ui-footer-fold {
+  & > summary {
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: '+';
+      @apply text-xl font-light;
+      color: var(--text-tertiary);
+      transition: rotate 300ms;
+    }
+  }
+  &[open] > summary::after {
+    rotate: 45deg;
+  }
+}
+@utility ui-footer-name {
+  /* The name, as wide as the page, sinking below its edge. */
+  @apply pointer-events-none select-none text-center font-display font-semibold;
+  margin-top: 2rem;
+  margin-bottom: -0.34em;
+  font-size: 42vw;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: transparent;
+  background: linear-gradient(var(--border-strong), transparent 78%);
+  background-clip: text;
+}
+
+/* ─── The machine that opens ─────────────────────────────────────────
+ * By default a picture and a list. With scripts and motion allowed it becomes
+ * a tall section whose stage stands still while the machine works. */
+@utility ui-machine {
+  position: relative;
+  background: var(--picture-ground);
+  color: var(--text-primary);
+}
+@utility ui-machine-still {
+  @apply mx-auto h-auto w-full max-w-5xl;
+}
+@utility ui-machine-canvas {
+  display: none;
+}
+@utility ui-machine-words {
+  @apply grid gap-12 pb-20 pt-10 sm:grid-cols-2;
+}
+@utility ui-machine-chapter {
+  max-width: 34rem;
+}
+@utility ui-machine-bar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .ui-machine {
+    height: 620vh;
+  }
+  .ui-machine-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  .ui-machine-still {
+    display: none;
+  }
+  .ui-machine-canvas {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 62svh;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .ui-machine-words {
+    display: block;
+    padding-block: 0;
+  }
+  .ui-machine-chapter {
+    position: absolute;
+    inset-inline: 1.25rem;
+    top: 60svh;
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    transition:
+      opacity 420ms ease-out,
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    &[data-current='true'] {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+  .ui-machine-bar {
+    display: block;
+    position: absolute;
+    inset: auto 0 var(--bottom-nav-clearance, 0px);
+    height: 2px;
+    background: var(--accent-action);
+    scale: 0 1;
+    transform-origin: left;
+  }
+  @media (min-width: 1024px) {
+    .ui-machine-canvas {
+      left: 30%;
+      width: 70%;
+      height: 100%;
+      mask-image: linear-gradient(90deg, transparent 4%, #000 26%);
+    }
+    .ui-machine-words {
+      position: relative;
+      height: 100%;
+    }
+    .ui-machine-chapter {
+      inset-inline: 2rem auto;
+      top: 50%;
+      width: 27rem;
+      transform: translateY(calc(-50% + 32px));
+      &[data-current='true'] {
+        transform: translateY(-50%);
+      }
+    }
+  }
+}
+@utility ui-fold {
+  /* Opens to its own height. */
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 480ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 480ms;
+  &[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* ─── A laptop to try Linux on ─────────────────────────────────────── */
+@utility ui-laptop {
+  position: relative;
+  aspect-ratio: 16 / 10.6;
+  padding: 1.6% 1.6% 0;
+  border-radius: 1.1rem 1.1rem 0 0;
+  background: var(--desk-frame);
+  box-shadow: 0 0 0 1px var(--border-default);
+  margin-bottom: 1rem;
+  &::after {
+    /* the front edge of the keyboard half */
+    content: '';
+    position: absolute;
+    inset: 100% -5% auto;
+    height: 0.9rem;
+    border-radius: 0 0 1rem 1rem;
+    background: linear-gradient(var(--desk-metal), var(--desk-frame));
+  }
+}
+@utility ui-desk {
+  /* One accent and one ground per system; every shape below is made of them. */
+  --desk-accent: var(--accent-strong);
+  --desk-ground: var(--picture-ground);
+  container-type: size;
+  position: relative;
+  height: calc(100% - 1.2%);
+  overflow: hidden;
+  border-radius: 0.4rem;
+  background:
+    radial-gradient(
+      90% 110% at 78% 108%,
+      color-mix(in oklab, var(--desk-accent) 62%, var(--desk-ground)),
+      transparent 70%
+    ),
+    var(--desk-ground);
+  &[data-distro='mint'] {
+    --desk-accent: var(--desk-mint);
+  }
+  &[data-distro='ubuntu'] {
+    --desk-accent: var(--desk-ubuntu);
+    --desk-ground: var(--desk-ubuntu-ground);
+  }
+  &[data-distro='fedora'] {
+    --desk-accent: var(--desk-fedora);
+  }
+  &[data-distro='debian'] {
+    --desk-accent: var(--desk-debian);
+  }
+  &[data-distro='mx'] {
+    --desk-accent: var(--desk-mx);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ui-desk-on 900ms ease-out both;
+  }
+}
+@keyframes ui-desk-on {
+  from {
+    filter: brightness(0);
+  }
+}
+@utility ui-desk-bar {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: rgb(0 0 0 / 0.55);
+  inset: 0 0 auto;
+  height: 5cqh;
+  [data-desk='bottom'] > & {
+    inset: auto 0 0;
+    height: 8.5cqh;
+    gap: 2%;
+    padding-inline: 1.2%;
+  }
+  [data-desk='dock'] > & {
+    inset: 5cqh auto 0 0;
+    width: 7.5cqw;
+    height: auto;
+    justify-content: center;
+    padding-block: 2.5cqh;
+  }
+  [data-desk='edge'] > & {
+    inset: 0 auto 0 0;
+    width: 5cqw;
+    height: auto;
+    justify-content: center;
+    padding-block: 2cqh;
+  }
+  [data-desk='prompt'] > & {
+    display: none;
+  }
+}
+@utility ui-desk-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5cqh;
+  background: rgb(0 0 0 / 0.7);
+}
+@utility ui-desk-start {
+  width: 5cqh;
+  height: 5cqh;
+  border-radius: 1.2cqh;
+  background: var(--desk-accent);
+}
+@utility ui-desk-app {
+  flex: none;
+  width: 4.2cqw;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: color-mix(in oklab, var(--desk-accent) 35%, white);
+  &:is([data-app='1'], [data-app='5']) {
+    background: rgb(255 255 255 / 0.85);
+  }
+  &:is([data-app='2'], [data-app='7']) {
+    background: color-mix(in oklab, var(--desk-accent) 70%, black);
+  }
+  &:is([data-app='3'], [data-app='4']) {
+    background: color-mix(in oklab, var(--desk-accent) 20%, rgb(180 190 210));
+  }
+  [data-desk='edge'] .ui-desk-bar & {
+    width: 2.8cqw;
+  }
+  [data-desk='bottom'] .ui-desk-bar & {
+    width: 3.2cqw;
+  }
+}
+@utility ui-desk-window {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 46cqw;
+  height: 56cqh;
+  border-radius: 1.4cqw;
+  background: rgb(244 245 248);
+  box-shadow: 0 3cqh 8cqh rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: scale(0.86) translateY(8cqh);
+  transition:
+    opacity 260ms ease-out,
+    transform 520ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  &[data-kind='files'] {
+    left: 15cqw;
+    top: 16cqh;
+  }
+  &[data-kind='browser'] {
+    left: 38cqw;
+    top: 22cqh;
+  }
+  &[data-open='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility ui-desk-title {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1cqw;
+  padding: 1.2cqw;
+  background: rgb(222 225 232);
+  & > i {
+    width: 1.5cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(150 156 170);
+  }
+  & > i:last-child {
+    background: var(--desk-accent);
+  }
+}
+@utility ui-desk-file {
+  aspect-ratio: 1.15;
+  border-radius: 12%;
+  background: color-mix(in oklab, var(--desk-accent) 55%, white);
+}
+@utility ui-desk-line {
+  height: 2.4cqh;
+  border-radius: 1cqh;
+  background: rgb(205 209 218);
+  &[data-strong] {
+    height: 4cqh;
+    background: rgb(70 76 92);
+  }
+}
+@utility ui-desk-picture {
+  flex: 1;
+  border-radius: 1cqw;
+  background: linear-gradient(120deg, var(--desk-accent), var(--desk-ground));
+}
+@utility ui-desk-menu {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3cqw;
+  padding: 3.5cqw;
+  border-radius: 1.4cqw;
+  background: rgb(18 20 26 / 0.92);
+  opacity: 0;
+  transition:
+    opacity 260ms ease-out,
+    transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: translateY(4cqh);
+  left: 1.2cqw;
+  bottom: 10cqh;
+  &[data-open='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-desk='edge'] > & {
+    inset: 2cqh auto auto 6.2cqw;
+    transform-origin: top left;
+  }
+  [data-desk='dock'] > &,
+  [data-desk='overview'] > & {
+    /* the whole screen becomes the overview */
+    inset: 5cqh 0 0;
+    border-radius: 0;
+    gap: 7cqh 10cqw;
+    padding: 16cqh 18cqw;
+    background: rgb(10 11 16 / 0.86);
+    & > .ui-desk-app {
+      width: 7cqw;
+    }
+  }
+  [data-desk='dock'] > & {
+    left: 7.5cqw;
+  }
+  [data-desk='prompt'] > & {
+    display: none;
+  }
+}
+@utility ui-desk-prompt {
+  position: absolute;
+  inset: auto 10cqw 9cqh;
+  z-index: 2;
+  overflow: hidden;
+  padding: 2.4cqh 4cqw;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 99px;
+  background: rgb(10 11 16 / 0.8);
+  color: rgb(255 255 255 / 0.7);
+  font-size: clamp(0.7rem, 2.9cqw, 1.2rem);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 300ms;
+  &[data-open='true'] {
+    border-color: var(--desk-accent);
+    color: white;
+  }
+}
+
+/* ─── From one page to the next ───────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page) {
+    animation: page-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(.page) {
+    animation: page-in 620ms cubic-bezier(0.2, 0.7, 0.2, 1) 90ms both;
+  }
+  ::view-transition-group(.morph) {
+    animation-duration: 620ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
 @utility ui-picture-section {
   @apply relative overflow-hidden pb-20;
   background: var(--picture-ground);
@@ -532,6 +1022,16 @@
   @apply pb-10;
   @media (min-width: 1024px) {
     min-height: min(34rem, 60svh);
+  }
+}
+@utility ui-picture-section-top {
+  /* Behind the header; its height comes back as padding. */
+  @apply -mt-14 pt-14 sm:-mt-16 sm:pt-16 lg:pt-16;
+  /* Keeps the header's words readable where the picture is bright. */
+  &::before {
+    @apply pointer-events-none absolute inset-x-0 top-0 z-1 h-28;
+    background: linear-gradient(var(--picture-ground), transparent);
+    content: '';
   }
 }
 @utility ui-picture {
@@ -573,6 +1073,17 @@
   }
   to {
     transform: scale(1) translateY(-1.5%);
+  }
+}
+@utility ui-loop-draw {
+  stroke-dasharray: 100;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ui-loop-draw 2.4s ease 0.25s both;
+  }
+}
+@keyframes ui-loop-draw {
+  from {
+    stroke-dashoffset: 100;
   }
 }
 @utility ui-infinity-field {
@@ -833,6 +1344,15 @@
 
     /* The night behind pictures. The same in both themes. */
     --picture-ground: #000000;
+    /* The drawn desktops (ui-desk): each system's own colour, muted. */
+    --desk-frame: oklch(0.16 0.008 270);
+    --desk-metal: oklch(0.52 0.012 260);
+    --desk-mint: oklch(0.74 0.14 150);
+    --desk-ubuntu: oklch(0.66 0.2 40);
+    --desk-ubuntu-ground: oklch(0.2 0.08 340);
+    --desk-fedora: oklch(0.56 0.16 262);
+    --desk-debian: oklch(0.58 0.12 205);
+    --desk-mx: oklch(0.5 0.07 240);
 
     /* Fluid display type — single SSOT, used by .ui-public-hero-title */
     --hero-title-min: 2.375rem; /* 38px — fits iPhone SE */
@@ -1236,471 +1756,6 @@
   pointer-events: none;
   float: left;
   height: 0;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
- * evig /vision — manifesto layout
- * ---------------------------------------------------------------------------
- * /vision uses the GLOBAL design tokens (obsidian/lime, light + dark) — there
- * is no separate theme any more. This block only sets the page shell (the route
- * bypasses the app chrome and renders its own header/footer) and maps the
- * display/body/mono fonts onto the local `--font-v*` aliases the .v-* layout
- * classes read. One SSOT: colours from tokens, mark from brand.ts, type from
- * the global font vars.
- * ═══════════════════════════════════════════════════════════════════════════ */
-
-@layer base {
-  .theme-vision {
-    --font-vd: var(--font-display);
-    --font-vb: var(--font-sans);
-    --font-vm: var(--font-mono);
-
-    min-height: 100dvh;
-    background: var(--surface-page);
-    color: var(--text-secondary);
-    font-family: var(--font-vb);
-    font-size: 1.06rem;
-    line-height: 1.68;
-    letter-spacing: 0.005em;
-    -webkit-font-smoothing: antialiased;
-  }
-  .theme-vision ::selection {
-    background: var(--accent-action);
-    color: var(--accent-action-text);
-  }
-}
-
-/* ─── /vision layout (self-contained `.v-*` classes, tokens only) ─────────── */
-.theme-vision .v-wrap {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 28px;
-}
-.theme-vision .v-col {
-  max-width: 62ch;
-}
-.theme-vision a {
-  color: inherit;
-}
-
-.theme-vision .v-eyebrow {
-  font-family: var(--font-vm);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin: 0 0 1.1rem;
-  display: block;
-}
-.theme-vision .v-eyebrow .dot {
-  color: var(--accent-action);
-}
-.theme-vision .v-h1,
-.theme-vision .v-h2,
-.theme-vision .v-h3 {
-  font-family: var(--font-vd);
-  font-weight: 700;
-  text-wrap: balance;
-  margin: 0;
-  color: var(--text-primary);
-}
-.theme-vision p {
-  margin: 0 0 1.15rem;
-  color: var(--text-secondary);
-}
-.theme-vision strong {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.theme-vision .lime {
-  color: var(--accent-action);
-}
-
-/* top bar */
-.theme-vision .v-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  backdrop-filter: blur(10px);
-  background: linear-gradient(
-    var(--surface-page),
-    color-mix(in srgb, var(--surface-page) 72%, transparent)
-  );
-  border-bottom: 1px solid var(--border-subtle);
-}
-.theme-vision .v-bar {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 15px 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.theme-vision .v-brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-.theme-vision .v-brand .mk {
-  width: 30px;
-  height: 30px;
-  flex: none;
-  color: var(--accent-action);
-}
-.theme-vision .v-brand .wm {
-  font-family: var(--font-vd);
-  font-weight: 700;
-  font-size: 1.32rem;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-.theme-vision .v-status {
-  font-family: var(--font-vm);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  text-align: right;
-  line-height: 1.5;
-}
-@media (max-width: 560px) {
-  .theme-vision .v-status {
-    display: none;
-  }
-}
-
-/* hero */
-.theme-vision .v-hero {
-  padding: 76px 0 30px;
-  text-align: center;
-}
-.theme-vision .v-loop {
-  width: min(230px, 52vw);
-  margin: 0 auto 34px;
-  color: var(--accent-action);
-}
-.theme-vision .v-h1 {
-  font-size: clamp(2.5rem, 7.4vw, 4.7rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  margin: 0 auto;
-  max-width: 15ch;
-}
-.theme-vision .v-lede {
-  font-size: clamp(1.12rem, 2.3vw, 1.35rem);
-  color: var(--text-tertiary);
-  line-height: 1.55;
-  max-width: 34ch;
-  margin: 1.5rem auto 0;
-}
-.theme-vision .v-lede strong {
-  color: var(--text-primary);
-}
-.theme-vision .v-tag {
-  display: inline-block;
-  margin-top: 2.1rem;
-  font-family: var(--font-vm);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent-action);
-  border: 1px solid var(--border-default);
-  border-radius: 999px;
-  padding: 0.5rem 1rem;
-}
-
-/* sections */
-.theme-vision .v-section {
-  padding: 52px 0;
-}
-.theme-vision .v-rule {
-  height: 1px;
-  background: var(--border-subtle);
-  max-width: 760px;
-  margin: 0 auto;
-}
-.theme-vision .v-h2 {
-  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  max-width: 20ch;
-}
-.theme-vision .v-leadq {
-  font-family: var(--font-vd);
-  font-weight: 500;
-  font-size: clamp(1.5rem, 3.8vw, 2.15rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  max-width: 24ch;
-  margin: 0 0 1.6rem;
-  text-wrap: balance;
-}
-.theme-vision .v-after {
-  margin-top: 1.3rem;
-}
-.theme-vision .v-gap {
-  margin-top: 1.8rem;
-}
-.theme-vision .v-pull {
-  border-left: 2px solid var(--accent-action);
-  padding: 0.2rem 0 0.2rem 1.3rem;
-  margin: 1.9rem 0;
-  font-family: var(--font-vd);
-  font-weight: 500;
-  font-size: 1.24rem;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  max-width: 30ch;
-  text-wrap: balance;
-}
-
-/* three promises */
-.theme-vision .v-promises {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 2rem;
-}
-.theme-vision .v-promise {
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border-subtle);
-  display: grid;
-  grid-template-columns: 26px 1fr;
-  gap: 18px;
-}
-.theme-vision .v-promise:last-child {
-  border-bottom: 1px solid var(--border-subtle);
-}
-.theme-vision .v-promise .glyph {
-  width: 22px;
-  height: 22px;
-  margin-top: 4px;
-  color: var(--accent-action);
-  flex: none;
-}
-.theme-vision .v-promise .v-h3 {
-  font-size: 1.18rem;
-  letter-spacing: -0.01em;
-  margin: 0 0 0.5rem;
-}
-.theme-vision .v-promise p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* funding ways */
-.theme-vision .v-ways {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 1.9rem;
-}
-.theme-vision .v-way {
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.2rem 1.3rem;
-  background: var(--surface-base);
-}
-.theme-vision .v-way .k {
-  font-family: var(--font-vm);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-action);
-  display: block;
-  margin-bottom: 0.5rem;
-}
-.theme-vision .v-way .v-h3 {
-  font-weight: 600;
-  font-size: 1.05rem;
-  margin: 0 0 0.35rem;
-  letter-spacing: -0.01em;
-}
-.theme-vision .v-way p {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.55;
-}
-
-/* close / doors */
-.theme-vision .v-close {
-  padding: 60px 0 20px;
-  text-align: center;
-}
-.theme-vision .v-close .v-h2 {
-  margin: 0 auto;
-  max-width: 22ch;
-}
-.theme-vision .v-doors {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 2.4rem auto 0;
-  text-align: left;
-}
-@media (max-width: 560px) {
-  .theme-vision .v-doors {
-    grid-template-columns: 1fr;
-  }
-}
-.theme-vision .v-door {
-  border-radius: 16px;
-  padding: 1.5rem;
-  text-decoration: none;
-  display: block;
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease;
-}
-.theme-vision .v-door:focus-visible {
-  outline: 2px solid var(--accent-action);
-  outline-offset: 3px;
-}
-.theme-vision .v-door.primary {
-  background: var(--accent-action);
-  color: var(--accent-action-text);
-}
-.theme-vision .v-door.ghost {
-  border: 1px solid var(--border-default);
-  color: var(--text-primary);
-  background: var(--surface-base);
-}
-.theme-vision .v-door:hover {
-  transform: translateY(-3px);
-}
-.theme-vision .v-door.ghost:hover {
-  border-color: var(--accent-action);
-}
-.theme-vision .v-door .k {
-  font-family: var(--font-vm);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 0.7rem;
-  opacity: 0.75;
-}
-.theme-vision .v-door.primary .v-h3 {
-  color: inherit;
-}
-.theme-vision .v-door .v-h3 {
-  font-size: 1.28rem;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.45rem;
-}
-.theme-vision .v-door p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-.theme-vision .v-door.primary p {
-  color: color-mix(in srgb, var(--accent-action-text) 72%, transparent);
-}
-.theme-vision .v-door.ghost p {
-  color: var(--text-tertiary);
-}
-.theme-vision .v-door .arr {
-  display: inline-block;
-  margin-top: 0.9rem;
-  font-family: var(--font-vm);
-  font-size: 0.8rem;
-  letter-spacing: 0.05em;
-}
-.theme-vision .v-commercial {
-  margin: 2rem auto 0;
-  font-family: var(--font-vm);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  color: var(--text-tertiary);
-  max-width: 46ch;
-  line-height: 1.6;
-}
-.theme-vision .v-commercial a {
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--border-default);
-}
-
-/* footer */
-.theme-vision .v-foot {
-  border-top: 1px solid var(--border-subtle);
-  margin-top: 36px;
-  padding: 34px 0 60px;
-}
-.theme-vision .v-foot .fbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1.1rem;
-}
-.theme-vision .v-foot .mk {
-  width: 22px;
-  height: 22px;
-  color: var(--accent-action);
-}
-.theme-vision .v-foot .wm {
-  font-family: var(--font-vd);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-.theme-vision .v-foot p {
-  font-family: var(--font-vm);
-  font-size: 0.7rem;
-  line-height: 1.7;
-  letter-spacing: 0.03em;
-  color: var(--text-tertiary);
-  margin: 0;
-  max-width: 60ch;
-}
-
-/* motion — the eternal loop draws itself, then a slow light-pulse runs it */
-.theme-vision .v-draw {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: v-draw 2.1s ease forwards 0.25s;
-}
-@keyframes v-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.theme-vision .v-pulse {
-  stroke-dasharray: 7 93;
-  stroke-dashoffset: 100;
-  opacity: 0;
-  animation:
-    v-pulseIn 0.6s ease forwards 2.2s,
-    v-travel 5.5s linear infinite 2.2s;
-}
-@keyframes v-pulseIn {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes v-travel {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .theme-vision .v-draw {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .theme-vision .v-pulse {
-    display: none;
-  }
 }
 
 /* ─── @bitbaum/chatkit → evig tokens ──────────────────────────────────────────

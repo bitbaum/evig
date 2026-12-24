@@ -14,7 +14,6 @@ vi.mock('next/server', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import {
   isExcludedPath,
   requiresCsrfProtection,

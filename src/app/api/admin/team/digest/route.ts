@@ -75,7 +75,7 @@ interface UserCountRow {
  * GET /api/admin/team/digest
  * Get weekly activity digest for management
  */
-export const GET = withAdmin('team', async (request, session) => {
+export const GET = withAdmin('team', async (request) => {
   try {
     // Parse filters from query params
     const { searchParams } = new URL(request.url);

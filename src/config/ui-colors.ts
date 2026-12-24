@@ -61,36 +61,6 @@ export const PRODUCT_CONDITION_FALLBACK_COLORS = {
   bgColor: '#F3F4F6',
 } as const;
 
-/** Element-selection overlay colors for the feedback UI */
-export const ELEMENT_SELECTION_COLORS = {
-  outline: 'rgba(59, 130, 246, 0.5)',
-  overlay: 'rgba(59,130,246,0.06)',
-  border: '#3b82f6',
-  badge: '#3b82f6',
-} as const;
-
-/** Feedback scope accent colors */
-export const FEEDBACK_SCOPE_COLORS = {
-  site: '#7c3aed',
-  page: '#4d7c0f',
-  element: '#2563eb',
-} as const;
-
-/** Shared decorative hero background pattern */
-export const HERO_PATTERN_BACKGROUND =
-  'linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)';
-
-/** Global error page inline colors */
-export const GLOBAL_ERROR_COLORS = {
-  pageBg: '#f9fafb',
-  heading: '#111827',
-  body: '#4b5563',
-  primary: '#4d7c0f',
-  white: '#fff',
-  secondaryText: '#374151',
-  border: '#d1d5db',
-} as const;
-
 /** Inline email block colors */
 export const EMAIL_INLINE_COLORS = {
   mutedBlockBg: '#f9f9f9',
@@ -106,17 +76,6 @@ export const NEWSLETTER_CONFIRMATION_COLORS = {
   muted: '#666666',
   border: '#e5e5e5',
   shadow: 'rgba(0, 0, 0, 0.08)',
-} as const;
-
-/** Decorative monitor-lamp SVG palette (non-UI illustration asset). */
-export const MONITOR_LAMP_PLACEHOLDER_COLORS = {
-  functional: { from: '#1f2937', to: '#0a0a0a', glow: '#f5f5f4' },
-  warm: { from: '#3b2415', to: '#1c0f06', glow: '#fbbf24' },
-  cool: { from: '#0e3a3a', to: '#062029', glow: '#7dd3fc' },
-  art: { from: '#3b0764', to: '#1e1b4b', glow: '#f0abfc' },
-  bezel: '#0a0a0a',
-  stand: '#1c1917',
-  highlight: '#ffffff',
 } as const;
 
 /** Screen preview shadow for printable A4 pages */

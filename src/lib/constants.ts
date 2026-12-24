@@ -54,12 +54,9 @@ export type UserRole = (typeof ROLES)[keyof typeof ROLES];
 // CONTACT & SHOP CONSTANTS — re-exported from SSOT (@/config/org)
 // =============================================================================
 
-import { CONTACT, EXTERNAL_LINKS } from '@/config/org';
+import { CONTACT } from '@/config/org';
 
-export const CONTACT_EMAIL = CONTACT.email;
 export const SUPPORT_EMAIL = CONTACT.supportEmail;
-
-export const SHOPWARE_URL = EXTERNAL_LINKS.shopware;
 
 // =============================================================================
 // NEW SIMPLIFIED PERMISSION SYSTEM (v2)
@@ -68,28 +65,4 @@ export const SHOPWARE_URL = EXTERNAL_LINKS.shopware;
 // Re-export from the new permissions module for easy migration.
 // SSOT: All section definitions now come from @/config/sections.ts
 
-export {
-  // Permission system
-  ADMIN_SECTIONS,
-  STAFF_EMAIL_DOMAIN,
-  SUPER_ADMIN_EMAILS,
-  DEFAULT_STAFF_PERMISSIONS,
-  CONTENT_STATUS,
-  isStaffEmail,
-  isSuperAdmin,
-  canAccessSection,
-  canAccessSensitive,
-  getAccessibleSections,
-  getInitialStaffPermissions,
-  isSensitiveSection,
-  // SSOT section data
-  SECTIONS,
-  ADMIN_SECTION_IDS,
-  SENSITIVE_SECTION_IDS,
-  getAdminSections,
-  getDashboardSections,
-  getSection,
-  getSectionsByCategory,
-  CATEGORIES,
-  getSortedCategories,
-} from './permissions';
+export { isStaffEmail, isSuperAdmin, getInitialStaffPermissions } from './permissions';

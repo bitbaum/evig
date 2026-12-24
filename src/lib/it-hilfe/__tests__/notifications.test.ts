@@ -105,7 +105,6 @@ vi.mock('@/lib/logger', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { sendRequestCreatedNotifications, sendItHilfeNotification } from '../notifications';
 import { NOTIFICATION_TYPES, RELATED_TYPES } from '@/config/notifications';
 

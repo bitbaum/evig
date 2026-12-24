@@ -1,12 +1,6 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale } from 'next-intl/server';
+import type { ReactNode } from 'react';
+import SiteShell from '@/components/layout/SiteShell';
 
-export default async function VoteLayout({ children }: { children: React.ReactNode }) {
-  const messages = await getMessages();
-  const locale = await getLocale();
-  return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-      {children}
-    </NextIntlClientProvider>
-  );
+export default function Layout({ children }: { children: ReactNode }) {
+  return <SiteShell>{children}</SiteShell>;
 }

@@ -5,7 +5,6 @@
  * Super admins can see all pending permission requests.
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { staffPermissionRequests, users } from '@/db/schema';
 import { eq, desc } from 'drizzle-orm';

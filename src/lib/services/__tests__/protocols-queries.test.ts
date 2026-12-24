@@ -360,7 +360,7 @@ describe('updateProtocol', () => {
   it('returns null when protocol is not found', async () => {
     mockDbExecute.mockResolvedValueOnce({ rows: [] });
 
-    const result = await updateProtocol(PROTOCOL_ID, { title: 'New' }, USER_ID);
+    const result = await updateProtocol(PROTOCOL_ID, { title: 'New' });
 
     expect(result).toBeNull();
   });
@@ -370,7 +370,7 @@ describe('updateProtocol', () => {
       rows: [{ status: PROTOCOL_STATUS.FINALIZED, created_by: CREATOR_ID }],
     });
 
-    await expect(updateProtocol(PROTOCOL_ID, { title: 'New' }, USER_ID)).rejects.toThrow(
+    await expect(updateProtocol(PROTOCOL_ID, { title: 'New' })).rejects.toThrow(
       'PROTOCOL_NOT_EDITABLE',
     );
   });
@@ -380,7 +380,7 @@ describe('updateProtocol', () => {
       rows: [{ status: PROTOCOL_STATUS.DRAFT, created_by: CREATOR_ID }],
     });
 
-    const result = await updateProtocol(PROTOCOL_ID, {}, USER_ID);
+    const result = await updateProtocol(PROTOCOL_ID, {});
 
     expect(result).toBeNull();
     // Only the initial SELECT was called; no UPDATE
@@ -395,7 +395,7 @@ describe('updateProtocol', () => {
       })
       .mockResolvedValueOnce({ rows: [updated] });
 
-    const result = await updateProtocol(PROTOCOL_ID, { title: 'Aktualisierter Titel' }, USER_ID);
+    const result = await updateProtocol(PROTOCOL_ID, { title: 'Aktualisierter Titel' });
 
     expect(result?.title).toBe('Aktualisierter Titel');
     expect(mockDbExecute).toHaveBeenCalledTimes(2);
@@ -409,7 +409,7 @@ describe('updateProtocol', () => {
       })
       .mockResolvedValueOnce({ rows: [updated] });
 
-    const result = await updateProtocol(PROTOCOL_ID, { title: 'Updated' }, USER_ID);
+    const result = await updateProtocol(PROTOCOL_ID, { title: 'Updated' });
 
     expect(result).not.toBeNull();
   });

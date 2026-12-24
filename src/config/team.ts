@@ -211,30 +211,6 @@ export const EMERGENCY_RELATION_LABELS: Record<EmergencyRelation, string> = {
 };
 
 // =============================================================================
-// FORM SECTIONS
-// =============================================================================
-
-/**
- * Team profile form sections for progressive disclosure.
- * Controls which sections are expanded by default.
- */
-export const TEAM_FORM_SECTIONS = {
-  BASIC: 'basic',
-  TALENT: 'talent',
-  AVAILABILITY: 'availability',
-  EMERGENCY: 'emergency',
-  HR: 'hr',
-} as const;
-
-export const TEAM_FORM_SECTION_LABELS = {
-  basic: 'Grundinformationen',
-  talent: 'Fähigkeiten & Entwicklung',
-  availability: 'Verfügbarkeit & Kontakt',
-  emergency: 'Notfallkontakt',
-  hr: 'HR-Notizen',
-};
-
-// =============================================================================
 // HELPER FUNCTIONS
 // =============================================================================
 

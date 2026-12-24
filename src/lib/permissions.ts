@@ -18,13 +18,11 @@
 
 import { ORG } from '@/config/org';
 import {
-  SECTIONS,
   ADMIN_SECTION_IDS,
   SENSITIVE_SECTION_IDS,
   STAFF_UNIVERSAL_SECTION_IDS,
   getAdminSections,
   isSensitiveSection as checkSensitive,
-  type SectionConfig,
   type SectionId,
 } from '@/config/sections';
 

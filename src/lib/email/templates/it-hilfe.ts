@@ -686,7 +686,7 @@ export const itHilfeOfferRejected = (
 
           <p>Vielen Dank für dein Angebot! Es gibt bestimmt bald wieder passende Anfragen für dich.</p>
 
-          <a href="/it-hilfe" class="button button-green">Weitere Anfragen ansehen</a>
+          <a href="${new URL('/it-hilfe', requestUrl).href}" class="button button-green">Weitere Anfragen ansehen</a>
         </div>
         <div class="footer">
           <p>Vielen Dank für dein Engagement in der Community!</p>

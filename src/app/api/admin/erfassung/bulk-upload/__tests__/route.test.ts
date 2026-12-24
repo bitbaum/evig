@@ -80,7 +80,7 @@ function makeFormDataRequest(file?: File) {
   });
 }
 
-function makeCsvFile(content: string, name = 'products.csv', size?: number) {
+function makeCsvFile(content: string, name = 'products.csv') {
   const blob = new Blob([content], { type: 'text/csv' });
   return new File([blob], name, { type: 'text/csv' });
 }

@@ -12,7 +12,7 @@ import { withAdmin } from '@/lib/api/middleware';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 import { db } from '@/db';
 import { storageLocations, users } from '@/db/schema';
-import { and, asc, eq } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { STORAGE_LOCATION_KIND_OPTIONS } from '@/config/erfassung/storage-locations';
 

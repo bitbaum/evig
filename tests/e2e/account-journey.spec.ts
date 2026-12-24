@@ -64,8 +64,9 @@ async function visit(page: Page, path: string) {
   await page.goto(path);
 }
 
+// Within the page itself: the header and footer have buttons of their own.
 const button = (page: Page, name: string | RegExp) =>
-  page.getByRole('button', { name, exact: true });
+  page.getByRole('main').getByRole('button', { name, exact: true });
 
 async function sessionEmail(page: Page): Promise<string | null> {
   const session = await (await page.request.get('/api/auth/session')).json();

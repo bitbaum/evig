@@ -10,11 +10,7 @@
 
 export { BRAND_CONTEXT } from './shared';
 
-export {
-  ERFASSUNG_FIELD_DESCRIPTIONS,
-  ERFASSUNG_PROMPTS,
-  getErfassungQuickActionPrompt,
-} from './erfassung';
+export { ERFASSUNG_PROMPTS, getErfassungQuickActionPrompt } from './erfassung';
 export type { ErfassungQuickAction } from './erfassung';
 
 export { BLOG_PROMPTS, IT_HILFE_PROMPTS, getBlogQuickActionPrompt } from './content';

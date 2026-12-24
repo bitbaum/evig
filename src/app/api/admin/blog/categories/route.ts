@@ -5,7 +5,6 @@
  * POST /api/admin/blog/categories - Create new category
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { blogCategories } from '@/db/schema';
 import { eq, asc } from 'drizzle-orm';
@@ -13,7 +12,7 @@ import { withAdmin } from '@/lib/api/middleware';
 import { logger } from '@/lib/logger';
 import { apiSuccess, apiError, apiBadRequest } from '@/lib/api/helpers';
 
-export const GET = withAdmin('content', async (request, session) => {
+export const GET = withAdmin('content', async () => {
   try {
     const rows = await db
       .select({

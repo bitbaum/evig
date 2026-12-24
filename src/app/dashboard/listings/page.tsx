@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import {
   Package,
@@ -75,18 +75,18 @@ export default function MyListingsPage() {
 
   if (sessionStatus === 'loading') {
     return (
-      <main className="min-h-screen bg-canvas">
+      <div className="min-h-screen bg-canvas">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="flex min-h-[400px] items-center justify-center">
             <Loader2 className="h-8 w-8 animate-spin text-action" />
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-canvas">
       <article className="mx-auto max-w-4xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="flex flex-col gap-4 border-b border-subtle pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -285,6 +285,6 @@ export default function MyListingsPage() {
           onClose={() => setPendingDeleteId(null)}
         />
       </article>
-    </main>
+    </div>
   );
 }

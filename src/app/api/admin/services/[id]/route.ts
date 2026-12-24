@@ -6,7 +6,6 @@
  * DELETE /api/admin/services/[id] - Soft delete service
  */
 
-import { NextRequest } from 'next/server';
 import { withAdmin } from '@/lib/api/middleware';
 import { logger } from '@/lib/logger';
 import { apiSuccess, apiError, apiBadRequest, apiNotFound } from '@/lib/api/helpers';

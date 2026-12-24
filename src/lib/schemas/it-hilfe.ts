@@ -207,7 +207,6 @@ export type AdminEditRequestInput = z.infer<typeof AdminEditRequestSchema>;
 
 export const AdminHelperActionSchema = z.object({
   action: z.enum(['verify', 'suspend', 'reactivate'] as const),
-  admin_notes: z.string().max(2000).optional().nullable(),
 });
 
 export type AdminHelperActionInput = z.infer<typeof AdminHelperActionSchema>;

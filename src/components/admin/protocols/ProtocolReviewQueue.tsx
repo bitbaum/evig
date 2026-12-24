@@ -5,7 +5,7 @@ import { PROTOCOL_STATUS_COLORS, PROTOCOL_STATUS_LABELS } from '@/config/protoco
 import { getProtocolWorkflowStep, PROTOCOL_WORKFLOW_STEPS } from '@/lib/protocols/workflow';
 import type { ProtocolListItem } from '@/lib/schemas/protocols';
 import { formatDateShort } from '@/lib/date-formats';
-import { adminSurface, adminType } from '@/lib/admin-ui';
+import { adminSurface } from '@/lib/admin-ui';
 import { cn } from '@/lib/utils';
 import { AdminButton } from '@/components/admin/AdminButton';
 import { AdminSectionHeader } from '@/components/admin/AdminSectionHeader';

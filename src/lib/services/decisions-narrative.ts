@@ -12,8 +12,7 @@ import { db } from '@/db';
 import { sql, getTableName } from 'drizzle-orm';
 import { decisions } from '@/db/schema/misc';
 import { DECISION_STATUS, PARTICIPANT_SCOPE_DEFAULT } from '@/config/decisions';
-import { type DecisionOption } from '@/lib/schemas/decisions';
-import { type DbDecisionRow, asArray } from './decisions-crud';
+import { type DbDecisionRow } from './decisions-crud';
 import { generateOutcomeNarrative } from '@/lib/ai/decisions-narrative';
 
 const dTable = getTableName(decisions);
@@ -30,7 +29,6 @@ export async function writeOutcomeNarrative(
     title: decision.title,
     description: decision.description,
     votingMethod: decision.voting_method,
-    options: asArray<DecisionOption>(decision.options, []),
     outcome: (decision.outcome || {}) as Record<string, unknown>,
     outcomeSummary: decision.outcome_summary,
     participantScope: (decision.participant_scope as string) || PARTICIPANT_SCOPE_DEFAULT,

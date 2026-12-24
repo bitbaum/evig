@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { NEED_TYPES, NEED_STATUSES, type NeedType, type NeedStatus } from '@/config/projects';
+import { NEED_TYPES, NEED_STATUSES, type NeedType } from '@/config/projects';
 import { Plus, Trash2, Save } from 'lucide-react';
 
 interface Need {

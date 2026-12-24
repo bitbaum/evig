@@ -3,8 +3,7 @@
  * Import addDays and toISODate from schedule.ts (already exported there).
  */
 
-import { addDays, toISODate } from '@/lib/team/schedule';
-import { WEEKDAY_IDS } from '@/lib/team/schedule';
+import { toISODate } from '@/lib/team/schedule';
 import type { TimecardEntryInput } from '@/lib/schemas/timecards';
 
 export function startOfWeek(date: Date): Date {
@@ -25,11 +24,6 @@ export function getDaysInRange(start: Date, end: Date): string[] {
   return dates;
 }
 
-export function getWeekDates(periodStart: string): string[] {
-  const start = new Date(`${periodStart}T00:00:00.000Z`);
-  return WEEKDAY_IDS.map((_, index) => toISODate(addDays(start, index)));
-}
-
 export function getDisplayDate(dateValue: string): string {
   const [year, month, day] = dateValue.split('-').map(Number);
   return new Intl.DateTimeFormat('de-CH', {
@@ -38,10 +32,6 @@ export function getDisplayDate(dateValue: string): string {
     month: '2-digit',
     year: 'numeric',
   }).format(new Date(Date.UTC(year, month - 1, day)));
-}
-
-export function formatShortDateRange(date: Date): string {
-  return new Intl.DateTimeFormat('de-CH', { day: '2-digit', month: '2-digit' }).format(date);
 }
 
 /** Postgres TIME columns may return HH:MM:SS — API/schema expect HH:MM. */

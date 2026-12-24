@@ -30,7 +30,6 @@ import {
   getSpecTemplateForSubcategory,
   templateToSpecFields,
   mergeWithTemplate,
-  SPEC_TEMPLATES,
 } from '../spec-templates';
 
 // ============================================================================

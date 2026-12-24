@@ -27,7 +27,7 @@ export default async function AGBPage({ params }: AGBPageProps) {
   const section2Items = t.raw('section2.items') as string[];
 
   return (
-    <main className="ui-public-column ui-public-measure py-16 min-h-screen">
+    <div className="ui-public-column ui-public-measure py-16 min-h-screen">
       <Heading level={1} className="mb-8 text-3xl">
         {t('title')}
       </Heading>
@@ -87,6 +87,6 @@ export default async function AGBPage({ params }: AGBPageProps) {
 
         <p className="mt-12 text-sm text-text-tertiary">{t('asOf')}</p>
       </section>
-    </main>
+    </div>
   );
 }

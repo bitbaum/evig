@@ -8,7 +8,6 @@ import {
   Archive,
   Download,
   ExternalLink,
-  Lock,
   Unlock,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';

@@ -1,4 +1,3 @@
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { workshopProposals, users, locations } from '@/db/schema';
 import { eq, desc, sql, ilike } from 'drizzle-orm';
@@ -9,7 +8,7 @@ import { ERROR_MESSAGES } from '@/config/error-messages';
 import { APPROVAL_STATUS } from '@/config/approval-status';
 
 // GET /api/admin/workshops/proposals - List workshop proposals with filtering
-export const GET = withAdmin('workshops-admin', async (request, session) => {
+export const GET = withAdmin('workshops-admin', async (request) => {
   try {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status') || APPROVAL_STATUS.PENDING;

@@ -1,4 +1,5 @@
 import Heading from '@/components/ui/Heading';
+import { PictureSection } from '@/components/home/PictureSection';
 import { cn } from '@/lib/utils';
 
 /**
@@ -9,6 +10,8 @@ import { cn } from '@/lib/utils';
 interface PageHeroProps {
   title: string;
   subtitle?: string;
+  /** Opens the page on this picture, behind the header. */
+  picture?: string;
   /** Use `display` for landing heroes that should hit hard. */
   size?: 'site' | 'display';
   /** Render content (CTAs, etc.) below the subtitle. */
@@ -16,7 +19,22 @@ interface PageHeroProps {
   className?: string;
 }
 
-export function PageHero({ title, subtitle, size = 'site', children, className }: PageHeroProps) {
+export function PageHero({
+  title,
+  subtitle,
+  picture,
+  size = 'site',
+  children,
+  className,
+}: PageHeroProps) {
+  if (picture) {
+    return (
+      <PictureSection src={picture} side="right" level={1} title={title} short>
+        {subtitle && <p className="ui-public-section-lede mt-6">{subtitle}</p>}
+        {children && <div className="mt-8">{children}</div>}
+      </PictureSection>
+    );
+  }
   return (
     <div
       className={cn(

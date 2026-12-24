@@ -64,10 +64,10 @@ export default async function CareerDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen py-16 sm:py-20">
+    <div className="min-h-screen py-16 sm:py-20">
       <div className="ui-public-column ui-public-measure">
         <CareerDetailClient posting={posting} />
       </div>
-    </main>
+    </div>
   );
 }

@@ -17,7 +17,6 @@ import { formatTime } from '@/lib/date-formats';
 
 interface AIFieldIndicatorProps {
   source: AIFieldSource;
-  fieldName: string;
   className?: string;
 }
 
@@ -51,7 +50,7 @@ function getConfidenceLabel(confidence: number): string {
   return 'Unsicher';
 }
 
-export function AIFieldIndicator({ source, fieldName, className = '' }: AIFieldIndicatorProps) {
+export function AIFieldIndicator({ source, className = '' }: AIFieldIndicatorProps) {
   const [showDetails, setShowDetails] = useState(false);
 
   // Only flag fields the AI genuinely GUESSED (low confidence). Confident
@@ -195,7 +194,6 @@ export function AIFieldBadge({
   source: AIFieldSource;
   className?: string;
 }) {
-  const Icon = SOURCE_ICONS[source.type];
   const confidencePercent = Math.round(source.confidence * 100);
   const colorClass = getConfidenceColor(source.confidence);
 

@@ -9,8 +9,6 @@
  * Last Modified Summary: Created centralized responsive design system
  */
 
-import { cn } from './utils';
-
 /**
  * Responsive Typography Classes
  * Provides consistent heading and text sizes across breakpoints
@@ -88,25 +86,3 @@ export const responsiveButtons = {
   small:
     'px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg font-semibold transition-colors duration-300',
 };
-
-/**
- * Responsive Grid Classes
- * Consistent grid layouts across breakpoints
- */
-export const responsiveGrid = {
-  // 1 column mobile, 2 columns tablet, 3 columns desktop
-  cards: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
-
-  // 1 column mobile, 2 columns desktop
-  twoColumn: 'grid grid-cols-1 md:grid-cols-2',
-
-  // 1 column mobile, 2 columns tablet, 4 columns desktop
-  fourColumn: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
-};
-
-/**
- * Helper function to combine responsive classes
- */
-export function r(...classes: (string | undefined | null | false)[]): string {
-  return cn(...classes.filter(Boolean));
-}

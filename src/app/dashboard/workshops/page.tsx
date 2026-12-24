@@ -3,7 +3,7 @@
 import { Calendar, CheckCircle, XCircle, AlertCircle, ArrowLeft } from 'lucide-react';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { WORKSHOP_REGISTRATION_STATUS } from '@/config/workshop-registration-status';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { formatDate } from '@/lib/date-formats';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { Modal } from '@/components/ui/Modal';
@@ -112,7 +112,7 @@ export default function WorkshopsDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-canvas">
       <article className="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8">
         <header className="border-b border-subtle pb-8">
           <Link
@@ -286,6 +286,6 @@ export default function WorkshopsDashboard() {
           </Button>
         </div>
       </Modal>
-    </main>
+    </div>
   );
 }

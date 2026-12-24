@@ -31,13 +31,6 @@ export const LIFECYCLE_STAGE = {
 
 export type LifecycleStage = (typeof LIFECYCLE_STAGE)[keyof typeof LIFECYCLE_STAGE];
 
-export const LIFECYCLE_STAGE_LABELS: Record<LifecycleStage, string> = {
-  [LIFECYCLE_STAGE.PENDING]: 'Ausstehend',
-  [LIFECYCLE_STAGE.ACTIVE]: 'Aktiv',
-  [LIFECYCLE_STAGE.COMPLETED]: 'Abgeschlossen',
-  [LIFECYCLE_STAGE.CANCELLED]: 'Storniert',
-};
-
 /** Maps each subsystem's specific status string to a lifecycle stage. */
 const BOOKING_STATUS_TO_STAGE: Record<string, LifecycleStage> = {
   [BOOKING_STATUS.REQUESTED]: LIFECYCLE_STAGE.PENDING,

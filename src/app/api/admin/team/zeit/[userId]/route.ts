@@ -13,7 +13,7 @@
 
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
-import { and, desc, eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { employmentPeriods, teamProfiles, vacationEntitlements } from '@/db/schema';
 import { withAdmin, type ValidSession } from '@/lib/api/middleware';

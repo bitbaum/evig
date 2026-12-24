@@ -1278,11 +1278,6 @@ export const STAFF_UNIVERSAL_SECTION_IDS = SECTION_IDS.filter(
     'alwaysForStaff' in SECTIONS[id].visibility && SECTIONS[id].visibility.alwaysForStaff === true,
 );
 
-/**
- * Dashboard section IDs
- */
-export const DASHBOARD_SECTION_IDS = SECTION_IDS.filter((id) => SECTIONS[id].visibility.dashboard);
-
 // =============================================================================
 // HELPER FUNCTIONS
 // =============================================================================
@@ -1473,7 +1468,3 @@ export const CATEGORIES: Record<SectionCategory, CategoryConfig> = {
 export function getSortedCategories(): CategoryConfig[] {
   return Object.values(CATEGORIES).sort((a, b) => a.priority - b.priority);
 }
-
-// =============================================================================
-// TYPE EXPORTS
-// =============================================================================

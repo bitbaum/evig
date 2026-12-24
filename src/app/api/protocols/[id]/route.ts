@@ -14,8 +14,9 @@ import { apiSuccess, apiError, apiNotFound, apiBadRequest } from '@/lib/api/help
 import { getDbUserId } from '@/lib/api/task-helpers';
 import { isSuperAdmin } from '@/lib/permissions';
 import { updateProtocolSchema } from '@/lib/schemas/protocols';
-import { getProtocolById, updateProtocol, deleteProtocol } from '@/lib/services/protocols';
+import { updateProtocol, deleteProtocol } from '@/lib/services/protocols';
 import { ERROR_MESSAGES } from '@/config/error-messages';
+import { openProtocol } from '@/lib/protocols/access';
 import { logger } from '@/lib/logger';
 
 type RouteParams = { id: string };
@@ -29,19 +30,10 @@ export const GET = withAdmin<RouteParams>(
       const protocolId = context?.params?.id;
       if (!protocolId) return apiBadRequest(ERROR_MESSAGES.PROTOCOL_ID_REQUIRED);
 
-      const userLookup = await getDbUserId(session);
-      if ('error' in userLookup) return userLookup.error;
-      const { dbUserId } = userLookup;
+      const opened = await openProtocol(session, protocolId);
+      if ('error' in opened) return opened.error;
 
-      const isAdmin = isSuperAdmin(session.user.email);
-
-      const protocol = await getProtocolById(protocolId, dbUserId, isAdmin);
-
-      if (!protocol) {
-        return apiNotFound('Protokoll');
-      }
-
-      return apiSuccess(protocol);
+      return apiSuccess(opened.protocol);
     } catch (error) {
       logger.error('Error fetching protocol', { error, userId: session.user.id });
       return apiError(error, 'Fehler beim Laden des Protokolls');
@@ -65,11 +57,11 @@ export const PATCH = withAdmin<RouteParams>(
         return apiBadRequest(ERROR_MESSAGES.VALIDATION_FAILED, result.error.flatten().fieldErrors);
       }
 
-      const userLookup = await getDbUserId(session);
-      if ('error' in userLookup) return userLookup.error;
-      const { dbUserId } = userLookup;
+      const opened = await openProtocol(session, protocolId);
+      if ('error' in opened) return opened.error;
+      const { dbUserId } = opened;
 
-      const updated = await updateProtocol(protocolId, result.data, dbUserId);
+      const updated = await updateProtocol(protocolId, result.data);
 
       if (!updated) {
         return apiNotFound('Protokoll');

@@ -13,7 +13,6 @@ import { eq, and, sql, asc, SQL, desc } from 'drizzle-orm';
 import { apiError, apiSuccessCached, apiRateLimited, parsePagination } from '@/lib/api/helpers';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { logger } from '@/lib/logger';
-import { REPAIRER_PROFILE_TIER } from '@/config/repairer-status';
 import { getSkillIds } from '@/config/it-hilfe';
 import { technicianListConditionsForTier } from '@/lib/domain/technician-visibility';
 import { rateLimiters, getClientIdentifier } from '@/lib/security/rate-limit';

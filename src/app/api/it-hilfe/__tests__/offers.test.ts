@@ -86,13 +86,11 @@ vi.mock('@/lib/it-hilfe/notifications', () => ({
   sendItHilfeNotification: vi.fn(),
 }));
 
-import type { Mock, Mocked, MockedFunction } from 'vitest';
+import type { MockedFunction } from 'vitest';
 import { NextRequest } from 'next/server';
 import { auth } from '@/auth';
-import { db } from '@/db';
 
 const mockAuth = auth as MockedFunction<typeof auth>;
-const mockDb = db as Mocked<typeof db>;
 
 function makeRequest(url: string, init?: RequestInit) {
   return new NextRequest(new URL(url, 'http://localhost:3001'), init as never);

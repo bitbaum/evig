@@ -12,7 +12,7 @@
  * funds, so they are excluded from escrow-required payments (P2P marketplace).
  */
 
-import { isPayrexxConfigured, PAYREXX_SETUP_MESSAGE } from './payrexx';
+import { isPayrexxConfigured } from './payrexx';
 import { isTalerConfigured, TALER_PROVIDER_SLUG } from './taler';
 import { isBtcpayConfigured, BTCPAY_PROVIDER_SLUG } from './btcpay';
 
@@ -65,9 +65,6 @@ export const PAYMENT_PROVIDERS: readonly PaymentProviderMeta[] = [
   },
 ] as const;
 
-/** Zod enum tuple of every known provider slug. */
-export const PAYMENT_PROVIDER_SLUGS = PAYMENT_PROVIDERS.map((p) => p.slug) as [string, ...string[]];
-
 export function getProviderMeta(slug: string): PaymentProviderMeta | undefined {
   return PAYMENT_PROVIDERS.find((p) => p.slug === slug);
 }
@@ -92,22 +89,4 @@ export function getAvailableProviders(
 
 export function isProviderAvailable(slug: string, opts: { requireEscrow?: boolean } = {}): boolean {
   return getAvailableProviders(opts).some((p) => p.slug === slug);
-}
-
-/** Shown when a non-default rail can't be used (unconfigured, or escrow required but capture-on-pay). */
-export const PROVIDER_UNAVAILABLE_MESSAGE = 'Gewählte Zahlungsart ist nicht verfügbar.';
-
-/**
- * The user-facing reason the chosen rail can't be used for this flow, or null if
- * it's available. SSOT for the checkout gate shared by every pay route: Payrexx
- * keeps its dedicated setup message; any other unavailable rail gets the generic
- * notice. `useEscrow` forwards the escrow requirement (capture-on-pay rails fail it).
- */
-export function providerUnavailableMessage(
-  providerSlug: string | undefined,
-  useEscrow: boolean,
-): string | null {
-  const effective = providerSlug || DEFAULT_PROVIDER_SLUG;
-  if (isProviderAvailable(effective, { requireEscrow: useEscrow })) return null;
-  return effective === DEFAULT_PROVIDER_SLUG ? PAYREXX_SETUP_MESSAGE : PROVIDER_UNAVAILABLE_MESSAGE;
 }

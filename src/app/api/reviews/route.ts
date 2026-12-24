@@ -188,8 +188,6 @@ export async function GET(request: NextRequest) {
     const averageRating =
       total > 0 && rows[0]?._avgRating != null ? Number(rows[0]._avgRating) : null;
 
-    const isAdmin = !!session?.user?.isStaff;
-
     const reviewList = rows.map((row) => ({
       id: row.id,
       reviewerId: row.reviewerId,

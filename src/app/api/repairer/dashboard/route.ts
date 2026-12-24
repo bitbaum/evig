@@ -3,7 +3,6 @@
  * GET /api/repairer/dashboard - Get repairer dashboard stats and bookings
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import {
   serviceAppointments,
@@ -13,19 +12,18 @@ import {
   repairerReviews,
   repairerServices,
 } from '@/db/schema';
-import { eq, sql, desc, and, isNull } from 'drizzle-orm';
+import { eq, sql, desc, and } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import { apiError, apiSuccess, apiUnauthorized } from '@/lib/api/helpers';
 import { logger } from '@/lib/logger';
 import { APPOINTMENT_STATUS } from '@/config/appointment-status';
-import { REVIEW_STATUS } from '@/config/review-status';
 import { URGENCY_DEFAULT } from '@/config/it-hilfe';
 import { auth } from '@/auth';
 import { ROLES } from '@/lib/constants';
 
 const customerUser = alias(users, 'customer');
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
 

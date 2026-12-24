@@ -10,7 +10,6 @@
 
 import {
   createTaskSchema,
-  updateTaskSchema,
   taskCompletionSchema,
   attentionFlagSchema,
   taskRequestSchema,

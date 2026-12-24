@@ -34,8 +34,6 @@ const mockValues = vi.fn();
 const mockOnConflictDoUpdate = vi.fn();
 const mockDelete = vi.fn();
 const mockDeleteWhere = vi.fn();
-const mockInsert2 = vi.fn();
-const mockValues2 = vi.fn();
 
 vi.mock('@/db', () => ({
   db: {

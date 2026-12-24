@@ -24,7 +24,7 @@ import { logger } from '@/lib/logger';
 import { isSuperAdmin } from '@/lib/permissions';
 import { z } from 'zod';
 import { db } from '@/db';
-import { payrollBatches, timecards, teamProfiles } from '@/db/schema';
+import { payrollBatches, timecards } from '@/db/schema';
 import { eq, and, gte, lte, isNull, sql } from 'drizzle-orm';
 import { TIMECARD_STATUSES } from '@/config/timecards';
 

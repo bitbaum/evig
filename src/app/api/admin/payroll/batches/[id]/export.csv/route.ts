@@ -19,7 +19,7 @@ import { logger } from '@/lib/logger';
 import { isSuperAdmin } from '@/lib/permissions';
 import { db } from '@/db';
 import { payrollBatches, timecards, timecardEntries, teamProfiles, users } from '@/db/schema';
-import { eq, sql, and } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 
 interface ExportRow {
   person_name: string | null;

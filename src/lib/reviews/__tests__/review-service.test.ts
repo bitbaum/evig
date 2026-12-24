@@ -139,7 +139,6 @@ vi.mock('@/config/review-status', () => ({
 // Imports (after mocks)
 // ---------------------------------------------------------------------------
 
-import type { Mock } from 'vitest';
 import { validateReviewTarget, notifyRepairerOfReview } from '../review-service';
 import { REVIEW_TARGET_TYPES } from '@/config/database';
 

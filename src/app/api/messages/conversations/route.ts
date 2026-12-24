@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
 import { db } from '@/db';
-import { conversations, users } from '@/db/schema';
+import { conversations } from '@/db/schema';
 import { eq, and, or, sql, desc } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest, parsePagination } from '@/lib/api/helpers';
 import { TABLE_NAMES } from '@/config/database';

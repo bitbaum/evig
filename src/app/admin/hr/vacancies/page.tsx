@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { getHrFunnelStats } from '@/lib/services/hr-analytics';
 import { requireSection } from '@/lib/admin/guards';

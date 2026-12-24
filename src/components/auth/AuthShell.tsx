@@ -1,48 +1,39 @@
-import Link from 'next/link';
+import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { Logo } from '@/components/ui/Logo';
+import Heading from '@/components/ui/Heading';
 
-/** The frame every sign-in, sign-up and recovery page shares. */
+/** The frame every sign-in, sign-up and recovery page shares: the form, and the world it opens. */
 export function AuthShell({
-  backHome,
   title,
   subtitle,
   children,
 }: {
-  backHome: string;
   title: string;
   subtitle?: string;
   children: ReactNode;
 }) {
   return (
-    <main className="min-h-screen bg-surface-raised px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-8">
-          <Link
-            href="/"
-            className="inline-flex items-center text-action transition-colors hover:text-action"
-          >
-            <ArrowLeft className="mr-2 h-5 w-5" />
-            {backHome}
-          </Link>
-        </div>
-        <div className="mb-8 flex justify-center">
-          <Logo showText={true} />
-        </div>
-        <div className="mx-auto w-full max-w-md">
-          <div className="card-shell rounded-2xl p-6 sm:p-8">
-            <div className="mb-8 text-center">
-              <h1 className="mb-2 text-2xl font-semibold leading-tight text-text-primary">
-                {title}
-              </h1>
-              {subtitle && <p className="text-sm text-text-muted sm:text-base">{subtitle}</p>}
-            </div>
-            {children}
-          </div>
+    <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+      <div className="flex items-center justify-center px-5 py-12 sm:px-8 sm:py-20">
+        <div className="w-full max-w-md">
+          <Heading level={1} className="ui-public-display-md">
+            {title}
+          </Heading>
+          {subtitle && <p className="mt-3 text-text-secondary">{subtitle}</p>}
+          <div className="mt-10">{children}</div>
         </div>
       </div>
-    </main>
+      <div className="dark ui-picture-ground relative hidden overflow-hidden lg:block">
+        <Image
+          src="/home/everyone.webp"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="ui-picture-drift object-cover"
+        />
+      </div>
+    </div>
   );
 }
 

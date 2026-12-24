@@ -14,16 +14,6 @@ import { validateBody, BulkEnrichSchema } from '@/lib/schemas';
 import { extractMultipleProducts } from '@/lib/erfassung/bulk-extraction';
 import { BULK_LIMITS } from '@/config/erfassung';
 
-interface EnrichmentItem {
-  _tempId: string;
-  hersteller: string;
-  produktname: string;
-  kurzbeschreibung?: string;
-  hauptkategorie?: string;
-  zustand?: string;
-  verkaufspreis?: string;
-}
-
 export const POST = withAdmin('products', async (request: NextRequest, session) => {
   try {
     const raw = await request.json();

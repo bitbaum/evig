@@ -7,8 +7,8 @@
  */
 
 import { logger } from '@/lib/logger';
-import { callWithFallback, extractJson } from '@/lib/ai/providers';
-import { FORM_AI_REGISTRY, fillPromptTemplate, type FormAIConfig } from '@/lib/ai/config/prompts';
+import { callWithFallback } from '@/lib/ai/providers';
+import { FORM_AI_REGISTRY, fillPromptTemplate } from '@/lib/ai/config/prompts';
 
 // =============================================================================
 // TYPES
@@ -78,7 +78,7 @@ export function robustJsonExtract<T = Record<string, unknown>>(text: string): T 
   // 3. Handle literal newlines in string values (common with markdown content)
   // Replace actual newlines inside JSON string values with \n
   try {
-    const fixed = jsonMatch[0].replace(/("(?:[^"\\]|\\.)*")|(\n)/g, (match, quoted, newline) => {
+    const fixed = jsonMatch[0].replace(/("(?:[^"\\]|\\.)*")|(\n)/g, (_match, quoted) => {
       if (quoted) return quoted;
       return '\\n';
     });
@@ -312,63 +312,4 @@ export async function registryExtract(opts: RegistryExtractOptions): Promise<Ext
     confidence,
     suggestedActions,
   };
-}
-
-// =============================================================================
-// LEGACY API (used by it-hilfe)
-// =============================================================================
-
-/**
- * Try providers in cascade: Groq → OpenRouter → Ollama → null
- */
-export async function extractWithFallback(config: AIExtractionConfig): Promise<ExtractResult> {
-  const result = await callWithFallback({
-    systemPrompt: config.systemPrompt,
-    userPrompt: config.userPrompt,
-    maxTokens: 1024,
-    timeoutMs: 15000,
-  });
-
-  if (!result) {
-    return { success: false, error: 'Kein KI-Service erreichbar. Bitte prüfe die Konfiguration.' };
-  }
-
-  const raw = extractJson(result.text, /\{[\s\S]*\}/);
-  if (!raw) {
-    logger.warn('No JSON in AI extraction response', {
-      formType: config.formType,
-      provider: result.provider,
-      responsePreview: result.text.substring(0, 200),
-    });
-    return {
-      success: false,
-      error: 'KI-Antwort enthielt kein gültiges JSON.',
-      rawResponse: result.text.substring(0, 500),
-    };
-  }
-
-  try {
-    const data = config.parseResponse(raw);
-    logger.info('AI extraction successful', {
-      formType: config.formType,
-      provider: result.provider,
-      model: result.model,
-      fallbacks: result.failedProviders.length,
-    });
-    return {
-      success: true,
-      data,
-      model: result.model,
-      provider: result.provider,
-      confidence: {},
-      suggestedActions: [],
-    };
-  } catch (error) {
-    logger.warn('Failed to parse AI response', {
-      error,
-      formType: config.formType,
-      provider: result.provider,
-    });
-    return { success: false, error: 'KI-Antwort konnte nicht verarbeitet werden.' };
-  }
 }

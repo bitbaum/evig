@@ -14,7 +14,7 @@
  */
 
 import { renderHook } from '@testing-library/react';
-import { useRef, type RefObject } from 'react';
+import { type RefObject } from 'react';
 import { useFocusTrap } from '../useFocusTrap';
 
 /**

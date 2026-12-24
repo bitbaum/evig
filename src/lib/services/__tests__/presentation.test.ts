@@ -122,7 +122,7 @@ describe('getServicePresentation', () => {
   });
 
   it('all known service slugs have icon, hero, and features', () => {
-    for (const [slug, config] of Object.entries(servicePresentation)) {
+    for (const [, config] of Object.entries(servicePresentation)) {
       expect(config.icon).toBeDefined();
       expect(config.hero.title).toBeTruthy();
       expect(Array.isArray(config.features)).toBe(true);

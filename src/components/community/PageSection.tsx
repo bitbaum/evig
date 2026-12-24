@@ -5,7 +5,7 @@
  * Used for overview sections across all get-involved pages.
  */
 
-import { responsiveTypography, responsiveSpacing } from '@/lib/responsive';
+import { responsiveTypography } from '@/lib/responsive';
 import Heading from '@/components/ui/Heading';
 
 interface PageSectionProps {

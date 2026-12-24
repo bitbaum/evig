@@ -66,26 +66,6 @@ export function useTeamProfiles(options: UseTeamProfilesOptions = {}): UseTeamPr
 }
 
 /**
- * Hook for fetching a single team profile
- */
-export function useTeamProfile(profileId: string | null) {
-  const { data, error, isLoading, mutate } = useSwrFetch<TeamProfileWithUser>(
-    profileId ? `/api/admin/team/profiles/${profileId}` : null,
-  );
-
-  const refetch = useCallback(async () => {
-    await mutate();
-  }, [mutate]);
-
-  return {
-    profile: data ?? null,
-    loading: isLoading,
-    error: error instanceof Error ? error.message : null,
-    refetch,
-  };
-}
-
-/**
  * Hook for team profile mutations (create, update, delete)
  */
 export function useTeamProfileMutations() {

@@ -16,14 +16,12 @@ vi.mock('next/server', () => ({
   },
 }));
 
-import type { Mock } from 'vitest';
 import {
   isStaffEmail,
   isSuperAdmin,
   canAccessSection,
   canAccessSensitive,
   getAccessibleSections,
-  isSensitiveSection,
   getInitialStaffPermissions,
   STAFF_EMAIL_DOMAIN,
   SUPER_ADMIN_EMAILS,

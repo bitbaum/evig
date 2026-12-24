@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/navigation';
 import { Users, UserCheck, Wrench, Monitor } from 'lucide-react';
-import type { DashboardStats, MissionDelta } from './types';
+import type { DashboardStats } from './types';
 import { ROUTES } from '@/config/routes';
 
 interface MissionMetricsProps {

@@ -5,7 +5,6 @@
  * Allows staff to request access to admin sections they don't have.
  */
 
-import { NextRequest } from 'next/server';
 import { db } from '@/db';
 import { staffPermissionRequests, users } from '@/db/schema';
 import { eq, and, sql } from 'drizzle-orm';

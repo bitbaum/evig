@@ -8,8 +8,6 @@
 // CRUD operations + shared types/helpers
 export type { DbDecisionRow, DecisionStats } from './decisions-crud';
 export {
-  asArray,
-  asObject,
   getDecisionStats,
   getDecisions,
   getDecisionById,
@@ -24,6 +22,3 @@ export { getPublicDecision } from './decisions-public';
 
 // State transitions
 export { transitionDecision } from './decisions-transitions';
-
-// Tally computation
-export { computeTallies } from './decisions-voting';

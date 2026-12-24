@@ -13,7 +13,6 @@ import {
   userProfiles,
   listings,
   workshops,
-  reviews,
   itHilfeRequests,
   users,
 } from '@/db/schema';
