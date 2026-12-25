@@ -2,7 +2,11 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ORG } from '@/config/org';
-import { WORKSHOP_INSTANCE_STATUS, normalizeCategoryId } from '@/config/workshops';
+import {
+  WORKSHOP_INSTANCE_STATUS,
+  WORKSHOP_INTEREST,
+  normalizeCategoryId,
+} from '@/config/workshops';
 import WorkshopRegistrationForm from '@/components/workshops/WorkshopRegistrationForm';
 import WorkshopReviews from '@/components/workshops/WorkshopReviews';
 import WorkshopMaterials from '@/components/workshops/WorkshopMaterials';
@@ -10,10 +14,10 @@ import Heading from '@/components/ui/Heading';
 import { getTranslations } from 'next-intl/server';
 import { RequestForm } from '@/components/request/RequestForm';
 import { ROUTES } from '@/config/routes';
-import { getWorkshop, getWorkshopInstances } from './data';
-import { WorkshopHeader, WorkshopAbout, WorkshopInstancesList } from './sections';
+import { redirect } from '@/i18n/navigation';
+import { getWorkshop, getWorkshopInstances, isHiddenWorkshop } from './data';
+import { WorkshopHeader, WorkshopAbout, WorkshopInstancesList, WorkshopTry } from './sections';
 
-const INTEREST = 'interest';
 const PLACES = ['online', 'zurich', 'yours'] as const;
 const TIMES = ['evening', 'saturday', 'weekday'] as const;
 
@@ -50,7 +54,10 @@ export default async function WorkshopDetailPage({ params }: Props) {
   const t = await getTranslations({ locale, namespace: 'workshops' });
   const workshop = await getWorkshop(slug, locale);
 
-  if (!workshop) notFound();
+  if (!workshop) {
+    if (await isHiddenWorkshop(slug)) redirect({ href: ROUTES.public.workshops, locale });
+    notFound();
+  }
 
   const instances = await getWorkshopInstances(workshop.id);
   const upcomingInstances = instances.filter(
@@ -100,11 +107,11 @@ export default async function WorkshopDetailPage({ params }: Props) {
                 <WorkshopRegistrationForm workshop={workshopForForm} instance={nextInstance} />
               </div>
             ) : (
-              <div id={INTEREST} className="card-shell scroll-mt-20 p-6 sm:p-8">
+              <div id={WORKSHOP_INTEREST} className="card-shell scroll-mt-20 p-6 sm:p-8">
                 <h2 className="ui-public-card-title">{t('interest.title')}</h2>
                 <p className="mt-2 mb-8 text-text-secondary">{t('interest.lede')}</p>
                 <RequestForm
-                  anchor={INTEREST}
+                  anchor={WORKSHOP_INTEREST}
                   page={`${ROUTES.public.workshops}/${workshop.slug}`}
                   subject={workshop.title}
                   questions={[
@@ -151,6 +158,7 @@ export default async function WorkshopDetailPage({ params }: Props) {
           </div>
         </div>
       </div>
+      <WorkshopTry workshop={workshop} t={t} />
     </>
   );
 }

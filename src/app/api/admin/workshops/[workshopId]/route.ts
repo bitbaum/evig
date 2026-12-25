@@ -6,6 +6,7 @@ import { logger } from '@/lib/logger';
 import { uuidSchema } from '@/lib/schemas/common';
 import { WorkshopEditSchema } from '@/lib/schemas/workshop-edit';
 import { updateWorkshop } from '@/lib/services/workshops';
+import { translateWorkshop } from '@/lib/services/workshop-translate';
 
 /** PUT /api/admin/workshops/[workshopId]: save the form, add new dates. */
 export const PUT = withAdmin<{ workshopId: string }>(
@@ -24,6 +25,7 @@ export const PUT = withAdmin<{ workshopId: string }>(
       const workshop = await updateWorkshop(id.data, input.data, user.dbUserId);
       if (!workshop) return apiNotFound('Workshop');
       logger.info('Workshop saved', { workshopId: workshop.id, userId: user.dbUserId });
+      if (input.data.isActive) void translateWorkshop(workshop.id);
       return apiSuccess(workshop);
     } catch (error) {
       logger.error('Error saving workshop', { error });

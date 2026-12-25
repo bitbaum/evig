@@ -149,7 +149,7 @@ export const PUBLIC_PAGE_CONTEXTS: HirnPageContext[] = [
     pattern: /^\/workshops/,
     area: 'workshops',
     description:
-      'Die Nutzerin schaut sich das Workshop-Angebot an: Linux-Grundlagen, Reparatur-Workshops und nachhaltige IT. Sie kann sich für Termine anmelden oder selbst einen Workshop vorschlagen.',
+      'Die Nutzerin schaut sich das Workshop-Angebot an: KI im eigenen Beruf, eine erste App mit KI bauen, ein eigener KI-Computer mit Linux, Roboter steuern. Ohne Termin kann sie ihr Interesse melden, sonst sich anmelden, oder selbst einen Workshop vorschlagen.',
     suggestions: [
       'Welcher Workshop passt für Einsteiger?',
       'Wie melde ich mich an?',

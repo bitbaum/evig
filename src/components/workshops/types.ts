@@ -291,6 +291,8 @@ export interface RegistrationData {
  * Workshop with instances for list pages
  */
 export interface WorkshopWithInstances extends Omit<Workshop, 'price_cents'> {
+  /** What one goes home with. */
+  takeaway?: string | null;
   /** Null: not decided yet. */
   price_cents: number | null;
   instances: WorkshopInstanceWithCount[];

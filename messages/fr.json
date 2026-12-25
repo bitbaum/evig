@@ -1953,7 +1953,9 @@
       "successDashboard": "Consultez les détails dans votre tableau de bord.",
       "invoiceNumber": "Numéro de facture : {number}",
       "dashboardLink": "Aller au tableau de bord",
-      "loginRequired": "Connexion requise"
+      "loginRequired": "Connexion requise",
+      "agenda": "Le déroulement",
+      "takeaway": "Ce que vous emportez"
     },
     "propose": {
       "meta": {
@@ -2172,6 +2174,12 @@
       "weekday": "En journée, en semaine",
       "note": "Ce que vous aimeriez savoir faire",
       "notePlaceholder": "Par exemple : rédiger des offres plus vite sans qu’elles sonnent comme de l’IA."
+    },
+    "try": {
+      "title": "Essayez tout de suite",
+      "lede": "Copiez ceci dans l’IA de votre choix et remplissez les crochets. Vous aurez un avant-goût de l’atelier.",
+      "copy": "Copier",
+      "copied": "Copié"
     }
   },
   "about": {
@@ -8692,7 +8700,7 @@
         "machine": {
           "title": "L’IA en fait déjà l’essentiel",
           "body": "Laissez-la écrire le brouillon, puis vérifiez-le. Le temps gagné est votre avance, si vous commencez tôt.",
-          "cta": "Votre métier change"
+          "cta": "L’IA dans votre métier"
         },
         "both": {
           "title": "Mieux à deux",
@@ -8737,15 +8745,15 @@
       "truth": {
         "title": "Qu’est-ce qui est encore vrai ?",
         "happening": "Voix, visages et lettres se falsifient en quelques secondes. La fraude devient plus personnelle, et on croit aussi moins ce qui est vrai.",
-        "today": "Nous préparons une soirée où vous examinez des faux et convenez de quelques règles simples avec votre famille.",
-        "cta": "Vrai ou faux ?",
+        "today": "Dans l’atelier « L’IA dans votre métier », nous nous exerçons à vérifier les résultats au lieu de les croire. Nous ferons une soirée sur les faux quand assez de gens la voudront.",
+        "cta": "L’IA dans votre métier",
         "missing": "Aucun programme ne reconnaît tous les faux à coup sûr. Le nôtre non plus."
       },
       "self": {
         "title": "Est-ce que je pense encore par moi-même ?",
         "happening": "L’IA répond vite et paraît sûre d’elle, même quand elle se trompe. À tout lui confier, on désapprend à vérifier. À tout lui raconter, on livre beaucoup de soi.",
         "today": "Nous montrons comment l’IA aide à penser au lieu de le faire à votre place, et comment elle tourne sans que vos données quittent la maison.",
-        "cta": "L’IA sur votre propre ordinateur",
+        "cta": "Votre propre ordinateur IA",
         "missing": "Nous n’avons pas encore d’offre pour les enfants et les écoles. Si vous voulez la construire avec nous, écrivez-nous."
       },
       "robots": {

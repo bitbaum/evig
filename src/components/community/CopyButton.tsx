@@ -7,9 +7,14 @@ import { UI_FEEDBACK_MS } from '@/config/limits';
 interface CopyButtonProps {
   value: string;
   label?: string;
+  copiedLabel?: string;
 }
 
-export function CopyButton({ value, label = 'Kopieren' }: CopyButtonProps) {
+export function CopyButton({
+  value,
+  label = 'Kopieren',
+  copiedLabel = 'Kopiert!',
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -25,7 +30,7 @@ export function CopyButton({ value, label = 'Kopieren' }: CopyButtonProps) {
       onClick={handleCopy}
       className="inline-flex items-center gap-1 min-h-touch bg-surface-raised hover:bg-surface-overlay text-text-secondary"
     >
-      {copied ? 'Kopiert!' : label}
+      {copied ? copiedLabel : label}
     </Button>
   );
 }

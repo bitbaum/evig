@@ -23,6 +23,16 @@ import { ORG, BASE_REGION } from '@/config/org';
 // prerequisites, learning_objectives, target_audience, materials_provided,
 // materials_required, featured_image, instructor_id, created_by, updated_by).
 
+/** The texts that share one translation column, `details_i18n`. */
+export type WorkshopDetailTexts = Partial<{
+  agenda: string[];
+  takeaway: string;
+  tryPrompt: string;
+  targetAudience: string;
+  prerequisites: string;
+  materialsRequired: string;
+}>;
+
 export const workshops = pgTable(
   'workshops',
   {
@@ -50,6 +60,14 @@ export const workshops = pgTable(
 
     // Added by 150: the list of what one learns, per language.
     learningObjectivesI18n: jsonb('learning_objectives_i18n').$type<Record<string, string[]>>(),
+
+    // Added by 151: what makes a workshop worth coming to, and its place in the
+    // programme. NULL position = after the ordered ones.
+    agenda: text('agenda').array().default([]),
+    takeaway: text('takeaway'),
+    tryPrompt: text('try_prompt'),
+    detailsI18n: jsonb('details_i18n').$type<Record<string, WorkshopDetailTexts>>(),
+    position: integer('position'),
 
     // Added by 038: fields for proposal-to-workshop conversion
     shortDescription: text('short_description'),

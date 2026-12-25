@@ -10,6 +10,7 @@ import { query } from '@/lib/auth/db';
 import { TABLE_NAMES } from '@/config/database';
 import { pickI18n } from '@/lib/i18n/db-content';
 import { logger } from '@/lib/logger';
+import type { WorkshopDetailTexts } from '@/db/schema/workshops';
 import { type WorkshopInstanceStatus } from '@/config/workshops';
 import { WORKSHOP_REGISTRATION_STATUS } from '@/config/workshop-registration-status';
 import type { WorkshopInstanceWithCount } from '@/components/workshops/types';
@@ -34,6 +35,9 @@ export interface WorkshopDetail {
   target_audience: string | null;
   materials_provided: string | null;
   materials_required: string | null;
+  agenda: string[] | null;
+  takeaway: string | null;
+  try_prompt: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -73,6 +77,7 @@ type WorkshopRow = WorkshopDetail & {
   description_i18n: Record<string, string> | null;
   short_description_i18n: Record<string, string> | null;
   learning_objectives_i18n: Record<string, string[]> | null;
+  details_i18n: Record<string, WorkshopDetailTexts> | null;
 };
 
 export async function getWorkshop(slug: string, locale: string): Promise<WorkshopDetail | null> {
@@ -80,6 +85,7 @@ export async function getWorkshop(slug: string, locale: string): Promise<Worksho
     const result = await query<WorkshopRow>(
       `SELECT id, slug, title, description, short_description,
               title_i18n, description_i18n, short_description_i18n, learning_objectives_i18n,
+              details_i18n, agenda, takeaway, try_prompt,
               category, duration, duration_minutes, level,
               max_participants, price_cents, is_active, prerequisites, learning_objectives,
               target_audience, materials_provided, materials_required, created_at, updated_at
@@ -88,18 +94,34 @@ export async function getWorkshop(slug: string, locale: string): Promise<Worksho
     );
     const row = result.rows[0];
     if (!row) return null;
+    const details = row.details_i18n?.[locale] ?? {};
     return {
       ...row,
       title: pickI18n(row.title, row.title_i18n, locale) ?? row.title,
       description: pickI18n(row.description, row.description_i18n, locale),
       short_description: pickI18n(row.short_description, row.short_description_i18n, locale),
       learning_objectives: row.learning_objectives_i18n?.[locale] ?? row.learning_objectives,
+      agenda: details.agenda ?? row.agenda,
+      takeaway: details.takeaway ?? row.takeaway,
+      try_prompt: details.tryPrompt ?? row.try_prompt,
+      target_audience: details.targetAudience ?? row.target_audience,
+      prerequisites: details.prerequisites ?? row.prerequisites,
+      materials_required: details.materialsRequired ?? row.materials_required,
       duration: row.duration || formatDuration(row.duration_minutes, locale),
     };
   } catch (error) {
     logger.error('Error fetching workshop', { error });
     return null;
   }
+}
+
+/** Taken off the programme by the team, but its address may be in someone's mail. */
+export async function isHiddenWorkshop(slug: string): Promise<boolean> {
+  const result = await query(
+    `SELECT 1 FROM ${TABLE_NAMES.WORKSHOPS} WHERE slug = $1 AND is_active IS NOT TRUE`,
+    [slug],
+  );
+  return result.rows.length > 0;
 }
 
 export async function getWorkshopInstances(

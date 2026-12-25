@@ -1,5 +1,15 @@
 import type { Metadata } from 'next';
-import { Calendar, Copy, Edit, Eye, GraduationCap, Inbox, Plus } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Calendar,
+  Copy,
+  Edit,
+  Eye,
+  GraduationCap,
+  Inbox,
+  Plus,
+} from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { AdminButton } from '@/components/admin/AdminButton';
@@ -14,6 +24,7 @@ import { requireSection } from '@/lib/admin/guards';
 import { adminStatus } from '@/lib/admin-ui';
 import { formatDateTimeWithWeekday } from '@/lib/date-formats';
 import { listWorkshopsForAdmin } from '@/lib/services/workshops';
+import { move, setVisible } from './actions';
 
 export const metadata: Metadata = { title: 'Workshops' };
 
@@ -46,19 +57,55 @@ const COLUMNS: AdminTableColumn<Row>[] = [
     cell: (row) => (row.nextDate ? formatDateTimeWithWeekday(row.nextDate) : 'Noch keiner'),
   },
   {
+    header: 'Interessiert',
+    cell: (row) =>
+      row.interested > 0 ? (
+        <Link
+          href={`${ROUTES.admin.workshop(row.id)}#interessierte`}
+          className="font-medium text-action hover:underline"
+        >
+          {row.interested}
+        </Link>
+      ) : (
+        '0'
+      ),
+  },
+  {
     header: 'Preis',
     cell: (row) => (row.priceCents === null ? 'Noch offen' : formatPriceCents(row.priceCents)),
   },
   {
     header: 'Sichtbar',
     cell: (row) => (
-      <AdminStatusBadge status={row.isActive ? 'visible' : 'hidden'} config={VISIBILITY} />
+      <form
+        action={setVisible.bind(null, row.id, !row.isActive)}
+        className="flex flex-wrap items-center justify-end gap-2 md:justify-start"
+      >
+        <AdminStatusBadge status={row.isActive ? 'visible' : 'hidden'} config={VISIBILITY} />
+        <AdminButton type="submit" variant="ghost" className="min-h-11">
+          {row.isActive ? 'Verstecken' : 'Zeigen'}
+        </AdminButton>
+      </form>
     ),
   },
   {
     header: 'Aktionen',
     cell: (row) => (
-      <div className="flex justify-end md:justify-start">
+      <div className="flex flex-wrap justify-end md:flex-nowrap md:justify-start">
+        {row.isActive && (
+          <>
+            <form action={move.bind(null, row.id, -1)}>
+              <AdminButton type="submit" variant="icon" className="size-11" title="Nach oben">
+                <ArrowUp className="size-4" />
+              </AdminButton>
+            </form>
+            <form action={move.bind(null, row.id, 1)}>
+              <AdminButton type="submit" variant="icon" className="size-11" title="Nach unten">
+                <ArrowDown className="size-4" />
+              </AdminButton>
+            </form>
+          </>
+        )}
         <Link href={ROUTES.admin.workshop(row.id)} className={ICON_LINK} title="Bearbeiten">
           <Edit className="size-4" />
         </Link>

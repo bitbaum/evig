@@ -338,3 +338,9 @@ export const WORKSHOP_MAX_PARTICIPANTS_OPTIONS = [5, 8, 10, 12, 15, 20, 25, 30] 
 
 /** Valid duration options (hours) for workshop proposal form */
 export const WORKSHOP_DURATION_OPTIONS = [2, 3, 4, 5, 6, 8, 10] as const;
+
+/**
+ * The section "I'm interested" on a workshop's page: its anchor, and how the
+ * messages it sends are told apart from other feedback.
+ */
+export const WORKSHOP_INTEREST = 'interest';

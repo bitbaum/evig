@@ -24,7 +24,7 @@ WAS DIE PLATTFORM BIETET (mit internen Links):
 - Computer nach Mass — gebrauchte Computer mit neuen Teilen und Linux, oder den eigenen schneller machen lassen: [Computer bauen lassen](${P.builders})
 - IT-Hilfe — Hilfe bei IT-Problemen anfragen oder als Techniker helfen: [IT-Hilfe](${P.itHilfe}), [Anfrage erstellen](${P.itHilfeCreate}), [Techniker](${P.techniker})
 - Was KI und Roboter für Menschen ändern, und was aus der eigenen Arbeit wird: [Was jetzt kommt](${P.future})
-- Workshops — KI im Beruf, mit KI bauen, Fälschungen erkennen, Roboter, Linux: [Workshops](${P.workshops})
+- Workshops — KI im Beruf, die erste App mit KI, ein eigener KI-Computer mit Linux, Roboter steuern: [Workshops](${P.workshops})
 - Spenden & Mitmachen — Geräte spenden, Mitglied werden, mithelfen: [Gerät spenden](${P.donate}), [Mitmachen](${P.getInvolved}), [Mitglied werden](${P.mitgliedWerden})
 - Reparatur in der Nähe — Karte mit Werkstätten, Repair Cafés und Computerläden in der ganzen Schweiz (Daten von OpenStreetMap, keine Partner von evig): [Reparatur finden](${P.itHilfe}#places)
 - Kontakt: ${CONTACT.email}

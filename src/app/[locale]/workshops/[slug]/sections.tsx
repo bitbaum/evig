@@ -9,6 +9,7 @@ import { ROUTES } from '@/config/routes';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft, Calendar, Clock, MapPin } from 'lucide-react';
 import { formatDateWithWeekday, formatTime } from '@/lib/date-formats';
+import { CopyButton } from '@/components/community/CopyButton';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { normalizeLevelId } from '@/config/workshops';
 import Heading from '@/components/ui/Heading';
@@ -64,6 +65,14 @@ export function WorkshopHeader({
       {workshop.short_description && (
         <p className="ui-public-section-lede mt-6">{workshop.short_description}</p>
       )}
+      {workshop.takeaway && (
+        <div className="mt-10 max-w-2xl border-l-2 border-action pl-6">
+          <p className="text-sm text-text-tertiary">{t('detail.takeaway')}</p>
+          <p className="mt-2 font-display text-2xl leading-snug tracking-tight text-text-primary">
+            {workshop.takeaway}
+          </p>
+        </div>
+      )}
       <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-subtle py-8 sm:mt-16 md:grid-cols-5">
         {facts.map(({ label, value }) => (
           <div key={label}>
@@ -80,11 +89,12 @@ export function WorkshopHeader({
 
 export function WorkshopAbout({ workshop, t }: { workshop: WorkshopDetail; t: TFunc }) {
   const objectives = workshop.learning_objectives ?? [];
+  const agenda = workshop.agenda ?? [];
   const more = [
+    { title: t('detail.materialsRequired'), text: workshop.materials_required },
     { title: t('detail.targetAudience'), text: workshop.target_audience },
     { title: t('detail.prerequisites'), text: workshop.prerequisites },
     { title: t('detail.materialsProvided'), text: workshop.materials_provided },
-    { title: t('detail.materialsRequired'), text: workshop.materials_required },
   ].filter(({ text }) => text);
 
   return (
@@ -104,6 +114,22 @@ export function WorkshopAbout({ workshop, t }: { workshop: WorkshopDetail; t: TF
           </ul>
         </section>
       )}
+      {agenda.length > 0 && (
+        <section>
+          <h2 className="ui-public-display-md">{t('detail.agenda')}</h2>
+          <ol className="mt-8 border-b border-subtle">
+            {agenda.map((step, index) => (
+              <li
+                key={step}
+                className="grid grid-cols-[2.5rem_1fr] border-t border-subtle py-5 text-lg leading-relaxed"
+              >
+                <span className="font-display text-text-tertiary tabular-nums">{index + 1}</span>
+                <span className="text-text-primary">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {workshop.description && (
         <p className="text-lg leading-relaxed whitespace-pre-line text-text-secondary">
           {workshop.description}
@@ -116,6 +142,34 @@ export function WorkshopAbout({ workshop, t }: { workshop: WorkshopDetail; t: TF
         </section>
       ))}
     </>
+  );
+}
+
+/* ────────────────────── Something to do at once ────────────────────── */
+
+export function WorkshopTry({ workshop, t }: { workshop: WorkshopDetail; t: TFunc }) {
+  if (!workshop.try_prompt) return null;
+  return (
+    <section className="bg-surface-inset">
+      <div className="ui-public-column grid gap-10 py-20 sm:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+        <div>
+          <h2 className="ui-public-display-md">{t('try.title')}</h2>
+          <p className="ui-public-section-lede mt-4">{t('try.lede')}</p>
+        </div>
+        <div className="card-shell p-6 sm:p-8">
+          <p className="text-lg leading-relaxed whitespace-pre-line text-text-primary">
+            {workshop.try_prompt}
+          </p>
+          <div className="mt-6">
+            <CopyButton
+              value={workshop.try_prompt}
+              label={t('try.copy')}
+              copiedLabel={t('try.copied')}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

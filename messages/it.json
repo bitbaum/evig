@@ -4052,7 +4052,9 @@
       "successDashboard": "Trovi i dettagli nella tua dashboard.",
       "invoiceNumber": "Numero fattura: {number}",
       "dashboardLink": "Vai alla dashboard",
-      "loginRequired": "Accesso richiesto"
+      "loginRequired": "Accesso richiesto",
+      "agenda": "Come si svolge",
+      "takeaway": "Che cosa porti a casa"
     },
     "propose": {
       "meta": {
@@ -4285,6 +4287,12 @@
       "weekday": "Di giorno in settimana",
       "note": "Cosa vorresti saper fare",
       "notePlaceholder": "Per esempio: scrivere offerte più in fretta senza che sembrino fatte dall’IA."
+    },
+    "try": {
+      "title": "Provalo subito",
+      "lede": "Copia questo testo in un’IA a tua scelta e completa le parentesi. Così hai un assaggio di quello che faremo.",
+      "copy": "Copia",
+      "copied": "Copiato"
     }
   },
   "donate": {
@@ -8690,7 +8698,7 @@
         "machine": {
           "title": "L’IA ne fa già gran parte",
           "body": "Lasciale scrivere la bozza e controllala. Il tempo che guadagni è il tuo vantaggio, se cominci presto.",
-          "cta": "Il tuo mestiere cambia"
+          "cta": "L’IA nel tuo mestiere"
         },
         "both": {
           "title": "Funziona meglio insieme",
@@ -8735,15 +8743,15 @@
       "truth": {
         "title": "Cosa è ancora vero?",
         "happening": "Voci, volti e lettere si falsificano in pochi secondi. Le truffe diventano più personali e si crede meno anche a ciò che è vero.",
-        "today": "Prepariamo una serata in cui esamini dei falsi e concordi con la tua famiglia qualche regola semplice.",
-        "cta": "Vero o falso?",
+        "today": "Nel workshop «L’IA nel tuo mestiere» ci esercitiamo a controllare i risultati invece di crederci. Una serata sui falsi la faremo quando abbastanza persone la vorranno.",
+        "cta": "L’IA nel tuo mestiere",
         "missing": "Nessun programma riconosce con certezza ogni falso. Nemmeno il nostro."
       },
       "self": {
         "title": "Penso ancora con la mia testa?",
         "happening": "L’IA risponde in fretta e sembra sicura, anche quando sbaglia. Chi le lascia fare tutto disimpara a verificare. Chi le racconta tutto dà via molto di sé.",
         "today": "Mostriamo come l’IA aiuta a pensare invece di farlo al posto tuo, e come funziona senza che i tuoi dati escano di casa.",
-        "cta": "L’IA sul proprio computer",
+        "cta": "Il tuo computer con IA",
         "missing": "Per bambini e scuole non abbiamo ancora un’offerta nostra. Se vuoi costruirla con noi, scrivici."
       },
       "robots": {

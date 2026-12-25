@@ -1,6 +1,6 @@
 {
   "description": "Known i18n hardcoded-string violations. Audit fails on regressions only. Run scripts/i18n-hardcoded-audit.mjs --update-baseline to refresh after intentional fixes.",
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-25",
   "source": [
     {
       "file": "src/app/[locale]/karriere/CareersListClient.tsx",
@@ -959,7 +959,7 @@
     },
     {
       "file": "src/app/admin/workshops/page.tsx",
-      "line": 45,
+      "line": 56,
       "snippet": "Nächster Termin"
     },
     {
@@ -3619,22 +3619,27 @@
     },
     {
       "file": "src/components/admin/workshops/WorkshopForm.tsx",
-      "line": 162,
+      "line": 175,
       "snippet": "Zurück zu den Workshops"
     },
     {
       "file": "src/components/admin/workshops/WorkshopForm.tsx",
-      "line": 169,
+      "line": 183,
       "snippet": "Sag in einem Satz, was du anbieten willst. Zum Beispiel: Ein Abend, an dem Elter…"
     },
     {
       "file": "src/components/admin/workshops/WorkshopForm.tsx",
-      "line": 206,
+      "line": 208,
+      "snippet": "So läuft es ab"
+    },
+    {
+      "file": "src/components/admin/workshops/WorkshopForm.tsx",
+      "line": 244,
       "snippet": "Für wen"
     },
     {
       "file": "src/components/admin/workshops/WorkshopForm.tsx",
-      "line": 218,
+      "line": 256,
       "snippet": "Plätze"
     },
     {
@@ -4796,11 +4801,6 @@
       "file": "src/config/hirn/page-contexts.ts",
       "line": 127,
       "snippet": "Wie wähle ich den richtigen Techniker?"
-    },
-    {
-      "file": "src/config/hirn/page-contexts.ts",
-      "line": 152,
-      "snippet": "Die Nutzerin schaut sich das Workshop-Angebot an: Linux-Grundlagen, Reparatur-Wo…"
     },
     {
       "file": "src/config/hirn/page-contexts.ts",
@@ -8359,142 +8359,142 @@
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 328,
+      "line": 331,
       "snippet": "Benötigte Materialien"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 345,
+      "line": 348,
       "snippet": "Ergänze 2-3 weitere konkrete, messbare Lernziele."
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 349,
+      "line": 352,
       "snippet": "Schlage sinnvolle Voraussetzungen und benötigte Materialien vor."
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 381,
+      "line": 384,
       "snippet": "Kurzbeschreibung (1-2 Sätze)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 384,
+      "line": 387,
       "snippet": "Ausführliche Beschreibung für die Service-Seite (3-5 Sätze)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 411,
+      "line": 414,
       "snippet": "Ergänze 2-3 weitere überzeugende Features/Vorteile."
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 442,
+      "line": 445,
       "snippet": "Schritt-für-Schritt Anleitung zur Erledigung"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 444,
+      "line": 447,
       "snippet": "Priorität: low, normal, high, urgent"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 445,
+      "line": 448,
       "snippet": "Geschätzte Dauer in Minuten (Zahl)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 453,
+      "line": 456,
       "snippet": "Zeitschätzung"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 455,
+      "line": 458,
       "snippet": "Schätze den realistischen Zeitaufwand für diese Aufgabe. Berücksichtige, dass Fr…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 460,
+      "line": 463,
       "snippet": "Teile die Aufgabe in 3-5 konkrete, umsetzbare Schritte auf. Jeder Schritt sollte…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 544,
+      "line": 547,
       "snippet": "Fülle die aktuelle Woche mit dem Arbeitsplan (schedule_days) als normale Arbeits…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 551,
+      "line": 554,
       "snippet": "Heute früher gegangen"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 552,
+      "line": 555,
       "snippet": "Ich bin heute zwei Stunden früher gegangen. Passe den heutigen Tag an."
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 591,
+      "line": 594,
       "snippet": "Ausführliche Beschreibung mit Kontext, Hintergrund und was zur Entscheidung steh…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 601,
+      "line": 604,
       "snippet": "1-2 Sätze Begründung auf Schweizer Deutsch, warum diese Einstellungen passen"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 622,
+      "line": 625,
       "snippet": "Erstelle eine ausgewogene Pro/Contra-Analyse für den Vorschlag. Berücksichtige: …"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 627,
+      "line": 630,
       "snippet": "Überprüfe und verbessere die Abstimmungsoptionen: Sind sie klar formuliert, präz…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 630,
+      "line": 633,
       "snippet": "Fragestellung schärfen"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 632,
+      "line": 635,
       "snippet": "Überprüfe ob die Fragestellung präzise und eindeutig ist. Formuliere Titel und B…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 637,
+      "line": 640,
       "snippet": "Schlage 3-4 Diskussionsfragen vor, die das Team vor der Abstimmung klären sollte…"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 666,
+      "line": 669,
       "snippet": "Artikel-Entwurf in Markdown (mindestens 200 Wörter)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 716,
+      "line": 719,
       "snippet": "Ausführliche deutsche Produktbeschreibung für Schweizer Markt (2-3 Sätze)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 717,
+      "line": 720,
       "snippet": "geschätzter Preis in CHF für gebrauchtes Gerät in gutem Zustand (nur Zahl)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 718,
+      "line": 721,
       "snippet": "Kategorie (Laptops, Desktop PCs, Monitore, Zubehör, Server, Netzwerk, Software)"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 723,
+      "line": 726,
       "snippet": "SSD/HDD Kapazität"
     },
     {
       "file": "src/lib/ai/config/prompts/index.ts",
-      "line": 724,
+      "line": 727,
       "snippet": "Bildschirmgrösse und Auflösung"
     },
     {

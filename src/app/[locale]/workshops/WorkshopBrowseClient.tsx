@@ -25,6 +25,8 @@ const MEANWHILE = [
 
 const PLACES = ['online', 'zurich', 'yours'] as const;
 const PROGRAMME = 'programme';
+/** A filter over fewer than this is only in the way. */
+const FILTER_FROM = 7;
 
 const nextDateOf = (workshop: WorkshopWithInstances) =>
   (workshop.instances ?? []).find(
@@ -32,17 +34,15 @@ const nextDateOf = (workshop: WorkshopWithInstances) =>
       status === WORKSHOP_INSTANCE_STATUS.SCHEDULED && new Date(start_date) > new Date(),
   );
 
-/** What has a date comes first, soonest first; the rest in the order of the topics. */
+/** What has a date comes first, soonest first; the rest as the team has ordered it. */
 function inOrder(workshops: WorkshopWithInstances[]) {
-  const topic = ({ category }: WorkshopWithInstances) =>
-    WORKSHOP_CATEGORIES.findIndex(({ id }) => id === normalizeCategoryId(category));
   const when = (workshop: WorkshopWithInstances) => {
     const next = nextDateOf(workshop);
     return next ? Date.parse(next.start_date) : Infinity;
   };
   return workshops.toSorted((a, b) => {
     const [first, second] = [when(a), when(b)];
-    return first === second ? topic(a) - topic(b) : first - second;
+    return first === second ? 0 : first - second;
   });
 }
 
@@ -81,7 +81,7 @@ export default function WorkshopBrowseClient({
           {workshops.length > 0 ? t('programme.lede') : t('browse.emptyAll.subtitle')}
         </p>
 
-        {topics.length > 1 && (
+        {workshops.length >= FILTER_FROM && topics.length > 1 && (
           <div
             role="group"
             aria-label={t('browse.filterCategory')}
@@ -131,6 +131,12 @@ export default function WorkshopBrowseClient({
                     <p className="mt-3 text-lg leading-relaxed text-text-secondary">
                       {workshop.description}
                     </p>
+                    {workshop.takeaway && (
+                      <p className="mt-4 leading-relaxed text-text-primary">
+                        <span className="text-text-tertiary">{t('detail.takeaway')}: </span>
+                        {workshop.takeaway}
+                      </p>
+                    )}
                   </div>
                   <div className="md:pt-2 md:text-right">
                     <p className="font-medium text-text-primary">
