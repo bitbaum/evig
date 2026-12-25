@@ -959,7 +959,7 @@
     },
     {
       "file": "src/app/admin/workshops/page.tsx",
-      "line": 56,
+      "line": 57,
       "snippet": "Nächster Termin"
     },
     {
@@ -3616,6 +3616,26 @@
       "file": "src/components/admin/users/UserTableRow.tsx",
       "line": 234,
       "snippet": "Benutzer löschen"
+    },
+    {
+      "file": "src/components/admin/workshops/TranslateButton.tsx",
+      "line": 21,
+      "snippet": "Übersetzt."
+    },
+    {
+      "file": "src/components/admin/workshops/TranslateButton.tsx",
+      "line": 22,
+      "snippet": "${left} Sprachen fehlen noch. Versuch es später nochmals."
+    },
+    {
+      "file": "src/components/admin/workshops/TranslateButton.tsx",
+      "line": 34,
+      "snippet": "Übersetzt …"
+    },
+    {
+      "file": "src/components/admin/workshops/TranslateButton.tsx",
+      "line": 34,
+      "snippet": "Übersetzen"
     },
     {
       "file": "src/components/admin/workshops/WorkshopForm.tsx",

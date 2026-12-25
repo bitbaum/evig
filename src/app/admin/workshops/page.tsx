@@ -20,7 +20,6 @@ import { TranslateButton } from '@/components/admin/workshops/TranslateButton';
 import { ADMIN_CONTENT } from '@/config/admin-content';
 import { formatPriceCents } from '@/config/marketplace';
 import { ROUTES } from '@/config/routes';
-import { WORKSHOP_CATEGORIES, normalizeCategoryId } from '@/config/workshops';
 import { requireSection } from '@/lib/admin/guards';
 import { adminStatus } from '@/lib/admin-ui';
 import { formatDateTimeWithWeekday } from '@/lib/date-formats';
@@ -32,16 +31,11 @@ export const metadata: Metadata = { title: 'Workshops' };
 type Row = Awaited<ReturnType<typeof listWorkshopsForAdmin>>[number];
 
 const VISIBILITY = {
-  visible: { label: 'Auf der Website', color: adminStatus.success },
+  visible: { label: 'Sichtbar', color: adminStatus.success },
   hidden: { label: 'Versteckt', color: adminStatus.neutral },
 };
 const ICON_LINK =
   'inline-flex size-11 items-center justify-center rounded-md hover:bg-surface-raised';
-
-const categoryName = (value: string | null) => {
-  const id = normalizeCategoryId(value);
-  return WORKSHOP_CATEGORIES.find((category) => category.id === id)?.name ?? value ?? '-';
-};
 
 const COLUMNS: AdminTableColumn<Row>[] = [
   {
@@ -52,7 +46,6 @@ const COLUMNS: AdminTableColumn<Row>[] = [
       </Link>
     ),
   },
-  { header: 'Thema', cell: (row) => categoryName(row.category) },
   {
     header: 'Nächster Termin',
     cell: (row) => (row.nextDate ? formatDateTimeWithWeekday(row.nextDate) : 'Noch keiner'),
@@ -76,11 +69,11 @@ const COLUMNS: AdminTableColumn<Row>[] = [
     cell: (row) => (row.priceCents === null ? 'Noch offen' : formatPriceCents(row.priceCents)),
   },
   {
-    header: 'Sichtbar',
+    header: 'Website',
     cell: (row) => (
       <form
         action={setVisible.bind(null, row.id, !row.isActive)}
-        className="flex flex-wrap items-center justify-end gap-2 md:justify-start"
+        className="flex items-center justify-end gap-1 md:justify-start"
       >
         <AdminStatusBadge status={row.isActive ? 'visible' : 'hidden'} config={VISIBILITY} />
         <AdminButton type="submit" variant="ghost" className="min-h-11">
