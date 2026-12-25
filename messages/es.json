@@ -4052,7 +4052,9 @@
       "successDashboard": "Encuentra los detalles en tu panel.",
       "invoiceNumber": "Número de factura: {number}",
       "dashboardLink": "Ir al panel",
-      "loginRequired": "Inicio de sesión requerido"
+      "loginRequired": "Inicio de sesión requerido",
+      "agenda": "Cómo se desarrolla",
+      "takeaway": "Lo que te llevas"
     },
     "propose": {
       "meta": {
@@ -4285,6 +4287,12 @@
       "weekday": "De día, entre semana",
       "note": "Lo que te gustaría saber hacer",
       "notePlaceholder": "Por ejemplo: escribir ofertas más rápido sin que suenen a IA."
+    },
+    "try": {
+      "title": "Pruébalo ahora",
+      "lede": "Copia esto en la IA que prefieras y completa los corchetes. Así ves de antemano de qué va.",
+      "copy": "Copiar",
+      "copied": "Copiado"
     }
   },
   "donate": {
@@ -8690,7 +8698,7 @@
         "machine": {
           "title": "La IA ya hace la mayor parte",
           "body": "Deja que escriba el borrador y revísalo. El tiempo que ganas es tu ventaja si empiezas pronto.",
-          "cta": "Tu oficio cambia"
+          "cta": "La IA en tu oficio"
         },
         "both": {
           "title": "Mejor juntos",
@@ -8735,15 +8743,15 @@
       "truth": {
         "title": "¿Qué es todavía real?",
         "happening": "Voces, caras y cartas se falsifican en segundos. El fraude se vuelve más personal y también se cree menos lo auténtico.",
-        "today": "Preparamos una tarde en la que examinas falsificaciones y acuerdas unas reglas sencillas con tu familia.",
-        "cta": "¿Real o falso?",
+        "today": "En el taller «La IA en tu oficio» practicamos cómo comprobar los resultados en lugar de creerlos. Haremos una tarde sobre falsificaciones cuando haya suficientes personas interesadas.",
+        "cta": "La IA en tu oficio",
         "missing": "Ningún programa reconoce con seguridad todas las falsificaciones. El nuestro tampoco."
       },
       "self": {
         "title": "¿Sigo pensando por mí mismo?",
         "happening": "La IA responde rápido y suena segura, incluso cuando se equivoca. Quien se lo deja todo olvida cómo comprobar. Quien se lo cuenta todo entrega mucho de sí.",
         "today": "Mostramos cómo la IA ayuda a pensar en lugar de hacerlo por ti, y cómo funciona sin que tus datos salgan de casa.",
-        "cta": "La IA en tu propio ordenador",
+        "cta": "Tu propio ordenador con IA",
         "missing": "Todavía no tenemos una oferta propia para niños y escuelas. Si quieres crearla con nosotros, escríbenos."
       },
       "robots": {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { GraduationCap, Loader2, Plus, Save, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -49,6 +49,9 @@ function initialFields(workshop?: Workshop) {
     price: priceKind(workshop?.priceCents),
     amount: workshop?.priceCents ? String(workshop.priceCents / 100) : '',
     objectives: (workshop?.learningObjectives ?? []).join('\n'),
+    agenda: (workshop?.agenda ?? []).join('\n'),
+    takeaway: workshop?.takeaway ?? '',
+    tryPrompt: workshop?.tryPrompt ?? '',
     targetAudience: workshop?.targetAudience ?? '',
     prerequisites: workshop?.prerequisites ?? '',
     materialsRequired: workshop?.materialsRequired ?? '',
@@ -57,6 +60,12 @@ function initialFields(workshop?: Workshop) {
 
 type Fields = ReturnType<typeof initialFields>;
 
+const toLines = (text: string) =>
+  text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+
 /** What the assistant answers, read into the form's own fields. */
 function fromAssistant(data: Record<string, unknown>): Partial<Fields> {
   const filled: Partial<Fields> = {};
@@ -64,6 +73,8 @@ function fromAssistant(data: Record<string, unknown>): Partial<Fields> {
     'title',
     'shortDescription',
     'description',
+    'takeaway',
+    'tryPrompt',
     'targetAudience',
     'prerequisites',
     'materialsRequired',
@@ -79,6 +90,7 @@ function fromAssistant(data: Record<string, unknown>): Partial<Fields> {
   if (Array.isArray(data.learningObjectives)) {
     filled.objectives = data.learningObjectives.map(String).join('\n');
   }
+  if (Array.isArray(data.agenda)) filled.agenda = data.agenda.map(String).join('\n');
   return filled;
 }
 
@@ -90,11 +102,14 @@ export function WorkshopForm({
   workshop,
   dates = [],
   copy = false,
+  children,
 }: {
   workshop?: Workshop;
   dates?: ExistingDate[];
   /** Start a new workshop from these fields instead of changing this one. */
   copy?: boolean;
+  /** Stands above the form. */
+  children?: ReactNode;
 }) {
   const router = useRouter();
   const [fields, setFields] = useState(() => initialFields(workshop));
@@ -121,7 +136,7 @@ export function WorkshopForm({
     }
     setSaving(true);
     setError('');
-    const { hours, maxParticipants, price, amount, objectives, ...texts } = fields;
+    const { hours, maxParticipants, price, amount, objectives, agenda, ...texts } = fields;
     const result = await apiFetch<{ id: string }>(
       editing && workshop ? `/api/admin/workshops/${workshop.id}` : '/api/admin/workshops',
       {
@@ -131,10 +146,8 @@ export function WorkshopForm({
           durationMinutes: Math.round(Number(hours) * 60),
           maxParticipants: Number(maxParticipants),
           priceCents: { open: null, free: 0, paid: Math.round(Number(amount) * 100) }[price],
-          learningObjectives: objectives
-            .split('\n')
-            .map((line) => line.trim())
-            .filter(Boolean),
+          learningObjectives: toLines(objectives),
+          agenda: toLines(agenda),
           isActive,
           dates: newDates.map((date) => ({
             ...date,
@@ -161,6 +174,7 @@ export function WorkshopForm({
       iconColor="green"
       backButton={{ href: ROUTES.admin.workshops, label: 'Zurück zu den Workshops' }}
     >
+      {children}
       <form onSubmit={save} className="max-w-3xl space-y-5">
         <AIFormAssist
           formType="workshop"
@@ -189,6 +203,30 @@ export function WorkshopForm({
             hint="Eine Zeile pro Punkt."
           >
             <Textarea {...bind('objectives')} rows={4} />
+          </FormField>
+          <FormField
+            label="So läuft es ab"
+            htmlFor="workshop-agenda"
+            hint="Eine Zeile pro Schritt, in der richtigen Reihenfolge."
+          >
+            <Textarea {...bind('agenda')} rows={4} />
+          </FormField>
+          <FormField
+            label="Das nimmt man mit"
+            htmlFor="workshop-takeaway"
+            hint="Etwas Greifbares, in einem Satz."
+          >
+            <Textarea {...bind('takeaway')} rows={2} maxLength={500} />
+          </FormField>
+          <FormField label="Bitte mitbringen" htmlFor="workshop-materialsRequired">
+            <Textarea {...bind('materialsRequired')} rows={2} maxLength={1000} />
+          </FormField>
+          <FormField
+            label="Zum Ausprobieren"
+            htmlFor="workshop-tryPrompt"
+            hint="Ein Text, den man zu Hause in eine KI kopiert. Eigene Angaben in [Klammern]."
+          >
+            <Textarea {...bind('tryPrompt')} rows={4} maxLength={2000} />
           </FormField>
           <FormField label="Mehr dazu" htmlFor="workshop-description">
             <Textarea {...bind('description')} rows={5} />
@@ -329,7 +367,7 @@ export function WorkshopForm({
 
         <details className={adminSurface.card}>
           <summary className="cursor-pointer p-5 font-semibold text-text-primary sm:p-6">
-            Zielgruppe, Voraussetzungen, Mitbringen
+            Zielgruppe und Voraussetzungen
           </summary>
           <div className="space-y-5 px-5 pb-5 sm:px-6 sm:pb-6">
             <FormField label="Zielgruppe" htmlFor="workshop-targetAudience">
@@ -337,9 +375,6 @@ export function WorkshopForm({
             </FormField>
             <FormField label="Voraussetzungen" htmlFor="workshop-prerequisites">
               <Textarea {...bind('prerequisites')} rows={2} />
-            </FormField>
-            <FormField label="Bitte mitbringen" htmlFor="workshop-materialsRequired">
-              <Textarea {...bind('materialsRequired')} rows={2} />
             </FormField>
           </div>
         </details>
@@ -350,6 +385,10 @@ export function WorkshopForm({
           </p>
         )}
 
+        <p className="text-sm text-text-secondary">
+          Schreib auf Deutsch. In der Liste übersetzt die KI den Rest mit einem Klick auf
+          «Übersetzen».
+        </p>
         <div className="flex flex-wrap items-center gap-5">
           <Button type="submit" variant="primary" className="min-h-11 gap-2" disabled={saving}>
             {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}

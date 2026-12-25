@@ -3,7 +3,7 @@ import { ORG } from '@/config/org';
 import { getTranslations } from 'next-intl/server';
 import { db } from '@/db';
 import { workshops, workshopInstances, workshopRegistrations } from '@/db/schema';
-import { eq, desc, asc, inArray, sql, and } from 'drizzle-orm';
+import { eq, asc, inArray, sql, and } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { auth } from '@/auth';
 import WorkshopBrowseClient from './WorkshopBrowseClient';
@@ -54,6 +54,8 @@ async function getWorkshopsWithInstances(locale: string): Promise<WorkshopWithIn
         short_description: workshops.shortDescription,
         short_description_i18n: workshops.shortDescriptionI18n,
         duration_i18n: workshops.durationI18n,
+        takeaway: workshops.takeaway,
+        details_i18n: workshops.detailsI18n,
         max_participants: workshops.maxParticipants,
         price_cents: workshops.priceCents,
         is_active: workshops.isActive,
@@ -62,7 +64,7 @@ async function getWorkshopsWithInstances(locale: string): Promise<WorkshopWithIn
       })
       .from(workshops)
       .where(eq(workshops.isActive, true))
-      .orderBy(desc(workshops.createdAt));
+      .orderBy(sql`${workshops.position} ASC NULLS LAST`, asc(workshops.title));
 
     if (workshopRows.length === 0) return [];
 
@@ -139,6 +141,7 @@ async function getWorkshopsWithInstances(locale: string): Promise<WorkshopWithIn
       description:
         pickI18n(w.short_description, w.short_description_i18n, locale) ??
         pickI18n(w.description, w.description_i18n, locale),
+      takeaway: w.details_i18n?.[locale]?.takeaway ?? w.takeaway,
       category: w.category,
       duration:
         pickI18n(w.duration, w.duration_i18n, locale) ?? formatDuration(w.duration_minutes, locale),

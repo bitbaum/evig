@@ -1,35 +1,41 @@
 import type { Metadata } from 'next';
-import { Calendar, Copy, Edit, Eye, GraduationCap, Inbox, Plus } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUp,
+  Calendar,
+  Copy,
+  Edit,
+  Eye,
+  GraduationCap,
+  Inbox,
+  Plus,
+} from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { AdminButton } from '@/components/admin/AdminButton';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import { AdminStatusBadge } from '@/components/admin/AdminStatusBadge';
 import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable';
+import { TranslateButton } from '@/components/admin/workshops/TranslateButton';
 import { ADMIN_CONTENT } from '@/config/admin-content';
 import { formatPriceCents } from '@/config/marketplace';
 import { ROUTES } from '@/config/routes';
-import { WORKSHOP_CATEGORIES, normalizeCategoryId } from '@/config/workshops';
 import { requireSection } from '@/lib/admin/guards';
 import { adminStatus } from '@/lib/admin-ui';
 import { formatDateTimeWithWeekday } from '@/lib/date-formats';
 import { listWorkshopsForAdmin } from '@/lib/services/workshops';
+import { move, setVisible } from './actions';
 
 export const metadata: Metadata = { title: 'Workshops' };
 
 type Row = Awaited<ReturnType<typeof listWorkshopsForAdmin>>[number];
 
 const VISIBILITY = {
-  visible: { label: 'Auf der Website', color: adminStatus.success },
+  visible: { label: 'Sichtbar', color: adminStatus.success },
   hidden: { label: 'Versteckt', color: adminStatus.neutral },
 };
 const ICON_LINK =
   'inline-flex size-11 items-center justify-center rounded-md hover:bg-surface-raised';
-
-const categoryName = (value: string | null) => {
-  const id = normalizeCategoryId(value);
-  return WORKSHOP_CATEGORIES.find((category) => category.id === id)?.name ?? value ?? '-';
-};
 
 const COLUMNS: AdminTableColumn<Row>[] = [
   {
@@ -40,25 +46,65 @@ const COLUMNS: AdminTableColumn<Row>[] = [
       </Link>
     ),
   },
-  { header: 'Thema', cell: (row) => categoryName(row.category) },
   {
     header: 'Nächster Termin',
     cell: (row) => (row.nextDate ? formatDateTimeWithWeekday(row.nextDate) : 'Noch keiner'),
+  },
+  {
+    header: 'Interessiert',
+    cell: (row) =>
+      row.interested > 0 ? (
+        <Link
+          href={`${ROUTES.admin.workshop(row.id)}#interessierte`}
+          className="font-medium text-action hover:underline"
+        >
+          {row.interested}
+        </Link>
+      ) : (
+        '0'
+      ),
   },
   {
     header: 'Preis',
     cell: (row) => (row.priceCents === null ? 'Noch offen' : formatPriceCents(row.priceCents)),
   },
   {
-    header: 'Sichtbar',
+    header: 'Website',
     cell: (row) => (
-      <AdminStatusBadge status={row.isActive ? 'visible' : 'hidden'} config={VISIBILITY} />
+      <form
+        action={setVisible.bind(null, row.id, !row.isActive)}
+        className="flex items-center justify-end gap-1 md:justify-start"
+      >
+        <AdminStatusBadge status={row.isActive ? 'visible' : 'hidden'} config={VISIBILITY} />
+        <AdminButton type="submit" variant="ghost" className="min-h-11">
+          {row.isActive ? 'Verstecken' : 'Zeigen'}
+        </AdminButton>
+      </form>
     ),
+  },
+  {
+    header: 'Sprachen',
+    cell: (row) =>
+      row.untranslated > 0 ? <TranslateButton id={row.id} missing={row.untranslated} /> : 'Alle',
   },
   {
     header: 'Aktionen',
     cell: (row) => (
-      <div className="flex justify-end md:justify-start">
+      <div className="flex flex-wrap justify-end md:flex-nowrap md:justify-start">
+        {row.isActive && (
+          <>
+            <form action={move.bind(null, row.id, -1)}>
+              <AdminButton type="submit" variant="icon" className="size-11" title="Nach oben">
+                <ArrowUp className="size-4" />
+              </AdminButton>
+            </form>
+            <form action={move.bind(null, row.id, 1)}>
+              <AdminButton type="submit" variant="icon" className="size-11" title="Nach unten">
+                <ArrowDown className="size-4" />
+              </AdminButton>
+            </form>
+          </>
+        )}
         <Link href={ROUTES.admin.workshop(row.id)} className={ICON_LINK} title="Bearbeiten">
           <Edit className="size-4" />
         </Link>

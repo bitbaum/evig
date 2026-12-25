@@ -1950,7 +1950,9 @@
       "successRegistered": "You are registered for this workshop.",
       "successDashboard": "See details in your dashboard.",
       "invoiceNumber": "Invoice number: {number}",
-      "dashboardLink": "Go to dashboard"
+      "dashboardLink": "Go to dashboard",
+      "agenda": "How it goes",
+      "takeaway": "What you take home"
     },
     "propose": {
       "meta": {
@@ -2169,6 +2171,12 @@
       "weekday": "On a weekday",
       "note": "What you’d like to be able to do",
       "notePlaceholder": "For example: write quotes faster without them sounding like AI."
+    },
+    "try": {
+      "title": "Try it now",
+      "lede": "Copy this into an AI of your choice and fill in the brackets. It gives you a taste of what we do.",
+      "copy": "Copy",
+      "copied": "Copied"
     }
   },
   "about": {
@@ -8791,7 +8799,7 @@
         "machine": {
           "title": "AI already does most of it",
           "body": "Let it write the draft, then check it. The time you gain is your head start, if you begin early.",
-          "cta": "Your job is changing"
+          "cta": "AI in your job"
         },
         "both": {
           "title": "Works best together",
@@ -8836,15 +8844,15 @@
       "truth": {
         "title": "What is still real?",
         "happening": "Voices, faces and letters can be faked in seconds. Fraud gets more personal, and people believe the real thing less too.",
-        "today": "We are preparing an evening where you examine fakes and agree on a few simple rules with your family.",
-        "cta": "Real or fake?",
+        "today": "In the workshop “AI in your job” we practise checking results instead of believing them. We’ll run a separate evening on fakes once enough people want it.",
+        "cta": "AI in your job",
         "missing": "No program recognises every fake reliably. Ours wouldn’t either."
       },
       "self": {
         "title": "Do I still think for myself?",
         "happening": "AI answers fast and sounds sure, even when it is wrong. Leave everything to it and you forget how to check. Tell it everything and you give a lot of yourself away.",
         "today": "We show how AI can help you think instead of doing it for you, and how it runs without your data leaving the house.",
-        "cta": "AI on your own computer",
+        "cta": "Your own AI computer",
         "missing": "We don’t have anything of our own for children and schools yet. If you want to build it with us, write to us."
       },
       "robots": {

@@ -28,6 +28,29 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-13-0',
+    version: '0.13.0',
+    date: '2026-12-25',
+    title: {
+      de: 'Weniger Workshops, mehr in jedem',
+      en: 'Fewer workshops, more in each',
+    },
+    changes: [
+      {
+        de: 'Vier Workshops statt zehn: KI in deinem Beruf, deine erste App mit KI, dein eigener KI-Computer und Roboter steuern. Die anderen sind nur versteckt.',
+        en: 'Four workshops instead of ten: AI in your job, your first app with AI, your own AI computer, and controlling robots. The others are only hidden.',
+      },
+      {
+        de: 'Jeder Workshop zeigt den Ablauf und was du mitnimmst. Dazu gibt es etwas zum Ausprobieren, noch bevor du kommst.',
+        en: 'Every workshop shows how it goes and what you take home. There is also something to try before you come.',
+      },
+      {
+        de: 'Das Team ordnet das Programm selbst, zeigt oder versteckt Workshops mit einem Klick und sieht, wer kommen will. Geschrieben wird auf Deutsch, ein Klick übersetzt den Rest.',
+        en: 'The team arranges the programme itself, shows or hides workshops with one click and sees who wants to come. It writes in German and one click translates the rest.',
+      },
+    ],
+  },
+  {
     id: 'v0-12-0',
     version: '0.12.0',
     date: '2026-12-24',

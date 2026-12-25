@@ -30,6 +30,12 @@ export const WorkshopEditSchema = z
     /** Null: not decided yet. The page then says so instead of "free". */
     priceCents: z.int().min(0).max(1_000_000).nullable(),
     learningObjectives: z.array(z.string().trim().min(1).max(300)).max(12),
+    /** The steps of the day, in order. */
+    agenda: z.array(z.string().trim().min(1).max(300)).max(12).default([]),
+    /** What one leaves with, in a sentence. */
+    takeaway: text(500),
+    /** Something to paste into an AI at home, before deciding to come. */
+    tryPrompt: text(2000),
     targetAudience: text(1000),
     prerequisites: text(1000),
     materialsRequired: text(1000),

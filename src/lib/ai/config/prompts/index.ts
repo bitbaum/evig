@@ -323,6 +323,9 @@ Antworte NUR mit folgendem JSON:
   "level": "Level: beginner, intermediate, advanced, all",
   "durationHours": "Dauer in Stunden (Zahl)",
   "learningObjectives": ["Lernziel 1", "Lernziel 2", "Lernziel 3"],
+  "agenda": ["Schritt 1", "Schritt 2", "Schritt 3", "Schritt 4"],
+  "takeaway": "Was die Teilnehmenden fertig mitnehmen (ein Satz, etwas Greifbares)",
+  "tryPrompt": "Ein Text, den man zu Hause in eine KI kopiert, um das Thema vorab auszuprobieren. Eigene Angaben in [Klammern]. Leer, wenn es nicht passt.",
   "targetAudience": "Zielgruppe beschreiben",
   "prerequisites": "Voraussetzungen (leer wenn keine)",
   "materialsRequired": "Benötigte Materialien"

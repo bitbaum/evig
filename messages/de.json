@@ -1954,7 +1954,9 @@
       "successRegistered": "Du bist für diesen Workshop angemeldet.",
       "successDashboard": "Details findest du in deinem Dashboard.",
       "invoiceNumber": "Rechnungsnummer: {number}",
-      "dashboardLink": "Zum Dashboard"
+      "dashboardLink": "Zum Dashboard",
+      "agenda": "So läuft es ab",
+      "takeaway": "Das nimmst du mit"
     },
     "propose": {
       "meta": {
@@ -2173,6 +2175,12 @@
       "weekday": "Tagsüber unter der Woche",
       "note": "Was du danach können möchtest",
       "notePlaceholder": "Zum Beispiel: Offerten schneller schreiben, ohne dass sie nach KI klingen."
+    },
+    "try": {
+      "title": "Probier es gleich",
+      "lede": "Kopier das in eine KI deiner Wahl und füll die Klammern aus. So siehst du vorab, worum es geht.",
+      "copy": "Kopieren",
+      "copied": "Kopiert"
     }
   },
   "about": {
@@ -8820,7 +8828,7 @@
         "machine": {
           "title": "Macht KI schon weitgehend",
           "body": "Lass sie den Entwurf machen und prüfe ihn. Was du an Zeit gewinnst, ist dein Vorsprung, wenn du früh anfängst.",
-          "cta": "Dein Beruf verändert sich"
+          "cta": "KI in deinem Beruf"
         },
         "both": {
           "title": "Geht am besten zusammen",
@@ -8865,15 +8873,15 @@
       "truth": {
         "title": "Was ist noch echt?",
         "happening": "Stimmen, Gesichter und Briefe lassen sich in Sekunden fälschen. Betrug wird persönlicher, und auch dem Echten glaubt man weniger.",
-        "today": "Wir bereiten einen Abend vor, an dem du Fälschungen untersuchst und mit deiner Familie ein paar einfache Regeln abmachst.",
-        "cta": "Echt oder gefälscht?",
+        "today": "Im Workshop «KI in deinem Beruf» üben wir, Ergebnisse zu prüfen, statt ihnen zu glauben. Einen eigenen Abend über Fälschungen machen wir, wenn genug Leute ihn wollen.",
+        "cta": "KI in deinem Beruf",
         "missing": "Ein Programm, das jede Fälschung sicher erkennt, gibt es nicht. Auch bei uns nicht."
       },
       "self": {
         "title": "Denke ich noch selbst?",
         "happening": "KI antwortet schnell und klingt sicher, auch wenn sie sich irrt. Wer ihr alles überlässt, verlernt das Prüfen. Wer ihr alles erzählt, gibt viel von sich preis.",
         "today": "Wir zeigen, wie KI beim Denken hilft, statt es dir abzunehmen, und wie sie läuft, ohne dass deine Daten das Haus verlassen.",
-        "cta": "KI auf dem eigenen Computer",
+        "cta": "Dein eigener KI-Computer",
         "missing": "Für Kinder und Schulen haben wir noch kein eigenes Angebot. Willst du eines mit uns aufbauen, schreib uns."
       },
       "robots": {

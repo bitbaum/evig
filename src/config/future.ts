@@ -5,11 +5,9 @@ import { ROUTES } from '@/config/routes';
  * message files under `future.*`, paired by id.
  */
 
-/** Addresses of workshops this page sends people to (migration 150). */
+/** Workshops this page sends people to. One the team hides leads to the programme. */
 export const WORKSHOP_LINKS = {
   work: `${ROUTES.public.workshops}/ki-in-deinem-beruf`,
-  change: `${ROUTES.public.workshops}/dein-beruf-im-wandel`,
-  real: `${ROUTES.public.workshops}/echt-oder-gefaelscht`,
   own: `${ROUTES.public.workshops}/ki-auf-dem-eigenen-computer`,
   robots: `${ROUTES.public.workshops}/roboter-verstehen-und-steuern`,
 } as const;
@@ -32,7 +30,7 @@ export const QUESTIONS = [
   { id: 'work', href: ROUTES.public.workshops },
   { id: 'owners', href: ROUTES.public.builders },
   { id: 'access', href: ROUTES.public.access },
-  { id: 'truth', href: WORKSHOP_LINKS.real },
+  { id: 'truth', href: WORKSHOP_LINKS.work },
   { id: 'self', href: WORKSHOP_LINKS.own },
   { id: 'robots', href: '/services/ai-robotics' },
 ] as const;
@@ -45,7 +43,7 @@ export const WORK_ANCHOR = 'work';
  * assessment; look at it again whenever the page is touched.
  */
 export const OUTCOMES = [
-  { id: 'machine', href: WORKSHOP_LINKS.change },
+  { id: 'machine', href: WORKSHOP_LINKS.work },
   { id: 'both', href: WORKSHOP_LINKS.work },
   { id: 'person', href: WORKSHOP_LINKS.robots },
 ] as const;

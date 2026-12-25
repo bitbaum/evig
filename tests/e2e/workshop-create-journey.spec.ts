@@ -30,6 +30,8 @@ test.describe('Workshop creation journey', () => {
     await page.locator('#workshop-title').fill(title);
     await page.locator('#workshop-shortDescription').fill('Ein Satz für die Liste.');
     await page.locator('#workshop-objectives').fill('Etwas Neues können');
+    await page.locator('#workshop-agenda').fill('Ankommen\nAusprobieren');
+    await page.locator('#workshop-takeaway').fill('Etwas Fertiges.');
     await main.getByRole('button', { name: 'Speichern', exact: true }).click();
     await page.waitForURL(/\/admin\/workshops$/);
 
@@ -39,6 +41,8 @@ test.describe('Workshop creation journey', () => {
     await row.getByRole('link').first().click();
     await expect(main.getByRole('heading', { level: 1 })).toHaveText(title);
     await expect(main.getByText('Etwas Neues können')).toBeVisible();
+    await expect(main.getByText('Ausprobieren', { exact: true })).toBeVisible();
+    await expect(main.getByText('Etwas Fertiges.')).toBeVisible();
 
     // The same form changes it. A date without a price is refused.
     await page.goto('/admin/workshops');
@@ -58,13 +62,15 @@ test.describe('Workshop creation journey', () => {
     await expect(row).toContainText('Kostenlos');
     await expect(row).not.toContainText('Termin folgt');
 
-    // Tidy up the way the team would: hide it.
+    // One click in the list takes it off the website; its address then leads
+    // to the programme instead of an error.
+    const address = await row.getByRole('link').first().getAttribute('href');
     await page.goto('/admin/workshops');
-    await edit.click();
-    await main.getByLabel('Auf der Website zeigen').uncheck();
-    await main.getByRole('button', { name: 'Speichern', exact: true }).click();
-    await page.waitForURL(/\/admin\/workshops$/);
-    await page.goto('/workshops');
+    const line = main.getByRole('row').filter({ hasText: title });
+    await line.getByRole('button', { name: 'Verstecken' }).click();
+    await expect(line.getByRole('button', { name: 'Zeigen' })).toBeVisible({ timeout: 15_000 });
+    await page.goto(address ?? '');
+    await expect(page).toHaveURL(/\/workshops$/);
     await expect(row).toHaveCount(0);
   });
 });
