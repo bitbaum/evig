@@ -1,10 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-
-vi.mock('@/db', () => ({ db: {} }));
-vi.mock('@/lib/ai/providers', () => ({ callWithFallback: vi.fn(), extractJson: vi.fn() }));
-
+import { describe, expect, it } from 'vitest';
 import type { workshops } from '@/db/schema';
-import { missingTexts, usableTexts } from '../workshop-translate';
+import { missingTexts, usableTexts } from '../workshop-texts';
 
 const workshop = {
   title: 'KI im Alltag',

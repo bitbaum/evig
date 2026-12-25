@@ -45,8 +45,8 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
         en: 'Every workshop shows how it goes and what you take home. There is also something to try before you come.',
       },
       {
-        de: 'Das Team ordnet das Programm selbst, zeigt oder versteckt Workshops mit einem Klick und sieht, wer kommen will. Geschrieben wird auf Deutsch, den Rest übersetzt die KI.',
-        en: 'The team arranges the programme itself, shows or hides workshops with one click and sees who wants to come. It writes in German and AI translates the rest.',
+        de: 'Das Team ordnet das Programm selbst, zeigt oder versteckt Workshops mit einem Klick und sieht, wer kommen will. Geschrieben wird auf Deutsch, ein Klick übersetzt den Rest.',
+        en: 'The team arranges the programme itself, shows or hides workshops with one click and sees who wants to come. It writes in German and one click translates the rest.',
       },
     ],
   },

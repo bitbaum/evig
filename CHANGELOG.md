@@ -7,7 +7,7 @@ What changed on evig, newest first, in the words of someone using it. This file 
 - **Fewer workshops, more in each.**
 - Four workshops instead of ten: AI in your job, your first app with AI, your own AI computer, and controlling robots. The others are only hidden.
 - Every workshop shows how it goes and what you take home. There is also something to try before you come.
-- The team arranges the programme itself, shows or hides workshops with one click and sees who wants to come. It writes in German and AI translates the rest.
+- The team arranges the programme itself, shows or hides workshops with one click and sees who wants to come. It writes in German and one click translates the rest.
 
 ## [0.12.0] - 2026-12-24
 

@@ -386,7 +386,8 @@ export function WorkshopForm({
         )}
 
         <p className="text-sm text-text-secondary">
-          Schreib auf Deutsch. Die anderen sieben Sprachen übersetzt die KI nach dem Speichern.
+          Schreib auf Deutsch. In der Liste übersetzt die KI den Rest mit einem Klick auf
+          «Übersetzen».
         </p>
         <div className="flex flex-wrap items-center gap-5">
           <Button type="submit" variant="primary" className="min-h-11 gap-2" disabled={saving}>

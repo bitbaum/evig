@@ -6,6 +6,7 @@ import { ROUTES } from '@/config/routes';
 import { WORKSHOP_INSTANCE_STATUS, WORKSHOP_INTEREST } from '@/config/workshops';
 import type { WorkshopEditInput } from '@/lib/schemas/workshop-edit';
 import { generateSlug } from '@/lib/utils/slug';
+import { untranslatedLocales } from './workshop-texts';
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -89,7 +90,7 @@ function keptDetails(
 /**
  * Saves a workshop. Its address stays: it may already be in someone's mail.
  * A text that changed loses its translations, which would otherwise go on
- * saying the old thing in seven languages; workshop-translate.ts fills the gap.
+ * saying the old thing in seven languages; the team then has them translated.
  */
 export async function updateWorkshop(
   id: string,
@@ -211,8 +212,9 @@ export async function listWorkshopsForAdmin() {
     eq(workshopInstances.status, WORKSHOP_INSTANCE_STATUS.SCHEDULED),
     gt(workshopInstances.startDate, sql`now()`),
   );
-  return db
+  const rows = await db
     .select({
+      workshop: workshops,
       id: workshops.id,
       slug: workshops.slug,
       title: workshops.title,
@@ -230,4 +232,8 @@ export async function listWorkshopsForAdmin() {
     .leftJoin(workshopInstances, upcoming)
     .groupBy(workshops.id)
     .orderBy(desc(workshops.isActive), ...inProgrammeOrder);
+  return rows.map(({ workshop, ...row }) => ({
+    ...row,
+    untranslated: untranslatedLocales(workshop).length,
+  }));
 }

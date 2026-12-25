@@ -16,6 +16,7 @@ import { AdminButton } from '@/components/admin/AdminButton';
 import AdminPageWrapper from '@/components/admin/AdminPageWrapper';
 import { AdminStatusBadge } from '@/components/admin/AdminStatusBadge';
 import { AdminTable, type AdminTableColumn } from '@/components/admin/AdminTable';
+import { TranslateButton } from '@/components/admin/workshops/TranslateButton';
 import { ADMIN_CONTENT } from '@/config/admin-content';
 import { formatPriceCents } from '@/config/marketplace';
 import { ROUTES } from '@/config/routes';
@@ -87,6 +88,11 @@ const COLUMNS: AdminTableColumn<Row>[] = [
         </AdminButton>
       </form>
     ),
+  },
+  {
+    header: 'Sprachen',
+    cell: (row) =>
+      row.untranslated > 0 ? <TranslateButton id={row.id} missing={row.untranslated} /> : 'Alle',
   },
   {
     header: 'Aktionen',
