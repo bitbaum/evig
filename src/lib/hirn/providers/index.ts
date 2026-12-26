@@ -11,7 +11,7 @@ import { hirnProviderSettings } from '@/db/schema';
 import { eq, and, desc, isNull, sql } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { GroqProvider } from './groq';
-import { defaultSharedModel } from './shared-chat';
+import { defaultSharedModel, sharedProvider } from './shared-chat';
 import { OllamaProvider } from './ollama';
 import { OpenRouterProvider } from './openrouter';
 import { recordLLMFailure, recordLLMSuccess } from '../health';
@@ -177,7 +177,7 @@ export async function getDefaultChatProvider(userId?: string): Promise<AIProvide
 const CLOUD_PROVIDERS = {
   groq: {
     id: 'groq',
-    baseUrl: 'https://api.groq.com/openai/v1',
+    baseUrl: sharedProvider('groq').baseUrl,
     keyEnv: 'GROQ_API_KEY',
     // Free tier, stated per day. Estimated LOW on purpose: handing out shares
     // of capacity that turns out not to exist produces the exact wall the
@@ -187,7 +187,7 @@ const CLOUD_PROVIDERS = {
   },
   openrouter: {
     id: 'openrouter',
-    baseUrl: 'https://openrouter.ai/api/v1',
+    baseUrl: sharedProvider('openrouter').baseUrl,
     keyEnv: 'OPENROUTER_API_KEY',
     dailyTokens: 50_000,
     // Routed ids: `:free` is the difference between free routing and a charge.

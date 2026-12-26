@@ -4,7 +4,7 @@
  * WHY: the self-hosted faster-whisper service (SERVICE_URLS.TRANSCRIPTION) only
  * runs in local dev — it is NOT deployed on the prod box, so protocol/meeting
  * audio could not be transcribed on prod at all. Groq's hosted Whisper
- * (whisper-large-v3-turbo) needs only GROQ_API_KEY (already set in prod), is
+ * (through `@bitbaum/ai-kit`) needs only GROQ_API_KEY (already set in prod), is
  * fast/cheap/cross-browser, and is the same provider OrangeCat + Loki use.
  *
  * Strategy (mirrors Loki's hybrid): try Groq first; fall back to the local
@@ -13,12 +13,14 @@
  * voice next) — callers pass a Blob/File, get `{ text, provider, model }`.
  */
 
+import { speechChain, speechConfigured, transcribe } from '@bitbaum/ai-kit';
 import { SERVICE_URLS } from '@/config/services';
 import { logger } from '@/lib/logger';
 import { isFfmpegAvailable, segmentAudioForTranscription } from './segment-audio';
 
-const GROQ_TRANSCRIBE_URL = 'https://api.groq.com/openai/v1/audio/transcriptions';
-const GROQ_WHISPER_MODEL = 'whisper-large-v3-turbo';
+// One upload may be a 24 MB segment of a long meeting: give it time. The
+// shared package's default (30 s) is sized for a spoken sentence.
+const GROQ_TIMEOUT_MS = 120_000;
 // Groq caps uploads at ~25 MB; leave headroom. Bigger files are transcoded to
 // 16 kHz mono MP3 and split into segments (see segment-audio.ts), so long
 // meeting recordings work on prod without a self-hosted whisper service.
@@ -40,32 +42,27 @@ export class TranscriptionUnavailableError extends Error {
   }
 }
 
-/** Header values reject control chars / stray whitespace — trim defensively. */
-function sanitizeKey(key: string): string {
-  return key.replace(/[\s\x00-\x1f\x7f]+/g, '');
-}
-
-async function transcribeViaGroq(audio: Blob, language: string, filename: string): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY;
-  if (!apiKey) throw new Error('GROQ_API_KEY not set');
-
-  const form = new FormData();
-  form.append('file', audio, filename || 'audio.webm');
-  form.append('model', GROQ_WHISPER_MODEL);
-  form.append('response_format', 'json');
-  if (language) form.append('language', language);
-
-  const res = await fetch(GROQ_TRANSCRIBE_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${sanitizeKey(apiKey)}` },
-    body: form,
+/**
+ * Hosted Whisper through the shared AI package (`transcribe`, `speechChain`):
+ * the address, the models and their order, and the fallback from the fast
+ * model to the full one are the package's, the same in every product.
+ */
+async function transcribeViaGroq(
+  audio: Blob,
+  language: string,
+  filename: string,
+): Promise<{ text: string; model: string }> {
+  const result = await transcribe({
+    audio,
+    filename: filename || 'audio.webm',
+    language,
+    chain: speechChain(),
+    env: process.env,
+    app: 'EVIG',
+    feature: 'transcription',
+    timeoutMs: GROQ_TIMEOUT_MS,
   });
-  if (!res.ok) {
-    const detail = (await res.text().catch(() => '')).slice(0, 300);
-    throw new Error(`Groq ${res.status}: ${detail}`);
-  }
-  const data = (await res.json()) as { text?: string };
-  return (data.text ?? '').trim();
+  return { text: result.text.trim(), model: result.link.model };
 }
 
 /**
@@ -77,12 +74,15 @@ async function transcribeViaGroqChunked(
   audio: Blob,
   language: string,
   filename: string,
-): Promise<string> {
+): Promise<{ text: string; model: string }> {
   const segments = await segmentAudioForTranscription(audio, filename);
   const parts: string[] = [];
+  let model = '';
   for (const segment of segments) {
     const blob = new Blob([new Uint8Array(segment.data)], { type: 'audio/mpeg' });
-    const text = await transcribeViaGroq(blob, language, segment.name);
+    const heard = await transcribeViaGroq(blob, language, segment.name);
+    const text = heard.text;
+    model = heard.model;
     if (text) parts.push(text);
     logger.info('Transcribed audio segment', {
       segment: segment.name,
@@ -90,7 +90,7 @@ async function transcribeViaGroqChunked(
       chars: text.length,
     });
   }
-  return parts.join('\n').trim();
+  return { text: parts.join('\n').trim(), model };
 }
 
 async function transcribeViaLocal(audio: Blob, language: string, model?: string): Promise<string> {
@@ -120,7 +120,7 @@ export async function transcribeAudio(
 ): Promise<TranscribeResult> {
   const language = opts?.language ?? 'de';
   const filename = opts?.filename ?? 'audio.webm';
-  const hasGroqKey = Boolean(process.env.GROQ_API_KEY);
+  const hasGroqKey = speechConfigured(process.env);
   let groqTried = false;
 
   // 1. Groq Whisper — the prod path (no self-hosting required). Files above
@@ -130,16 +130,16 @@ export async function transcribeAudio(
     if (audio.size <= GROQ_MAX_BYTES) {
       groqTried = true;
       try {
-        const text = await transcribeViaGroq(audio, language, filename);
-        return { text, provider: 'groq', model: GROQ_WHISPER_MODEL };
+        const heard = await transcribeViaGroq(audio, language, filename);
+        return { text: heard.text, provider: 'groq', model: heard.model };
       } catch (error) {
         logger.warn('Groq transcription failed; falling back', { error: String(error) });
       }
     } else if (await isFfmpegAvailable()) {
       groqTried = true;
       try {
-        const text = await transcribeViaGroqChunked(audio, language, filename);
-        return { text, provider: 'groq', model: GROQ_WHISPER_MODEL };
+        const heard = await transcribeViaGroqChunked(audio, language, filename);
+        return { text: heard.text, provider: 'groq', model: heard.model };
       } catch (error) {
         logger.warn('Chunked Groq transcription failed; falling back', {
           audioBytes: audio.size,

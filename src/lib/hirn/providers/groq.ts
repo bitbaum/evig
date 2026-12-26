@@ -5,7 +5,7 @@
  * Note: Groq doesn't provide embeddings, so we use Ollama for that.
  */
 
-import { completeProvider, defaultSharedModel } from './shared-chat';
+import { completeProvider, defaultSharedModel, sharedProvider } from './shared-chat';
 import type {
   AIProvider,
   ChatCompletionOptions,
@@ -15,7 +15,8 @@ import type {
   ProviderConfig,
 } from './types';
 
-const GROQ_API_URL = 'https://api.groq.com/openai/v1';
+// The vendor's address has one home: the shared AI package.
+const GROQ_API_URL = sharedProvider('groq').baseUrl;
 const DEFAULT_MODEL = defaultSharedModel('groq');
 const AVAILABILITY_TIMEOUT_MS = 5_000;
 

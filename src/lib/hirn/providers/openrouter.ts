@@ -5,7 +5,7 @@
  * Uses OpenAI-compatible API format.
  */
 
-import { completeProvider } from './shared-chat';
+import { completeProvider, sharedProvider } from './shared-chat';
 import { APP_URL } from '@/config/urls';
 import { HIRN_OPENROUTER_FREE_MODEL } from '@/config/hirn/models';
 import { isFreeRoutedModel } from '../model-cost';
@@ -18,7 +18,8 @@ import type {
   ProviderConfig,
 } from './types';
 
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1';
+// The vendor's address has one home: the shared AI package.
+const OPENROUTER_API_URL = sharedProvider('openrouter').baseUrl;
 const configuredDefault = process.env.OPENROUTER_MODEL?.trim() || HIRN_OPENROUTER_FREE_MODEL;
 const DEFAULT_MODEL = isFreeRoutedModel(configuredDefault)
   ? configuredDefault
