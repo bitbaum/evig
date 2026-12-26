@@ -7,6 +7,7 @@ import { FormField } from '@/components/ui/form-field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { apiFetch } from '@/lib/api/client';
+import { NOTE_MAX, readRequestLink } from './request-link';
 
 type Option = { value: string; label: string };
 
@@ -53,7 +54,7 @@ export interface RequestQuestion {
  * A few choices, a few sentences and an email address. The answers arrive as
  * one message at /api/suggestions.
  *
- * A link can bring a choice along as `#<anchor>-<option value>`.
+ * A link can bring a choice and a written message along (`request-link.ts`).
  */
 export function RequestForm({
   anchor,
@@ -84,9 +85,12 @@ export function RequestForm({
 
   useEffect(() => {
     const read = () => {
-      const value = window.location.hash.replace(`#${anchor}-`, '');
+      const link = readRequestLink(window.location.hash, anchor);
+      if (!link) return;
+      const { value } = link;
       const question = questions.find(({ options }) => options.some((o) => o.value === value));
       if (!question) return;
+      if (link.note) setNote(link.note);
       setAnswers((current) => ({ ...current, [question.id]: value }));
       document.getElementById(anchor)?.scrollIntoView();
     };
@@ -146,8 +150,8 @@ export function RequestForm({
           value={note}
           onChange={(event) => setNote(event.target.value)}
           placeholder={notePlaceholder}
-          rows={4}
-          maxLength={4000}
+          rows={note.length > 200 ? 9 : 4}
+          maxLength={NOTE_MAX}
           required={!noteOptional}
         />
       </FormField>
