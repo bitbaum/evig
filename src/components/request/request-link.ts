@@ -10,8 +10,8 @@ export function readRequestLink(
   hash: string,
   anchor: string,
 ): { value: string; note: string | null } | null {
-  const [target = '', query = ''] = hash.split(/\?(.*)/s);
+  const [target = '', ...rest] = hash.split('?');
   if (!target.startsWith(`#${anchor}-`)) return null;
-  const note = new URLSearchParams(query).get('note')?.trim().slice(0, NOTE_MAX);
+  const note = new URLSearchParams(rest.join('?')).get('note')?.trim().slice(0, NOTE_MAX);
   return { value: target.slice(anchor.length + 2), note: note || null };
 }
