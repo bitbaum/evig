@@ -42,7 +42,10 @@ function mockFetchGroqOk(texts: string[]) {
     call += 1;
     return {
       ok: true,
+      status: 200,
+      headers: new Headers(),
       json: async () => ({ text }),
+      text: async () => JSON.stringify({ text }),
     } as unknown as Response;
   });
 }
