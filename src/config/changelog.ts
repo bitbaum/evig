@@ -28,6 +28,21 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-14-0',
+    version: '0.14.0',
+    date: '2026-12-26',
+    title: {
+      de: 'Dein Computer sagt, was er braucht',
+      en: 'Your computer says what it needs',
+    },
+    changes: [
+      {
+        de: 'Loki misst, ob deinem Computer Speicher, Platz oder ein frischer Akku fehlt. Ein Klick bringt die fertige Anfrage in unser Formular. Du liest sie, änderst sie und schickst sie selbst ab.',
+        en: 'Loki measures whether your computer lacks memory, space or a fresh battery. One click brings the finished request into our form. You read it, change it and send it yourself.',
+      },
+    ],
+  },
+  {
     id: 'v0-13-0',
     version: '0.13.0',
     date: '2026-12-25',

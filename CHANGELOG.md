@@ -2,6 +2,11 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.14.0] - 2026-12-26
+
+- **Your computer says what it needs.**
+- Loki measures whether your computer lacks memory, space or a fresh battery. One click brings the finished request into our form. You read it, change it and send it yourself.
+
 ## [0.13.0] - 2026-12-25
 
 - **Fewer workshops, more in each.**
