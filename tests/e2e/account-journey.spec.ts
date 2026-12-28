@@ -35,10 +35,12 @@ const NEW_LEGACY_PASSWORD = `synthetic reset password ${run}`;
 const EXPECT = {
   mail: Boolean(SINK),
   orangecat: Boolean(process.env.ORANGECAT_OAUTH_CLIENT_ID),
-  // AccountKit 0.24+ shows the shared sign-in only once its service publishes
-  // a provider (<SIGNIN_ISSUER>/api/providers). CI points at the real
-  // service, so the answer is read from it in beforeAll, as the app does.
-  signin: false,
+  // AccountKit shows the shared sign-in only once its service publishes a
+  // provider (<SIGNIN_ISSUER>/api/providers), and since 0.43 as one button for
+  // each provider published ("Weiter mit Google", "Weiter mit GitHub"), not
+  // one button naming them all. CI points at the real service, so the names
+  // are read from it in beforeAll, as the app does.
+  signin: [] as string[],
 };
 
 test.beforeAll(async () => {
@@ -48,10 +50,15 @@ test.beforeAll(async () => {
     const response = await fetch(`${issuer.replace(/\/$/, '')}/api/providers`, {
       signal: AbortSignal.timeout(10_000),
     });
-    const body = (await response.json()) as { providers?: unknown[] };
-    EXPECT.signin = response.ok && Array.isArray(body.providers) && body.providers.length > 0;
+    const body = (await response.json()) as { providers?: Array<{ label?: unknown } | null> };
+    const names =
+      response.ok && Array.isArray(body.providers) ? body.providers.map((p) => p?.label) : [];
+    // One unusable name and AccountKit shows none of them.
+    EXPECT.signin = names.every((name) => typeof name === 'string' && name.trim())
+      ? names.map((name) => String(name).trim())
+      : [];
   } catch {
-    EXPECT.signin = false;
+    EXPECT.signin = [];
   }
 });
 
@@ -105,7 +112,7 @@ const link = (route: string) => new RegExp(`https?://[^"'\\s<>]*${route}[^"'\\s<
 test('every way into an evig account works on AccountKit screens', async ({ page, browser }) => {
   test.setTimeout(180_000);
 
-  await test.step('the auth pages fit a phone and show no Google-only button', async () => {
+  await test.step('the auth pages fit a phone and add no Google button of their own', async () => {
     for (const width of [320, 390]) {
       const phone = await browser.newPage({
         viewport: { width, height: 844 },
@@ -118,9 +125,16 @@ test('every way into an evig account works on AccountKit screens', async ({ page
           () => document.documentElement.scrollWidth - window.innerWidth,
         );
         expect(overflow, `${route} at ${width}px scrolls sideways`).toBeLessThanOrEqual(0);
-        await expect(
-          phone.getByRole('button', { name: /^(anmelden|weiter) mit google$/i }),
-        ).toHaveCount(0);
+        // evig has no Google client of its own. A button that names Google is
+        // the shared sign-in's, drawn once where a person signs in or up and
+        // that service publishes Google: never twice, and nowhere else. That
+        // it is there is asserted below, once the app has read the list.
+        const google = phone.getByRole('button', { name: /^(anmelden|weiter) mit google$/i });
+        if (route !== '/auth/forgot-password' && EXPECT.signin.includes('Google')) {
+          expect(await google.count(), `${route} at ${width}px`).toBeLessThanOrEqual(1);
+        } else {
+          await expect(google, `${route} at ${width}px`).toHaveCount(0);
+        }
       }
       await phone.close();
     }
@@ -135,6 +149,13 @@ test('every way into an evig account works on AccountKit screens', async ({ page
     }
   };
 
+  // The shared sign-in is one button for each provider its service publishes.
+  // Where it publishes none, no button names a provider.
+  const sharedSignIn = (): Array<[string | RegExp, boolean]> =>
+    EXPECT.signin.length > 0
+      ? EXPECT.signin.map((name): [string, boolean] => [`Weiter mit ${name}`, true])
+      : [[/^Weiter mit (Google|Apple|GitHub|X|Facebook|Microsoft)/, false]];
+
   await test.step('the sign-in page offers every method the env asks for', async () => {
     await offered('/auth/login', [
       ['Anmelden', true],
@@ -142,7 +163,7 @@ test('every way into an evig account works on AccountKit screens', async ({ page
       ['Stattdessen einen Anmeldelink per E-Mail schicken', EXPECT.mail],
       ['Passwort vergessen?', EXPECT.mail],
       ['Weiter mit OrangeCat', EXPECT.orangecat],
-      [/^Weiter mit (Google|Apple|GitHub|X|Facebook|Microsoft)/, EXPECT.signin],
+      ...sharedSignIn(),
     ]);
   });
 
@@ -151,7 +172,7 @@ test('every way into an evig account works on AccountKit screens', async ({ page
       ['Konto erstellen', true],
       ['Stattdessen einen Link per E-Mail senden', EXPECT.mail],
       ['Weiter mit OrangeCat', EXPECT.orangecat],
-      [/^Weiter mit (Google|Apple|GitHub|X|Facebook|Microsoft)/, EXPECT.signin],
+      ...sharedSignIn(),
     ]);
   });
 
@@ -185,7 +206,12 @@ test('every way into an evig account works on AccountKit screens', async ({ page
     for (const title of ['Passkeys', 'Anmeldung in zwei Schritten']) {
       await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
     }
+    // Deleting the account sits behind an arrow (AccountKit 0.41), so nobody
+    // meets it by accident. Opened, the button is there and waits for the
+    // word to be typed.
+    await page.getByRole('main').locator('summary', { hasText: 'Mein Konto löschen' }).click();
     await expect(button(page, 'Mein Konto löschen')).toBeVisible();
+    await expect(button(page, 'Mein Konto löschen')).toBeDisabled();
     await signOut(page);
   });
 
