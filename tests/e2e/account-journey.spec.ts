@@ -206,7 +206,12 @@ test('every way into an evig account works on AccountKit screens', async ({ page
     for (const title of ['Passkeys', 'Anmeldung in zwei Schritten']) {
       await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
     }
+    // Deleting the account sits behind an arrow (AccountKit 0.41), so nobody
+    // meets it by accident. Opened, the button is there and waits for the
+    // word to be typed.
+    await page.getByRole('main').locator('summary', { hasText: 'Mein Konto löschen' }).click();
     await expect(button(page, 'Mein Konto löschen')).toBeVisible();
+    await expect(button(page, 'Mein Konto löschen')).toBeDisabled();
     await signOut(page);
   });
 
