@@ -7,6 +7,7 @@ import { ShoppingBag, Wrench, GraduationCap, FileText, ArrowUpRight } from 'luci
 import { formatDateShort } from '@/lib/date-formats';
 import { formatCHF } from '@/config/marketplace';
 import { ROUTES } from '@/config/routes';
+import { ORG } from '@/config/org';
 import Heading from '@/components/ui/Heading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Tabs } from '@/components/ui/Tabs';
@@ -65,8 +66,7 @@ export function ProfileOfferings({ profile }: { profile: PublicProfileData }) {
                   condition: l.condition,
                   is_revampit: l.is_revampit,
                   pickup_location: l.pickup_location,
-                  seller_name: profile.name,
-                  seller_display_name: profile.name,
+                  seller_public_name: l.is_revampit ? ORG.name : profile.name,
                   seller_rating: profile.stats.rating,
                   seller_city: profile.city,
                   seller_is_verified: profile.is_verified,
@@ -81,24 +81,24 @@ export function ProfileOfferings({ profile }: { profile: PublicProfileData }) {
         return (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {profile.services.map((s) => {
+              {profile.services.map((service) => {
                 const price =
-                  s.base_price_cents != null
-                    ? formatCHF(s.base_price_cents / 100)
-                    : s.hourly_rate_cents != null
-                      ? t('perHour', { price: formatCHF(s.hourly_rate_cents / 100) })
+                  service.base_price_cents != null
+                    ? formatCHF(service.base_price_cents / 100)
+                    : service.hourly_rate_cents != null
+                      ? t('perHour', { price: formatCHF(service.hourly_rate_cents / 100) })
                       : null;
                 return (
                   <OfferingCard
-                    key={s.id}
+                    key={service.id}
                     href={
                       profile.technician_id
                         ? ROUTES.public.technicianProfile(profile.technician_id)
                         : ROUTES.public.techniker
                     }
-                    eyebrow={s.category}
-                    title={s.name}
-                    description={s.description}
+                    eyebrow={service.category}
+                    title={service.name}
+                    description={service.description}
                     meta={price}
                   />
                 );

@@ -24,6 +24,7 @@ import { ListingPhoto, rememberListing } from './ListingPhoto';
 import { CO2Badge } from './CO2Badge';
 import { useCart } from './cart/CartProvider';
 import { ORG } from '@/config/org';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 
 const CANONICAL_CONDITION_VALUES = new Set(ZUSTAND_OPTIONS.map((o) => o.value));
 
@@ -35,8 +36,8 @@ export interface ListingCardData {
   condition: string;
   is_revampit: boolean;
   pickup_location: string | null;
-  seller_name: string;
-  seller_display_name: string | null;
+  /** From lib/public-name: the chosen name, the shop, or null (neutral label). */
+  seller_public_name: string | null;
   seller_rating: number | null;
   seller_city: string | null;
   seller_is_verified?: boolean | null;
@@ -61,7 +62,7 @@ interface ListingCardProps {
 
 export function ListingCard({ listing, variant = 'default', className = '' }: ListingCardProps) {
   const t = useTranslations('marketplace');
-  const sellerName = listing.seller_display_name || listing.seller_name;
+  const sellerName = useSellerLabel()(listing.seller_public_name);
   const isCompact = variant === 'compact';
   const isGratis = Number(listing.price_chf) === 0;
   const isVerified = !!listing.verified_at;

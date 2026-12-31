@@ -224,7 +224,6 @@ export const PATCH = withAuth<{ id: string }>(
           favorite_count: listings.favoriteCount,
           created_at: listings.createdAt,
           verified_at: listings.verifiedAt,
-          seller_name: users.name,
           seller_city: sellerProfiles.city,
           thumbnail: sql<string | null>`(
           SELECT ${listingImages.url} FROM ${listingImages}

@@ -8,6 +8,7 @@ import Heading from '@/components/ui/Heading';
 import { ShippingAddressFields } from '@/components/marketplace/checkout/ShippingAddressFields';
 import { formatCHF, COMMISSION_RATE } from '@/config/marketplace';
 import { useTranslations } from 'next-intl';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 import { useCheckout, type ListingForCheckout } from '@/hooks/useCheckout';
 import { PaymentReturnBanner } from '@/components/payments/PaymentReturnBanner';
 import { ROUTES } from '@/config/routes';
@@ -19,6 +20,7 @@ interface CheckoutPageClientProps {
 
 export function CheckoutPageClient({ initialListing, sessionUserId }: CheckoutPageClientProps) {
   const t = useTranslations('marketplace.checkout');
+  const sellerLabel = useSellerLabel();
 
   const {
     listing,
@@ -190,7 +192,7 @@ export function CheckoutPageClient({ initialListing, sessionUserId }: CheckoutPa
                   {listing.title}
                 </Heading>
                 <p className="text-xs text-text-tertiary mt-1">
-                  {t('summary.seller', { name: listing.seller_name })}
+                  {t('summary.seller', { name: sellerLabel(listing.seller_public_name) })}
                 </p>
               </div>
             </div>

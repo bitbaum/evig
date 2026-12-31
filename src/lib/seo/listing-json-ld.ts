@@ -47,7 +47,9 @@ export function buildListingJsonLd(
   ctx: ListingJsonLdContext,
 ): object[] {
   const images = listing.images.map((i) => i.url).filter(Boolean);
-  const sellerName = listing.seller_display_name || listing.seller_name || ctx.orgName;
+  // A private seller who chose no public name is not named to search engines
+  // either: the offer then simply carries no seller (lib/public-name).
+  const sellerName = listing.is_revampit ? ctx.orgName : listing.seller_public_name;
 
   const offer: Record<string, unknown> = {
     '@type': 'Offer',
@@ -56,10 +58,14 @@ export function buildListingJsonLd(
     price: listing.price_chf,
     itemCondition: SCHEMA_CONDITION[listing.condition] ?? 'https://schema.org/UsedCondition',
     availability: SCHEMA_AVAILABILITY[listing.status] ?? 'https://schema.org/InStock',
-    seller: {
-      '@type': listing.is_revampit ? 'Organization' : 'Person',
-      name: sellerName,
-    },
+    ...(sellerName
+      ? {
+          seller: {
+            '@type': listing.is_revampit ? 'Organization' : 'Person',
+            name: sellerName,
+          },
+        }
+      : {}),
     // RevampIT refurbished stock carries the org's stated warranty + return
     // policy (config SSOT). P2P listings make no such promise (AGB §6).
     ...(listing.is_revampit

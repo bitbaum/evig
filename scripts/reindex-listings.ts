@@ -2,6 +2,10 @@
  * Reindex all active listings into Meilisearch
  *
  * Run: npx tsx scripts/reindex-listings.ts
+ *
+ * The running app does the same by itself at every start
+ * (src/lib/search/reindex-listings.ts), so a deploy needs no manual reindex.
+ * No seller name is indexed: what is in the index is public through search.
  */
 
 import { Pool } from 'pg';
@@ -27,11 +31,9 @@ async function main() {
         l.category, l.condition, l.price_chf,
         l.delivery_options, l.payment_mode, l.status, l.is_revampit,
         l.pickup_location, l.view_count, l.favorite_count, l.created_at,
-        u.name as seller_name,
         sp.city as seller_city,
         (SELECT li.url FROM listing_images li WHERE li.listing_id = l.id AND li.is_primary = true LIMIT 1) as thumbnail
       FROM listings l
-      JOIN users u ON l.seller_id = u.id
       LEFT JOIN seller_profiles sp ON l.seller_id = sp.user_id
       WHERE l.status = 'active'
     `);
@@ -72,6 +74,13 @@ async function main() {
         ],
         sortableAttributes: ['price_chf', 'created_at', 'view_count', 'favorite_count'],
       }),
+    });
+
+    // Drop what is there first: a document from an older release may hold
+    // fields that are no longer indexed (it once held the seller's name).
+    await fetch(`${MEILISEARCH_HOST}/indexes/${LISTINGS_INDEX}/documents`, {
+      method: 'DELETE',
+      headers,
     });
 
     // Batch index (Meilisearch handles batches of any size)

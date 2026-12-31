@@ -7,6 +7,7 @@ import { APP_URL } from '@/config/urls';
 import { ORG } from '@/config/org';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { logger } from '@/lib/logger';
+import { publicSellerName } from '@/lib/public-name';
 
 interface ListingMeta {
   title: string;
@@ -15,7 +16,8 @@ interface ListingMeta {
   price_chf: number | null;
   condition: string | null;
   description: string | null;
-  seller_name: string | null;
+  seller_display_name: string | null;
+  is_revampit: boolean;
   image_url: string | null;
 }
 
@@ -34,10 +36,10 @@ async function getListingMeta(id: string) {
   try {
     const result = await query<ListingMeta>(
       `SELECT l.title, l.brand, l.category, l.price_chf, l.condition, l.description,
-         u.name as seller_name,
+         up.display_name as seller_display_name, l.is_revampit,
          (SELECT li.url FROM ${TABLE_NAMES.LISTING_IMAGES} li WHERE li.listing_id = l.id AND li.is_primary = true LIMIT 1) as image_url
        FROM ${TABLE_NAMES.LISTINGS} l
-       JOIN ${TABLE_NAMES.USERS} u ON l.seller_id = u.id
+       LEFT JOIN ${TABLE_NAMES.USER_PROFILES} up ON up.user_id = l.seller_id
        WHERE l.id = $1 AND l.status = '${LISTING_STATUS.ACTIVE}'`,
       [id],
     );
@@ -101,6 +103,10 @@ export default async function MarketplaceDetailLayout({
   const brand =
     listing.brand && !listing.title.startsWith(listing.brand) ? `${listing.brand} ` : '';
   const isGratis = listing.price_chf !== null && Number(listing.price_chf) === 0;
+  const sellerName = publicSellerName({
+    displayName: listing.seller_display_name,
+    isShop: listing.is_revampit,
+  });
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -116,8 +122,8 @@ export default async function MarketplaceDetailLayout({
       availability: 'https://schema.org/InStock',
       itemCondition: mapConditionToSchema(listing.condition),
       url: `${baseUrl}/marketplace/${id}`,
-      ...(listing.seller_name && {
-        seller: { '@type': 'Organization', name: listing.seller_name },
+      ...(sellerName && {
+        seller: { '@type': listing.is_revampit ? 'Organization' : 'Person', name: sellerName },
       }),
     },
   };

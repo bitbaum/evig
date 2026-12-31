@@ -13,7 +13,7 @@ import {
   apiRateLimited,
 } from '@/lib/api/helpers';
 import { db } from '@/db';
-import { listings, listingImages, listingSpecs, sellerProfiles } from '@/db/schema';
+import { listings, listingImages, listingSpecs, sellerProfiles, userProfiles } from '@/db/schema';
 import { eq } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import {
@@ -143,6 +143,18 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
         }
       }
 
+      // The name buyers see, when the seller typed one on the sell form. It is
+      // theirs to choose: nothing here ever falls back to the account name.
+      const publicName = data.seller_public_name
+        ? sanitizeInput(data.seller_public_name, { maxLength: 100 })
+        : '';
+      if (publicName) {
+        await tx
+          .insert(userProfiles)
+          .values({ userId: session.user.id, displayName: publicName })
+          .onConflictDoUpdate({ target: userProfiles.userId, set: { displayName: publicName } });
+      }
+
       // Auto-create seller profile if the user doesn't have one yet
       const [existingProfile] = await tx
         .select({ id: sellerProfiles.id })
@@ -178,7 +190,6 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
         is_revampit: isRevampitListing,
         is_verified: false,
         pickup_location: data.pickup_location || null,
-        seller_name: session.user.name || null,
         seller_city: null,
         view_count: 0,
         favorite_count: 0,

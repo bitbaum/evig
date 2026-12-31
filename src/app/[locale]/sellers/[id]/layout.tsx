@@ -7,12 +7,12 @@ import { ORG } from '@/config/org';
 import { APP_URL } from '@/config/urls';
 import { safeJsonLd } from '@/lib/seo/json-ld';
 import { logger } from '@/lib/logger';
+import { chosenPublicName } from '@/lib/public-name';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface SellerMeta {
   display_name: string | null;
-  user_name: string | null;
   bio: string | null;
   city: string | null;
   canton: string | null;
@@ -25,7 +25,6 @@ async function getSellerMeta(id: string): Promise<SellerMeta | null> {
     const [row] = await db
       .select({
         display_name: userProfiles.displayName,
-        user_name: users.name,
         bio: userProfiles.bio,
         city: sellerProfiles.city,
         canton: sellerProfiles.canton,
@@ -60,9 +59,12 @@ export async function generateMetadata({
     return { title: { absolute: `${t('meta.titleFallback')} | ${ORG.name}` } };
   }
 
-  const name = seller.display_name || seller.user_name || ORG.name;
+  // The name the seller chose, else the neutral label: never the account name.
+  const chosen = chosenPublicName(seller.display_name);
+  const tListing = await getTranslations({ locale, namespace: 'marketplace.listing' });
+  const name = chosen ?? tListing('privateSeller');
   const count = seller.total_listings ?? 0;
-  const title = t('meta.title', { name });
+  const title = chosen ? t('meta.title', { name }) : `${t('meta.titleFallback')} | ${ORG.name}`;
   const description = t('meta.description', { name, count });
   const location = seller.city
     ? `${seller.city}${seller.canton ? `, ${seller.canton}` : ''}`
@@ -100,7 +102,9 @@ export default async function SellerLayout({
   const seller = await getSellerMeta(id);
   if (!seller) return <>{children}</>;
 
-  const name = seller.display_name || seller.user_name || ORG.name;
+  // Structured data names a person only under the name they chose.
+  const name = chosenPublicName(seller.display_name);
+  if (!name) return <>{children}</>;
 
   const jsonLd = {
     '@context': 'https://schema.org',

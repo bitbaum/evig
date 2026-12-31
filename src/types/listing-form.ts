@@ -34,6 +34,11 @@ export interface ListingFormData {
   paymentMode: string;
   specs: SpecFieldData[];
   conditionChecks: ConditionCheckData[];
+  /**
+   * The name buyers see. Asked on the sell form only while the seller has
+   * chosen none, and it starts empty: never prefill it from the account.
+   */
+  publicName: string;
 }
 
 export type ListingFormUpdater = Dispatch<SetStateAction<ListingFormData>>;
@@ -53,4 +58,5 @@ export const INITIAL_LISTING_FORM: ListingFormData = {
   paymentMode: 'both',
   specs: [],
   conditionChecks: [],
+  publicName: '',
 };

@@ -58,5 +58,7 @@ export function transformListingFormToPayload(
       formData.conditionChecks.length > 0
         ? formData.conditionChecks.map((c) => ({ key: c.key, checked: c.checked }))
         : undefined,
+    // Sent only when the seller typed one (the field shows while they have none).
+    ...(formData.publicName?.trim() ? { seller_public_name: formData.publicName.trim() } : {}),
   };
 }

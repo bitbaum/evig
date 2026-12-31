@@ -1,7 +1,13 @@
 import { withAuth } from '@/lib/api/middleware';
 import { captureTransaction } from '@/lib/payments/payrexx-client';
 import { db } from '@/db';
-import { escrowAccounts, escrowReleases, paymentTransactions, users } from '@/db/schema';
+import {
+  escrowAccounts,
+  escrowReleases,
+  paymentTransactions,
+  userProfiles,
+  users,
+} from '@/db/schema';
 import { eq, and, sql } from 'drizzle-orm';
 import {
   apiError,
@@ -14,6 +20,8 @@ import { PAYMENT_STATUS, ESCROW_STATUS, PAYMENT_TRANSACTION_TYPE } from '@/confi
 import { logger } from '@/lib/logger';
 import { canAccessFinance } from '@/lib/permissions';
 import { validateBody, EscrowReleaseSchema } from '@/lib/schemas';
+import { SHOP_SELLER } from '@/config/shop-seller';
+import { publicSellerName } from '@/lib/public-name';
 
 interface EscrowRow {
   [key: string]: unknown;
@@ -36,6 +44,8 @@ interface EscrowRow {
   buyer_email: string;
   seller_name: string | null;
   seller_email: string | null;
+  seller_display_name: string | null;
+  seller_is_shop: boolean | null;
   releases: Array<{
     id: string;
     amount_cents: number;
@@ -62,6 +72,8 @@ export const GET = withAuth<{ id: string }>(async (request, session, context) =>
         b.email as buyer_email,
         s.name as seller_name,
         s.email as seller_email,
+        sp.display_name as seller_display_name,
+        (s.email = ${SHOP_SELLER.accountEmail}) as seller_is_shop,
         ARRAY_AGG(
           JSON_BUILD_OBJECT(
             'id', er.id,
@@ -76,9 +88,10 @@ export const GET = withAuth<{ id: string }>(async (request, session, context) =>
       JOIN ${paymentTransactions} pt ON ea.transaction_id = pt.id
       JOIN ${users} b ON ea.buyer_id = b.id
       LEFT JOIN ${users} s ON ea.seller_id = s.id
+      LEFT JOIN ${userProfiles} sp ON sp.user_id = ea.seller_id
       LEFT JOIN ${escrowReleases} er ON ea.id = er.escrow_account_id
       WHERE ea.id = ${escrowId}
-      GROUP BY ea.id, pt.provider_transaction_id, pt.amount_cents, pt.currency, b.name, b.email, s.name, s.email
+      GROUP BY ea.id, pt.provider_transaction_id, pt.amount_cents, pt.currency, b.name, b.email, s.name, s.email, sp.display_name
     `);
 
     if (escrowResult.rows.length === 0) {
@@ -93,6 +106,7 @@ export const GET = withAuth<{ id: string }>(async (request, session, context) =>
     if (escrow.buyer_id !== session.user.id && escrow.seller_id !== session.user.id && !isAdmin) {
       return apiUnauthorized('Keine Berechtigung, dieses Treuhandkonto einzusehen');
     }
+    const seesSellerAccount = isAdmin || escrow.seller_id === session.user.id;
 
     return apiSuccess({
       escrow: {
@@ -111,11 +125,18 @@ export const GET = withAuth<{ id: string }>(async (request, session, context) =>
           name: escrow.buyer_name,
           email: escrow.buyer_email,
         },
+        // The seller's account name and address go to the seller and to finance
+        // staff. The buyer gets the public name (lib/public-name).
         seller: escrow.seller_id
           ? {
               id: escrow.seller_id,
-              name: escrow.seller_name,
-              email: escrow.seller_email,
+              name: seesSellerAccount
+                ? escrow.seller_name
+                : publicSellerName({
+                    displayName: escrow.seller_display_name,
+                    isShop: escrow.seller_is_shop,
+                  }),
+              email: seesSellerAccount ? escrow.seller_email : null,
             }
           : null,
         transactionId: escrow.provider_transaction_id,

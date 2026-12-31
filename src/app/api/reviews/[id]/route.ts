@@ -8,7 +8,7 @@ import {
   reviewAttachments,
   reviewModerationLog,
 } from '@/db/schema/reviews';
-import { users } from '@/db/schema/auth';
+import { users, userProfiles } from '@/db/schema/auth';
 import { repairerProfiles } from '@/db/schema/services';
 import { eq, and, sql } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest, apiNotFound, apiForbidden } from '@/lib/api/helpers';
@@ -17,6 +17,7 @@ import { REVIEW_TARGET_TYPES } from '@/config/database';
 import { REVIEW_STATUS } from '@/config/review-status';
 import { logger } from '@/lib/logger';
 import { validateBody, UpdateReviewSchema } from '@/lib/schemas';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id: reviewId } = await params;
@@ -25,8 +26,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const session = await auth();
     const isAdmin = !!session?.user?.isStaff;
 
-    // Aliased users table for responder
-    const responder = db.select({ id: users.id, name: users.name }).from(users).as('responder');
+    // Who answered, under the name they chose (lib/public-name).
+    const responder = db
+      .select({ id: userProfiles.userId, name: userProfiles.displayName })
+      .from(userProfiles)
+      .as('responder');
 
     // Subquery for published response
     const publishedResponses = db
@@ -65,7 +69,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         moderatedAt: reviews.moderatedAt,
         createdAt: reviews.createdAt,
         updatedAt: reviews.updatedAt,
-        reviewerName: users.name,
+        // The name the reviewer chose; the account name is not public.
+        reviewerName: chosenPublicNameOf(reviews.reviewerId),
         reviewerEmail: users.email,
         targetName: sql<string>`COALESCE(${repairerProfiles.businessName}, '')`,
         responseId: publishedResponses.id,

@@ -10,6 +10,12 @@
 
 const mockAuth = vi.fn();
 
+// What others see of a person is their chosen name (lib/public-name-sql).
+vi.mock('@/lib/public-name-sql', () => ({
+  chosenPublicNameOf: (userId: unknown) => ({ __chosenPublicNameOf: userId }),
+  publicNameOfUser: async () => null,
+}));
+
 vi.mock('@/auth', () => ({
   auth: (...args: unknown[]) => mockAuth(...args),
 }));
@@ -80,6 +86,7 @@ vi.mock('@/db/schema/reviews', () => ({
 }));
 
 vi.mock('@/db/schema/auth', () => ({
+  userProfiles: { userId: 'up_userId', displayName: 'up_displayName' },
   users: { id: 'u_id', name: 'u_name', email: 'u_email' },
 }));
 

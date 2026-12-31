@@ -28,7 +28,8 @@ export interface MeilisearchDocument {
   is_revampit: boolean;
   is_verified: boolean;
   pickup_location: string | null;
-  seller_name: string | null;
+  // No seller name: what is indexed is public through /api/search/listings,
+  // and search does not rank by seller (see PUBLIC_LISTING_FIELDS).
   seller_city: string | null;
   view_count: number;
   favorite_count: number;
@@ -41,6 +42,36 @@ export interface MeilisearchDocument {
   // Allow arbitrary spec fields
   [key: string]: unknown;
 }
+
+/**
+ * The fields a search answer may carry. A document written by an older release
+ * can still hold more (it once held the seller's account name), so the search
+ * asks for these by name instead of taking whatever is stored.
+ */
+export const PUBLIC_LISTING_FIELDS = [
+  'id',
+  'title',
+  'description',
+  'brand',
+  'model',
+  'category',
+  'condition',
+  'price_chf',
+  'delivery_options',
+  'payment_mode',
+  'status',
+  'is_revampit',
+  'is_verified',
+  'pickup_location',
+  'seller_city',
+  'view_count',
+  'favorite_count',
+  'created_at',
+  'thumbnail',
+  'spec_ram_gb',
+  'spec_storage_gb',
+  'spec_display_inches',
+] as const;
 
 interface SearchFilters {
   category?: string;
@@ -142,6 +173,12 @@ export async function configureListingsIndex(): Promise<void> {
       body: JSON.stringify(['price_chf', 'created_at', 'view_count', 'favorite_count']),
     });
 
+    // Only these fields can be read back out of the index at all.
+    await meiliRequest(`/indexes/${LISTINGS_INDEX}/settings/displayed-attributes`, {
+      method: 'PUT',
+      body: JSON.stringify(PUBLIC_LISTING_FIELDS),
+    });
+
     logger.info('Meilisearch listings index configured');
   } catch (error) {
     logger.warn('Failed to configure Meilisearch index', { error });
@@ -163,6 +200,25 @@ export async function indexListing(listing: MeilisearchDocument): Promise<void> 
       error,
     });
   }
+}
+
+/**
+ * Replace every document of the index with `docs`: delete all, then add.
+ * Meilisearch runs the tasks of one index in the order they were sent, so the
+ * add never lands before the delete. Returns false when Meilisearch refused or
+ * could not be reached; the caller logs it.
+ */
+export async function replaceAllListings(docs: MeilisearchDocument[]): Promise<boolean> {
+  const cleared = await meiliWriteWithRetry(`/indexes/${LISTINGS_INDEX}/documents`, {
+    method: 'DELETE',
+  });
+  if (!cleared.ok) return false;
+  if (docs.length === 0) return true;
+  const added = await meiliWriteWithRetry(`/indexes/${LISTINGS_INDEX}/documents`, {
+    method: 'POST',
+    body: JSON.stringify(docs),
+  });
+  return added.ok;
 }
 
 /**
@@ -244,6 +300,7 @@ export async function searchListings(
         limit,
         offset: (page - 1) * limit,
         facets: ['category', 'condition', 'delivery_options', 'payment_mode'],
+        attributesToRetrieve: PUBLIC_LISTING_FIELDS,
       }),
     });
 

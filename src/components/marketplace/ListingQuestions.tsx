@@ -21,7 +21,8 @@ interface ListingQuestion {
   created_at: string;
   answered_at: string | null;
   asker_id: string;
-  asker_name: string;
+  /** The name the asker chose, or null (lib/public-name). */
+  asker_name: string | null;
   can_answer: boolean;
 }
 
@@ -34,6 +35,7 @@ export default function ListingQuestions({ listingId, sellerId }: ListingQuestio
   const { data: session } = useSession();
   const router = useRouter();
   const t = useTranslations('marketplace.questions');
+  const tMembers = useTranslations('members');
 
   const [newQuestion, setNewQuestion] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -144,7 +146,7 @@ export default function ListingQuestions({ listingId, sellerId }: ListingQuestio
             <div key={q.id} className="border border-subtle rounded-lg p-4 space-y-3">
               <div>
                 <p className="text-xs text-text-muted mb-1">
-                  {q.asker_name} · {formatDateShort(q.created_at)}
+                  {q.asker_name ?? tMembers('anonymous')} · {formatDateShort(q.created_at)}
                   {q.status === LISTING_QUESTION_STATUS.OPEN && (
                     <span className="ml-2 text-warning-600">{t('awaitingAnswer')}</span>
                   )}

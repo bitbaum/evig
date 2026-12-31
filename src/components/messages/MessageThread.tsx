@@ -13,7 +13,8 @@ import { Textarea } from '@/components/ui/textarea';
 export interface Message {
   id: string;
   sender_id: string;
-  sender_name: string;
+  /** Null in a marketplace conversation whose other party chose no public name. */
+  sender_name: string | null;
   content: string;
   is_read: boolean;
   created_at: string;
@@ -171,7 +172,7 @@ export default function MessageThread({
                       : 'bg-surface-raised text-text-primary rounded-bl-md'
                   }`}
                 >
-                  {!isMine && (
+                  {!isMine && msg.sender_name && (
                     <p className="text-xs font-medium text-text-tertiary mb-0.5">
                       {msg.sender_name}
                     </p>

@@ -12,6 +12,11 @@
 
 const mockAuth = vi.fn();
 
+// What others see of a person is their chosen name (lib/public-name-sql).
+vi.mock('@/lib/public-name-sql', () => ({
+  chosenPublicNameOf: (userId: unknown) => ({ __chosenPublicNameOf: userId }),
+}));
+
 vi.mock('@/auth', () => ({
   auth: (...args: unknown[]) => mockAuth(...args),
 }));
@@ -76,6 +81,7 @@ vi.mock('drizzle-orm', () => ({
 }));
 
 vi.mock('@/db/schema', () => ({
+  userProfiles: { userId: 'up_userId', displayName: 'up_displayName' },
   conversations: {
     id: 'c_id',
     participant1: 'c_p1',

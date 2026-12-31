@@ -4,8 +4,8 @@
  * A person's PUBLIC community reputation: reviews they have written and the
  * helpful votes those earned, plus member-since. This is the buyer-side half
  * of the trust loop — sellers are trusted via ratings received, members via
- * the reviews they contribute. All data returned here is already public
- * (reviewer names show on listing pages); this endpoint only collects it.
+ * the reviews they contribute. The name is the one the person chose
+ * (`lib/public-name`), never the account name from sign-in.
  *
  * Privacy: a profile exists ONLY for people with a public footprint — at least
  * one published review OR a seller profile. Purely-private accounts (bought
@@ -20,6 +20,7 @@ import { users, reviews, listings, sellerProfiles, userProfiles } from '@/db/sch
 import { and, eq, sql } from 'drizzle-orm';
 import { REVIEW_TARGET_TYPES } from '@/config/database';
 import { REVIEW_STATUS } from '@/config/review-status';
+import { chosenPublicName } from '@/lib/public-name';
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -31,9 +32,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const [user] = await db
       .select({
         user_id: users.id,
-        name: users.name,
         display_name: userProfiles.displayName,
-        image: users.image,
         avatar_url: userProfiles.avatarUrl,
         is_verified: userProfiles.isVerified,
         member_since: users.createdAt,
@@ -95,9 +94,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       {
         profile: {
           user_id: user.user_id,
-          // Prefer the person's chosen public name/avatar; fall back to account.
-          name: user.display_name || user.name,
-          image: user.avatar_url || user.image,
+          // Only what the person chose to show: the account's name and picture
+          // come from sign-in and are not public (lib/public-name). Null = the
+          // reader shows a neutral label.
+          name: chosenPublicName(user.display_name),
+          image: user.avatar_url ?? null,
           member_since: user.member_since,
           is_verified: !!user.is_verified,
           is_seller: isSeller,

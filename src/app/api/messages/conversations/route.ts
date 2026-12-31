@@ -4,7 +4,7 @@ import { db } from '@/db';
 import { conversations } from '@/db/schema';
 import { eq, and, or, sql, desc } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest, parsePagination } from '@/lib/api/helpers';
-import { TABLE_NAMES } from '@/config/database';
+import { CONVERSATION_TYPES, TABLE_NAMES } from '@/config/database';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { validateBody, CreateConversationSchema } from '@/lib/schemas';
 import { sendMessageInConversation } from '@/lib/messaging/send-message';
@@ -44,9 +44,20 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
         updated_at: conversations.updatedAt,
         unread_count_1: conversations.unreadCount1,
         unread_count_2: conversations.unreadCount2,
-        // Get other participant info via subquery
+        // Get other participant info via subquery. In a marketplace
+        // conversation the other party is a buyer or a seller: named as they
+        // chose to be (lib/public-name), with no address. Other conversations
+        // (appointments, IT help, staff) keep the account name.
         other_participant: sql<Record<string, unknown>>`
           CASE
+            WHEN ${conversations.type} = ${CONVERSATION_TYPES.MARKETPLACE} THEN (
+              SELECT json_build_object(
+                'id', ou.id,
+                'name', COALESCE((SELECT NULLIF(TRIM(pn.display_name), '') FROM ${sql.raw(TABLE_NAMES.USER_PROFILES)} pn WHERE pn.user_id = ou.id), ''),
+                'email', NULL, 'role', ou.role
+              ) FROM ${sql.raw(TABLE_NAMES.USERS)} ou
+              WHERE ou.id = CASE WHEN ${conversations.participant1} = ${session.user.id} THEN ${conversations.participant2} ELSE ${conversations.participant1} END
+            )
             WHEN ${conversations.participant1} = ${session.user.id} THEN (
               SELECT json_build_object(
                 'id', u2.id, 'name', COALESCE(u2.name, u2.email), 'email', u2.email, 'role', u2.role

@@ -30,7 +30,8 @@ export interface Review {
   updatedAt: string;
   response?: {
     content: string;
-    responderName: string;
+    /** The name the responder chose, or null (lib/public-name). */
+    responderName: string | null;
     createdAt: string;
   };
 }

@@ -20,6 +20,7 @@ import { createNotification } from '@/lib/services/notifications';
 import { NOTIFICATION_TYPES } from '@/config/notifications';
 import { APP_URL } from '@/config/urls';
 import { ROUTES } from '@/config/routes';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 
 async function getListingOr404(listingId: string) {
   const [listing] = await db
@@ -60,10 +61,10 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
         createdAt: listingQuestions.createdAt,
         answeredAt: listingQuestions.answeredAt,
         askerId: listingQuestions.askerId,
-        askerName: users.name,
+        // The name the asker chose; the account name is not public (lib/public-name).
+        askerName: chosenPublicNameOf(listingQuestions.askerId),
       })
       .from(listingQuestions)
-      .innerJoin(users, eq(listingQuestions.askerId, users.id))
       .where(
         and(
           eq(listingQuestions.listingId, listingId),
@@ -81,7 +82,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
         created_at: q.createdAt,
         answered_at: q.answeredAt,
         asker_id: q.askerId,
-        asker_name: q.askerName || 'Nutzer',
+        asker_name: q.askerName ?? null,
         can_answer: isOwner && q.status === LISTING_QUESTION_STATUS.OPEN,
       })),
       can_ask: !!userId && userId !== listing.sellerId && listing.status === LISTING_STATUS.ACTIVE,

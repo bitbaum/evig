@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { reviews, reviewResponses } from '@/db/schema/reviews';
-import { users } from '@/db/schema/auth';
+import { userProfiles } from '@/db/schema/auth';
 import { repairerProfiles } from '@/db/schema/services';
 import { workshops } from '@/db/schema/workshops';
 import { eq, and, sql, count, desc } from 'drizzle-orm';
@@ -39,7 +39,11 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
       .where(eq(reviewResponses.status, REVIEW_STATUS.PUBLISHED))
       .as('rr');
 
-    const responder = db.select({ id: users.id, name: users.name }).from(users).as('responder');
+    // Who answered, under the name they chose (lib/public-name).
+    const responder = db
+      .select({ id: userProfiles.userId, name: userProfiles.displayName })
+      .from(userProfiles)
+      .as('responder');
 
     // Get user's reviews with responses
     const reviewRows = await db

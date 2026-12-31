@@ -2,6 +2,12 @@
 
 What changed on evig, newest first, in the words of someone using it. This file is the canonical record the fleet map reads; the site renders the same releases at `/changelog` from `src/config/changelog.ts`, and the two are updated in the same PR.
 
+## [0.15.0] - 2026-12-31
+
+- **Only the name you chose is shown.**
+- On the marketplace a seller is shown under the name they typed themselves. Without one, the listing says “Private seller”. The name of your account, which comes from signing in, is no longer shown to anybody else, and it is no longer in the search or in the data of the page.
+- Sellers of the first months had their account name copied into their public name without being asked. Those names are cleared. Type the name buyers should see in your seller profile or when you sell something; both fields start empty.
+
 ## [0.14.0] - 2026-12-26
 
 - **Your computer says what it needs.**

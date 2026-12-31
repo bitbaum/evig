@@ -16,7 +16,8 @@ import { REVIEW_TARGET_TYPES } from '@/config/database';
 interface Review {
   id: string;
   reviewerId: string;
-  reviewerName: string;
+  /** The name the reviewer chose, or null (lib/public-name). */
+  reviewerName: string | null;
   overallRating: number;
   title: string | null;
   content: string;
@@ -35,6 +36,7 @@ interface ListingReviewsProps {
 
 export default function ListingReviews({ listingId, sellerId }: ListingReviewsProps) {
   const t = useTranslations('components.listingReviews');
+  const tMembers = useTranslations('members');
   const { data: session } = useSession();
   const [showForm, setShowForm] = useState(false);
 
@@ -109,7 +111,7 @@ export default function ListingReviews({ listingId, sellerId }: ListingReviewsPr
                     href={ROUTES.public.member(review.reviewerId)}
                     className="font-medium text-sm text-text-primary hover:text-action hover:underline"
                   >
-                    {review.reviewerName}
+                    {review.reviewerName ?? tMembers('anonymous')}
                   </Link>
                   <div className="flex items-center gap-0.5">
                     {Array.from({ length: 5 }, (_, i) => (

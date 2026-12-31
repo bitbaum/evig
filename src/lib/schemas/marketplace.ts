@@ -128,6 +128,13 @@ export const CreateListingSchema = z.object({
   // Phase 1 additions
   specs: z.array(ListingSpecSchema).max(30).optional(),
   condition_checks: z.array(ConditionCheckSchema).max(20).optional(),
+  // The name buyers see, typed on the sell form by a seller who had none yet.
+  seller_public_name: z
+    .string()
+    .trim()
+    .min(1)
+    .max(100, 'Der Name darf maximal 100 Zeichen lang sein')
+    .optional(),
 });
 
 export type CreateListingInput = z.infer<typeof CreateListingSchema>;

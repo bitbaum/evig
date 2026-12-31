@@ -17,7 +17,8 @@ export interface ListingForCheckout {
   payment_mode: string;
   pickup_location: string | null;
   thumbnail: string | null;
-  seller_name: string;
+  /** From lib/public-name; null when the seller chose no public name. */
+  seller_public_name: string | null;
   seller_id: string;
   is_revampit: boolean;
 }

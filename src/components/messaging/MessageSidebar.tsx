@@ -19,8 +19,9 @@ interface Conversation {
   type: string;
   other_participant: {
     id: string;
+    /** Empty in a marketplace conversation whose other party chose no public name. */
     name: string;
-    email: string;
+    email: string | null;
     role: string;
   };
   last_message_preview: string;
@@ -35,7 +36,7 @@ interface Message {
   recipient_id: string;
   is_read: boolean;
   created_at: string;
-  sender_name: string;
+  sender_name: string | null;
 }
 
 interface MessageSidebarProps {
@@ -118,6 +119,9 @@ export function MessageSidebar({ isOpen, onClose, initialConversationId }: Messa
     }
   };
 
+  const selected = conversations.find((c) => c.id === selectedConversation);
+  const selectedParticipantName = selected?.other_participant.name || selected?.title;
+
   const filteredConversations = searchList(
     conversations,
     peopleSpec<Conversation>(
@@ -178,7 +182,7 @@ export function MessageSidebar({ isOpen, onClose, initialConversationId }: Messa
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <p className="font-medium truncate">
-                          {conversation.other_participant.name}
+                          {conversation.other_participant.name || conversation.title}
                         </p>
                         <span className="text-xs text-text-tertiary shrink-0">
                           {formatDateShort(conversation.last_message_at)}
@@ -220,7 +224,7 @@ export function MessageSidebar({ isOpen, onClose, initialConversationId }: Messa
               </Button>
               <div className="flex-1 text-center">
                 <Heading level={3} className="text-sm font-medium">
-                  {conversations.find((c) => c.id === selectedConversation)?.other_participant.name}
+                  {selectedParticipantName}
                 </Heading>
               </div>
               <Button variant="ghost" size="icon" className="p-1">

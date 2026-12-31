@@ -32,6 +32,9 @@ import { captureTransaction, cancelTransaction } from '@/lib/payments/payrexx-cl
 import { sendCustomEmail } from '@/lib/email';
 import { orderStatusUpdate } from '@/lib/email/templates/marketplace';
 import { APP_URL } from '@/config/urls';
+import { SHOP_SELLER } from '@/config/shop-seller';
+import { publicSellerName } from '@/lib/public-name';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 
 /**
  * Fetch order with full join data (listing, buyer, seller).
@@ -78,10 +81,15 @@ async function fetchOrderWithDetails(orderId: string) {
            WHERE it.order_id = ${marketplaceOrders.id} AND li.is_primary = true
            ORDER BY it.created_at LIMIT 1)
       )`,
+      // Account names: each goes back to its owner, in emails addressed to
+      // them, and the buyer's to the seller for the hand-over. What the buyer
+      // sees of the seller is the public name below (lib/public-name).
       buyerName: sql<string | null>`bu.name`,
       buyerEmail: sql<string | null>`bu.email`,
       sellerName: sql<string | null>`su.name`,
       sellerEmail: sql<string | null>`su.email`,
+      sellerDisplayName: chosenPublicNameOf(marketplaceOrders.sellerId),
+      sellerIsShop: sql<boolean>`su.email = ${SHOP_SELLER.accountEmail}`,
     })
     .from(marketplaceOrders)
     .leftJoin(listings, eq(marketplaceOrders.listingId, listings.id))
@@ -133,10 +141,21 @@ export const GET = withAuth<{ id: string }>(
               .orderBy(marketplaceOrderItems.createdAt)
           : [];
 
+      // Of the other party a buyer learns the seller's public name, never the
+      // account name or address; a seller learns the buyer's name, which the
+      // hand-over needs (the shipping address the buyer typed is in the order).
+      const { sellerDisplayName, sellerIsShop, ...rest } = order;
+      const sellerPublicName = publicSellerName({
+        displayName: sellerDisplayName,
+        isShop: sellerIsShop,
+      });
       return apiSuccess({
-        ...order,
+        ...rest,
+        buyerEmail: role === 'buyer' ? order.buyerEmail : null,
+        sellerName: role === 'seller' ? order.sellerName : sellerPublicName,
+        sellerEmail: role === 'seller' ? order.sellerEmail : null,
         role,
-        counterpartyName: role === 'buyer' ? order.sellerName : order.buyerName,
+        counterpartyName: role === 'buyer' ? sellerPublicName : order.buyerName,
         items,
       });
     } catch (error) {

@@ -23,7 +23,6 @@ import { logger } from '@/lib/logger';
 import { createErfassungProduct } from '@/lib/erfassung/create-product';
 import { detectCategory } from '@/lib/erfassung/ai-classification';
 import { publishRevampitListing } from '@/lib/marketplace/publish-revampit-listing';
-import { SHOP_SELLER } from '@/config/shop-seller';
 import { indexListing } from '@/lib/search/meilisearch';
 
 export const runtime = 'nodejs';
@@ -157,7 +156,6 @@ export async function POST(request: NextRequest) {
           is_revampit: true,
           is_verified: false,
           pickup_location: (row.pickup_location as string) ?? null,
-          seller_name: SHOP_SELLER.name,
           seller_city: null,
           view_count: Number(row.view_count) || 0,
           favorite_count: Number(row.favorite_count) || 0,
