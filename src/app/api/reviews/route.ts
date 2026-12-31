@@ -29,7 +29,7 @@ import {
 import { validateReviewTarget, notifyRepairerOfReview } from '@/lib/reviews/review-service';
 import { createReview, findDuplicateReview } from '@/lib/reviews/create-review';
 import { rateLimiters } from '@/lib/security/rate-limit';
-import { chosenPublicNameOf } from '@/lib/public-name-sql';
+import { chosenPublicNameOf, publicNameOfUser } from '@/lib/public-name-sql';
 
 export async function GET(request: NextRequest) {
   try {
@@ -335,14 +335,11 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
     // Repairer-specific notification
     if (targetType === REVIEW_TARGET_TYPES.REPAIRER) {
       // The repairer reads this: the reviewer's chosen name, never the account's.
-      const [reviewer] = await db
-        .select({ publicName: chosenPublicNameOf(users.id) })
-        .from(users)
-        .where(eq(users.id, session.user.id));
+      const reviewerName = await publicNameOfUser(session.user.id);
       await notifyRepairerOfReview(
         targetId,
         reviewId,
-        reviewer?.publicName || 'Kunde',
+        reviewerName || 'Kunde',
         overallRating,
         content,
       );

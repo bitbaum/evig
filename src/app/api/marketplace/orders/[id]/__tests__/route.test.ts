@@ -23,6 +23,11 @@
 
 const mockAuth = vi.fn();
 
+// What others see of a person is their chosen name (lib/public-name-sql).
+vi.mock('@/lib/public-name-sql', () => ({
+  chosenPublicNameOf: (userId: unknown) => ({ __chosenPublicNameOf: userId }),
+}));
+
 vi.mock('@/auth', () => ({
   auth: (...args: unknown[]) => mockAuth(...args),
 }));
@@ -165,6 +170,7 @@ vi.mock('drizzle-orm', () => ({
 // ---------------------------------------------------------------------------
 
 vi.mock('@/db/schema', () => ({
+  userProfiles: { userId: 'up_userId', displayName: 'up_displayName' },
   listings: {
     id: 'l_id',
     sellerId: 'l_sellerId',
@@ -307,7 +313,9 @@ const MOCK_ORDER = {
   thumbnail: null,
   buyerName: 'Buyer',
   buyerEmail: 'buyer@example.com',
-  sellerName: 'Seller',
+  sellerName: 'Seller Account Name',
+  sellerDisplayName: 'Seller',
+  sellerIsShop: false,
   sellerEmail: 'seller@example.com',
   createdAt: new Date(),
   updatedAt: new Date(),
@@ -422,7 +430,11 @@ describe('GET /api/marketplace/orders/[id] — success', () => {
     expect(body.success).toBe(true);
     expect(body.data.id).toBe('order-1');
     expect(body.data.role).toBe('buyer');
+    // The buyer reads the name the seller chose, never the account's.
     expect(body.data.counterpartyName).toBe('Seller');
+    expect(body.data.sellerName).toBe('Seller');
+    expect(body.data.sellerEmail).toBeNull();
+    expect(JSON.stringify(body.data)).not.toContain('Seller Account Name');
   });
 });
 
