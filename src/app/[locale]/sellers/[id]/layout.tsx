@@ -64,9 +64,7 @@ export async function generateMetadata({
   const tListing = await getTranslations({ locale, namespace: 'marketplace.listing' });
   const name = chosen ?? tListing('privateSeller');
   const count = seller.total_listings ?? 0;
-  const title = chosen
-    ? t('meta.title', { name })
-    : `${t('meta.titleFallback')} | ${ORG.name}`;
+  const title = chosen ? t('meta.title', { name }) : `${t('meta.titleFallback')} | ${ORG.name}`;
   const description = t('meta.description', { name, count });
   const location = seller.city
     ? `${seller.city}${seller.canton ? `, ${seller.canton}` : ''}`
