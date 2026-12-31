@@ -6,6 +6,7 @@
  * updates the seller's average rating, and notifies the seller.
  */
 
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
@@ -54,12 +55,11 @@ export const POST = withAuth<{ id: string }>(
           listingTitle: listings.title,
           sellerName: sql<string | null>`su.name`,
           sellerEmail: sql<string | null>`su.email`,
-          buyerName: sql<string | null>`bu.name`,
+          buyerName: chosenPublicNameOf(marketplaceOrders.buyerId),
         })
         .from(marketplaceOrders)
         .innerJoin(listings, eq(marketplaceOrders.listingId, listings.id))
         .innerJoin(sql`${users} su`, sql`${marketplaceOrders.sellerId} = su.id`)
-        .innerJoin(sql`${users} bu`, sql`${marketplaceOrders.buyerId} = bu.id`)
         .where(eq(marketplaceOrders.id, orderId));
 
       if (!order) return apiNotFound('Bestellung');

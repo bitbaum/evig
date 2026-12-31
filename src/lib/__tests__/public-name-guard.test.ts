@@ -76,7 +76,7 @@ const ACCOUNT_NAME_READS: Record<string, { reads: number; why: string }> = {
     why: 'the email to the seller: greets the seller, and names the asker',
   },
   'src/app/api/marketplace/orders/route.ts': {
-    reads: 6,
+    reads: 5,
     why: 'emails each party under their own name; the seller learns the buyer (hand-over)',
   },
   'src/app/api/marketplace/orders/[id]/route.ts': {
@@ -84,8 +84,8 @@ const ACCOUNT_NAME_READS: Record<string, { reads: number; why: string }> = {
     why: "each party's own name, and the buyer's to the seller for the hand-over",
   },
   'src/app/api/marketplace/orders/[id]/confirm-receipt/route.ts': {
-    reads: 1,
-    why: 'greets the seller in the email sent to the seller',
+    reads: 2,
+    why: 'greets each party in the email sent to that party',
   },
   'src/app/api/marketplace/orders/[id]/review/route.ts': {
     reads: 1,
@@ -104,8 +104,8 @@ const ACCOUNT_NAME_READS: Record<string, { reads: number; why: string }> = {
     why: 'conversations that are not marketplace ones',
   },
   'src/app/api/payments/escrow/[id]/route.ts': {
-    reads: 2,
-    why: 'the seller and finance staff see the seller; the seller sees the buyer',
+    reads: 4,
+    why: 'the seller and finance staff see the seller; the seller sees the buyer (each read once more in GROUP BY)',
   },
   'src/lib/marketplace/publish-revampit-listing.ts': {
     reads: 0,

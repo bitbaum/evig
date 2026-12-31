@@ -81,24 +81,24 @@ export function ProfileOfferings({ profile }: { profile: PublicProfileData }) {
         return (
           <div className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {profile.services.map((s) => {
+              {profile.services.map((service) => {
                 const price =
-                  s.base_price_cents != null
-                    ? formatCHF(s.base_price_cents / 100)
-                    : s.hourly_rate_cents != null
-                      ? t('perHour', { price: formatCHF(s.hourly_rate_cents / 100) })
+                  service.base_price_cents != null
+                    ? formatCHF(service.base_price_cents / 100)
+                    : service.hourly_rate_cents != null
+                      ? t('perHour', { price: formatCHF(service.hourly_rate_cents / 100) })
                       : null;
                 return (
                   <OfferingCard
-                    key={s.id}
+                    key={service.id}
                     href={
                       profile.technician_id
                         ? ROUTES.public.technicianProfile(profile.technician_id)
                         : ROUTES.public.techniker
                     }
-                    eyebrow={s.category}
-                    title={s.name}
-                    description={s.description}
+                    eyebrow={service.category}
+                    title={service.name}
+                    description={service.description}
                     meta={price}
                   />
                 );

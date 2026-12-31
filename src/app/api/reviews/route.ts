@@ -334,10 +334,15 @@ export const POST = withAuth(async (request: NextRequest, session: ValidSession)
 
     // Repairer-specific notification
     if (targetType === REVIEW_TARGET_TYPES.REPAIRER) {
+      // The repairer reads this: the reviewer's chosen name, never the account's.
+      const [reviewer] = await db
+        .select({ publicName: chosenPublicNameOf(users.id) })
+        .from(users)
+        .where(eq(users.id, session.user.id));
       await notifyRepairerOfReview(
         targetId,
         reviewId,
-        session.user.name || 'Kunde',
+        reviewer?.publicName || 'Kunde',
         overallRating,
         content,
       );
