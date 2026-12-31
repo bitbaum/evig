@@ -28,6 +28,25 @@ export interface ChangelogRelease {
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'v0-15-0',
+    version: '0.15.0',
+    date: '2026-12-31',
+    title: {
+      de: 'Nur der Name, den du gewählt hast',
+      en: 'Only the name you chose is shown',
+    },
+    changes: [
+      {
+        de: 'Auf dem Marktplatz steht bei einem Inserat der Name, den die Verkäufer:in selbst eingegeben hat. Ohne Namen steht dort «Privatverkäufer:in». Der Name deines Kontos, der von der Anmeldung kommt, wird niemand anderem mehr gezeigt und steht weder in der Suche noch in den Daten der Seite.',
+        en: 'On the marketplace a seller is shown under the name they typed themselves. Without one, the listing says “Private seller”. The name of your account, which comes from signing in, is no longer shown to anybody else, and it is no longer in the search or in the data of the page.',
+      },
+      {
+        de: 'Bei Verkäufer:innen der ersten Monate wurde der Kontoname ungefragt als öffentlicher Name übernommen. Diese Namen sind gelöscht. Gib im Verkaufsprofil oder beim Inserieren den Namen ein, den Käufer:innen sehen sollen; beide Felder sind am Anfang leer.',
+        en: 'Sellers of the first months had their account name copied into their public name without being asked. Those names are cleared. Type the name buyers should see in your seller profile or when you sell something; both fields start empty.',
+      },
+    ],
+  },
+  {
     id: 'v0-14-0',
     version: '0.14.0',
     date: '2026-12-26',

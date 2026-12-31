@@ -18,6 +18,7 @@ import { ReportModal } from './ReportModal';
 import { SimilarListings } from './SimilarListings';
 import type { ListingDetail, ListingImageData, SimilarListing } from './types';
 import { useTranslations } from 'next-intl';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 
 /**
  * Client island for the listing-detail page. All server-fetched data arrives as
@@ -62,7 +63,7 @@ export function ListingDetailClient({
     };
   }, [listing.id]);
 
-  const sellerName = listing.seller_display_name || listing.seller_name || '';
+  const sellerName = useSellerLabel()(listing.seller_public_name);
   const images: ListingImageData[] =
     listing.images.length > 0
       ? listing.images
@@ -111,7 +112,7 @@ export function ListingDetailClient({
             isOwner={isOwner}
             onlinePayment={onlinePayment}
             sessionUserId={sessionUserId}
-            sellerName={sellerName}
+            sellerName={listing.seller_public_name}
             isFavorited={isFavorited}
             favoriteCount={favoriteCount}
             togglingFav={actions.togglingFav}

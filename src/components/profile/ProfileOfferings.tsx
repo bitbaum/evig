@@ -7,6 +7,7 @@ import { ShoppingBag, Wrench, GraduationCap, FileText, ArrowUpRight } from 'luci
 import { formatDateShort } from '@/lib/date-formats';
 import { formatCHF } from '@/config/marketplace';
 import { ROUTES } from '@/config/routes';
+import { ORG } from '@/config/org';
 import Heading from '@/components/ui/Heading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Tabs } from '@/components/ui/Tabs';
@@ -65,8 +66,7 @@ export function ProfileOfferings({ profile }: { profile: PublicProfileData }) {
                   condition: l.condition,
                   is_revampit: l.is_revampit,
                   pickup_location: l.pickup_location,
-                  seller_name: profile.name,
-                  seller_display_name: profile.name,
+                  seller_public_name: l.is_revampit ? ORG.name : profile.name,
                   seller_rating: profile.stats.rating,
                   seller_city: profile.city,
                   seller_is_verified: profile.is_verified,

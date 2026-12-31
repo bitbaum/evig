@@ -34,6 +34,7 @@ import { LISTING_STATUS } from '@/config/marketplace';
 import { REVIEW_TARGET_TYPES } from '@/config/database';
 import { REVIEW_STATUS } from '@/config/review-status';
 import { logger } from '@/lib/logger';
+import { publicSellerName } from '@/lib/public-name';
 
 export interface ListingImageData {
   id: string;
@@ -61,8 +62,8 @@ export interface ListingDetail {
   view_count: number;
   favorite_count: number;
   created_at: string;
-  seller_name: string | null;
-  seller_display_name: string | null;
+  /** Who sells it, as the public may know it (lib/public-name); null = neutral label. */
+  seller_public_name: string | null;
   seller_bio: string | null;
   seller_avatar_url: string | null;
   seller_city: string | null;
@@ -101,7 +102,7 @@ export interface ListingReviewStats {
  * Returns null for a missing or removed listing.
  */
 export const getListingDetail = cache(async (id: string): Promise<ListingPublic | null> => {
-  const [listing] = await db
+  const [row] = await db
     .select({
       id: listings.id,
       seller_id: listings.sellerId,
@@ -126,9 +127,9 @@ export const getListingDetail = cache(async (id: string): Promise<ListingPublic 
       verified_by: listings.verifiedBy,
       verification_notes: listings.verificationNotes,
       condition_checks: listings.conditionChecks,
-      seller_name: users.name,
       // Identity (display_name/bio/avatar) from user_profiles SSOT; city/canton
-      // stay on seller_profiles (storefront location).
+      // stay on seller_profiles (storefront location). The account name is not
+      // selected: see lib/public-name.
       seller_display_name: userProfiles.displayName,
       seller_bio: userProfiles.bio,
       seller_avatar_url: userProfiles.avatarUrl,
@@ -144,7 +145,8 @@ export const getListingDetail = cache(async (id: string): Promise<ListingPublic 
     .leftJoin(userProfiles, eq(listings.sellerId, userProfiles.userId))
     .where(and(eq(listings.id, id), ne(listings.status, LISTING_STATUS.REMOVED)));
 
-  if (!listing) return null;
+  if (!row) return null;
+  const { seller_display_name, ...listing } = row;
 
   const [images, specs] = await Promise.all([
     db
@@ -174,6 +176,10 @@ export const getListingDetail = cache(async (id: string): Promise<ListingPublic 
   // shape honestly matches its type instead of carrying the old string lie.
   return {
     ...listing,
+    seller_public_name: publicSellerName({
+      displayName: seller_display_name,
+      isShop: listing.is_revampit,
+    }),
     price_chf: Number(listing.price_chf),
     shipping_cost_chf: listing.shipping_cost_chf != null ? Number(listing.shipping_cost_chf) : null,
     seller_rating: listing.seller_rating != null ? Number(listing.seller_rating) : null,

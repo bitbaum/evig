@@ -19,6 +19,8 @@ import { REVIEW_STATUS } from '@/config/review-status';
 import { LISTING_STATUS } from '@/config/marketplace';
 import { listingThumbnailSubquery } from '@/lib/marketplace/listing-helpers';
 import { sellerProfileCoreFields } from '@/lib/services/seller-service';
+import { chosenPublicName } from '@/lib/public-name';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 
 // ============================================================================
 // GET — Public seller profile
@@ -31,10 +33,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 
     // Fetch seller profile joined with user data
     const [profile] = await db
-      .select({
-        ...sellerProfileCoreFields,
-        user_name: users.name,
-      })
+      .select(sellerProfileCoreFields)
       .from(sellerProfiles)
       .innerJoin(users, eq(sellerProfiles.userId, users.id))
       .leftJoin(userProfiles, eq(sellerProfiles.userId, userProfiles.userId))
@@ -89,7 +88,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
           content: reviews.content,
           created_at: reviews.createdAt,
           is_verified_purchase: reviews.isVerifiedPurchase,
-          reviewer_name: users.name,
+          // The name the reviewer chose; null shows as a dash (lib/public-name).
+          reviewer_name: chosenPublicNameOf(reviews.reviewerId),
           listing_id: listings.id,
           listing_title: listings.title,
           response_content: reviewResponses.content,
@@ -125,7 +125,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     // Public seller profiles are semi-static — cache 60s, stale 30s
     return apiSuccessCached(
       {
-        profile,
+        profile: { ...profile, display_name: chosenPublicName(profile.display_name) },
         listings: activeListings,
         review_stats: {
           average_rating: averageRating,

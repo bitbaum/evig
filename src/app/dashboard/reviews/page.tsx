@@ -229,7 +229,9 @@ function ReviewCard({
                     <div className="flex items-center gap-2 mb-2">
                       <MessageSquare className="w-4 h-4 text-text-secondary" />
                       <span className="text-sm font-medium text-text-primary">
-                        {t('responseFrom', { name: review.response.responderName })}
+                        {t('responseFrom', {
+                          name: review.response.responderName ?? review.targetName,
+                        })}
                       </span>
                     </div>
                     <p className="text-text-primary text-sm">{review.response.content}</p>

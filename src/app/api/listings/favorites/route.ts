@@ -10,6 +10,7 @@ import { listings, listingFavorites, users, sellerProfiles, userProfiles } from 
 import { eq, and, ne, sql } from 'drizzle-orm';
 import { LISTING_STATUS } from '@/config/marketplace';
 import { listingThumbnailSubquery } from '@/lib/marketplace/listing-helpers';
+import { publicSellerName } from '@/lib/public-name';
 
 export const GET = withAuth(async (request: NextRequest, session: ValidSession) => {
   try {
@@ -36,7 +37,6 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
         view_count: listings.viewCount,
         favorite_count: listings.favoriteCount,
         created_at: listings.createdAt,
-        seller_name: users.name,
         seller_display_name: userProfiles.displayName,
         seller_city: sellerProfiles.city,
         thumbnail: listingThumbnailSubquery,
@@ -53,7 +53,13 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
       .offset(offset);
 
     const total = Number(rows[0]?._total ?? 0);
-    const items = rows.map(({ _total, ...rest }) => rest);
+    const items = rows.map(({ _total, seller_display_name, ...rest }) => ({
+      ...rest,
+      seller_public_name: publicSellerName({
+        displayName: seller_display_name,
+        isShop: rest.is_revampit,
+      }),
+    }));
 
     return apiSuccess({
       items,

@@ -3,7 +3,7 @@ import { auth } from '@/auth';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
 import { db } from '@/db';
 import { reviews, reviewResponses, reviewVotes, reviewAttachments } from '@/db/schema/reviews';
-import { users } from '@/db/schema/auth';
+import { users, userProfiles } from '@/db/schema/auth';
 import { repairerProfiles } from '@/db/schema/services';
 import { listings } from '@/db/schema/marketplace';
 import { eq, and, sql, asc, desc } from 'drizzle-orm';
@@ -29,6 +29,7 @@ import {
 import { validateReviewTarget, notifyRepairerOfReview } from '@/lib/reviews/review-service';
 import { createReview, findDuplicateReview } from '@/lib/reviews/create-review';
 import { rateLimiters } from '@/lib/security/rate-limit';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 
 export async function GET(request: NextRequest) {
   try {
@@ -72,8 +73,12 @@ export async function GET(request: NextRequest) {
     const sortColumn = sortColumnMap[sortField] ?? reviews.createdAt;
     const orderByClause = sortOrder === 'asc' ? asc(sortColumn) : desc(sortColumn);
 
-    // Aliased users table for responder name
-    const responder = db.select({ id: users.id, name: users.name }).from(users).as('responder');
+    // Who answered, under the name they chose: a seller answering a review of
+    // their listing is not named by their account (lib/public-name).
+    const responder = db
+      .select({ id: userProfiles.userId, name: userProfiles.displayName })
+      .from(userProfiles)
+      .as('responder');
 
     // Subquery for published response
     const publishedResponses = db
@@ -97,7 +102,8 @@ export async function GET(request: NextRequest) {
         _avgRating: sql<number>`avg(${reviews.overallRating}) over()`,
         id: reviews.id,
         reviewerId: reviews.reviewerId,
-        reviewerName: users.name,
+        // The name the reviewer chose; the account name is not public.
+        reviewerName: chosenPublicNameOf(reviews.reviewerId),
         targetType: reviews.targetType,
         targetId: reviews.targetId,
         targetName: sql<string>`COALESCE(${repairerProfiles.businessName}, ${listings.title}, '')`,

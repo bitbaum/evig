@@ -28,7 +28,8 @@ interface ListingActionButtonsProps {
   isOwner: boolean;
   onlinePayment: boolean;
   sessionUserId: string | undefined;
-  sellerName: string;
+  /** The seller's public name, or null when they chose none. */
+  sellerName: string | null;
   // Favorite
   isFavorited: boolean;
   favoriteCount: number;
@@ -198,7 +199,11 @@ export function ListingActionButtons({
               <Textarea
                 value={contactMessage}
                 onChange={(e) => onContactMessageChange(e.target.value)}
-                placeholder={t('messagePlaceholder', { sellerName })}
+                placeholder={
+                  sellerName
+                    ? t('messagePlaceholder', { sellerName })
+                    : t('messagePlaceholderNoName')
+                }
                 rows={4}
                 className="resize-none"
               />

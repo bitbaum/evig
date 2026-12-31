@@ -20,8 +20,7 @@ export interface ListingItem {
   view_count: number;
   favorite_count: number;
   created_at: string;
-  seller_name: string;
-  seller_display_name: string | null;
+  seller_public_name: string | null;
   seller_rating: number | null;
   seller_city: string | null;
   seller_is_verified: boolean | null;

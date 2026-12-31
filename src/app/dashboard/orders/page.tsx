@@ -18,6 +18,7 @@ import {
 import type { OrderStatus } from '@/config/marketplace';
 import { formatDateShort } from '@/lib/date-formats';
 import { useTranslations } from 'next-intl';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 import Heading from '@/components/ui/Heading';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ROUTES } from '@/config/routes';
@@ -40,6 +41,7 @@ const PAGE_SIZE = MARKETPLACE_LIMITS.DEFAULT_PAGE_SIZE;
 
 export default function DashboardOrdersPage() {
   const t = useTranslations('dashboard.orders');
+  const sellerLabel = useSellerLabel();
   const { status: sessionStatus } = useSession();
   const router = useRouter();
   const TABS = [
@@ -208,7 +210,9 @@ export default function DashboardOrdersPage() {
                   <div className="flex items-center gap-3 mt-1 text-sm text-text-tertiary">
                     <span>
                       {role === 'buyer' ? t('counterpartySeller') : t('counterpartyBuyer')}:{' '}
-                      {order.counterpartyName}
+                      {role === 'buyer'
+                        ? sellerLabel(order.counterpartyName)
+                        : order.counterpartyName}
                     </span>
                     <span>{formatDateShort(order.createdAt)}</span>
                   </div>

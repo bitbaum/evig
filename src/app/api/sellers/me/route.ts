@@ -13,17 +13,21 @@ import { sellerProfiles, userProfiles } from '@/db/schema';
 import { eq, sql } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
 import { sellerProfileCoreFields } from '@/lib/services/seller-service';
+import { chosenPublicName } from '@/lib/public-name';
 
 // ============================================================================
 // Validation
 // ============================================================================
 
+// The form sends null for a field left empty, so every field accepts it: a
+// seller can save a public name without also having a picture, and can take
+// their name back (their listings then show the neutral label).
 const UpdateSellerProfileSchema = z.object({
-  display_name: z.string().min(1, 'Anzeigename ist erforderlich').max(100).optional(),
-  bio: z.string().max(1000).optional(),
-  avatar_url: z.string().url('Ungültige URL').max(500).optional(),
-  city: z.string().max(100).optional(),
-  canton: z.string().max(2).optional(),
+  display_name: z.string().trim().max(100).nullable().optional(),
+  bio: z.string().max(1000).nullable().optional(),
+  avatar_url: z.string().url('Ungültige URL').max(500).nullable().optional(),
+  city: z.string().max(100).nullable().optional(),
+  canton: z.string().max(2).nullable().optional(),
 });
 
 // ============================================================================
@@ -84,7 +88,9 @@ export const PATCH = withAuth(async (request: NextRequest, session: ValidSession
     // Identity fields live on user_profiles (SSOT); city/canton (storefront)
     // stay on seller_profiles. Split the write across the two owners.
     const identity: Record<string, unknown> = {};
-    if (data.display_name !== undefined) identity.displayName = data.display_name;
+    if (data.display_name !== undefined) {
+      identity.displayName = chosenPublicName(data.display_name);
+    }
     if (data.bio !== undefined) identity.bio = data.bio;
     if (data.avatar_url !== undefined) identity.avatarUrl = data.avatar_url;
 

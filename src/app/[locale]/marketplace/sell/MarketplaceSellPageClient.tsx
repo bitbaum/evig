@@ -40,6 +40,7 @@ function SellPageContent() {
     setFormData,
     showCamera,
     setShowCamera,
+    askPublicName,
     success,
     handleAIFieldsFilled,
     handleImageUpload,
@@ -225,7 +226,11 @@ function SellPageContent() {
 
           <div className="border-t border-subtle" />
 
-          <ListingFormFields formData={formData} setFormData={setFormData} />
+          <ListingFormFields
+            formData={formData}
+            setFormData={setFormData}
+            askPublicName={askPublicName}
+          />
         </div>
 
         <div className="p-4 md:p-6 border-t border-subtle">

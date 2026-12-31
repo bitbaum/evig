@@ -9,6 +9,7 @@ import { Link } from '@/i18n/navigation';
 import { Heart, Loader2, AlertCircle, RefreshCw, MapPin } from 'lucide-react';
 import { ListingImage } from '@/components/marketplace/ListingImage';
 import { useTranslations } from 'next-intl';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 import { apiFetch } from '@/lib/api/client';
 import Heading from '@/components/ui/Heading';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -30,8 +31,7 @@ interface FavoriteListing {
   view_count: number;
   favorite_count: number;
   created_at: string;
-  seller_name: string;
-  seller_display_name: string | null;
+  seller_public_name: string | null;
   seller_city: string | null;
   thumbnail: string | null;
   favorited_at: string;
@@ -39,6 +39,7 @@ interface FavoriteListing {
 
 export default function FavoritesPage() {
   const t = useTranslations('dashboard.favorites');
+  const sellerLabel = useSellerLabel();
   const { data: session, status: sessionStatus } = useSession();
   const router = useRouter();
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -145,7 +146,7 @@ export default function FavoritesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {favorites.map((listing) => {
             const conditionInfo = getConditionBadge(listing.condition);
-            const sellerName = listing.seller_display_name || listing.seller_name;
+            const sellerName = sellerLabel(listing.seller_public_name);
             return (
               <Card key={listing.id} className="group overflow-hidden">
                 <Link href={`/marketplace/${listing.id}`}>

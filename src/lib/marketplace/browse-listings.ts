@@ -9,6 +9,7 @@ import {
 } from '@/config/marketplace';
 import { listingThumbnailSubquery } from '@/lib/marketplace/listing-helpers';
 import { listingSearchCondition } from '@/lib/marketplace/listing-search';
+import { publicSellerName } from '@/lib/public-name';
 import type { ListingsQuery } from '@/lib/schemas';
 
 /** What is for sale: read by GET /api/listings and by the shop's first screen. */
@@ -127,10 +128,10 @@ export async function browseListings(filters: ListingsQuery) {
       favorite_count: listings.favoriteCount,
       created_at: listings.createdAt,
       verified_at: listings.verifiedAt,
-      seller_name: users.name,
       // Identity fields (display_name / is_verified) come from user_profiles,
       // the SSOT — never re-read off seller_profiles. City stays: it's the
-      // storefront location, a seller-facet fact, not identity.
+      // storefront location, a seller-facet fact, not identity. The account
+      // name is not selected: see lib/public-name.
       seller_display_name: userProfiles.displayName,
       seller_rating: sellerProfiles.averageRating,
       seller_city: sellerProfiles.city,
@@ -151,7 +152,13 @@ export async function browseListings(filters: ListingsQuery) {
     limit: filters.limit,
     offset: filters.offset,
   };
-  const items = rows.map(({ _total, ...rest }) => rest);
+  const items = rows.map(({ _total, seller_display_name, ...rest }) => ({
+    ...rest,
+    seller_public_name: publicSellerName({
+      displayName: seller_display_name,
+      isShop: Boolean(rest.is_revampit),
+    }),
+  }));
 
   // For items returned, fetch key specs (up to 3 per listing) for card display
   if (items.length > 0) {

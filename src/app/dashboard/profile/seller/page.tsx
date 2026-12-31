@@ -73,15 +73,24 @@ export default function SellerProfileEditPage() {
 
         <div className="p-6 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-text-secondary mb-1">
+            <label
+              htmlFor="seller-label"
+              className="block text-sm font-medium text-text-secondary mb-1"
+            >
               {t('displayNameLabel')}
             </label>
+            {/* Starts empty unless the seller chose a name: never the account name. */}
             <Input
+              id="seller-label"
+              name="seller-label"
               type="text"
+              autoComplete="off"
+              maxLength={100}
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder={t('displayNamePlaceholder')}
             />
+            <p className="mt-1 text-xs text-text-tertiary">{t('displayNameHelp')}</p>
           </div>
 
           <div>

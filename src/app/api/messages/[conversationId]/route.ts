@@ -10,7 +10,9 @@ import {
   parsePagination,
 } from '@/lib/api/helpers';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
+import { CONVERSATION_TYPES } from '@/config/database';
 import { ERROR_MESSAGES } from '@/config/error-messages';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 import { logger } from '@/lib/logger';
 
 // GET /api/messages/[conversationId] - Get messages in conversation
@@ -63,7 +65,12 @@ export const GET = withAuth<{ conversationId: string }>(
           message_type: messages.messageType,
           is_read: messages.isRead,
           created_at: messages.createdAt,
-          sender_name: users.name,
+          // Marketplace: the name the sender chose (lib/public-name). Other
+          // conversations (appointments, IT help, staff) keep the account name.
+          sender_name:
+            conv.type === CONVERSATION_TYPES.MARKETPLACE
+              ? chosenPublicNameOf(messages.senderId)
+              : users.name,
         })
         .from(messages)
         .leftJoin(users, eq(messages.senderId, users.id))

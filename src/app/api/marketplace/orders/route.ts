@@ -25,6 +25,9 @@ import {
   createGateway,
 } from '@/lib/payments/payrexx-client';
 import { APP_URL } from '@/config/urls';
+import { SHOP_SELLER } from '@/config/shop-seller';
+import { publicSellerName } from '@/lib/public-name';
+import { chosenPublicNameOf } from '@/lib/public-name-sql';
 import { sendCustomEmail, orderConfirmationBuyer, newOrderNotificationSeller } from '@/lib/email';
 import { createNotification } from '@/lib/services/notifications';
 import { NOTIFICATION_TYPES, RELATED_TYPES } from '@/config/notifications';
@@ -370,8 +373,11 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
              WHERE it.order_id = ${marketplaceOrders.id} AND li.is_primary = true
              ORDER BY it.created_at LIMIT 1)
         )`,
-        counterpartyName:
-          filters.role === 'seller' ? sql<string | null>`bu.name` : sql<string | null>`su.name`,
+        // A seller sees the buyer's name (the hand-over needs it). A buyer sees
+        // the seller's public name, resolved below (lib/public-name).
+        buyerName: filters.role === 'seller' ? sql<string | null>`bu.name` : sql<null>`NULL`,
+        sellerDisplayName: chosenPublicNameOf(marketplaceOrders.sellerId),
+        sellerIsShop: sql<boolean>`su.email = ${SHOP_SELLER.accountEmail}`,
         counterpartyId:
           filters.role === 'seller' ? marketplaceOrders.buyerId : marketplaceOrders.sellerId,
       })
@@ -384,8 +390,16 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
       .limit(filters.limit)
       .offset(filters.offset);
 
+    const items = ordersResult.map(({ buyerName, sellerDisplayName, sellerIsShop, ...order }) => ({
+      ...order,
+      counterpartyName:
+        filters.role === 'seller'
+          ? buyerName
+          : publicSellerName({ displayName: sellerDisplayName, isShop: sellerIsShop }),
+    }));
+
     return apiSuccess({
-      items: ordersResult,
+      items,
       pagination: {
         total,
         limit: filters.limit,

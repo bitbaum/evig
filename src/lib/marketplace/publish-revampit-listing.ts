@@ -228,7 +228,6 @@ export async function publishRevampitListing(
     is_revampit: true,
     is_verified: isVerified,
     pickup_location: REVAMPIT_LISTING_DELIVERY.pickupLocation,
-    seller_name: SHOP_SELLER.name,
     seller_city: null,
     view_count: 0,
     favorite_count: 0,

@@ -32,6 +32,7 @@ import { LISTING_STATUS } from '@/config/marketplace';
 import { listingThumbnailSubquery } from '@/lib/marketplace/listing-helpers';
 import { getMergedPosts } from '@/lib/blog-merge';
 import { getBlogAuthorRecord } from '@/config/blog-authors';
+import { chosenPublicName } from '@/lib/public-name';
 
 export interface ProfileListing {
   id: string;
@@ -84,7 +85,8 @@ export interface ProfileReview {
 
 export interface PublicProfile {
   user_id: string;
-  name: string;
+  /** The name the person chose, or null: the page shows a neutral label. */
+  name: string | null;
   avatar_url: string | null;
   bio: string | null;
   city: string | null;
@@ -119,8 +121,6 @@ export async function getPublicProfile(userId: string): Promise<PublicProfile | 
   const [identity] = await db
     .select({
       user_id: users.id,
-      account_name: users.name,
-      account_image: users.image,
       email: users.email,
       is_staff: users.isStaff,
       member_since: users.createdAt,
@@ -295,8 +295,10 @@ export async function getPublicProfile(userId: string): Promise<PublicProfile | 
 
   return {
     user_id: identity.user_id,
-    name: identity.display_name || identity.account_name || 'Mitglied',
-    avatar_url: identity.avatar_url || identity.account_image || null,
+    // Only what the person chose to show: the account's name and picture come
+    // from sign-in and are not public (lib/public-name).
+    name: chosenPublicName(identity.display_name),
+    avatar_url: identity.avatar_url ?? null,
     bio: identity.bio ?? null,
     city: seller?.city ?? null,
     canton: seller?.canton ?? null,

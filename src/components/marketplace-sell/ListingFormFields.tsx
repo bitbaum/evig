@@ -29,9 +29,11 @@ import type {
 interface Props {
   formData: ListingFormData;
   setFormData: ListingFormUpdater;
+  /** Ask for the name buyers see: true while the seller has chosen none. */
+  askPublicName?: boolean;
 }
 
-export function ListingFormFields({ formData, setFormData }: Props) {
+export function ListingFormFields({ formData, setFormData, askPublicName = false }: Props) {
   const t = useTranslations('marketplace.sell.form');
   const tCommon = useTranslations('common');
 
@@ -335,6 +337,31 @@ export function ListingFormFields({ formData, setFormData }: Props) {
           placeholder={t('locationPlaceholder')}
         />
       </div>
+
+      {/* The name buyers see. Starts empty on purpose: the account name comes
+          from sign-in and is never shown or suggested (lib/public-name). */}
+      {askPublicName && (
+        <div>
+          <label
+            htmlFor="listing-seller-label"
+            className="block text-sm font-medium text-text-secondary mb-1"
+          >
+            {t('publicName')}{' '}
+            <span className="text-xs text-text-tertiary">({tCommon('optional')})</span>
+          </label>
+          <Input
+            id="listing-seller-label"
+            name="seller-label"
+            type="text"
+            autoComplete="off"
+            maxLength={100}
+            value={formData.publicName}
+            onChange={(e) => update('publicName', e.target.value)}
+            placeholder={t('publicNamePlaceholder')}
+          />
+          <p className="mt-1 text-xs text-text-tertiary">{t('publicNameHelp')}</p>
+        </div>
+      )}
     </>
   );
 }

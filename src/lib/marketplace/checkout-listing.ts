@@ -3,6 +3,7 @@ import { listings, listingImages, users, sellerProfiles, userProfiles } from '@/
 import { eq, and } from 'drizzle-orm';
 import { LISTING_STATUS } from '@/config/marketplace';
 import type { ListingForCheckout } from '@/hooks/useCheckout';
+import { publicSellerName } from '@/lib/public-name';
 
 /**
  * Server-side listing fetch for checkout — one round trip, no client waterfall.
@@ -17,7 +18,6 @@ export async function getListingForCheckout(listingId: string): Promise<ListingF
       shipping_cost_chf: listings.shippingCostChf,
       payment_mode: listings.paymentMode,
       pickup_location: listings.pickupLocation,
-      seller_name: users.name,
       seller_display_name: userProfiles.displayName,
       seller_id: listings.sellerId,
       // SSOT: the stored column decides — staff selling privately are P2P.
@@ -47,7 +47,10 @@ export async function getListingForCheckout(listingId: string): Promise<ListingF
     payment_mode: row.payment_mode,
     pickup_location: row.pickup_location,
     thumbnail: primaryImage?.url ?? null,
-    seller_name: row.seller_display_name || row.seller_name || 'Verkäufer',
+    seller_public_name: publicSellerName({
+      displayName: row.seller_display_name,
+      isShop: row.is_revampit,
+    }),
     seller_id: row.seller_id,
     is_revampit: Boolean(row.is_revampit),
   };

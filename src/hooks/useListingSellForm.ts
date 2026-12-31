@@ -30,6 +30,22 @@ export function useListingSellForm() {
   const [isLoadingEdit, setIsLoadingEdit] = useState(false);
   const [formData, setFormData] = useState<ListingFormData>(INITIAL_LISTING_FORM);
   const [showCamera, setShowCamera] = useState(false);
+  // Ask for the name buyers see only while the seller has chosen none.
+  const [askPublicName, setAskPublicName] = useState(false);
+
+  useEffect(() => {
+    if (status !== 'authenticated') return;
+    let cancelled = false;
+    apiFetch<{ profile: { display_name?: string | null } }>('/api/user/profile')
+      .then((result) => {
+        if (cancelled || !result.success) return;
+        setAskPublicName(!result.data?.profile?.display_name?.trim());
+      })
+      .catch((err) => logger.warn('Failed to load profile for the sell form', { error: err }));
+    return () => {
+      cancelled = true;
+    };
+  }, [status]);
 
   useEffect(() => {
     const id = searchParams.get('edit');
@@ -91,6 +107,7 @@ export function useListingSellForm() {
           conditionChecks: Array.isArray(l.condition_checks)
             ? l.condition_checks.map((c) => ({ key: c.key, label: c.label, checked: c.checked }))
             : [],
+          publicName: '',
         });
       })
       .finally(() => setIsLoadingEdit(false));
@@ -214,6 +231,7 @@ export function useListingSellForm() {
     setFormData,
     showCamera,
     setShowCamera,
+    askPublicName: askPublicName && !editId,
     handleAIFieldsFilled,
     handleImageUpload,
     removeImage,

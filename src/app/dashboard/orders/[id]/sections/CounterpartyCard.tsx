@@ -5,12 +5,17 @@
 import { Link } from '@/i18n/navigation';
 import { User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useSellerLabel } from '@/hooks/useSellerLabel';
 import Heading from '@/components/ui/Heading';
 import { CARD_CLASS, SECTION_TITLE_CLASS } from './shared';
 import type { NonNullOrder } from './shared';
 
 export function CounterpartyCard({ order }: { order: NonNullOrder }) {
   const t = useTranslations('dashboard.orders');
+  const sellerLabel = useSellerLabel();
+  // A buyer sees the seller's public name; without one, the neutral label.
+  const counterparty =
+    order.role === 'buyer' ? sellerLabel(order.counterpartyName) : order.counterpartyName;
   return (
     <div className={CARD_CLASS}>
       <Heading level={2} className={SECTION_TITLE_CLASS}>
@@ -21,7 +26,7 @@ export function CounterpartyCard({ order }: { order: NonNullOrder }) {
           <User className="w-5 h-5 text-text-tertiary" />
         </div>
         <div>
-          <p className="font-medium text-text-primary">{order.counterpartyName}</p>
+          <p className="font-medium text-text-primary">{counterparty}</p>
           {order.role === 'buyer' && (
             <Link
               href={`/sellers/${order.sellerId}`}

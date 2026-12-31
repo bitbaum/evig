@@ -1,9 +1,10 @@
 import { NextRequest } from 'next/server';
 import { db } from '@/db';
-import { conversations, users } from '@/db/schema';
+import { conversations, userProfiles, users } from '@/db/schema';
 import { eq, and, or, sql, desc } from 'drizzle-orm';
 import { apiError, apiSuccess, apiBadRequest, parsePagination } from '@/lib/api/helpers';
 import { withAuth, ValidSession } from '@/lib/api/middleware';
+import { CONVERSATION_TYPES } from '@/config/database';
 import { ERROR_MESSAGES } from '@/config/error-messages';
 import { ORG } from '@/config/org';
 import { logger } from '@/lib/logger';
@@ -49,7 +50,16 @@ export const GET = withAuth(async (request: NextRequest, session: ValidSession) 
         last_message_preview: conversations.lastMessagePreview,
         unreadCount1: conversations.unreadCount1,
         unreadCount2: conversations.unreadCount2,
-        other_user_name: sql<string>`CASE WHEN ${conversations.participant1} = ${session.user.id} THEN u2.name ELSE u1.name END`,
+        // In a marketplace conversation the other party is a buyer or a seller:
+        // they are named as they chose to be (lib/public-name), never by the
+        // account name. Other conversations (appointments, IT help, staff) keep
+        // the account name.
+        other_user_name: sql<
+          string | null
+        >`CASE WHEN ${conversations.type} = ${CONVERSATION_TYPES.MARKETPLACE}
+            THEN (SELECT NULLIF(TRIM(pn.display_name), '') FROM ${userProfiles} pn
+                  WHERE pn.user_id = CASE WHEN ${conversations.participant1} = ${session.user.id} THEN ${conversations.participant2} ELSE ${conversations.participant1} END)
+            WHEN ${conversations.participant1} = ${session.user.id} THEN u2.name ELSE u1.name END`,
         other_user_id: sql<string>`CASE WHEN ${conversations.participant1} = ${session.user.id} THEN ${conversations.participant2} ELSE ${conversations.participant1} END`,
       })
       .from(conversations)

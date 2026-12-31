@@ -25,7 +25,10 @@ import type { PublicProfile as PublicProfileData } from '@/lib/services/profile-
  */
 export function ProfileHeader({ profile }: { profile: PublicProfileData }) {
   const t = useTranslations('profile');
+  const tMembers = useTranslations('members');
   const location = [profile.city, profile.canton].filter(Boolean).join(', ');
+  // Null = the person chose no public name (lib/public-name).
+  const name = profile.name ?? tMembers('anonymous');
 
   // Stat tiles — only the meaningful ones for this person.
   const stats: Array<{ label: string; value: string; icon: typeof ShoppingBag }> = [];
@@ -53,7 +56,7 @@ export function ProfileHeader({ profile }: { profile: PublicProfileData }) {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
         <Avatar
           src={profile.avatar_url}
-          name={profile.name}
+          name={name}
           size="xl"
           shape="rounded"
           bordered
@@ -63,7 +66,7 @@ export function ProfileHeader({ profile }: { profile: PublicProfileData }) {
           <Eyebrow as="div">{t('publicProfile')}</Eyebrow>
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
             <Heading level={1} className="text-3xl font-semibold text-text-primary sm:text-4xl">
-              {profile.name}
+              {name}
             </Heading>
             {profile.is_verified && (
               <BadgeCheck className="h-6 w-6 shrink-0 text-action" aria-label={t('verified')} />
